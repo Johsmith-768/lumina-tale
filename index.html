@@ -54,8 +54,12 @@
  // small corner button on the title/select screens: link a guest to Google, or show who is signed in
  setInterval(()=>{let b=document.getElementById('fbAcc');const st=document.getElementById('start'),show=authUser&&st&&!st.hidden&&getComputedStyle(st).display!=='none';
   if(!show){if(b)b.hidden=true;return}
-  if(!b){b=document.createElement('button');b.id='fbAcc';b.style.cssText='position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;padding:6px 10px;border-radius:999px;border:1px solid #c9d4ee;background:#fff;color:#2a3654;font:500 12px Mitr,sans-serif;opacity:.9';document.body.appendChild(b);
+  if(!b){b=document.createElement('button');b.id='fbAcc';b.style.cssText='position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;padding:6px 10px;border-radius:999px;border:1px solid #c9d4ee;background:#fff;color:#2a3654;font:500 12px Mitr,sans-serif;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw';document.body.appendChild(b);
    b.onclick=()=>{if(window.LuminaAuth.isGuest())signGoogle();else if(confirm('ออกจากระบบบัญชีนี้?'))window.LuminaAuth.signOut()}}
+  // on the character screen sit inline under the buttons (a fixed corner chip covered the GM button); elsewhere stay in the corner
+  const sb=document.getElementById('selBox'),inl=!!(sb&&sb.offsetParent&&sb.childElementCount);
+  if(inl){if(b.previousElementSibling!==sb)sb.insertAdjacentElement('afterend',b);if(b.dataset.m!=='i'){b.dataset.m='i';b.style.position='static';b.style.display='block';b.style.margin='10px auto 4px';b.style.width='fit-content';b.style.maxWidth='92%';b.style.overflow='hidden';b.style.textOverflow='ellipsis';b.style.whiteSpace='nowrap'}}
+  else if(b.dataset.m!=='f'){b.dataset.m='f';document.body.appendChild(b);b.style.position='fixed';b.style.display='';b.style.margin='0';b.style.maxWidth='70vw';b.style.width=''}
   b.hidden=false;b.textContent=authUser.isAnonymous?'🔗 ผูกบัญชี Google (Guest)':'👤 '+(authUser.email||'Google')+' · ออกจากระบบ'},1000);
 
  /* ---------- user ---------- */
