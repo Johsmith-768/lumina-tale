@@ -75,29 +75,30 @@
  const db={doc,collection:c=>({doc:k=>doc(c+'/'+k),get:async()=>{await authReady;const s=await rtdb.ref(path(c)).once('value');const docs=[];s.forEach(ch=>{const v=unpack(ch);if(v!=null)docs.push({id:ch.key,data:()=>v})});return{docs}}})};
 
  /* ---------- rooms (live presence) ---------- */
- const MAXB=6000;
+ const MAXB=6000;let TABID=null;const ACT={};
  function join(name){return authReady.then(()=>new Promise((resolve,reject)=>{
-  const base=rtdb.ref('rooms/'+safe(name)),me=base.push(),myId=me.key,uid=authUser.uid;
+  // one peer id per tab in every room (the game matches chat in the lobby room to players in the map room by peer id)
+  if(!TABID)TABID=rtdb.ref('rooms').push().key;const rn=safe(name),base=rtdb.ref('rooms/'+rn),me=base.child(TABID),myId=TABID,uid=authUser.uid,tok={};ACT[rn]=tok;
   let mine={},sent={},alive=true,pend=null,lastW=0,wt=0;const peers=new Map(),subs=[],errs=[],cons=[];let emitQ=0;
   const parseP=o=>{const p={};if(o)for(const k in o){try{p[k]=JSON.parse(o[k])}catch(e){}}return Object.freeze(p)};
   const snapList=()=>[{peer:myId,by:uid,isMe:true,sameTab:true,kind:'viewer',guest:authUser.isAnonymous,presence:Object.freeze(Object.assign({},mine)),updatedAt:Date.now()},...peers.values()];
   const emit=()=>{if(emitQ||!alive)return;emitQ=1;Promise.resolve().then(()=>{emitQ=0;if(!alive)return;const l=snapList();for(const f of subs)try{f({peers:l,joined:[],left:[],updated:[]})}catch(e){console.error(e)}})};
-  const fail=e=>{if(!alive)return;alive=false;try{base.off()}catch(_){}for(const f of errs)try{f({code:'upstream_error',message:String(e&&e.message||e)})}catch(_){}};
-  const upd=s=>{if(s.key===myId)return;const v=s.val()||{};peers.set(s.key,{peer:s.key,by:v.by||null,isMe:false,sameTab:false,kind:'viewer',guest:!!v.g,presence:parseP(v.p),updatedAt:Date.now()});emit()};
+  const fail=e=>{if(!alive)return;alive=false;for(const f of errs)try{f({code:'upstream_error',message:String(e&&e.message||e)})}catch(_){}};
+  const upd=s=>{if(!alive||s.key===myId)return;const v=s.val()||{};peers.set(s.key,{peer:s.key,by:v.by||null,isMe:false,sameTab:false,kind:'viewer',guest:!!v.g,presence:parseP(v.p),updatedAt:Date.now()});emit()};
   // flush only the keys that changed since the last write, at most ~7 times a second
   const flush=()=>{wt=0;if(!alive||!pend)return;const d={};for(const k in pend){const j=pend[k]===null?null:JSON.stringify(pend[k]);if(sent[k]!==j){d['p/'+safe(k)]=j;sent[k]=j}}pend=null;lastW=Date.now();
    if(Object.keys(d).length)me.update(d).catch(fail)};
   me.onDisconnect().remove();
   me.set({by:uid,g:authUser.isAnonymous?1:0,t:TS,p:{}}).then(()=>{
-   base.on('child_added',upd,fail);base.on('child_changed',upd);base.on('child_removed',s=>{if(peers.delete(s.key))emit()});
-   const cref=rtdb.ref('.info/connected');cref.on('value',s=>{const c=!!s.val();for(const f of cons)try{f(c)}catch(_){}if(c&&alive)me.onDisconnect().remove()});
+   const rmv=s=>{if(alive&&peers.delete(s.key))emit()};base.on('child_added',upd,fail);base.on('child_changed',upd);base.on('child_removed',rmv);
+   const cref=rtdb.ref('.info/connected');const conH=s=>{const c=!!s.val();for(const f of cons)try{f(c)}catch(_){}if(c&&alive&&ACT[rn]===tok)me.onDisconnect().remove()};cref.on('value',conH);
    resolve({name,
     presence:async patch=>{if(!alive)throw{code:'invalid_argument'};const nx=Object.assign({},mine);for(const k in patch){if(patch[k]===null)delete nx[k];else nx[k]=patch[k]}
      if(JSON.stringify(nx).length>MAXB)throw{code:'invalid_argument'};mine=nx;pend=Object.assign(pend||{},patch);
      const wait=Math.max(0,140-(Date.now()-lastW));if(!wt)wt=setTimeout(flush,wait)},
     onPeers:(f,er)=>{subs.push(f);if(er)errs.push(er);emit();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
     onConnection:f=>{cons.push(f);return()=>{}},
-    leave:async()=>{alive=false;try{base.off();cref.off()}catch(_){}try{await me.remove()}catch(_){}}})
+    leave:async()=>{alive=false;try{base.off('child_added',upd);base.off('child_changed',upd);base.off('child_removed',rmv);cref.off('value',conH)}catch(_){}if(ACT[rn]!==tok)return;delete ACT[rn];try{me.onDisconnect().cancel();await me.remove()}catch(_){}}})
   }).catch(e=>reject({code:'not_granted',message:String(e&&e.message||e)}))}))}
  const room={join};
 
