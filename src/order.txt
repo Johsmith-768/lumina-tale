@@ -12,6 +12,7 @@ js/07_audio_ui.js
 js/08_vfx.js
 js/09_player_drops_fx.js
 js/10_combat.js
+js/10b_hit3.js
 js/11_host_tower.js
 js/12_net.js
 js/13_draw_chars.js
