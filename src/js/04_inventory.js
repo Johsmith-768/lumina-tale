@@ -13,36 +13,8 @@ function eqItems(p){const r=[];if(!p.eq)return r;for(const s of SLOTS){const u=p
 
 /* ---------- equipment sets: bonuses stack by pieces worn ---------- */
 /* v0.8.27: helmet + shield sets */
-Object.assign(IT,{
- xh_abyss:{n:'หมวกเพชฌฆาตอเวจี',k:'eq',sl:'head',ic:'cap',hv:'abyss',c:'#3a3a44',def:14,mdef:8,str:5,vit:5,ls:2,cs:1,w:40,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตอเวจี'},
- xs_abyss:{n:'โล่ปราการอเวจี',k:'eq',sl:'shield',ic:'shield',c:'#3a3a44',def:18,mdef:6,dr_demon:15,hpP:5,cs:1,w:100,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตอเวจี'},
- xh_coni:{n:'หน้ากากไซเบอร์โอนิ',k:'eq',sl:'head',ic:'cap',hv:'coni',c:'#c8d0dc',def:10,mdef:6,agi:6,dex:4,crit:5,cs:1,w:40,s:60000,lv:115,d:'แลกเหรียญหอคอย · เซ็ตไซเบอร์โอนิ'},
- xs_coni:{n:'โล่ไซเบอร์อีจิส',k:'eq',sl:'shield',ic:'shield',c:'#c8d0dc',def:14,mdef:6,flee:8,mvs:5,cs:1,w:100,s:60000,lv:115,d:'แลกเหรียญหอคอย · เซ็ตไซเบอร์โอนิ'},
- xh_aseraph:{n:'หมวกเซราฟแห่งเอเธอร์',k:'eq',sl:'head',ic:'cap',hv:'aseraph',c:'#f2d36a',def:10,mdef:14,int:6,healP:10,cs:1,w:40,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตเซราฟ'},
- xs_aseraph:{n:'โล่ตราเซราฟ',k:'eq',sl:'shield',ic:'shield',c:'#f2d36a',def:14,mdef:12,elu:15,dr_undead:10,cs:1,w:100,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตเซราฟ'},
- xh_waste:{n:'หมวกจักรกลแดนร้าง',k:'eq',sl:'head',ic:'cap',hv:'waste',c:'#8a5232',def:12,mdef:8,vit:6,hpP:5,res_psn:30,cs:1,w:40,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตแดนร้าง'},
- xs_waste:{n:'โล่เศษเหล็กแดนร้าง',k:'eq',sl:'shield',ic:'shield',c:'#8a5232',def:17,mdef:6,res_stun:25,dr_brute:10,cs:1,w:100,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตแดนร้าง'},
- xh_void:{n:'หมวกผู้เดินในความว่าง',k:'eq',sl:'head',ic:'cap',hv:'void',c:'#5a4aa8',def:10,mdef:12,int:6,matkP:5,sp:150,cs:1,w:40,s:60000,lv:120,d:'คราฟต์จากเศษปริซึม · เซ็ตความว่าง'},
- xs_void:{n:'โล่หลุมดำ',k:'eq',sl:'shield',ic:'shield',c:'#5a4aa8',def:13,mdef:12,cst:8,sdr:2,cs:1,w:100,s:60000,lv:120,d:'คราฟต์จากเศษปริซึม · เซ็ตความว่าง'},
- xh_chrono:{n:'หมวกนาฬิกาโครนอส',k:'eq',sl:'head',ic:'cap',hv:'chrono',c:'#c9952e',def:10,mdef:10,dex:6,int:3,cst:6,cs:1,w:40,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตโครนอส'},
- xs_chrono:{n:'โล่เฟืองโครนอส',k:'eq',sl:'shield',ic:'shield',c:'#c9952e',def:14,mdef:10,hit:10,mvs:5,cs:1,w:100,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตโครนอส'},
- xh_bone:{n:'หมวกกระดูกบีฮีมอธ',k:'eq',sl:'head',ic:'cap',hv:'bone',c:'#e6d8b8',def:13,mdef:8,str:6,r_dragon:10,cs:1,w:40,s:60000,lv:125,d:'ดรอปจากมังกรดาราอนันต์ · เซ็ตบีฮีมอธ'},
- xs_bone:{n:'โล่กำแพงกระดูกมังกร',k:'eq',sl:'shield',ic:'shield',c:'#e6d8b8',def:18,mdef:8,dr_dragon:15,szl:5,cs:1,w:100,s:60000,lv:125,d:'ดรอปจากมังกรดาราอนันต์ · เซ็ตบีฮีมอธ'},
- xh_valk:{n:'หมวกวาลคิรี Mk.IV',k:'eq',sl:'head',ic:'cap',hv:'valk',c:'#28b8d6',def:11,mdef:9,dex:6,agi:3,hit:10,cs:1,w:40,s:60000,lv:115,d:'แลกเหรียญนักผจญภัย · เซ็ตวาลคิรี'},
- xs_valk:{n:'โล่ปราบจลาจลวาลคิรี',k:'eq',sl:'shield',ic:'shield',c:'#28b8d6',def:16,mdef:8,flee:6,res_frz:25,cs:1,w:100,s:60000,lv:115,d:'แลกเหรียญนักผจญภัย · เซ็ตวาลคิรี'},
- xh_plague:{n:'หน้ากากราชาโรคระบาด',k:'eq',sl:'head',ic:'cap',hv:'plague',c:'#4aff8a',def:10,mdef:10,int:4,luk:5,kh:50,cs:1,w:40,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตโรคระบาด'},
- xs_plague:{n:'โล่กระถางกำยานมรณะ',k:'eq',sl:'shield',ic:'shield',c:'#4aff8a',def:14,mdef:10,res_psn:40,r_insect:10,cs:1,w:100,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตโรคระบาด'},
- xh_shogun:{n:'หมวกโชกุนพิโรธ',k:'eq',sl:'head',ic:'cap',hv:'shogun',c:'#c22a26',def:13,mdef:8,str:6,dex:4,crit:3,cs:1,w:40,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตโชกุน'},
- xs_shogun:{n:'โล่หน้ากากโอนิ',k:'eq',sl:'shield',ic:'shield',c:'#c22a26',def:17,mdef:7,atk:20,szm:5,cs:1,w:100,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตโชกุน'}});
-Object.assign(IT,{
- astcore:{n:'แก่นดารา',k:'etc',ic:'gem',c:'#7a5cff',w:1,s:500,d:'แก่นพลังจากมังกรดาราอนันต์ · ใช้คราฟต์อาวุธตำนานแอสทรัล'},
- lg_great:{n:'ดาบใหญ่ห้วงจักรวาล',k:'eq',sl:'weapon',wt:'sword',ic:'sword',c:'#7a5cff',atk:380,two:1,w:220,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'sw',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_staff:{n:'คทาเนบิวลา',k:'eq',sl:'weapon',wt:'staff',ic:'staff',c:'#7a5cff',atk:110,matkP:158,w:70,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'mg',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_bow:{n:'ธนูกลุ่มดาว',k:'eq',sl:'weapon',wt:'bow',ic:'bow',c:'#7a5cff',atk:250,two:1,w:80,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'ar',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_scep:{n:'คทาดาวศักดิ์สิทธิ์',k:'eq',sl:'weapon',wt:'mace',ic:'mace',c:'#7a5cff',atk:240,healP:15,w:110,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'ac',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_katar:{n:'คาทาร์สุริยคราส',k:'eq',sl:'weapon',wt:'katar',ic:'katar',c:'#7a5cff',atk:270,crit:8,two:1,w:140,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'as',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_dag:{n:'มีดดาวตก',k:'eq',sl:'weapon',wt:'dagger',ic:'dagger',c:'#7a5cff',atk:230,crit:12,w:60,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'th',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'},
- lg_ham:{n:'ค้อนดาวนิวตรอน',k:'eq',sl:'weapon',wt:'mace',ic:'mace',c:'#7a5cff',atk:260,w:120,str:6,agi:6,vit:6,int:6,dex:6,luk:6,atkP:8,matkP:8,acM:8,cs:2,nt:1,uq:1,s:1,lv:120,jobs:'mc',d:'ไอเทมตำนาน · ผูกตัวละคร · ตีปกติ 8% เรียกดาวตกถล่มเป้าและรอบข้าง · คราฟต์ได้เมื่อผ่านหอคอยไร้ที่สิ้นสุดชั้น 100'}});
+Object.assign(IT,ITJ.helm_shield_sets);
+Object.assign(IT,ITJ.legendary);
 const SETS=[
  {id:'dragon',n:'เซ็ตเกล็ดมังกร',it:['dhelm','darmor','dboots','dshield'],t:[[2,{atkP:3}],[4,{atkP:8,hpP:5}]]},
  {id:'star',n:'เซ็ตดารา',it:['stcrown','starmor','stcape','stboots','stglass'],t:[[2,{matkP:3,mdef:5}],[4,{atkP:6,matkP:6,flee:10}]]},

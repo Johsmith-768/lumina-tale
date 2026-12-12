@@ -208,7 +208,7 @@ Object.assign(T2,{
   cP(-9,-15.4,18,3.2,1);cF('#3a4450',-9,-15.4,9,-12.2);g.save();cP(-9,-15.4,18,3.2,1);g.clip();g.fillStyle='#ffb43a';for(let x=-10;x<10;x+=3.2){g.beginPath();g.moveTo(x,-12.2);g.lineTo(x+1.6,-12.2);g.lineTo(x+3.2,-15.4);g.lineTo(x+1.6,-15.4);g.fill()}g.restore();
   for(const s of[-1,1]){cPauld(s*8.6,-30.2,7,5,'#6a7a8a');rivs([[s*8.6,-32.4],[s*6,-31.4]],'#3a4450')}tShade('mt',o,t,J)}});
 
-function drawChar0(c,o,t){SKO=o;const SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv),P=J,wt=o.wt||DEFW[c]||'none',t3=CLS[c]&&CLS[c].t3,PZ=poseOf(o,t,wt,c);CPZ=PZ;
+function drawChar0(c,o,t){SKO=o;const HZK=!(o.skn&&SKN[o.skn])&&typeof o.hv==='string'&&HMZ[o.hv]||null,SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv),P=J,wt=o.wt||DEFW[c]||'none',t3=CLS[c]&&CLS[c].t3,PZ=poseOf(o,t,wt,c);CPZ=PZ;
  if(PZ&&PZ.cast&&GFX>0)castRing(c,t);if(PZ&&PZ.dust&&GFX>0){for(const k of[0,.5]){const q=(((+o.wk||0)/6.283+k)%1+1)%1;g.fillStyle=`rgba(200,184,154,${(1-q)*.4})`;g.beginPath();g.arc(o.f*(-6-q*12),-2-q*4,2+q*4,0,7);g.fill()}}
  if(!NOSH){g.fillStyle='rgba(0,0,0,.22)';el(0,0,14,5)}if(o.ar>=7&&!o.dead&&!WFLY)groundAura(o.ar,t);if(t3&&!o.dead&&!WFLY){g.save();g.globalAlpha=.22+.12*Math.sin(t/300);g.fillStyle=P.tr;el(0,0,22,8);g.restore()}g.save();
  if(o.dead){const q=PZ?PZ.dq:1;g.translate(0,-4*q);g.rotate(-Math.PI/2*o.f*q)}
@@ -218,17 +218,17 @@ function drawChar0(c,o,t){SKO=o;const SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Ob
  g.translate(0,sit-bob);
  if(!SK&&o.hv&&!o.dead&&o.hrf>=10)hatHalo(o.hrf|0,t);
  if(SK)SK.back(t);else cBack(c,o,t);
- if(!(SK&&SK.full))cHair(o,true);
+ if(!(SK&&SK.full)&&!HZK)cHair(o,true);
  /* back arm */
  g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));cP(-2.3,0,4.6,14,2.3);cF(J.sl||J.b,-2.3,0,2.3,14);if(LC[c])bracer(c);g.beginPath();g.arc(0,15,2.6,0,7);cF(CSK,-3,12,3,18);cAccH(o,t);g.restore();
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
- if(!(SK&&SK.full)&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
+ if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
  cAccN(o,t);
- if(SK){if(!SK.full)cHair(o,false);SK.head(t)}else{ const hood=c==='as'||c==='gx'||c==='rg',helm=c==='kn'||c==='rk'||c==='mt';
+ if(HZK){if(o.hrf>=7)glowOn(o.hrf|0,t);HZK(t);if(o.hrf>=7)glowOff();if(o.hrf>=10)hatSparks(o.hrf|0,t)}else if(SK){if(!SK.full)cHair(o,false);SK.head(t)}else{ const hood=c==='as'||c==='gx'||c==='rg',helm=c==='kn'||c==='rk'||c==='mt';
  if(!hood&&!helm)cHair(o,false);else if(c==='rg'&&!o.hv)cHair(o,false);
  if(o.hv){if(hood||helm)cHair(o,false);if(c==='as'||c==='gx')cMaskAs(c,J);hatGlowOn(o.hrf|0,t);drawHead(o.hv,t);glowOff();hatSparks(o.hrf|0,t)}else cHat(c,o,t,J);}
- if(!(SK&&SK.full)){if(o.ey||o.mo)cFaceAcc(o);
+ if(!(SK&&SK.full)&&!HZK){if(o.ey||o.mo)cFaceAcc(o);
  cAccE(o,t)}
  if(c==='ht'&&!o.dead&&!o.sit)petFalcon(t,(o.x||0)*3);
  cWeapon(wt,o,t,c);

@@ -21,10 +21,7 @@ WNG.fwk={au:'255,205,130',n:'ปีกพลุปีใหม่',fl:(t,mv)=>Ma
     g.fillStyle=`rgba(255,255,235,${al})`;g.beginPath();g.arc(Math.cos(a)*R0,Math.sin(a)*R0,1.2,0,7);g.fill()}
    g.fillStyle=`rgba(255,250,220,${al*.9})`;g.beginPath();g.arc(0,0,2.2*(1-q)+.5,0,7);g.fill();g.restore()}}};
 WEV.wn='fwk';if(!EVS.includes('wn'))EVS.push('wn');
-Object.assign(IT,{
- wfw:{n:'ปีกพลุปีใหม่',k:'eq',sl:'eye',ic:'pwing',ev:'wn',c:'#ffd36a',dex:2,agi:1,cs:0,w:20,s:1000,uq:1,nt:1,d:'รางวัลปฏิทินปีใหม่ 2027 · ปีกขนนกยามค่ำคืน ปลายขนสีทอง มีพลุเล็ก ๆ แตกที่ปลายปีก · ผูกกับตัวละคร'},
- nyfw:{n:'ประทัดปีใหม่',k:'use',ic:'xm',xi:'nyfw',c:'#e5484d',w:0,b:0,s:1,d:'จุดพลุเหนือหัว ทุกคนรอบตัวเห็นด้วย 🎆'},
- nyexp:{n:'บัตร EXP x2 (1 ชม.)',k:'use',ic:'xm',xi:'nyxp',c:'#ffd36a',w:0,b:0,s:1,d:'ใช้แล้วได้ EXP และ Job EXP สองเท่า 1 ชั่วโมง (นับเวลาจริง ใช้ซ้ำแล้วเวลาต่อกัน)'}});
+Object.assign(IT,ITJ.newyear);
 const NYR=[['red',20],['z',5000],['nyfw',5],['orange',10],['nyfw',5,'ฉายา'],['blue',10],['z',10000],['nyfw',10],['nyexp',1],['smithc',2],['orange',20],['z',20000],['nyexp',1],['wfw',1]];
 const NYIC={red:'🧪',orange:'🧪',blue:'🫧',z:'💰',nyfw:'🧨',nyexp:'⭐',smithc:'🛡️',wfw:'🎆'};
 function nyOn(){if(window.__nyForce==null){try{if(localStorage.getItem('lumina-nyprev')==='1'&&me&&me.gm)window.__nyForce=1}catch(e){}}if(window.__nyForce!=null)return!!window.__nyForce;const d=new Date(gmNow()),m=d.getMonth(),day=d.getDate();return(m===11&&day>=20)||(m===0&&day<=7)}

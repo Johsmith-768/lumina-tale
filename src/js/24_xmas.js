@@ -168,20 +168,7 @@ NPCL.santa=['โฮ่ โฮ่ โฮ่! สุขสันต์วันค
 HVS.push('xsanta','xantler','xelf');MVS.push('sb','rn');EVS.push('wf');
 
 /* ---------- items ---------- */
-Object.assign(IT,{
- xsock:{n:'ถุงเท้าคริสต์มาส',k:'etc',ic:'xm',xi:'sock',c:'#d6343a',w:0,s:1,d:'ของอีเวนต์คริสต์มาส · ดรอปจากมอนทุกตัวช่วงอีเวนต์ เอาไปแลกของกับซานต้าลูมินาที่ด่านพัก'},
- xbell:{n:'กระดิ่งทองคำ',k:'etc',ic:'xm',xi:'bell',c:'#ffd84a',w:0,s:1,d:'ของอีเวนต์คริสต์มาส · ได้จากมนุษย์หิมะยักษ์ ใช้แลกของหายากกับซานต้า'},
- xcane:{n:'ลูกกวาดไม้เท้า',k:'use',ic:'xm',xi:'cane',c:'#e8202a',w:2,s:1,d:'ฟื้น HP และ SP 15% ของค่าสูงสุด'},
- xglobe:{n:'ลูกแก้วหิมะ',k:'etc',ic:'xm',xi:'globe',c:'#cfe9ff',w:1,s:5000,d:'ของที่ระลึกคริสต์มาส 2026 · ขายร้านได้ 5,000 z'},
- xgift_r:{n:'กล่องของขวัญแดง',k:'use',ic:'xm',xi:'gift_r',c:'#d6343a',w:3,s:1,d:'เปิดสุ่มรับ ยา ลูกกวาด ถุงเท้า หรือเงิน'},
- xgift_b:{n:'กล่องของขวัญฟ้า',k:'use',ic:'xm',xi:'gift_b',c:'#3d7bff',w:3,s:1,d:'เปิดสุ่มรับ ผลึกช่างตี การ์ด ยา หรือถุงเท้า'},
- xgift_g:{n:'กล่องของขวัญทอง',k:'use',ic:'xm',xi:'gift_g',c:'#e8b830',w:3,s:1,d:'เปิดสุ่มรับชุดคริสต์มาสที่ยังไม่มี · ลุ้นปีกเกล็ดหิมะ 4%'},
- xc_santa:{n:'หมวกซานต้า',k:'eq',sl:'head',ic:'cap',hv:'xsanta',c:'#d6343a',def:2,mdef:2,luk:1,cs:0,w:8,s:1,d:'ชุดคริสต์มาส 2026'},
- xc_antler:{n:'ที่คาดเขากวาง',k:'eq',sl:'head',ic:'cap',hv:'xantler',c:'#a8743a',def:2,agi:1,cs:0,w:6,s:1,d:'ชุดคริสต์มาส 2026 · มีกระดิ่งเล็ก ๆ ห้อยสองข้าง'},
- xc_elf:{n:'หมวกเอลฟ์',k:'eq',sl:'head',ic:'cap',hv:'xelf',c:'#2f9a58',def:2,dex:1,cs:0,w:6,s:1,d:'ชุดคริสต์มาส 2026 · ผู้ช่วยซานต้าตัวจริง'},
- xc_beard:{n:'เคราซานต้า',k:'eq',sl:'mouth',ic:'xm',xi:'beard',mv:'sb',c:'#f4f4f4',vit:1,hp:50,cs:0,w:2,s:1,d:'ชุดคริสต์มาส 2026 · ใส่คู่หมวกซานต้าแล้วเหมือนตัวจริง'},
- xc_nose:{n:'จมูกรูดอล์ฟ',k:'eq',sl:'mouth',ic:'xm',xi:'nose',mv:'rn',c:'#e8202a',luk:2,cs:0,w:1,s:1,d:'ชุดคริสต์มาส 2026 · เรืองแสงสีแดงในที่มืด'},
- xc_frost:{n:'ปีกเกล็ดหิมะ',k:'eq',sl:'eye',ic:'pwing',ev:'wf',c:'#bfe8ff',str:1,agi:1,vit:1,int:1,dex:1,luk:1,mdef:5,flee:3,cs:0,w:20,s:1,d:'ปีกผลึกน้ำแข็งจากอีเวนต์คริสต์มาส 2026 · ใส่แล้วตัวลอย'}});
+Object.assign(IT,ITJ.xmas);
 const XCOS=['xc_santa','xc_antler','xc_elf','xc_beard','xc_nose'];
 const XMR=[['xcane',5,[['xsock',10]],0],['xgift_r',1,[['xsock',30]],0],['xgift_b',1,[['xsock',80]],0],['xc_santa',1,[['xsock',150]],0],['xc_antler',1,[['xsock',150]],0],['xc_elf',1,[['xsock',150]],0],['xc_beard',1,[['xsock',120]],0],['xc_nose',1,[['xsock',120]],0],['xgift_g',1,[['xsock',200],['xbell',2]],0],['xc_frost',1,[['xsock',600],['xbell',5]],0],['xglobe',1,[['xbell',1]],0]];
 for(const r of XMR){r[4]='xmas';r[5]='field'}

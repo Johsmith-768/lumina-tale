@@ -19,6 +19,7 @@ js/14_draw_robots.js
 js/15_lunar_frames.js
 js/16_hud_dialog_draw.js
 js/17_outfits.js
+js/17b_helmets10.js
 js/18_draw_gear.js
 js/19_mob_art.js
 js/20_dragon_wings_rainbow.js

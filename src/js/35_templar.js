@@ -43,14 +43,7 @@ function tpStUI(){if(!me)return;const a=me.jlv>=40,b=skDone(),c=(sqS().c|0)>=3,o
  const cv=$('#tpEm');if(cv){const og=g;try{g=cv.getContext('2d');g.translate(60,60);lmMoon(0,0,40,'#fff4b8','#e0a830',now(),.5)}catch(e){}g=og}}
 function tpStTick(){if(!MAP||MAP.id!=='field'||!me||(me.c!=='sw'&&!isTpl())||me.dead){tpStN=0;return}const n=dist(me.x,me.y,SQS.x,SQS.y+18)<52;if(n&&!tpStN&&$('#dlg').hidden){if(me.c==='sw'&&tpReady())tpStUI();else if(isTpl()&&sqDone())msUI()}tpStN=n}
 /* ===== v0.9.31 เซ็ตจันทราศักดิ์สิทธิ์ (Holy Moonlight set) · Templar / Lumina Guardian only · crafted at Lumina's statue after the story ===== */
-Object.assign(IT,{
- mshard:{n:'เศษจันทรา',k:'etc',ic:'pshard',c:'#bcd4ff',w:1,s:1,nt:1,d:'แสงจันทร์ที่ตกผลึก · ได้จากบอสโลกและบอส Lv100+ (เฉพาะเทมพลาร์/ผู้พิทักษ์ลูมินา) · ใช้คราฟต์เซ็ตจันทราศักดิ์สิทธิ์ที่รูปปั้นลูมินา'},
- ms_sword:{n:'ดาบจันทร์เสี้ยวลูมินา',k:'eq',sl:'weapon',wt:'sword',ic:'sword',c:'#cfe0ff',atk:300,el:'h',str:8,vit:6,atkP:10,msP:10,cs:2,w:120,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร · ดาบมือเดียวธาตุแสง · ตีปกติ 10% เรียกเสาแสงจันทรา 300% รอบเป้า'},
- ms_helm:{n:'มงกุฎจันทรา',k:'eq',sl:'head',ic:'cap',hv:'moon',c:'#e8ecf4',def:16,mdef:14,str:6,vit:6,hpP:5,cs:1,w:45,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร'},
- ms_armor:{n:'เกราะคำสาบาน',k:'eq',sl:'armor',ic:'armor',c:'#e8ecf4',def:28,mdef:10,vit:8,hpP:12,cs:1,w:180,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร'},
- ms_shield:{n:'โล่จันทราพิทักษ์',k:'eq',sl:'shield',ic:'shield',c:'#2a3e7a',def:24,mdef:14,res_stun:30,dr_undead:15,dr_demon:15,cs:1,w:110,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร · อันเดด/ปีศาจตีเบาลง 15%'},
- ms_cape:{n:'ผ้าคลุมราตรีดารา',k:'eq',sl:'garment',ic:'cape',c:'#1a2a5a',def:10,mdef:18,flee:10,res_frz:30,cs:1,w:50,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร'},
- ms_boots:{n:'รองเท้าแสงจันทร์',k:'eq',sl:'shoes',ic:'shoes',c:'#c8d4ec',def:12,agi:5,hp:1000,mvs:8,cs:1,w:60,s:1,nt:1,uq:1,lv:120,jobs:'tp',d:'เซ็ตจันทราศักดิ์สิทธิ์ · ผูกตัวละคร'}});
+Object.assign(IT,ITJ.moonlight_set);
 const MSI=['ms_sword','ms_helm','ms_armor','ms_shield','ms_cape','ms_boots'],MSC={ms_sword:[40,1000000],ms_helm:[20,500000],ms_armor:[30,500000],ms_shield:[30,500000],ms_cape:[20,500000],ms_boots:[20,500000]};
 BK.push('hlP','hrcv','msb','msP');
 STK2.push(['hlP','ดาเมจธาตุแสง %'],['hrcv','ได้รับฮีลจากสกิล %'],['msb','พรแห่งจันทรา: อมตะ 3 วิ + ฮีลปาร์ตี้ เมื่อ HP ต่ำกว่า %'],['msP','ตีปกติเรียกเสาแสงจันทรา %']);

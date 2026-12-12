@@ -180,7 +180,7 @@ function drawIcon(I,id){const c=document.createElement('canvas');c.width=c.heigh
  case'katar':iconKatar(I,V,I.c||'#dfe4ec');break;
  case'armor':iconArmor(I,V,col);break;
  case'skin':{g.save();g.translate(0,19);g.scale(.5,.5);try{drawChar0('sw',{skn:I.skn,f:1,wk:0,mv:0,sit:0,dead:0,hair:HAIR[0],hs:0,wt:'none',ax:[]},1500)}catch(e){}g.restore();break}
- case'ribbon':case'bandana':case'cap':case'crown':if(I.hv&&HY[I.hv]){g.scale(1.05,1.05);g.translate(-2,46);g.beginPath();g.arc(0,-42,11,0,7);g.fillStyle='#ffe2cc';g.fill();g.lineWidth=1.2;g.strokeStyle=OL;g.stroke();HY[I.hv](0)}else iconHead(I,Object.assign({v:I.ic==='crown'?'tiara':I.ic},V),col);break;
+ case'ribbon':case'bandana':case'cap':case'crown':if(I.hv&&HMZ[I.hv]){g.scale(.92,.92);g.translate(-2,50);g.beginPath();g.arc(0,-42,11,0,7);g.fillStyle='#ffe2cc';g.fill();HMZ[I.hv](0)}else if(I.hv&&HY[I.hv]){g.scale(1.05,1.05);g.translate(-2,46);g.beginPath();g.arc(0,-42,11,0,7);g.fillStyle='#ffe2cc';g.fill();g.lineWidth=1.2;g.strokeStyle=OL;g.stroke();HY[I.hv](0)}else iconHead(I,Object.assign({v:I.ic==='crown'?'tiara':I.ic},V),col);break;
  case'shield':if(SHV[id]){g.scale(1.55,1.55);shBody(SHV[id],0)}else iconShield(I,V,col);break;
  case'cape':iconCape(I,V,col);break;
  case'shoes':iconShoes(I,V,col);break;

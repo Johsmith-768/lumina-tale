@@ -1,22 +1,5 @@
 /* ---------- v0.7 accessories (visible on the character) + elite cards ---------- */
-Object.assign(IT,{
- rubyring:{n:'แหวนทับทิมเพลิง',k:'eq',sl:'acc',ic:'ring',c:'#e5484d',str:2,aef:5,cs:1,w:10,s:9000,lv:40,d:'ดาเมจธาตุไฟของเรา +5%'},
- sapring:{n:'แหวนไพลินคลื่น',k:'eq',sl:'acc',ic:'ring',c:'#3d8bff',int:2,aew:5,cs:1,w:10,s:9000,lv:40,d:'ดาเมจธาตุน้ำของเรา +5%'},
- fangneck:{n:'สร้อยเขี้ยวหมาป่า',k:'eq',sl:'acc',ic:'ring',c:'#e8e0c8',atk:12,crit:3,cs:1,w:10,s:7000,lv:35},
- featherear:{n:'ต่างหูขนนกลม',k:'eq',sl:'acc',ic:'ring',c:'#5ad8b0',agi:2,mvs:5,cs:1,w:10,s:11000,lv:45,d:'เดินเร็วขึ้น 5%'},
- moonneck:{n:'สร้อยดวงจันทร์',k:'eq',sl:'acc',ic:'ring',c:'#a8d8ff',sp:120,healP:5,int:1,cs:1,w:10,s:14000,lv:55},
- rosebrooch:{n:'เข็มกลัดกุหลาบดำ',k:'eq',sl:'acc',ic:'ring',c:'#8a2a4a',flee:8,res_psn:30,cs:1,w:10,s:16000,lv:60},
- gearbangle:{n:'กำไลช่างกล',k:'eq',sl:'acc',ic:'ring',c:'#c9a24a',dex:3,cst:5,cs:1,w:10,s:16000,lv:60,d:'ร่ายเร็วขึ้น 5%'},
- starpend:{n:'จี้ดาวตก',k:'eq',sl:'acc',ic:'ring',c:'#9a86ff',str:1,agi:1,vit:1,int:1,dex:1,luk:1,expP:3,cs:1,w:10,s:30000,lv:75,d:'ทุกค่าสถานะ +1 · EXP +3%'},
- ec_f:{n:'การ์ด★เพลิงพิโรธ',k:'card',for:'weapon',ic:'card',c:'#ff6a3a',atk:10,acF:5,w:1,s:6000,ec:'f',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบอาวุธ: ATK +10 · ตีปกติมีโอกาส 5% ร่าย ศรเพลิง Lv3 เอง'},
- ec_w:{n:'การ์ด★วารีเหมันต์',k:'card',for:'weapon',ic:'card',c:'#5ab4ff',matkP:5,acC:5,w:1,s:6000,ec:'w',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบอาวุธ: MATK +5% · ตีปกติมีโอกาส 5% ร่าย ศรน้ำแข็ง Lv3 เอง'},
- ec_a:{n:'การ์ด★วายุคลั่ง',k:'card',for:'weapon',ic:'card',c:'#5ad8b0',crit:5,acL:5,w:1,s:6000,ec:'a',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบอาวุธ: CRIT +5 · ตีปกติมีโอกาส 5% ร่าย ศรสายฟ้า Lv3 เอง'},
- ec_e:{n:'การ์ด★ศิลาผนึก',k:'card',for:'armor',ic:'card',c:'#c8a060',vit:3,def:6,hpP:8,w:1,s:6000,ec:'e',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบเสื้อ: VIT +3 · DEF +6 · MaxHP +8%'},
- ec_h:{n:'การ์ด★รุ่งอรุณ',k:'card',for:'acc',ic:'card',c:'#ffd86a',int:2,healP:12,w:1,s:6000,ec:'h',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบเครื่องประดับ: INT +2 · ฮีลแรงขึ้น 12%'},
- ec_u:{n:'การ์ด★อเวจีต้องสาป',k:'card',for:'weapon',ic:'card',c:'#a070e0',ls:3,sdr:3,w:1,s:6000,ec:'u',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบอาวุธ: ตีปกติดูดเลือด 3% และดูด SP 3% ของดาเมจ'},
- ec_n:{n:'การ์ด★ราชาไร้ธาตุ',k:'card',for:'garment',ic:'card',c:'#e8b13a',flee:10,res_stun:30,w:1,s:6000,ec:'n',d:'การ์ดมอนสายพันธุ์พิเศษ · เสียบผ้าคลุม: FLEE +10 · ต้านมึน 30%'},
- ec_x:{n:'การ์ด★มหาภัย',k:'card',for:'shoes',ic:'card',c:'#ff4a6a',hpP:5,sp:80,mvs:6,w:1,s:9000,ec:'x',d:'การ์ดมอนสายพันธุ์พิเศษ Lv70+ · เสียบรองเท้า: MaxHP +5% · MaxSP +80 · เดินเร็วขึ้น 6%'},
- ec_g:{n:'การ์ด★โชคลาภ',k:'card',for:'acc',ic:'card',c:'#ffe06a',luk:3,crit:3,expP:3,w:1,s:9000,ec:'g',d:'การ์ดมอนสายพันธุ์พิเศษ (หายากมาก) · เสียบเครื่องประดับ: LUK +3 · CRIT +3 · EXP +3%'}});
+Object.assign(IT,ITJ.accessories);
 const ECD={f:'ec_f',w:'ec_w',a:'ec_a',e:'ec_e',h:'ec_h',u:'ec_u',n:'ec_n'};
 const ECM={f:'หมาป่าเพลิง',w:'หมาป่าน้ำแข็ง',a:'ผึ้งยักษ์',e:'ภูตต้นไม้',h:'ภูตแสงดาว',u:'ทหารโครงกระดูก',n:'หมีป่า',x:'ซาลาแมนเดอร์',g:'กลูป'};
 for(const[id,L]of Object.entries({fangneck:[['หมาป่าน้ำแข็ง',.005],['อัศวินศพ',.003]],rubyring:[['ซาลาแมนเดอร์',.004],['อิมป์เพลิง',.004]],sapring:[['ภูตหิมะ',.004],['มนุษย์เงือกทหาร',.004]],featherear:[['ภูตลมทะเลทราย',.002],['ค้างคาวราตรี',.004]],moonneck:[['แม่ชีวิญญาณ',.004],['ภูตแสงดาว',.004]],rosebrooch:[['ปีศาจเงา',.004],['ไซเรนแห่งซากเมือง',.004]],gearbangle:[['โกเลมลาวา',.004],['โกเลมอุกกาบาต',.004]],starpend:[['ประกายดารา',.003],['อัศวินดารา',.003]]}))for(const[n,ch]of L){const T=MT.find(m=>m.n===n&&!m.boss&&!m.mini);if(T)(T.dr=T.dr||[]).push([id,ch])}
@@ -57,8 +40,7 @@ const CART={};function cardArt(id){if(CART[id])return CART[id];const I=IT[id],tr
 const uid=()=>Math.random().toString(36).slice(2,10);
 const NPC=[{n:'ป้าพยาบาล',k:'heal',x:1430,y:1716,c:'ac',hair:'#6a3b2a'},{n:'ร้านยา',k:'shop',x:1452,y:1530,c:'ar',hair:'#d9822b'},{n:'ช่างตีบวก',k:'refine',x:1690,y:1752,c:'sw',hair:'#3a3a3a'},{n:'ครูฝึกอาชีพ',k:'job',x:1500,y:1744,c:'mg',hair:'#d9d9e8'},{n:'พ่อค้าอุปกรณ์',k:'eqshop',x:1752,y:1546,c:'sw',hair:'#8a5a2b'},{n:'กิลด์นักผจญภัย',k:'quest',x:1584,y:1514,c:'kn',hair:'#c86b2a'},{n:'ลูมิ (คลังของ)',k:'stor',x:1775,y:1724,c:'ac',hair:'#7a2e3a'},{n:'นายทะเบียนกิลด์',k:'guild',x:1462,y:1446,c:'kn',hair:'#2c3a6e'},{n:'ช่างทำผม',k:'hair',x:1556,y:1836,c:'nv',hair:'#e88ab0',hs:4},{n:'ผู้เฝ้าหอคอย',k:'tower',x:1646,y:1836,c:'wz',hair:'#d9d9e8'},{n:'ช่างประดิษฐ์',k:'craft',x:1442,y:1622,c:'mc',hair:'#b06a3a'}];
 /* ---------- summon items: กิ่งไม้มรณะ (random monster) / กิ่งไม้โลหิต (random boss) ---------- */
-Object.assign(IT,{dbranch:{n:'กิ่งไม้มรณะ',k:'use',ic:'branch',c:'#5a4436',w:5,b:5000,s:500,d:'เรียกมอนสเตอร์สุ่ม 1 ตัวข้างตัว (ไม่เกิน Lv ผู้ใช้ +20) · ใช้ในเมือง ลานประลอง หอคอยไม่ได้'},
- bbranch:{n:'กิ่งไม้โลหิต',k:'use',ic:'branch',c:'#8a1a22',w:5,s:5000,d:'เรียกบอสสุ่ม 1 ตัว ประกาศทั้งแมพ · บอสหายไปเองใน 10 นาที · ใช้ในเมือง ลานประลอง หอคอยไม่ได้'}});
+Object.assign(IT,ITJ.summon_branches);
 SHOPS.shop.push('dbranch');
 for(const T of MT){if(T.pvp||T.raid)continue;if(T.boss&&!T.minion&&!T.wb)(T.dr=T.dr||[]).push(['bbranch',.02]);else if(!T.boss&&!T.mini&&!T.minion&&T.lv>=20)(T.dr=T.dr||[]).push(['dbranch',.005])}
 let sms=0,smq=[];const SMN={n:0,b:1};
@@ -85,19 +67,8 @@ function iconBranch(I,id){const bl=id==='bbranch';g.save();g.globalCompositeOper
 /* ---------- PvP arena (ลานประลอง): separate map west of Lumina Field ---------- */
 const PVLV=30,PVT=MT.push({n:'ผู้เล่น',lv:1,hp:1,atk:0,exp:0,jx:0,sp:0,ag:0,d:'pvp',r:16,h:58,el:'n',sz:'m',rc:'pvp',dr:[],pvp:1})-1;
 /* ---------- v0.8.18: prism items, wings, unique rainbow monsters (appended last: stable indices) ---------- */
-Object.assign(IT,{
- pshard:{n:'เศษปริซึม',k:'etc',ic:'pshard',c:'#c8a0ff',w:1,s:50,d:'ผลึกที่แตกออกจากออร่ารุ้งของมอนยูนีก · นำไปแลกของที่ช่างประดิษฐ์ (แท็บปริซึม)'},
- uprism:{n:'ปริซึมหักเหแสง',k:'eq',sl:'acc',ic:'uprism',c:'#a8c8ff',dex:3,luk:3,prz:1,cs:0,w:10,s:1,nt:1,uq:1,d:'ไอเทมยูนีก · การโจมตีทุกครั้งที่ 6 เป็นดาเมจรุ้ง ไม่มีธาตุใดต้านทานได้ และแรงขึ้น 25% · ผูกกับตัวละคร'},
- ucloak:{n:'ผ้าคลุมรุ้งพราย',k:'eq',sl:'garment',ic:'ucloak',c:'#ff9ad8',def:4,flee:8,ucl:1,cs:0,w:30,s:1,nt:1,uq:1,d:'ไอเทมยูนีก · HP ต่ำกว่า 25% ตัวจะโปร่งแสง 3 วินาที มอนหลุดเป้า (พัก 90 วินาที) · ผูกกับตัวละคร'},
- uglass:{n:'แว่นตาปริซึม',k:'eq',sl:'eye',ic:'uglass',ev:'pg',c:'#c8a050',luk:5,pgl:1,cs:0,w:5,s:1,nt:1,uq:1,d:'ไอเทมยูนีก · เห็นมอนยูนีกบนแผนที่ย่อเป็นจุดรุ้ง · ผูกกับตัวละคร'},
- uegg:{n:'ไข่สายรุ้ง',k:'use',ic:'uegg',c:'#f0e6ff',w:5,s:1,nt:1,uq:1,d:'ไอเทมยูนีก · ฟักเป็นสัตว์เลี้ยงสีรุ้งหน้าตาเหมือนมอนยูนีกตัวล่าสุดที่ล้ม (แทนตัวเดิม) · เศษปริซึมดรอป +2 · ผูกกับตัวละคร'},
- wseraph:{n:'ปีกเซราฟ',k:'eq',sl:'eye',ic:'pwing',ev:'ws',c:'#fff1c0',int:2,mdef:3,cs:0,w:20,s:5000,uq:1,d:'ปีกขนนกขาวปลายทอง · ใส่แล้วตัวลอย ร่อนไปมา'},
- wdragon:{n:'ปีกมังกรตะวันตก',k:'eq',sl:'eye',ic:'pwing',ev:'wd',c:'#c8343a',str:2,atk:5,cs:0,w:20,s:5000,uq:1,d:'ปีกพังผืดมังกรสีแดงเข้ม · ใส่แล้วตัวลอย ร่อนไปมา'},
- wluna:{n:'ปีกผีเสื้อมอร์โฟ',k:'eq',sl:'eye',ic:'pwing',ev:'wl',c:'#5aaaff',dex:2,agi:1,cs:0,w:20,s:5000,uq:1,d:'ปีกผีเสื้อสีฟ้ามอร์โฟ ขอบรุ้ง · ใส่แล้วตัวลอย ร่อนไปมา'},
- wastral:{n:'ปีกผลึกดารา',k:'eq',sl:'eye',ic:'pwing',ev:'wa',c:'#8aa8ff',int:2,matkP:2,cs:0,w:20,s:5000,uq:1,d:'ผลึกดาราลอยเป็นปีก · ใส่แล้วตัวลอย ร่อนไปมา'},
- wphoenix:{n:'ปีกฟีนิกซ์',k:'eq',sl:'eye',ic:'pwing',ev:'wp',c:'#ff8a2a',str:1,agi:1,vit:1,int:1,dex:1,luk:1,cs:0,w:20,s:8000,uq:1,d:'ปีกเปลวไฟ · ใส่แล้วตัวลอย ร่อนไปมา'},
- wprism:{n:'ปีกปริซึม',k:'eq',sl:'eye',ic:'pwing',ev:'wr',c:'#ff9ad8',str:2,agi:2,vit:2,int:2,dex:2,luk:2,flee:5,cs:0,w:20,s:12000,uq:1,d:'ปีกขนนกหกสีจากเศษปริซึม · ใส่แล้วตัวลอย ร่อนไปมา'}});
-Object.assign(IT,{acoin:{n:'เหรียญนักผจญภัย',k:'etc',ic:'acoin',c:'#f2c33a',w:0,s:0,nt:1,d:'ได้จากภารกิจท้าทาย (Lv 90+) · แลกของที่ช่างประดิษฐ์ แท็บแลกเหรียญ · ผูกกับตัวละคร'},tcoin:{n:'เหรียญหอคอย',k:'etc',ic:'tcoin',c:'#9a6ae8',w:0,s:0,nt:1,d:'ได้ทุก 5 ชั้นในหอคอยไร้ที่สิ้นสุด · แลกของที่ช่างประดิษฐ์ แท็บแลกเหรียญ · ผูกกับตัวละคร'}});
+Object.assign(IT,ITJ.prism);
+Object.assign(IT,ITJ.coins);
 const UQT={};let UREF=null;
 {for(const T of MT)if(T.mini&&(!UREF||T.lv>UREF.lv))UREF=T;UREF=UREF||MT[0];const R0=UREF,base=[];
  for(let i=0;i<MT.length;i++){const T=MT[i];if(!T.d||T.boss||T.mini||T.minion||T.wb||T.pvp||T.raid)continue;base.push(i)}
