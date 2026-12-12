@@ -75,5 +75,11 @@
  ],
  "dragon_egg":[
   {"n":"ไข่มังกรอัคนี","lv":115,"hp":40000,"atk":1,"exp":0,"jx":0,"sp":0,"ag":0,"d":"degg","r":24,"h":46,"minion":1,"core":1,"el":"f","sz":"s","rc":"dragon","dr":[],"bmin":1}
+ ],
+ "canyon":[
+  {"n": "แพะหินผา", "lv": 56, "hp": 8600, "atk": 232, "exp": 7000, "jx": 5600, "sp": 95, "ag": 1, "d": "cram", "r": 20, "h": 44, "el": "e", "sz": "m", "rc": "brute", "dr": [["cnfleece", 0.45], ["orange", 0.2], ["hmace", 0.004], ["c_cram", 0.005]]},
+  {"n": "ภูตลมพ่นใบมีด", "lv": 60, "hp": 7800, "atk": 236, "exp": 7600, "jx": 6000, "sp": 70, "ag": 1, "d": "gsprite", "r": 16, "h": 58, "el": "a", "sz": "s", "rc": "formless", "mg": {"r": 220, "c": "#9fe3d2", "n": "Leaf Blade", "m": 1}, "dr": [["cnleaf", 0.4], ["orange", 0.15], ["fbow", 0.004], ["c_gsprite", 0.005]]},
+  {"n": "ตัวนิ่มหินกลิ้ง", "lv": 64, "hp": 12800, "atk": 270, "exp": 9300, "jx": 7400, "sp": 100, "ag": 1, "d": "adillo", "r": 20, "h": 36, "el": "e", "sz": "m", "rc": "brute", "dr": [["cnplate", 0.45], ["orange", 0.25], ["fplate", 0.005], ["c_adillo", 0.005]]},
+  {"n": "อินทรีพายุ", "lv": 68, "hp": 11600, "atk": 300, "exp": 10400, "jx": 8300, "sp": 125, "ag": 1, "d": "teagle", "r": 22, "h": 74, "el": "a", "sz": "m", "rc": "brute", "dr": [["cnfeather", 0.45], ["orange", 0.2], ["skatar", 0.005], ["c_teagle", 0.005]]}
  ]
 }

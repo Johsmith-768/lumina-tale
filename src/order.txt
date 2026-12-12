@@ -30,6 +30,7 @@ js/22_scenery.js
 js/23_item_icons.js
 js/24_xmas.js
 js/25_boss_framework.js
+js/25b_canyon.js
 js/26_mail_newyear.js
 js/27_flight_frame.js
 js/28_hotbar_hud.js
