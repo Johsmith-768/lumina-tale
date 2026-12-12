@@ -106,7 +106,7 @@ const DNO=(()=>{let o={k:1,o:1};try{Object.assign(o,JSON.parse(localStorage.getI
 const fmtD=v=>DNO.k&&v>=10000?(v>=100000?Math.round(v/1000):(v/1000).toFixed(1))+'k':String(v);
 let lastEK=null,dAvg=0,cmb=null,numLn=0;
 function num(x,y,s,c,big,delay,op){op=op||{};const t0=now()+(delay||0);let k=0;if(!op.tot)for(const n of nums)if(!n.tot&&t0-n.t0<650&&n.t0-t0<650&&Math.abs(n.x-x)<50&&Math.abs(n.y-y)<90)k++;
- numLn=(numLn+1)%2;const e={x:x+(k%2?16:k?-16:0),y:y-(k%4)*21,s:String(s),c,big:big||1,t0,vx:op.tot?0:(numLn?1:-1)*(6+R()*16),b:op.b||0,tag:k&&!op.tot&&op.tag!=='พิษ'?'':op.tag||'',tc:op.tc||'#fff',tot:op.tot||0,life:op.tot?1300:1000};
+ numLn=(numLn+1)%2;if(!op.tot)for(const n of nums)if(!n.tot&&n.t0<=t0+60&&t0-n.t0<(n.life||1000)&&Math.abs(n.x-x)<64&&Math.abs(n.y-y)<110){n.offT=(n.offT||0)+(n.big>1.15?27:22);if(n.offT>90){n.offT=Math.min(n.offT,112);n.life=Math.min(n.life||1000,Math.max(0,t0-n.t0)+260)}}const e={x:x+(k?(numLn?9:-9):0),y,s:String(s),c,big:big||1,t0,vx:op.tot?0:(numLn?1:-1)*(6+R()*16),b:op.b||0,tag:k&&!op.tot&&op.tag!=='พิษ'?'':op.tag||'',tc:op.tc||'#fff',tot:op.tot||0,life:op.tot?1300:1000};
  nums.push(e);if(nums.length>40)nums.splice(0,nums.length-40);return e}
 function comboAdd(x,y,d,delay){const t=now()+(delay||0);if(cmb&&t-cmb.t<650&&t>=cmb.t-50&&dist(x,y,cmb.x,cmb.y)<70){cmb.sum+=d;cmb.n++;cmb.t=t;cmb.x=x;cmb.y=y;
  if(cmb.e&&nums.includes(cmb.e)){cmb.e.s=fmtD(cmb.sum);cmb.e.t0=t;cmb.e.x=x;cmb.e.y=y-104}else cmb.e=num(x,y-104,fmtD(cmb.sum),'#ffb43a',1.35,delay,{tot:1,tag:'รวม',tc:'#ffe3a8'})}else cmb={x,y,t,sum:d,n:1,e:null}}
