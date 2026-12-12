@@ -1,0 +1,44 @@
+/* ---------- graphics quality ---------- */
+function applyGfx(){const a=document.getElementById('atmo');if(a)a.style.display=GFX===0?'none':''}
+function setGfx(v){GFX=v;try{localStorage.setItem('lumina-gfx',String(v))}catch(e){}DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0}
+applyGfx();
+/* v0.8.34 dynamic resolution: slow frames -> render fewer pixels (sharpness only, effects stay); fast again -> back up */
+{let fs=0,fn=0,fl=0,t0=0,good=0,bad=0,lockT=0;const st=[1,.85,.72,.6];let k=0;
+ const tick=t=>{if(fl&&me&&!document.hidden){const d=t-fl;if(d<250){fs+=d;fn++}if(!t0)t0=t;if(t-t0>2000){const a=fn>20?fs/fn:0;
+   if(a>24){if(++bad>=2&&k<st.length-1){k++;bad=0;good=0;lockT=t+60000;DRS=st[k];DRSP=1}}else bad=0;
+   if(a&&a<12.5&&k>0&&t>lockT){if(++good>=5){k--;good=0;lockT=t+30000;DRS=st[k];DRSP=1}}else if(!(a&&a<12.5))good=0;fs=0;fn=0;t0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+/* auto quality: only while the player has never picked a graphics level themselves */
+{let gUser=false;try{gUser=localStorage.getItem('lumina-gfx')!==null}catch(e){}let fs=0,fn=0,fl=0,ft0=0;
+ const tick=t=>{if(fl&&me&&!document.hidden&&!gUser&&GFX>0){const d=t-fl;if(d<250){fs+=d;fn++}if(!ft0)ft0=t;if(t-ft0>6000){if(fn>30&&fs/fn>30){GFX--;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0;toast(`ลดคุณภาพกราฟิกอัตโนมัติให้ลื่นขึ้น (${['ต่ำ','กลาง','สูง'][GFX]}) · ปรับเองได้ที่ ☰ → ตั้งค่า`)}fs=0;fn=0;ft0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gfx]'))gUser=true},true)}
+
+/* ---------- hair salon ---------- */
+let hairSel=null;
+function hairUI(n,msg){if(!hairSel)hairSel={hr:me.hr|0,hs:me.hs|0};const free=!me.hairFree,cost=free?0:3000;
+ openDlg(n.n,`<p>"มาแปลงโฉมกันจ้า! ${free?'ครั้งแรกทำฟรี':'ครั้งละ 3,000 z'}"</p><div style="display:flex;justify-content:center"><canvas id="hairPv" width="240" height="250" style="width:120px;height:125px"></canvas></div>
+  <p class="note" style="margin:6px 0 4px">สีผม</p><div class="hairs">${HAIR.map((c,i)=>`<button data-hhr="${i}" class="${i===hairSel.hr?'on':''}" style="background:${c}" aria-label="สีผม ${i+1}"></button>`).join('')}</div>
+  <p class="note" style="margin:8px 0 4px">ทรงผม</p><div class="sxStyles" style="display:flex;gap:6px">${['สั้น','ยาว','หางม้า','ชี้ฟู','มวย'].map((t,i)=>`<button data-hhs="${i}" class="${i===hairSel.hs?'on':''}" style="flex:1;min-height:32px;padding:0">${t}</button>`).join('')}</div>
+  ${msg?`<p style="font-weight:600;margin:8px 0 0">${esc(msg)}</p>`:''}<button class="big" data-hok="1" style="margin-top:10px">${cost?`เปลี่ยนทรงผม · ${cost.toLocaleString()} z`:'เปลี่ยนทรงผม (ฟรี)'}</button>
+  <hr style="border:0;border-top:1px solid rgba(0,0,0,.12);margin:14px 0 10px"><p class="note" style="margin:0 0 4px">เปลี่ยนชื่อตัวละคร · ${me.rnFree?`${RNCOST.toLocaleString()} z`:'ครั้งแรกฟรี'}</p><div style="display:flex;gap:6px"><input id="rnIn" maxlength="14" autocomplete="off" placeholder="${esc(me.n)}" style="flex:1;min-width:0"><button data-hrn="1" style="flex:none;padding:0 14px">${me.rnArm?'ยืนยัน':'เปลี่ยนชื่อ'}</button></div>${me.rnArm?`<p class="note" style="margin:4px 0 0">แตะ "ยืนยัน" อีกครั้งเพื่อเปลี่ยนเป็น <b>${esc(me.rnArm)}</b></p>`:''}`,n,'hair');hairDraw();if(me.rnArm){const i=$('#rnIn');if(i)i.value=me.rnArm}}
+const RNCOST=20000;
+function rnOk(){const i=$('#rnIn'),n=clip(String(i&&i.value||'').replace(/\s+/g,' ').trim(),14);
+ if(n.length<2){me.rnArm='';hairUI(dlgNpc,'ชื่อต้องยาว 2–14 ตัวอักษร');return}if(/^\[?gm\b|\[gm\]|\[bot\]/i.test(n)){me.rnArm='';hairUI(dlgNpc,'ใช้ชื่อนี้ไม่ได้');return}
+ if(n===me.n){me.rnArm='';hairUI(dlgNpc,'ชื่อใหม่ต้องไม่ซ้ำชื่อเดิม');return}if(slots.some((v,k)=>k!==me.slot&&valid(v)&&v.n===n)){me.rnArm='';hairUI(dlgNpc,'มีตัวละครชื่อนี้ในบัญชีแล้ว');return}
+ const cost=me.rnFree?RNCOST:0;if(me.z<cost){me.rnArm='';hairUI(dlgNpc,'เงินไม่พอ');return}
+ if(me.rnArm!==n){me.rnArm=n;hairUI(dlgNpc);return}
+ const old=me.n;me.z-=cost;me.n=n;me.rnFree=1;me.rnArm='';save(true);renderBar();sfx('jlvl');logAdd(`<span class="j">เปลี่ยนชื่อ ${esc(old)} → ${esc(n)} แล้ว</span>`);hairUI(dlgNpc,`เปลี่ยนชื่อเป็น ${n} แล้ว!`)}
+function hairDraw(){const c=document.getElementById('hairPv');if(!c)return;const q=c.getContext('2d'),sg=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,240,250);q.setTransform(2.6,0,0,2.6,120,225);g=q;try{drawChar(me.c,{f:1,wk:0,mv:false,hair:HAIR[hairSel.hr],hs:hairSel.hs},1000)}catch(e){}g=sg}
+function hairOk(){const free=!me.hairFree,cost=free?0:3000;if(hairSel.hr===me.hr&&hairSel.hs===(me.hs|0)){hairUI(dlgNpc,'เลือกทรงใหม่ก่อนนะ');return}if(me.z<cost){hairUI(dlgNpc,'เงินไม่พอ');return}
+ me.z-=cost;me.hr=hairSel.hr;me.hs=hairSel.hs;me.hairFree=1;sfx('buff');addFx('ring',me.x,me.y,0,0,600,{r:40,c:'#ff8ab0'});save(true);netTick(true);hairUI(dlgNpc,'สวยมาก! เปลี่ยนเรียบร้อย')}
+
+/* ---------- beginner guide: 5 steps for new characters ---------- */
+const TUT=[null,{t:'ตีมอนให้ตาย',n:3,ev:'kill',z:300,it:[['red',5]],h:'แตะมอนรอบเมืองเพื่อโจมตี'},{t:'เก็บของที่มอนดรอป',n:1,ev:'pick',z:200,it:[['fly',3]],h:'แตะของบนพื้น หรือกด ☰ → เก็บของ'},{t:'อัปสเตตัส',n:1,ev:'stat',z:200,it:[['blue',3]],h:'กด ☰ → สเตตัส แล้วกด + ที่ STR/AGI/INT…'},{t:'อัปสกิล ทักษะพื้นฐาน',n:1,ev:'skill',z:300,it:[['red',5]],h:'กด ☰ → สกิล แล้วกด + ที่ ทักษะพื้นฐาน'},{t:'เปลี่ยนอาชีพที่ครูฝึก (Job Lv 10)',n:1,ev:'job',z:1000,it:[['orange',10],['bfly',3]],h:'เก็บ Job Lv ให้ถึง 10 และ ทักษะพื้นฐาน Lv 9 แล้วไปหาครูฝึกอาชีพ (ลูกศรชี้ทาง)'}];
+function tutEv(ev){if(!me||!me.tut||me.tut>5)return;const S=TUT[me.tut];if(S.ev!==ev)return;me.tutN=(me.tutN|0)+1;if(me.tutN<S.n)return;
+ me.z+=S.z;for(const[id,q]of S.it)addItem(id,q);const st=me.tut;me.tut++;me.tutN=0;sfx('jlvl');addFx('txt',me.x,me.y-100,0,0,1800,{s:`ภารกิจสำเร็จ ${st}/5`,c:'#8dff6a'});
+ logAdd(`<span class="j">ภารกิจมือใหม่ ${st}/5 สำเร็จ! ได้ ${S.z} z และ ${S.it.map(([id,q])=>IT[id].n+' x'+q).join(', ')}</span>`);toast(me.tut>5?'จบภารกิจมือใหม่แล้ว! ขอให้สนุกกับการผจญภัย':`ภารกิจต่อไป: ${TUT[me.tut].t}`);renderBar();save(true)}
+function tutTarget(){if(!me||!me.tut||me.tut>5)return null;const s=me.tut;
+ if(s===1){let b=null,bd=1e9;for(const m of mobs.values()){const d=dist(me.x,me.y,m.rx,m.ry);if(d<bd&&!MT[m.t].boss){bd=d;b=m}}return b?{x:b.rx,y:b.ry}:null}
+ if(s===2){let b=null,bd=1e9;for(const it of gi){const d=dist(me.x,me.y,it.x,it.y);if(d<bd){bd=d;b=it}}return b?{x:b.x,y:b.y}:null}
+ if(s===5&&MAP.id==='field'){const n=NPC.find(n=>n.k==='job');return n?{x:n.x,y:n.y}:null}return null}
+function drawTutArrow(t){const T=tutTarget();if(!T||me.dead)return;const d=dist(me.x,me.y,T.x,T.y);if(d<70)return;const a=Math.atan2(T.y-me.y,T.x-me.x),r=52+Math.sin(t/180)*4,x=me.x+Math.cos(a)*r,y=me.y-24+Math.sin(a)*r*.6;
+ g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(12,0);g.lineTo(-6,-9);g.lineTo(-2,0);g.lineTo(-6,9);g.closePath();g.fillStyle='#8dff6a';g.fill();g.lineWidth=2;g.strokeStyle='rgba(20,40,20,.85)';g.stroke();g.restore()}
