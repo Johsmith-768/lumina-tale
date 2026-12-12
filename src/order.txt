@@ -37,6 +37,7 @@ js/29_side_chapter.js
 js/30_hotkey_exp.js
 js/31_dialogs_quests_trade.js
 js/32_input_pets_vending.js
+js/32b_joystick.js
 js/33_gfx_salon_guide.js
 js/34_story.js
 js/35_templar.js

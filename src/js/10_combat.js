@@ -175,7 +175,7 @@ function evTick(t){for(let i=lev.length-1;i>=0;i--){const v=lev[i];if(!v.done&&t
   if(me&&!me.dead&&dist(me.x,me.y,v.x,v.y)<v.r){const T=MT[v.bt],D=der(me);shake=Math.max(shake,8);hurtMe(Math.max(1,Math.round(T.atk*(v.k==='nova'?2.1:1.55)*(.9+R()*.2))-D.mdef),T,null);if(me.hp>0&&v.k==='nova')applySts(T)}}
   if(t>v.at+700)lev.splice(i,1)}}
 
-function updMe(dt){if(me&&!me.dead){if(etHas('half')&&me._lh!=null&&me.hp>me._lh)me.hp=me._lh+Math.ceil((me.hp-me._lh)/2);me._lh=me.hp}if(me.vd){if(!inTown(me.x,me.y)||me.dead)vendClose('ปิดร้านแล้ว');else{me.tx=me.x;me.ty=me.y;me.at=0;me.sit=true;me.pend='';me.pick=0}}const t=now(),D=der(me),rf=me.sit?3:1;astTick(t,D);if(me.gm){if(me.isp)me.sp=D.msp;if(me.god&&!me.dead)me.hp=D.mhp}
+function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me.hp>me._lh)me.hp=me._lh+Math.ceil((me.hp-me._lh)/2);me._lh=me.hp}if(me.vd){if(!inTown(me.x,me.y)||me.dead)vendClose('ปิดร้านแล้ว');else{me.tx=me.x;me.ty=me.y;me.at=0;me.sit=true;me.pend='';me.pick=0}}const t=now(),D=der(me),rf=me.sit?3:1;astTick(t,D);if(me.gm){if(me.isp)me.sp=D.msp;if(me.god&&!me.dead)me.hp=D.mhp}
  stsTick(t,dt);const wr=weight(me)/D.maxw;if(!me.dead&&wr<.5){if(!(me.sts&&(me.sts.psn||0)>t))me.hp=Math.min(D.mhp,me.hp+(D.mhp*.004+D.s.vit*.05+L(me,'hpr')*.6)*rf*dt);me.sp=Math.min(D.msp,me.sp+(D.msp*.006+D.s.int*.04+L(me,'spr')*.35)*rf*dt*(D.x9.int?1.2:1))}
   if(MAP&&MAP.fonts&&!me.dead)for(const f of MAP.fonts)if(dist(me.x,me.y,f.x,f.y)<85){me.sp=Math.min(D.msp,me.sp+D.msp*.03*dt);me.hp=Math.min(D.mhp,me.hp+D.mhp*.01*dt);break}
  if(me.dead)return;
