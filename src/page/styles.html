@@ -614,4 +614,22 @@ button:disabled{opacity:.45;cursor:default}
 .cbbtn{display:flex;gap:5px}.cbbtn button{flex:1;min-height:38px;font-size:12px;border-radius:10px}.cbbtn button.p{flex:1.6;background:linear-gradient(#b89aff,#7a52e0);color:#fff;border-color:#4a2aa0}
 </style>
 <style>#tgF .hb{position:relative}#tgF .hb .pm{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.9);box-shadow:0 0 2px rgba(0,0,0,.6)}#tgF .hb.en i{background:linear-gradient(90deg,#ff3a2a,#ff9a3a)!important;animation:tgEn .5s infinite alternate}@keyframes tgEn{to{filter:brightness(1.35)}}#tgF .tgw{font:700 11.5px Mitr,sans-serif;color:#ffd27a;margin-top:4px;line-height:1.35;white-space:normal}</style>
+<style>/* v0.9.53 select screen fits the screen */
+#sxSel .sxH{margin:6px 0 6px}
+#sxSel .stgm{flex:1 1 0;min-height:0;gap:6px}
+#sxSel .stg{flex:1 1 0;min-height:150px;max-height:520px}
+#sxSel .stg canvas{height:min(300px,calc(100% - 92px));bottom:40px}
+#sxSel .stg .ped{bottom:30px;width:min(200px,56%);height:28px;margin-left:0;transform:translateX(-50%)}
+#sxSel .stg .bx{bottom:8px}
+#sxSel .sxPg{margin:0}
+#sxSel .sxFoot{padding-top:8px;gap:7px}
+#sxSel .sxBig{height:46px}
+#sxSel .sxLinks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#sxSel .sxLinks button{grid-column:span 2;padding:5px 6px;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sxSel .sxLinks:not(:has(#bDel)) > [data-sx]{grid-column:span 3}
+#sxSel .sxLinks #bGM,#sxSel .sxLinks #fbAcc{grid-column:span 3;max-width:none;margin:0;width:auto}
+#sxSel .sxLinks #bGM:last-child,#sxSel .sxLinks > :not(#bGM) + #fbAcc{grid-column:span 6}
+#sxSel .sxLinks #fbAcc{background:#fff;color:#2a3654;border-color:#c9d4ee;font-size:12px}
+@media (max-height:560px){#sxSel .sxH small{display:none}#sxSel .sxTop{min-height:0}}
+</style>
 <style>#fqT{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;max-width:72vw;background:rgba(40,30,16,.85);border:1px solid rgba(255,210,120,.6);border-radius:10px;padding:4px 9px;color:#ffe9b8;font:600 11.5px Mitr,sans-serif;pointer-events:none}</style>
