@@ -187,6 +187,6 @@ function xmOpen(id){const r=R();let got='';const add=(k,q)=>{addItem(k,q);got=IT
  toast('เปิดกล่องได้ '+got);logAdd(`<span class="j">${esc(IT[id].n)}: ${esc(got)}</span>`);sfx('buff')}
 
 /* ---------- drops + the Giant Snowman boss ---------- */
-const XBT=MT.length;MT.push({n:'มนุษย์หิมะยักษ์',lv:45,hp:120000,atk:130,exp:6000,jx:4500,sp:55,ag:0,d:'snowman',r:46,h:262,sc:1.3,boss:1,xm:1,el:'w',sz:'l',rc:'formless',cr:10,dr:[],mvp:[['xbell',1],['xgift_g',.15]]});
+const XBT=MT.length;MT.push(...MTJ.xmas);
 const XBP=[[2350,1250],[900,1150],[1250,2350],[2300,2250]],XBFIRST=180000,XBRE=2400000;let XBA=0;
 

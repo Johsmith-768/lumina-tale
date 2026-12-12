@@ -24,6 +24,7 @@ js/18_draw_gear.js
 js/19_mob_art.js
 js/20_dragon_wings_rainbow.js
 js/21_tower_daily_gm.js
+js/21b_hunt.js
 js/22_scenery.js
 js/23_item_icons.js
 js/24_xmas.js

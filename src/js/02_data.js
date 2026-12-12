@@ -112,35 +112,17 @@ const ELT={f:{e:1.5,w:.5,f:.25,u:1.25},w:{f:1.5,a:.5,w:.25},e:{a:1.5,f:.5,e:.25}
 const elemK=(a,d)=>(ELT[a]&&ELT[a][d])||1;
 const WSZ={katar:{s:.75,m:1,l:.75},none:{s:1,m:1,l:1},dagger:{s:1,m:.75,l:.5},sword:{s:.75,m:1,l:.75},staff:{s:1,m:1,l:1},bow:{s:1,m:1,l:.75},mace:{s:.75,m:1,l:1}};
 const WTN={katar:'คาทาร์',dagger:'มีด: แรงกับตัวเล็ก',sword:'ดาบ: แรงกับตัวกลาง',staff:'ไม้เท้า',bow:'ธนู: ยิงไกล',mace:'กระบอง: แรงกับตัวกลาง/ใหญ่'};
-const MT=[
- {n:'กลูป',lv:1,hp:50,atk:6,exp:15,jx:12,sp:40,ag:0,d:'slime',r:16,el:'w',sz:'s',dr:[['jel',.7],['red',.12],['sandal',.012],['ribbon',.008],['c_gloop',.005]]},
- {n:'เห็ดพิษ',lv:4,hp:120,atk:12,exp:38,jx:30,sp:38,ag:0,d:'shroom',r:16,el:'e',sz:'s',dr:[['spore',.6],['red',.15],['fly',.06],['cap',.012],['bandana',.01],['c_shroom',.005]]},
- {n:'ผึ้งยักษ์',lv:8,hp:230,atk:20,exp:82,jx:64,sp:80,ag:1,d:'bee',r:16,el:'a',sz:'s',dr:[['sting',.55],['fly',.12],['orange',.08],['hood',.015],['clip',.008],['c_bee',.005]]},
- {n:'หมาป่าเพลิง',lv:13,hp:470,atk:34,exp:185,jx:150,sp:95,ag:1,d:'wolf',r:20,el:'f',sz:'m',dr:[['fang',.55],['orange',.12],['boots',.012],['chainm',.008],['blade',.006],['wand',.006],['cbow',.006],['chain',.006],['muffler',.008],['c_wolf',.005]]},
- {n:'ราชาโกเลม',lv:25,hp:5200,atk:88,exp:3200,jx:2600,sp:55,ag:1,d:'golem',r:38,boss:1,el:'e',sz:'l',dr:[['core',1],['blue',1],['flame',.25],['tiara',.25],['ring',.3],['rosary',.3],['muffler',.5],['c_golem',.1]]}];
+const MTJ=/*@json:data/mobs.json*/{};
+const MT=[...MTJ.fields];
 MT[4].mvp=[['blue',1],['c_golem',.1],['tiara',.3],['flame',.3],['ring',.3]];MT[4].h=128;MT[2].h=44;
 MT.push(
- {n:'ภูตต้นไม้',lv:15,hp:700,atk:40,exp:260,jx:210,sp:35,ag:0,d:'ent',r:22,h:66,el:'e',sz:'m',dr:[['wood',.6],['orange',.1],['adv',.02],['mantle',.01],['c_ent',.005]]},
- {n:'ผีเสื้อพิษ',lv:14,hp:420,atk:36,exp:220,jx:180,sp:85,ag:1,d:'moth',r:16,h:56,el:'a',sz:'s',dr:[['c_mmoth',.003],['dust',.6],['blue',.04],['bracelet',.01],['c_moth',.005]]},
- {n:'หมีป่า',lv:20,hp:1300,atk:62,exp:480,jx:390,sp:70,ag:1,d:'bear',r:26,h:58,el:'n',sz:'l',dr:[['pelt',.55],['orange',.15],['helm',.01],['saber',.006],['gbow',.006],['c_bear',.005],['larmor',0.008],['bcape',0.008]]},
- {n:'แมงป่องเพลิง',lv:19,hp:900,atk:55,exp:400,jx:320,sp:80,ag:1,d:'scorp',r:18,h:40,el:'f',sz:'s',dr:[['tail',.55],['orange',.12],['cmantle',.012],['c_scorp',.005],['sdag',0.008]]},
- {n:'หนอนทรายยักษ์',lv:25,hp:2200,atk:80,exp:800,jx:640,sp:45,ag:1,d:'worm',r:28,h:84,el:'e',sz:'l',dr:[['scale',.5],['orange',.2],['gstaff',.006],['helm',.01],['c_worm',.005],['hammer',0.006],['larmor',0.006]]},
- {n:'ภูตลมทะเลทราย',lv:22,hp:1100,atk:60,exp:560,jx:450,sp:90,ag:1,d:'wisp',dv:'swisp',r:18,h:50,el:'a',sz:'m',dr:[['wcry',.5],['blue',.06],['bracelet',.015],['c_wind',.005]]},
- {n:'ทหารโครงกระดูก',lv:27,hp:2000,atk:85,exp:900,jx:720,sp:70,ag:1,d:'skel',r:18,h:52,el:'u',sz:'m',dr:[['bone',.6],['orange',.15],['skull',.012],['smace',.006],['saber',.006],['c_skel',.005],['hammer',0.005],['lboots',0.006],['bring',0.004]]},
- {n:'ค้างคาวถ้ำ',lv:25,hp:1200,atk:70,exp:650,jx:520,sp:110,ag:1,d:'bat',r:14,h:52,el:'a',sz:'s',dr:[['bwing',.55],['blue',.05],['c_bat',.005],['sdag',0.006]]},
- {n:'วิญญาณหลงทาง',lv:31,hp:2600,atk:100,exp:1200,jx:960,sp:60,ag:1,d:'ghost',r:16,h:54,el:'u',sz:'s',dr:[['ecto',.5],['blue',.1],['mantle',.015],['gstaff',.008],['c_ghost',.005]]},
- {n:'ราชาโครงกระดูก',lv:42,hp:22000,atk:190,exp:15000,jx:12000,sp:60,ag:1,d:'sking',r:36,h:112,boss:1,el:'u',sz:'l',dr:[['kbone',1],['blue',1],['smace',.3],['gbow',.3],['saber',.3],['skull',.5],['c_skking',.1],['bring',0.03]],mvp:[['blue',1],['c_skking',.1],['gstaff',.3],['smace',.3],['helm',.3]]});
+ ...MTJ.forest);
 
 const ITJ=/*@json:data/items.json*/{};
 const IT=Object.assign({},ITJ.basics);
 Object.assign(IT,ITJ.drops_early);
 MT.push(
- {n:'หมาป่าน้ำแข็ง',lv:42,hp:4200,atk:150,exp:2600,jx:2100,sp:100,ag:1,d:'iwolf',r:20,h:42,el:'w',sz:'m',dr:[['icefang',.55],['orange',.15],['fboots',.01],['frostblade',.004],['lbow',.004],['c_iwolf',.005]]},
- {n:'โกเลมน้ำแข็ง',lv:50,hp:9000,atk:210,exp:5200,jx:4200,sp:45,ag:1,d:'igolem',r:34,h:112,el:'w',sz:'l',dr:[['icecore',.5],['orange',.2],['fplate',.01],['tsword',.004],['c_igolem',.005]]},
- {n:'ภูตหิมะ',lv:46,hp:3600,atk:170,exp:3400,jx:2700,sp:90,ag:1,d:'snowsp',r:16,h:50,el:'w',sz:'s',dr:[['snowdust',.55],['blue',.08],['srobe',.01],['astaff',.004],['c_spirit',.005]]},
- {n:'อัศวินน้ำแข็ง',lv:55,hp:8000,atk:240,exp:6500,jx:5200,sp:70,ag:1,d:'fknight',r:18,h:56,el:'u',sz:'m',dr:[['frostplate',.5],['orange',.2],['scape',.01],['hmace',.004],['fplate',.006],['c_fknight',.005]]},
- {n:'ราชินีหิมะ',lv:65,hp:90000,atk:320,exp:60000,jx:48000,sp:55,ag:1,d:'squeen',r:36,h:148,boss:1,raid:1,el:'w',sz:'l',dr:[['qtear',1],['blue',1],['ftiara',.2],['qring',.2],['scape',.4],['frostblade',.25],['c_queen',.1]],mvp:[['blue',1],['c_queen',.1],['ftiara',.3],['qring',.3],['astaff',.2],['tsword',.2],['lbow',.2],['hmace',.2]]},
- {n:'เกล็ดน้ำแข็ง',lv:40,hp:2500,atk:120,exp:500,jx:400,sp:85,ag:1,d:'shard',r:16,h:52,el:'w',sz:'s',minion:1,dr:[['snowdust',.3],['c_shard',.02]]});
+ ...MTJ.ice_castle);
 const VB=MT.length;MT.push(
  {n:'ซาลาแมนเดอร์',lv:70,hp:12000,atk:300,exp:9000,jx:7200,sp:90,ag:1,d:'salam',r:22,h:40,el:'f',sz:'m',dr:[['escale',.55],['orange',.25],['fcape',.006],['dboots',.006],['c_salam',.005]]},
  {n:'อิมป์เพลิง',lv:78,hp:10000,atk:340,exp:11000,jx:8800,sp:110,ag:1,d:'imp',r:16,h:62,el:'u',sz:'s',dr:[['impwing',.55],['blue',.1],['istaff',.004],['dring',.003],['c_imp',.005]]},
@@ -151,24 +133,13 @@ const VB=MT.length;MT.push(
 /* volcano rebalance: lava-zone regulars give 1.5x EXP and have 20% less HP so it out-earns the Ice Castle at 70+ */
 for(let i=VB;i<VB+4;i++){const T=MT[i];T.exp=Math.round(T.exp*1.5);T.jx=Math.round(T.jx*1.5);T.hp=Math.round(T.hp*.8)}
 {const mg=(d,o)=>{for(const T of MT)if(T.d===d)T.mg=o};mg('snowsp',{r:250,c:'#a8ecff',n:'Frost Bolt',m:1});mg('ghost',{r:240,c:'#c08cff',n:'Soul Strike',m:1});mg('imp',{r:260,c:'#ff7a2a',n:'บอลเพลิง',m:.95});mg('wisp',{r:240,c:'#e8f6ff',n:'Wind Blade',m:1})}
-const TWB=MT.length;MT.push({n:'อัศวินผู้คุมหอคอย',lv:60,hp:60000,atk:270,exp:36000,jx:29000,sp:65,ag:1,d:'fknight',r:30,h:80,boss:1,raid:1,el:'w',sz:'l',dr:[['qtear',.6],['blue',1],['fplate',.15],['scape',.2],['frostblade',.1],['c_fknight',.06]],mvp:[['blue',1],['c_fknight',.1],['qring',.15],['ftiara',.15],['astaff',.1],['tsword',.1]]});
+const TWB=MT.length;MT.push(...MTJ.tower_guard);
 const SB=MT.length;MT.push(
- {n:'ภูตแสงดาว',lv:104,hp:26000,atk:480,exp:39000,jx:30000,sp:95,ag:1,d:'ghost',hue:170,r:16,h:54,el:'h',sz:'s',mg:{r:260,c:'#ffe08a',n:'Star Bolt',m:1},dr:[['stardust',.5],['blue',.12],['ststaff',.004],['stglass',.003],['stamulet',0.004]]},
- {n:'อัศวินดารา',lv:108,hp:52000,atk:600,exp:49500,jx:39000,sp:70,ag:1,d:'fknight',hue:60,r:18,h:56,el:'h',sz:'m',dr:[['tsword105',.004],['stardust',.5],['orange',.3],['stsword',.004],['starmor',.004],['stcape',.003],['c_stk',.005],['stshield',0.004]]},
- {n:'ค้างคาวราตรี',lv:106,hp:22000,atk:520,exp:34500,jx:27000,sp:130,ag:1,d:'bat',hue:220,r:14,h:52,el:'u',sz:'s',dr:[['stardust',.45],['fly',.1],['stdag',.004],['stboots',.004],['stkatar',.003]]},
- {n:'โกเลมอุกกาบาต',lv:112,hp:80000,atk:680,exp:69000,jx:54000,sp:45,ag:1,d:'lgolem',hue:225,r:34,h:96,el:'e',sz:'l',dr:[['tsword105',.004],['stardust',.55],['orange',.3],['stmace',.004],['stbow',.004],['starmor',.004],['stham',0.004]]},
- {n:'มังกรดาราอนันต์',lv:125,hp:2200000,atk:900,exp:520000,jx:400000,sp:70,ag:1,d:'fdragon',hue:235,r:46,h:136,boss:1,raid:1,el:'h',sz:'l',mn:0,dr:[['starcore',1],['blue',1],['stcrown',.15],['stsword',.25],['ststaff',.25],['stbow',.25],['stmace',.25],['stdag',.25],['stkatar',.25],['starmor',.4],['c_sdr',.1],['stham',0.03],['stamulet',0.03],['xh_bone',.08],['xs_bone',.08],['astcore',.2]],mvp:[['astcore',1],['blue',1],['c_sdr',.1],['stcrown',.3],['stglass',.3],['stcape',.3],['xh_bone',.15],['xs_bone',.15]]},
- {n:'ประกายดารา',lv:110,hp:9000,atk:520,exp:2000,jx:1600,sp:100,ag:1,d:'shard',hue:60,r:16,h:52,el:'h',sz:'s',minion:1,dr:[['stardust',.3]]});
+ ...MTJ.starfall);
 MT[SB+4].mn=SB+5;
 /* v0.9.41 ซากโรงงานจักรกลโบราณ (Ancient Clockwork Factory) · Lv 115–135 */
 const RB0=MT.length;MT.push(
- {n:'ดรอนนักล่า',lv:115,hp:30000,atk:560,exp:52000,jx:40000,sp:120,ag:1,d:'rdrone',r:16,h:72,el:'a',sz:'s',rc0:'formless',mg:{r:280,c:'#ff4030',n:'Laser',m:0},dr:[['mpart',.45],['orange',.25],['blue',.04],['c_rdrone',.004]]},
- {n:'เพชฌฆาตไขลาน',lv:120,hp:62000,atk:720,exp:80000,jx:62000,sp:80,ag:1,d:'rsold',r:20,h:92,el:'n',sz:'m',rc0:'formless',dr:[['mpart',.55],['orange',.3],['blue',.05],['c_rsold',.004]]},
- {n:'แมงมุมปิดล้อม',lv:125,hp:72000,atk:780,exp:92000,jx:72000,sp:90,ag:1,d:'rspider',r:30,h:52,el:'n',sz:'l',rc0:'formless',mg:{r:250,c:'#ffa040',n:'Cannon',m:0},dr:[['mpart',.6],['orange',.3],['blue',.05],['c_rspider',.004]]},
- {n:'ยักษ์เหล็กหลอมลาวา',lv:130,hp:140000,atk:920,exp:132000,jx:102000,sp:45,ag:1,d:'rgolem',r:34,h:92,el:'f',sz:'l',rc0:'formless',dr:[['mpart',.8],['mpart',.4],['orange',.35],['blue',.06],['lcore',.004],['c_rgolem',.004]]},
- {n:'จอมจักรกลอัสตรา',lv:135,hp:3200000,atk:1050,exp:720000,jx:560000,sp:65,ag:1,d:'rboss',r:50,h:170,boss:1,raid:1,el:'n',sz:'l',rc0:'formless',mn:0,dr:[['mpart',1],['mpart',1],['mpart',1],['lcore',1],['blue',1],['orange',1],['astcore',.25],['c_astra',.1]],mvp:[['lcore',1],['mpart',1],['mpart',1],['blue',1]]},
- {n:'แกนปฏิกรณ์',lv:135,hp:90000,atk:1,exp:0,jx:0,sp:0,ag:0,d:'gcore',hue:30,r:22,h:52,minion:1,core:1,bmin:1,el:'n',sz:'s',rc0:'formless',dr:[]},
- {n:'ดรอนคุ้มกัน',lv:115,hp:30000,atk:520,exp:8000,jx:6000,sp:120,ag:1,d:'rdrone',r:16,h:72,el:'a',sz:'s',rc0:'formless',mg:{r:280,c:'#ff4030',n:'Laser',m:0},minion:1,bmin:1,dr:[]});
+ ...MTJ.mfactory);
 
 for(const T of MT){T.hp=Math.round(T.hp*1.2/10)*10;T.atk=Math.round(T.atk*1.15)}
 {const RC={slime:'formless',shroom:'plant',bee:'insect',wolf:'brute',golem:'formless',ent:'plant',moth:'insect',bear:'brute',scorp:'insect',worm:'brute',wisp:'formless',skel:'undead',bat:'brute',ghost:'undead',sking:'undead',iwolf:'brute',igolem:'formless',snowsp:'formless',fknight:'undead',squeen:'demon',shard:'formless',salam:'brute',imp:'demon',lgolem:'formless',drake:'dragon',fdragon:'dragon'};
@@ -218,26 +189,14 @@ IT.wbox={n:'หีบบอสโลก',k:'use',ic:'box',c:'#c34cff',w:5,s:0,d:
 for(const[f,id,a,b]of[[T=>T.wb,'sk_dragon',.01,.05],[T=>T.d==='fdragon'&&T.lv===115,'sk_sol',.01,.04],[T=>T.d==='fdragon'&&T.lv===125,'sk_seraph',.008,.03]]){const T=MT.find(f);if(T){T.dr=(T.dr||[]).concat([[id,a]]);T.mvp=(T.mvp||[]).concat([[id,b]])}}
 Object.assign(IT,ITJ.late_maps);
 const CB=MT.length;MT.push(
- {n:'โครงกระดูกผู้แสวงบุญ',lv:34,hp:2900,atk:115,exp:1550,jx:1240,sp:70,ag:1,d:'skel',hue:30,r:18,h:52,el:'u',sz:'m',dr:[['shroud',.5],['orange',.12],['hwater',.06],['rosary',.008],['chain',.008],['c_pilg',.005]]},
- {n:'ดวงวิญญาณสวดมนต์',lv:38,hp:3300,atk:128,exp:1950,jx:1560,sp:60,ag:1,d:'ghost',hue:40,r:16,h:54,el:'u',sz:'s',dr:[['c_thirst',.003],['shroud',.45],['hwater',.1],['blue',.05],['mantle',.012],['c_pray',.005]]},
- {n:'อัศวินศพ',lv:51,hp:7800,atk:205,exp:4900,jx:3900,sp:65,ag:1,d:'fknight',hue:250,r:18,h:56,el:'u',sz:'m',dr:[['shroud',.5],['orange',.2],['pmantle',.006],['helm',.012],['tmace',.003],['c_dkn',.005],['gmace',0.006],['sarmor',0.005],['kshield',0.006]]},
- {n:'ผีดวงเทียน',lv:47,hp:3900,atk:168,exp:3050,jx:2450,sp:90,ag:1,d:'wisp',hue:20,rc0:'undead',r:18,h:50,el:'u',sz:'s',dr:[['shroud',.4],['hwater',.15],['blue',.06],['pmantle',.005],['c_cwisp',.005],['bstaff',0.005],['fbow',0.006]]},
- {n:'แม่ชีวิญญาณ',lv:62,hp:9600,atk:255,exp:7700,jx:6150,sp:60,ag:1,d:'ghost',hue:280,r:16,h:54,el:'u',sz:'s',mg:{r:230,c:'#c58af0',n:'Dark Prayer',m:1},dr:[['c_thirst',.004],['shroud',.45],['hwater',.15],['hrosary',.004],['pmantle',.006],['c_nun',.005],['shdag',0.005],['bstaff',0.006],['sarmor',0.005]]},
- {n:'ปีศาจเงา',lv:66,hp:11200,atk:292,exp:8900,jx:7100,sp:110,ag:1,d:'imp',hue:230,r:16,h:62,el:'u',sz:'s',dr:[['shroud',.4],['orange',.25],['tmace',.004],['hrosary',.003],['c_simp',.005],['shdag',0.008],['skatar',0.006],['gmace',0.005],['fbow',0.005]]},
- {n:'ราชันย์ศพ',lv:75,hp:180000,atk:380,exp:90000,jx:72000,sp:60,ag:1,d:'sking',hue:260,r:36,h:112,boss:1,el:'u',sz:'l',mn:0,dr:[['kbone',1],['blue',1],['hwater',1],['ccrown',.2],['tmace',.25],['hrosary',.25],['pmantle',.3],['c_ckng',.1]],mvp:[['blue',1],['c_ckng',.1],['ccrown',.3],['hrosary',.3]]},
- {n:'ทหารองครักษ์ศพ',lv:62,hp:7000,atk:250,exp:900,jx:700,sp:70,ag:1,d:'skel',hue:260,r:18,h:52,el:'u',sz:'m',minion:1,dr:[['shroud',.3]]});
+ ...MTJ.cathedral);
 MT[CB+6].mn=CB+7;MT[CB+6].dr.unshift(['cseal',1]);
 /* cathedral monsters: appended last so older monster indices (saved quests, network ids) stay stable; same post-processing as the main list */
 {const RC={skel:'undead',ghost:'undead',fknight:'undead',imp:'demon',sking:'undead',wisp:'formless'},AS=['skel'],CS=['ghost','wisp','imp','fknight'],SA={fknight:['stun',8],sking:['stun',10]};
  for(let i=CB;i<MT.length;i++){const T=MT[i];T.hp=Math.round(T.hp*1.2/10)*10;T.atk=Math.round(T.atk*1.15);T.rc=T.rc0||RC[T.d]||'formless';if(AS.includes(T.d))T.as=1;if(CS.includes(T.d))T.cs=1;if(SA[T.d])T.sa=SA[T.d];if(T.boss){T.cr=10;if(!T.minion)T.dr.push(['smithc',.5])}}}
 /* sunken city monsters (Lv 80-100), appended last for stable indices */
 const AB=MT.length;MT.push(
- {n:'มนุษย์เงือกทหาร',lv:80,hp:12000,atk:340,exp:18000,jx:14400,sp:95,ag:1,d:'merman',r:20,h:72,el:'w',sz:'m',rc:'brute',as:1,dr:[['tsword85',.005],['pearl',.5],['orange',.25],['finboots',.006],['wsword',.004],['c_merman',.005],['wsabre',0.004],['wdag',0.004]]},
- {n:'ปูยักษ์ปะการัง',lv:86,hp:26000,atk:400,exp:26000,jx:20800,sp:50,ag:1,d:'crab',r:30,h:52,el:'w',sz:'l',rc:'brute',dr:[['tsword85',.005],['cshell',.55],['orange',.3],['carmor',.007],['c_crab',.005],['wsabre',0.004],['wkatar',0.004]]},
- {n:'แมงกะพรุนวิญญาณ',lv:92,hp:16000,atk:430,exp:30000,jx:24000,sp:55,ag:1,d:'jelly',r:18,h:64,el:'w',sz:'s',rc:'formless',cs:1,mg:{r:220,c:'#7ae0ff',n:'Water Pulse',m:1},dr:[['jgel',.5],['blue',.12],['tidestaff',.004],['pring',.004],['c_jelly',.005],['wmace',0.004],['wbow',0.003]]},
- {n:'ไซเรนแห่งซากเมือง',lv:98,hp:27000,atk:480,exp:40000,jx:32000,sp:80,ag:1,d:'siren',r:18,h:72,el:'w',sz:'m',rc:'demon',cs:1,sa:['stun',6],mg:{r:240,c:'#b0f0ff',n:'Siren Song',m:1},dr:[['sscale',.5],['blue',.15],['pring',.006],['tidestaff',.005],['c_siren',.005],['wbow',0.004],['wstaff',0.004]]},
- {n:'ลีไวอาธานผู้หลับใหล',lv:112,hp:1300000,atk:700,exp:300000,jx:230000,sp:65,ag:1,d:'levi',r:48,h:140,boss:1,raid:1,cr:10,el:'w',sz:'l',rc:'dragon',dr:[['lscale',1],['blue',1],['lcrown',.15],['tidestaff',.3],['wsword',.3],['carmor',.35],['pring',.3],['c_levi',.1],['smithc',.5]],mvp:[['blue',1],['c_levi',.1],['lcrown',.3],['pring',.3]]},
- {n:'มนุษย์เงือกองครักษ์',lv:95,hp:7000,atk:380,exp:1500,jx:1200,sp:100,ag:1,d:'merman',alt:1,r:20,h:72,el:'w',sz:'m',rc:'brute',minion:1,dr:[['pearl',.3]]});
+ ...MTJ.sunken_city);
 MT[AB+4].mn=AB+5;
 for(const[n,c]of[['ภูตแสงดาว','c_sspirit'],['ค้างคาวราตรี','c_nbat'],['โกเลมอุกกาบาต','c_mgolem']]){const T=MT.find(T=>T.n===n&&!T.mini);if(T)T.dr.push([c,.005])}
 {const mk2=(map,base,n,card,lv)=>{const b=MT.find(T=>T.n===base&&!T.boss&&!T.minion&&!T.mini);if(!b||MINI[map])return;const id=MT.length;

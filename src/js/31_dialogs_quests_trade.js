@@ -45,7 +45,7 @@ function questsToday(){if(!me.qd||me.qd.day!==dayKey())genQuests();for(const q o
 const qDone=q=>q.ty==='col'?invCount(q.it)>=q.need:q.have>=q.need;
 const qText=q=>q.ty==='col'?`เก็บ ${IT[q.it].n} ${Math.min(invCount(q.it),q.need)}/${q.need}`:`ล่า ${MT[q.m].n} ${Math.min(q.have,q.need)}/${q.need}`;
 function questKill(t){cqKill(t);if(!me||!me.qd||me.qd.day!==dayKey())return;for(const q of me.qd.list)if(q.ty==='kill'&&q.m===t&&!q.cl&&q.have<q.need){q.have++;if(q.have===q.need){toast(`เควสต์สำเร็จ! กลับไปส่งที่กิลด์นักผจญภัย`);sfx('buff')}else if(q.have%5===0)toast(qText(q))}}
-function questUI(n,msg){n=n||NPC.find(x=>x.k==='quest');if(me.lv>=90&&qTab!=='d'){chUI(n,msg);return}const L2=questsToday(),all=L2.every(q=>q.cl);
+function questUI(n,msg){n=n||NPC.find(x=>x.k==='quest');if(qTab==='h'&&me.lv>=HB_MINLV){hbUI(n,msg);return}if(me.lv>=90&&qTab!=='d'){chUI(n,msg);return}const L2=questsToday(),all=L2.every(q=>q.cl);
  openDlg(n.n,qTabs()+`<p>"งานประจำวันของนักผจญภัย รีเซ็ตทุกเที่ยงคืน" · ส่งแล้วทั้งหมด <b class="gold">${me.qc|0}</b> ครั้ง</p>${msg?`<p class="gold">${esc(msg)}</p>`:''}`+
  L2.map((q,i)=>{const T=MT[q.m],have=q.ty==='col'?invCount(q.it):q.have,p=cl(have/q.need,0,1);return`<div class="qr ${q.cl?'cl':''}"><b>${q.ty==='col'?'เก็บของ':'ล่ามอน'}: ${esc(q.ty==='col'?IT[q.it].n:T.n)}</b> <small>${q.ty==='col'?`ดรอปจาก ${esc(T.n)} Lv${T.lv}`:`Lv${T.lv} · ${esc(EL[T.el])}`} · ${Math.min(have,q.need)}/${q.need}</small><div class="bar ex"><i style="width:${p*100}%"></i></div><small>รางวัล: ${q.exp.toLocaleString()} EXP · ${q.jx.toLocaleString()} Job · ${q.z.toLocaleString()} z · ${IT[q.rw[0]].n} x${q.rw[1]}</small>${q.cl?'<small class="ok">ส่งแล้ว</small>':`<button class="big" data-qdo="${i}" ${qDone(q)?'':'disabled'} style="min-height:42px;font-size:15px;margin-top:6px">${qDone(q)?'ส่งเควสต์':'ยังไม่ครบ'}</button>`}</div>`}).join('')+
  (all?`<p class="note">ทำครบ 3 เควสต์แล้ว พรุ่งนี้มาใหม่นะ</p>`:`<p class="note">ทำครบทั้ง 3 เควสต์รับ "กล่องของขวัญกิลด์" เพิ่ม · ส่งครบ 10 ครั้งได้ "หมวกนักผจญภัย"</p>`),n,'quest')}
@@ -458,7 +458,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.rfskip){if(RF.ph==='rev')rfShow()}
  else if(d.rfback){RF.ph='prep';RF.res=null;refineUI(dlgNpc)}
  else if(d.qdo!=null)questClaim(+d.qdo);
- else if(d.qtab){qTab=d.qtab;questUI(dlgNpc)}else if(d.chdo!=null)chClaim(+d.chdo);else if(d.wkdo)wkClaim();
+ else if(d.qtab){qTab=d.qtab;questUI(dlgNpc)}else if(d.hbdo!=null)hbClaim(+d.hbdo);else if(d.hbrr!=null)hbReroll(+d.hbrr);else if(d.hbchest)hbChest();else if(d.chdo!=null)chClaim(+d.chdo);else if(d.wkdo)wkClaim();
  else if(d.alt){albTab=d.alt;albSel='';albumUI()}else if(d.alc){albSel=albSel===d.alc?'':d.alc;albumUI()}
  else if(d.crt){crTab=d.crt;craftUI(dlgNpc)}else if(d.crm){craftDo(+d.crm)}else if(d.xmr!=null&&d.xmr!==''){santaDo(+d.xmr)}else if((d.mlo||d.mlc||d.mlb||d.mlall)&&mailClick(d)){}
  else if(d.cqd)cqDaily();else if(d.cqs)cqStep();

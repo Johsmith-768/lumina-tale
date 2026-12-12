@@ -10,12 +10,12 @@ const BZK={stomp:{s:'c',m:2.2,c:'235,150,60'},rock:{s:'c',m:1.6,c:'235,120,50'},
  lava:{s:'c',m:1.6,c:'255,90,30',burn:1},slam:{s:'c',m:2.8,c:'255,80,40'},beam:{s:'l',m:2.4,c:'230,210,255'},star:{s:'c',m:2,c:'240,220,255'}};
 const BST=new Map(),bfx=[],bfq=[],bSeen=new Set();let bHudT=0,bHudEl=null,bBanEl=null,bBanT=0,BHI=null;
 MT[XBT].bk='snow';MT[RB0+4].bk='astra';for(const[d,lv,k]of[['golem',25,'golem'],['sking',42,'skel'],['fknight',60,'knight'],['squeen',65,'queen'],['sking',75,'corpse'],['levi',112,'levi'],['fdragon',115,'fking'],['fdragon',125,'astral']]){const gi=MT.findIndex(x=>x.d===d&&x.boss&&x.lv===lv);if(gi>=0)MT[gi].bk=k}
-const BCORE=MT.length;MT.push({n:'แกนหินเรือง',lv:25,hp:900,atk:1,exp:0,jx:0,sp:0,ag:0,d:'gcore',r:22,h:52,minion:1,core:1,el:'e',sz:'s',rc:'formless',dr:[],bmin:1});
-const BPILE=MT.length;MT.push({n:'กองกระดูกราชา',lv:42,hp:4000,atk:1,exp:0,jx:0,sp:0,ag:0,d:'bpile',r:26,h:40,minion:1,core:1,el:'u',sz:'m',rc:'undead',dr:[],bmin:1});
+const BCORE=MT.length;MT.push(...MTJ.golem_core);
+const BPILE=MT.length;MT.push(...MTJ.bone_pile);
 const BSKM=MT.length;MT.push(Object.assign({},MT[Math.max(0,MT.findIndex(x=>x.d==='skel'))],{minion:1,bmin:1,dr:[],mvp:null}));
 try{if(MT[WBT]&&MT[WBT].wb)MT[WBT].bk='adragon'}catch(e){}
 const BWRA=MT.length;{const gi=Math.max(0,MT.findIndex(x=>x.d==='ghost')),ck=MT.find(x=>x.bk==='corpse')||{hp:180000,atk:380};MT.push(Object.assign({},MT[gi],{n:'วิญญาณไล่ล่า',lv:75,hp:Math.round(ck.hp*.03),atk:Math.round(ck.atk*.4),sp:Math.round((MT[gi].sp||60)*1.6),ag:1,minion:1,bmin:1,dr:[],mvp:null,exp:0,jx:0}))}
-const BEGG=MT.length;MT.push({n:'ไข่มังกรอัคนี',lv:115,hp:40000,atk:1,exp:0,jx:0,sp:0,ag:0,d:'degg',r:24,h:46,minion:1,core:1,el:'f',sz:'s',rc:'dragon',dr:[],bmin:1});
+const BEGG=MT.length;MT.push(...MTJ.dragon_egg);
 const BSHD=MT.length;{const a=MT.find(x=>x.bk==='astral')||MT[0];MT.push(Object.assign({},a,{n:'ร่างเงามังกรดารา',boss:0,raid:0,bk:undefined,wb:0,minion:1,bmin:1,shd:1,hp:Math.round(a.hp*.05),atk:Math.round(a.atk*.5),dr:[],mvp:null,exp:0,jx:0,sc:.8,mn:undefined}))}
 const BSNM=MT.length;MT.push(Object.assign({},MT[Math.max(0,MT.findIndex(x=>x.d==='snowsp'))],{minion:1,bmin:1,dr:[],mvp:null}));
 let bMvT=0,bMvX=0,bMvY=0;
