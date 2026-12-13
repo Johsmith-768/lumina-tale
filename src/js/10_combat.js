@@ -18,7 +18,7 @@ function applySup(kind,v,d){if(!me)return;if(kind==='res'){if(me.dead){me.dead=f
  if(kind==='kyrie'){const mh=der(me).mhp;me.buffs.kyrie={v:Math.floor(mh*cl(+v||0,0,40)/100),until:now()+120000};return}if(kind==='heal'){const D=der(me);me.hp=Math.min(D.mhp,me.hp+Math.round(cl(+v||0,0,9999)*(1+(D.eb.hrcv||0)/100)))}else if(BUFN[kind])buffMe(kind,cl(+v||0,0,30),cl(+d||0,0,300000))}
 function party(kind,v,d){applySup(kind,v,d);pushFx(kind==='heal'?'heal':'b_'+kind,me.x,me.y,0,0,kind==='heal'?v:0);
  for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420)continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(kind==='heal'?'heal':'b_'+kind,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
-function exec(id,m,l){CPK=me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1;try{return exec0(id,m,l)}finally{CPK=1}}
+function exec(id,m,l){CPK=(me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1)*skmK(id);try{return exec0(id,m,l)}finally{CPK=1}}
 function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m?m.ry-T.r:0;me.atkA=t;if(m)me.f=m.rx<me.x?-1:1;
  switch(id){
   case'ctm':{const d=pd(m,Math.min(1200,150+45*l+Math.floor(weight(me)/1000)*100));pushFx('mam',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
@@ -97,13 +97,13 @@ const GZ=[];
 function aoeSpot(id){const s=SKL[id],R=GAOE[id].r,rng=s.rng||330,tg=me.at?mobs.get(me.at):null;let best=null,bs=0;const ms=[...mobs.values()].filter(m=>!m.dying&&dist(m.rx,m.ry,me.x,me.y)<rng+R);
  for(const c of ms){if(dist(c.rx,c.ry,me.x,me.y)>rng)continue;let n=0;for(const m of ms)if(dist(m.rx,m.ry,c.rx,c.ry)<=R+MT[m.t].r*.5)n+=MT[m.t].boss?2:1;if(tg&&dist(tg.rx,tg.ry,c.rx,c.ry)<=R)n+=.5;if(n>bs){bs=n;best=c}}
  if(!best)return null;let sx=0,sy=0,k=0;for(const m of ms)if(dist(m.rx,m.ry,best.rx,best.ry)<=R){sx+=m.rx;sy+=m.ry;k++}let x=sx/k,y=sy/k;if(dist(x,y,me.x,me.y)>rng){x=best.rx;y=best.ry}let n=0;for(const m of ms)if(dist(m.rx,m.ry,x,y)<=R+MT[m.t].r*.5)n++;return{x,y,n}}
-function begin(id,m,pt){const s=SKL[id],l=L(me,id),t=now();me.h3=null;me._wh=me.hid>t;if(id!=='grm'&&id!=='hide')me.hid=0;me.sp-=SV(s.sp,l);me.acd=t+(s.acd||500);if(GAOE[id]&&!pt&&m)pt={x:m.rx,y:m.ry};if(pt)me.f=pt.x<me.x?-1:1;const ct=Math.round(SV(s.cast,l)*castK(der(me)));
+function begin(id,m,pt){const s=SKL[id],l=L(me,id),t=now();me.h3=null;me._wh=me.hid>t;if(id!=='grm'&&id!=='hide')me.hid=0;me.sp-=SV(s.sp,l);me.acd=t+Math.round((s.acd||500)*(1-.02*skmN(id)));if(GAOE[id]&&!pt&&m)pt={x:m.rx,y:m.ry};if(pt)me.f=pt.x<me.x?-1:1;const ct=Math.round(SV(s.cast,l)*castK(der(me)));
  if(ct>0){me.cast={id,mid:m?m.id:0,t0:t,end:t+ct};if(pt&&GAOE[id]){me.cast.gx=pt.x;me.cast.gy=pt.y}sfx('cast')}else if(pt&&GAOE[id])execG(id,pt.x,pt.y,l);else exec(id,m,l)}
 function castAt(id,x,y){if(!me||me.dead||!GAOE[id])return;const s=SKL[id],l=L(me,id),t=now();if(!l||me.cast||overW())return;if(stunned(t)){toast('ขยับไม่ได้!');return}if(me.sp<SV(s.sp,l)){toast('SP ไม่พอ — นั่งพักหรือกินยาฟ้า');return}if(!skReq(id))return;if(t<me.acd)return;
  const r=s.rng||330,d=dist(x,y,me.x,me.y);if(d>r){x=me.x+(x-me.x)*r/d;y=me.y+(y-me.y)*r/d}me.melee=0;me.pend='';me.sit=false;me.tx=me.x;me.ty=me.y;begin(id,null,{x,y})}
-function gzAdd(id,x,y,waves,dur){GZ.push({id,x,y,r:GAOE[id].r,t0:now(),dur,w:waves.map(([at,fn])=>({at:now()+at,fn,done:0}))})}
-function gzTick(t){for(let i=GZ.length-1;i>=0;i--){const z=GZ[i];for(const w of z.w)if(!w.done&&t>=w.at){w.done=1;try{w.fn()}catch(e){}}if(t>z.t0+z.dur&&z.w.every(w=>w.done))GZ.splice(i,1)}}
-function execG(id,x,y,l){CPK=me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1;try{return execG0(id,x,y,l)}finally{CPK=1}}
+function gzAdd(id,x,y,waves,dur){GZ.push({id,x,y,r:GAOE[id].r,t0:now(),dur,k:CPK,w:waves.map(([at,fn])=>({at:now()+at,fn,done:0}))})}
+function gzTick(t){for(let i=GZ.length-1;i>=0;i--){const z=GZ[i];for(const w of z.w)if(!w.done&&t>=w.at){w.done=1;const o=CPK;CPK=z.k||1;try{w.fn()}catch(e){}CPK=o}if(t>z.t0+z.dur&&z.w.every(w=>w.done))GZ.splice(i,1)}}
+function execG(id,x,y,l){CPK=(me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1)*skmK(id);try{return execG0(id,x,y,l)}finally{CPK=1}}
 function execG0(id,x,y,l){const t=now();me.atkA=t;me.f=x<me.x?-1:1;const cap=GAOE[id].big?20:12;
  switch(id){
   case'fball':pushFx('fball',me.x,me.y-30,x,y,0);aoe(x,y,95,mm=>md(mm,100+15*l,'f'),320);break;
