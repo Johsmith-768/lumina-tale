@@ -632,4 +632,18 @@ button:disabled{opacity:.45;cursor:default}
 #sxSel .sxLinks #fbAcc{background:#fff;color:#2a3654;border-color:#c9d4ee;font-size:12px}
 @media (max-height:560px){#sxSel .sxH small{display:none}#sxSel .sxTop{min-height:0}}
 </style>
+<style>/* v0.9.64 title screen */
+#start:not(.noart) #sxTitle{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+#sxTitle .sxTop{width:100%;max-width:520px}#sxTitle .sxChip{font-size:12px;padding:4px 10px;background:rgba(10,16,38,.55);border-color:rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+#start:not(.noart) #sxTitle .sxLogo{height:calc(22vh - 34px);min-height:70px}
+#sxTitle .sxNews{order:2;width:min(100%,440px);box-sizing:border-box;margin:4px 0 0;max-height:none;overflow:hidden;padding:9px 12px 8px;font-size:12px;line-height:1.5;border-radius:14px;background:linear-gradient(rgba(16,24,56,.62),rgba(10,16,38,.5));border:1px solid rgba(255,220,140,.28);box-shadow:0 6px 20px rgba(0,0,0,.35);backdrop-filter:blur(6px);cursor:pointer}
+#sxTitle .sxNews>b{color:#ffd77a;font-size:13px}#sxTitle .sxNews>i{font-style:normal;font-size:10px;background:#ff5a5a;border-radius:8px;padding:0 6px;margin-left:5px;vertical-align:1px}
+#sxTitle .sxAll{font-size:11.5px;margin-top:1px}#sxTitle .sxVer{display:none}
+#sxNewsL{margin-top:5px;display:grid;gap:4px}#sxNewsL p{margin:0;padding-left:13px;position:relative;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#e6ecff}#sxNewsL p:before{content:'✦';position:absolute;left:0;color:#ffd77a;font-size:10px;top:1px}
+#sxTitle .sxTap{order:3;margin:auto 0 6px;animation:none}
+#sxTitle .sxTap span{display:inline-block;padding:11px 30px;border-radius:999px;font:600 18px Mitr,sans-serif;color:#fff8e0;letter-spacing:.5px;background:linear-gradient(rgba(255,214,110,.32),rgba(200,130,30,.32));border:1.5px solid rgba(255,220,140,.75);box-shadow:0 0 18px rgba(255,200,90,.45),inset 0 0 12px rgba(255,230,160,.25);text-shadow:0 1px 6px rgba(0,0,0,.7);backdrop-filter:blur(3px);animation:sxGlow 2s ease-in-out infinite}
+@keyframes sxGlow{50%{box-shadow:0 0 30px rgba(255,200,90,.75),inset 0 0 16px rgba(255,230,160,.4);transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){#sxTitle .sxTap span{animation:none}}
+@media (max-height:600px){#sxNewsL p:nth-child(3){display:none}#sxTitle .sxTap span{padding:8px 24px;font-size:16px}}
+</style>
 <style>#fqT{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;max-width:72vw;background:rgba(40,30,16,.85);border:1px solid rgba(255,210,120,.6);border-radius:10px;padding:4px 9px;color:#ffe9b8;font:600 11.5px Mitr,sans-serif;pointer-events:none}</style>
