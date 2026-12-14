@@ -30,7 +30,7 @@ async def main():
     else:
       a5=await E(js.replace("exec('bash'","__g.exec('bash'"),5);ck(1.06<a5/a0<1.14,f'mastery 5 ≈ +10% skill damage ({a0:.0f} → {a5:.0f}, x{a5/a0:.3f})')
     r=await E("""()=>{const me=__g.me;me.skm={bash:5};me.acd=0;me.at=null;const ti=__g.MT.findIndex(T=>T.d==='slime');const m=__g.spawnMob(ti,me.x+40,me.y,-1);m.hp=1e9;const t=performance.now();__g.begin('bash',m);const d=me.acd-t;me.skm={};me.cast=null;me.acd=0;__g.begin('bash',m);const d0=me.acd-performance.now();me.cast=null;return [Math.round(d),Math.round(d0)]}""")
-    ck(r[0]<r[1] and abs(r[0]/r[1]-.9)<.03,f'mastery 5 cuts after-cast delay by 10% {r}')
+    ck(r[0]<r[1] and abs(r[0]/r[1]-.95)<.02,f'mastery 5 cuts after-cast delay by 5% {r}')
     # save/load + sanity + reset refund
     r=await E("""()=>{const me=__g.me;me.skm={bash:5};const d=JSON.parse(JSON.stringify(__g.ser()));d.skm.bash=9;d.skm.fakeid=3;d.gm=0;const ns=window.__nosane;window.__nosane=0;__g.saneSave(d);window.__nosane=ns;return d.skm}""")
     ck(r=={'bash':5},f'load clamps mastery to 5 and drops invalid skills {r}')
