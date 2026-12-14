@@ -72,6 +72,7 @@ const SONGS={
  abyss:{bpm:72,lead:'triangle',lv:.06,mel:'D5 - - F5 A5 - - -|G5 - F5 - E5 - - -|C5 - - D5 E5 - - -|A4 - - - - - . .|D5 - - F5 A5 - C6 -|B5 - A5 - G5 - - -|F5 - E5 - D5 - C5 -|D5 - - - - - . .',ch:'Dm C Am Dm Dm G Dm Dm',drum:'dungeon',bell:1},
  volcano:{bpm:128,lead:'sawtooth',lv:.035,mel:'D5 - F5 - A5 - G5 F5|E5 - - - C5 - - -|D5 - F5 - A5 - C6 A5|G5 - - - - - . .|A5 - G5 - F5 - E5 D5|C#5 - E5 - A4 - - -|D5 - F5 - E5 - C#5 -|D5 - - - . . . .',ch:'Dm C Dm C Dm A Bb Dm',drum:'dungeon',bell:1},
  tower:{bpm:112,lead:'square',lv:.05,mel:'E5 - D5 - C5 - B4 -|A4 - - - E4 - - -|F4 - A4 - C5 - E5 -|D5 - - - - - - -|E5 - D5 - C5 - B4 -|A4 - - - C5 - E5 -|F5 - E5 - D5 - B4 -|A4 - - - - - - -',ch:'Am Am F G Am Am Dm E',drum:'dungeon',bell:1},
+ canyon:{bpm:100,lead:'triangle',lv:.08,mel:'D5 - A4 - D5 E5 F#5 -|E5 - D5 - C5 - A4 -|G4 - A4 - C5 - D5 E5|D5 - - - - - . .|A5 - G5 - F#5 - E5 D5|C5 - D5 - E5 - G5 -|F#5 - E5 - D5 - C5 A4|D5 - - - - - . .',ch:'D C G D D C Am D',drum:'canyon',arp:1},
  dungeon:{bpm:70,lead:'triangle',lv:.075,mel:'A4 - - - C5 - - -|B4 - - - E4 - - -|A4 - - - C5 - D5 -|E5 - - - - - - -|F5 - - - E5 - - -|D5 - - - C5 - - -|B4 - - - G#4 - - -|A4 - - - - - - -',ch:'Am E Am Am F Dm E Am',drum:'dungeon',bell:1}};
 SONGS.arena=SONGS.tower;
 function parseSong(S){if(S._p)return S._p;const tk=S.mel.replace(/\|/g,' ').trim().split(/\s+/),ev=[];
@@ -90,6 +91,7 @@ function auTick(){const c=AU.ctx;if(!c||c.state!=='running')return;const now2=c.
   if(S.drum==='field'){if(bt===0||bt===4)tone(120,T,.12,{to:45,v:.2,dest:D});noise(T,.04,{ft:'highpass',f:7000,v:.03,dest:D});if(bt===2||bt===6)noise(T,.1,{f:1800,v:.05,dest:D})}
   else if(S.drum==='desert'){if(bt===0||bt===3||bt===6)tone(bt===0?110:180,T,.15,{to:70,v:.16,dest:D});if(bt===2||bt===5||bt===7)noise(T,.06,{f:2500,q:3,v:.06,dest:D})}
   else if(S.drum==='waltz'){if(bt===2||bt===4)[0,ch.mi?3:4,7].forEach(iv=>tone(m2h(60+ch.r+iv),T,e8*.8,{type:'triangle',v:.02,dest:D}));if(bt===0)noise(T,.05,{ft:'highpass',f:6000,v:.03,dest:D})}
+  else if(S.drum==='canyon'){if(bt===0||bt===5)tone(95,T,.22,{to:60,v:.2,dest:D});if(bt===3||bt===7)tone(170,T,.12,{to:120,v:.12,dest:D});if(bt%2)noise(T,.03,{ft:'highpass',f:6500,v:.022,dest:D});if(i%16===8)noise(T,.45,{f:600,fto:1600,q:.7,v:.03,dest:D})}
   else if(S.drum==='dungeon'){if(i%16===0)tone(60,T,.7,{to:40,v:.22,dest:D})}
   if(S.bell&&bt===0&&bar%2===1)tone(m2h(84+ch.r),T,1.6,{v:.025,dest:D,r:1.3});
   AU.step++;AU.next+=e8}}
