@@ -118,6 +118,7 @@ function execG0(id,x,y,l){const t=now();me.atkA=t;me.f=x<me.x?-1:1;const cap=GAO
 let AIM=null;
 function gRing(x,y,r,col,fillA,dash,lw,t){g.save();g.translate(x,y);g.scale(1,.42);g.beginPath();g.arc(0,0,r,0,7);if(fillA){g.globalAlpha=fillA;g.fillStyle=col;g.fill();g.globalAlpha=1}if(dash){g.setLineDash(dash);g.lineDashOffset=-(t||0)/40}g.lineWidth=lw||2.5;g.strokeStyle=col;g.stroke();g.setLineDash([]);g.restore()}
 function drawGround(t){
+ scnTufts(t);
  if(me&&me.cast&&me.cast.gx!=null&&GAOE[me.cast.id]){const c=me.cast,A=GAOE[c.id],p=cl((t-c.t0)/(c.end-c.t0),0,1);gRing(c.gx,c.gy,A.r,A.c,.1+.18*p,[10,7],3,t);gRing(c.gx,c.gy,A.r*p,A.c,.12,null,1.5);label(`${SKL[c.id].n} · ${Math.max(0,(c.end-t)/1000).toFixed(1)} วิ`,c.gx,c.gy+A.r*.42+14,'#dff4ff',11)}
  for(const z of GZ){const A=GAOE[z.id],k=1-cl((t-z.t0)/z.dur,0,1);gRing(z.x,z.y,z.r,A.c,.1+.14*k,null,2.5);if(z.id==='sg'){g.save();g.translate(z.x,z.y-18);g.scale(1,.42);g.strokeStyle='rgba(200,240,255,.6)';g.lineWidth=4;for(let j=0;j<3;j++){g.beginPath();g.arc(0,0,z.r*(.8-j*.22),t/260+j*2,t/260+j*2+3.4);g.stroke()}g.restore()}}
  const vis=(x,y)=>Math.abs(x-cam.x)<W/Z/2+220&&Math.abs(y-cam.y)<H/Z/2+220;for(const o of others.values()){const p=o.p;if(Array.isArray(p.cg)&&GAOE[p.cg[0]]&&vis(p.cg[1],p.cg[2]))gRing(p.cg[1],p.cg[2],GAOE[p.cg[0]].r,GAOE[p.cg[0]].c,.12,[10,7],2.5,t);if(Array.isArray(p.gz))for(const z of p.gz)if(Array.isArray(z)&&GAOE[z[0]]&&vis(z[1],z[2]))gRing(z[1],z[2],GAOE[z[0]].r,GAOE[z[0]].c,.15,null,2.5)}

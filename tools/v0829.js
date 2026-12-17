@@ -1,0 +1,11 @@
+/* v0.8.29: own looks for the Death Knight shield (K) and the Star shield (S) — they used to fall back to the iron shield */
+SHY.K=function(t){const p=.6+.4*Math.sin(t/320);syF('kite','#5e5a78','#1e1c2c');g.strokeStyle='#8c88a8';g.lineWidth=.8;g.save();g.scale(.84,.84);syP('kite');g.stroke();g.restore();
+ for(const[x,y,a]of[[-7.6,-6,Math.PI],[7.6,-6,0]]){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-1.4);g.lineTo(3.6,0);g.lineTo(0,1.4);g.closePath();hS('#4a4660',0,-2,4,2,.7);g.restore()}
+ g.beginPath();g.moveTo(0,-7.5);g.quadraticCurveTo(-4.6,-6.4,-4.4,-1.6);g.quadraticCurveTo(-4,2.4,-1.8,3);g.lineTo(-1.6,5.4);g.lineTo(1.6,5.4);g.lineTo(1.8,3);g.quadraticCurveTo(4,2.4,4.4,-1.6);g.quadraticCurveTo(4.6,-6.4,0,-7.5);g.closePath();hS('#d8d2e4',-4.6,-7.5,4.6,5.4,.8);
+ rsGlow('#b070ff',6*p);g.fillStyle=`rgb(${180+50*p|0},120,255)`;el(-1.8,-2,1.3,1.1);el(1.8,-2,1.3,1.1);rsNo();g.fillStyle='#2a2438';g.beginPath();g.moveTo(0,-.2);g.lineTo(.8,1.4);g.lineTo(-.8,1.4);g.closePath();g.fill();for(const x of[-.9,.9])g.fillRect(x-.3,3.6,.6,1.6);
+ if(GFX>0)for(let i=0;i<3;i++){const q=((t/1100)+i/3)%1;g.fillStyle=`rgba(170,110,255,${.5*(1-q)})`;el(-3+i*3+Math.sin(t/300+i)*.8,-8-q*7,1.2*(1-q)+.4,1.4*(1-q)+.4)}};
+SHY.S=function(t){g.beginPath();g.arc(0,0,9.2,0,7);const gr=g.createRadialGradient(-3,-3,1,0,0,10);gr.addColorStop(0,'#c8bcff');gr.addColorStop(1,'#4a3aa8');g.fillStyle=gr;g.fill();g.lineWidth=1.3;g.strokeStyle=OL;g.stroke();
+ g.beginPath();g.arc(0,0,7.9,0,7);g.strokeStyle='#e8ecf6';g.lineWidth=1.1;g.stroke();g.fillStyle='#e8ecf6';for(let i=0;i<8;i++){const a=i/8*6.283;g.beginPath();g.arc(Math.cos(a)*7.9,Math.sin(a)*7.9,.55,0,7);g.fill()}
+ const tw=.9+.12*Math.sin(t/260);g.save();g.scale(tw,tw);g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?1.8:6.2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();const sg=g.createLinearGradient(0,-6,0,6);sg.addColorStop(0,'#fffbe0');sg.addColorStop(1,'#ffd34a');g.fillStyle=sg;g.fill();g.lineWidth=.8;g.strokeStyle='#8a6a10';g.stroke();g.restore();
+ g.fillStyle='rgba(255,255,255,.9)';for(const[x,y,k]of[[-4.6,-4,0],[4.4,3.8,1],[4.2,-4.6,2],[-4,4.4,3]]){const s=.5+.4*Math.max(0,Math.sin(t/300+k*1.6));g.fillRect(x-s,y-.25,s*2,.5);g.fillRect(x-.25,y-s,.5,s*2)}
+ g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-4,-5,1.1,2.4,-.6,0,7);g.fill()};

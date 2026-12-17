@@ -1,0 +1,32 @@
+P='/home/claude/work/proj/'
+s=open(P+'index.html').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a[:100],s.count(a));s=s.replace(a,b)
+rep("function uHitMod(m,dmg){",open(P+'tools/v0825.js').read()+"\nfunction uHitMod(m,dmg){")
+rep("const banned=by=>!!by&&BAN.has(by);","const banned=by=>!!by&&(BAN.has(by)||gmBlk(by));")
+rep("function banWatch(){if(banWatch.on||!cloud.db)return;","function banWatch(){gmWatch();if(banWatch.on||!cloud.db)return;")
+rep("function showChat(peer,pr){","function showChat(peer,pr){{const by=(others.get(peer)||{}).by||(lobOthers.get(peer)||{}).by;if(by&&gmMuted(by))return}")
+rep("if(!o){o={p:pr,ch:Array.isArray(pr.ch)?+pr.ch[0]||0:0};lobOthers.set(p.peer,o);","if(!o){o={p:pr,by:p.by||null,ch:Array.isArray(pr.ch)?+pr.ch[0]||0:0};lobOthers.set(p.peer,o);")
+rep("function chat(s){s=clip(s,70).trim();if(!s||!me)return;","function chat(s){s=clip(s,70).trim();if(!s||!me)return;if(cloud.uid&&!cloud.gm&&gmMuted(cloud.uid)){toast('คุณถูกปิดแชทชั่วคราวโดยเจ้าของเกม');return}if(me.gi&&cloud.gm){toast('ล่องหนอยู่ คุยไม่ได้');return}")
+rep("function gainExp(v,jv){","function gainExp(v,jv){{const k=gmExpK();if(k>1){v=Math.floor(v*k);jv=Math.floor((jv||0)*k)}}")
+rep("if(IT[id]&&R()<ch*(ex&&IT[id].k==='card'?2:1))","if(IT[id]&&R()<ch*gmDropK()*(ex&&IT[id].k==='card'?2:1))")
+rep("function netTick(force){if(!rm||!me||(!force&&now()<netT))return;","function netTick(force){if(!rm||!me||(!force&&now()<netT))return;if(me.gi&&cloud.gm){netT=now()+400;rm.presence({gmh:1}).catch(()=>{});return}")
+rep(" rm.presence(o).catch(()=>{})}"," o.gmh=0;rm.presence(o).catch(()=>{})}")
+rep("const pr=p.presence;if(!pr||typeof pr.n!=='string'||p.kind!=='viewer'||banned(p.by))continue;","const pr=p.presence;if(!pr||typeof pr.n!=='string'||p.kind!=='viewer'||banned(p.by))continue;if(pr.gmh===1&&p.by&&p.by===GMS.ou)continue;")
+rep("const pr0=p.presence;if(!pr0||typeof pr0.n!=='string')continue;","const pr0=p.presence;if(!pr0||typeof pr0.n!=='string')continue;if(pr0.gmh===1&&p.by&&p.by===GMS.ou)continue;")
+rep("function globPush(){if(!glob||KICKED)return;","function globPush(){if(!glob||KICKED)return;if(me&&me.gi&&cloud.gm){glob.presence({gmh:1}).catch(()=>{});return}")
+rep("glob.presence({n:s?clip(s.n,14):'?',","glob.presence({gmh:0,n:s?clip(s.n,14):'?',")
+rep("function electHost(){let best=me?{peer:myPeer,jt:me.jt}:null;","function electHost(){let best=me&&!(me.gi&&cloud.gm)?{peer:myPeer,jt:me.jt}:null;")
+rep("Ls.push([me.y,()=>{const hd=me.hid>t;","Ls.push([me.y,()=>{const hd=me.hid>t||!!(me.gi&&cloud.gm);")
+rep("openDlg('🛡️ ผู้ดูแลเกม',`<p style=","openDlg('🛠️ เครื่องมือเจ้าของเกม',gmTabsH()+`<p style=")
+rep("else if(a==='mod')modUI();","else if(a==='mod')gmUI2();")
+rep(" else if(d.ban){"," else if(cloud.gm&&GMCK.some(k=>d[k]!=null)){gmClick(d)}\n else if(d.ban){")
+rep("${cloud.gm&&o.by?`<button class=\"warn\" data-ban=","${cloud.gm&&o.by?gmPB(o.by):''}${cloud.gm&&o.by?`<button class=\"warn\" data-ban=")
+rep("ws:me.ws||null,chd:","ws:me.ws||null,gc:Array.isArray(me.gc)?me.gc.slice(-200):[],chd:")
+rep("${cloud.gm?'<button data-act=\"mod\">🛡️ ผู้ดูแล</button>':''}","${cloud.gm?'<button data-act=\"mod\">🛠️ เจ้าของเกม</button>':''}")
+rep("const VER='0.8.24',NEWSD='4 ธ.ค.',NEWSN=3;","const VER='0.8.25',NEWSD='4 ธ.ค.',NEWSN=1;")
+NEWS=["📢 ระบบประกาศจากเจ้าของเกม · ข้อความปักหมุด · อีเวนต์ EXP/ดรอปทั้งเกม · ของขวัญจากเจ้าของเกม (รับอัตโนมัติตอนเข้าเกม)"]
+i=s.index("NEWS=[");j=s.index("'];",i)
+s=s[:j]+"','"+"','".join(NEWS)+s[j:]
+open(P+'index.html','w').write(s);print('applied')

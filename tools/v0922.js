@@ -1,0 +1,22 @@
+/* ===== v0.9.22: star points (after max level). Third jobs at Lv 120 turn extra EXP into ⭐; each star buys a small permanent bonus ===== */
+const SPN=4000000,SPR=500000,SPT=[
+ ['atk','⚔️','พลังโจมตี',30,n=>`ATK +${3*n}`,(b,n)=>{b.atk=(b.atk||0)+3*n}],
+ ['matk','🔮','พลังเวท',30,n=>`MATK +${n}%`,(b,n)=>{b.matkP=(b.matkP||0)+n}],
+ ['hp','❤️','พลังชีวิต',30,n=>`MaxHP +${n}%`,(b,n)=>{b.hpP=(b.hpP||0)+n}],
+ ['def','🛡️','ปราการ',30,n=>`DEF +${2*n} · MDEF +${n}`,(b,n)=>{b.def=(b.def||0)+2*n;b.mdef=(b.mdef||0)+n}],
+ ['acc','🎯','ว่องไว',30,n=>`HIT +${2*n} · FLEE +${2*n}`,(b,n)=>{b.hit=(b.hit||0)+2*n;b.flee=(b.flee||0)+2*n}],
+ ['crit','💥','คมกริบ',20,n=>`CRIT +${n}`,(b,n)=>{b.crit=(b.crit||0)+n}]],
+ SPMAX=SPT.reduce((a,r)=>a+r[3],0);
+const stOn=p=>!!p&&isThird(p.c)&&(p.lv|0)>=maxLv(p),stUsed=p=>SPT.reduce((a,r)=>a+((p.sta&&p.sta[r[0]])|0),0),stFree=p=>Math.max(0,(p.stp|0)-stUsed(p));
+function starBon(p,b){const A=p&&p.sta;if(!A||typeof A!=='object')return;for(const r of SPT){const n=cl(A[r[0]]|0,0,r[3]);if(n)r[5](b,n)}}
+function stSane(s){s.stp=cl(s.stp|0,0,SPMAX);const A=s.sta&&typeof s.sta==='object'?s.sta:{},o={};for(const r of SPT)o[r[0]]=cl(A[r[0]]|0,0,r[3]);s.sta=o;if(SPT.reduce((a,r)=>a+o[r[0]],0)>s.stp)for(const r of SPT)o[r[0]]=0}
+function starTick(){if(!me||!stOn(me))return;let got=0;while(me.exp>=SPN&&(me.stp|0)<SPMAX){me.exp-=SPN;me.stp=(me.stp|0)+1;got++}if((me.stp|0)>=SPMAX)me.exp=Math.min(me.exp,SPN-1);
+ if(got){if(!me.sta)stSane(me);sfx('lvl');addFx('txt',me.x,me.y-110,0,0,2200,{s:`⭐ +${got} ดาว`,c:'#ffd54a'});toast(`ได้ดาว ⭐ +${got} — กดเมนู ⭐ ดาว เพื่อเพิ่มพลัง`);logAdd(`<span class="l">⭐ ได้ดาว +${got} (มีว่าง ${stFree(me)})</span>`);save()}}
+function starUI(msg){if(!me)return;stSane(me);const on=stOn(me),fr=stFree(me),pr=on?Math.min(1,me.exp/SPN):0,full=(me.stp|0)>=SPMAX;
+ const rows=SPT.map(([k,ic,nm,mx,ds])=>{const n=me.sta[k]|0;return`<div style="display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid #e1e7f5;border-radius:12px;margin:5px 0;background:${n>=mx?'#fff8e2':'#fff'}"><div style="font-size:22px;width:28px;text-align:center">${ic}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${nm} <small style="color:#8a6a10">${n}/${mx}</small></div><div style="font-size:12px;color:#5a6785">${n?ds(n):'ยังไม่ได้เพิ่ม'}${n<mx?` <span style="color:#3a8a4a">→ ${ds(n+1)}</span>`:''}</div><div style="height:4px;border-radius:3px;background:#eef1f8;margin-top:4px;overflow:hidden"><div style="height:100%;width:${n/mx*100}%;background:linear-gradient(90deg,#e8b830,#ffd86a)"></div></div></div><button data-stu="${k}" ${fr&&n<mx?'':'disabled'} style="min-width:44px">+1</button><button data-stu="${k}:5" ${fr>=2&&n<mx?'':'disabled'} style="min-width:44px">+5</button></div>`}).join('');
+ const head=`<div style="border-radius:14px;padding:10px 12px;background:linear-gradient(135deg,#2a2150,#5a3aa8);color:#fff;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px">⭐ ดาว ${me.stp|0}</b><span>ว่าง <b style="color:#ffd86a;font-size:18px">${fr}</b></span></div>${on?full?`<div style="font-size:12px;margin-top:4px;color:#ffe9a8">ได้ดาวครบ ${SPMAX} ดวงแล้ว 🎉</div>`:`<div style="height:8px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden"><div style="height:100%;width:${pr*100}%;background:linear-gradient(90deg,#ffd86a,#fff3b0)"></div></div><div style="font-size:12px;margin-top:3px;opacity:.85">ดาวถัดไป ${Math.floor(pr*100)}% · ทุก ${(SPN/1e6).toLocaleString()}M EXP = 1 ดาว</div>`:`<div style="font-size:12.5px;margin-top:4px;color:#ffe9a8">🔒 ปลดล็อกเมื่ออาชีพขั้น 3 ถึง Lv ${120} — หลังจากนั้น EXP ที่ได้จะกลายเป็นดาว</div>`}</div>`;
+ openDlg('⭐ ดาว',(msg?`<p class="note" style="color:#3a8a4a">${esc(msg)}</p>`:'')+head+rows+`<p class="note" style="margin:8px 0 4px">ดาวสูงสุด ${SPMAX} ดวง · พลังจากดาวติดตัวละครถาวร</p><div class="ia"><button data-stu="reset" ${stUsed(me)?'':'disabled'}>รีเซ็ตดาว (${SPR.toLocaleString()} z)</button></div>`,null,'star')}
+function starAct(a){if(!me)return;stSane(me);let msg='';
+ if(a==='reset'){if(!stUsed(me))return;if(me.z<SPR){toast('เงินไม่พอ');return}me.z-=SPR;for(const r of SPT)me.sta[r[0]]=0;msg='รีเซ็ตดาวแล้ว ได้ดาวคืนทั้งหมด'}
+ else{const[k,q]=a.split(':'),r=SPT.find(r=>r[0]===k);if(!r)return;const n=Math.min(+q||1,stFree(me),r[3]-(me.sta[k]|0));if(n<=0)return;me.sta[k]=(me.sta[k]|0)+n;sfx('equip');msg=`${r[2]} +${n} → ${r[4](me.sta[k])}`}
+ me._eb=null;fixHp();renderBar();save();starUI(msg)}

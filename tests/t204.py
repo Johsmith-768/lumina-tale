@@ -26,7 +26,11 @@ async def main():
         if sb:break
     await A.wait_for_timeout(300)
     r=await E("()=>[__g.lev.map(v=>v.k),0,(()=>{const f=document.getElementById('tgF');return f&&!f.hidden?f.textContent:''})(),__g.bBanEl&&__g.bBanEl.textContent]")
-    print(r);ck('sball' in r[0],'snowman throws snowball line');ck('มนุษย์หิมะยักษ์' in r[2],'boss frame (#tgF) shows');ck('มนุษย์หิมะยักษ์' in (r[3] or ''),'intro banner')
+    tg=r[2]
+    for i in range(10):  # #tgF refreshes on a throttle; under load it can lag a few hundred ms
+        if 'มนุษย์หิมะยักษ์' in tg:break
+        await A.wait_for_timeout(200);tg=await E("()=>{const f=document.getElementById('tgF');return f&&!f.hidden?f.textContent:''}")
+    print(r);ck('sball' in r[0],'snowman throws snowball line');ck('มนุษย์หิมะยักษ์' in tg,'boss frame (#tgF) shows');ck('มนุษย์หิมะยักษ์' in (r[3] or ''),'intro banner')
     ck(sb and sb[1]==560 and sb[2]>0,'event carries angle/length/id '+str(sb))
     await A.screenshot(path='/tmp/merc/b1.png')
     hp0=await E("()=>__g.me.hp")

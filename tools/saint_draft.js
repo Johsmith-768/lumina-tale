@@ -1,0 +1,21 @@
+function stOrbs(t,n,R,big){for(let i=0;i<n;i++){const a=t/700+i*6.283/n,x=Math.cos(a)*R,y=-30+Math.sin(a)*R*.38,front=Math.sin(a)>0;if(front!==big)continue;const r=big?2.6:2.2;if(GFX>0)cGlow(x,y,9,'255,236,170',.55);const gr=g.createRadialGradient(x-.8,y-.8,0,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.5,'#fff0b0');gr.addColorStop(1,'#e8b030');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+SKN.st={n:'เซนต์',p:{b:'#f4f1ea',b2:'#2a5aa8',tr:'#e8c050',lg:'#e8e2d4',bt:'#a8784a',sl:'#f4f1ea',robe:0},
+ back(t){stOrbs(t,5,20,false);const w=Math.sin(t/380)*2;g.strokeStyle='#2a5aa8';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(-6,-15);g.quadraticCurveTo(-14+w,-10,-17+w,-2);g.stroke();g.strokeStyle='#4a7ac8';g.lineWidth=1.6;g.beginPath();g.moveTo(-6,-15);g.quadraticCurveTo(-12+w,-6,-13+w*1.3,1);g.stroke()},
+ torso(t){g.beginPath();g.moveTo(-8,-32.5);g.quadraticCurveTo(0,-34,8,-32.5);g.lineTo(9.5,-8);g.lineTo(-9.5,-8);g.closePath();cF('#f4f1ea',-9,-34,9,-8);
+  g.fillStyle='#e8e2d4';g.beginPath();g.moveTo(-8,-32);g.lineTo(2,-14);g.lineTo(-2,-14);g.lineTo(-8,-26);g.fill();g.strokeStyle='#e8c050';g.lineWidth=1;g.beginPath();g.moveTo(-7.5,-32);g.lineTo(2.5,-14.5);g.stroke();
+  cP(-9.5,-16,19,3.4,1);cF('#2a5aa8',-9.5,-16,9.5,-12.6);g.fillStyle='#e8c050';g.beginPath();g.arc(1,-14.3,1.6,0,7);g.fill();
+  g.strokeStyle='#8a5a2a';g.lineWidth=.9;g.beginPath();g.arc(1,-27,6.5,.2,2.9);g.stroke();for(let i=0;i<7;i++){const a=.2+i*.45;g.fillStyle=i===3?'#e8c050':'#a8784a';g.beginPath();g.arc(1+Math.cos(a)*6.5,-27+Math.sin(a)*6.5,1,0,7);g.fill()}
+  lmMoon(1,-19.5,2.6,'#fff4b8','#e0a830',t,.4)},
+ head(t){g.strokeStyle='#e8c050';g.lineWidth=1.6;g.beginPath();g.arc(0,-43,12.2,-2.75,-.4);g.stroke();lmMoon(3,-53.5,2.6,'#ffffff','#e8c050',t,.5);g.strokeStyle='#2a5aa8';g.lineWidth=1.4;g.beginPath();g.moveTo(-11,-47);g.quadraticCurveTo(-16,-42,-17+Math.sin(t/400),-34);g.stroke()},
+ fx(t){stOrbs(t,5,20,true);for(const x of[7,-8.5]){if(GFX>0)cGlow(x,-16,7,'255,230,150',.45+.15*Math.sin(t/200))}}};
+SKN.st3={n:'อัครนักบุญ',p:{b:'#fbf8f0',b2:'#e8c050',tr:'#e8c050',lg:'#efe8d8',bt:'#d8b44a',sl:'#fbf8f0',robe:1},
+ under(t){g.save();g.translate(0,-36);g.rotate(t/4000);const q=.5+.5*Math.sin(t/500);g.globalAlpha=.5+.2*q;g.strokeStyle='#ffe08a';g.lineWidth=1.3;g.beginPath();g.arc(0,0,27,0,7);g.stroke();g.beginPath();g.arc(0,0,21,0,7);g.stroke();for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,-21);g.lineTo(2.2,-24);g.lineTo(0,-27);g.lineTo(-2.2,-24);g.closePath();g.fillStyle='rgba(255,230,150,.8)';g.fill()}g.restore();cGlow(0,-36,34,'255,230,150',.25+.1*q)},
+ back(t){stOrbs(t,8,22,false);const w=Math.sin(t/380)*2.4;for(const[c,o]of[['#e8c050',0],['#fff4d0',3]]){g.strokeStyle=c;g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(-6,-30);g.quadraticCurveTo(-18+w,-22+o,-22+w,-6+o);g.stroke()}},
+ torso(t,J){g.beginPath();g.moveTo(-8,-32.5);g.quadraticCurveTo(0,-34,8,-32.5);g.lineTo(12.5,-4);g.lineTo(-12.5,-4);g.closePath();cF('#fbf8f0',-12,-34,12,-4);
+  g.strokeStyle='#e8c050';g.lineWidth=1.2;g.beginPath();g.moveTo(-12,-5);g.lineTo(12,-5);g.moveTo(0,-32);g.lineTo(0,-5);g.stroke();
+  g.beginPath();g.ellipse(0,-31,9.5,3.8,0,0,Math.PI);cF('#e8c050',-10,-31,10,-27);cP(-9.5,-17,19,3.2,1);cF('#e8c050',-9.5,-17,9.5,-13.8);
+  lmMoon(0,-23,4.4,'#ffffff','#e8c050',t,.6)},
+ head(t){const q=.6+.4*Math.sin(t/300);g.save();g.globalAlpha=.8+.2*q;g.strokeStyle='#ffe08a';g.lineWidth=2;g.beginPath();g.ellipse(0,-61,9,2.8,0,0,7);g.stroke();g.restore();if(GFX>0)cGlow(0,-61,12,'255,230,140',.45*q);
+  g.strokeStyle='#e8c050';g.lineWidth=1.8;g.beginPath();g.arc(0,-43,12.3,-2.8,-.35);g.stroke();lmMoon(2.5,-54,3.2,'#ffffff','#e8c050',t,.7)},
+ fx(t){stOrbs(t,8,22,true);for(const x of[7,-8.5]){if(GFX>0)cGlow(x,-16,9,'255,230,150',.55+.2*Math.sin(t/200))}for(let i=0;i<6;i++){const p=(t/1700+i/6)%1;g.globalAlpha=(1-p)*.8;g.fillStyle=i%2?'#fff4c8':'#ffd86a';g.beginPath();g.arc(Math.sin(i*2.3+t/800)*14,-6-p*56,1+(1-p),0,7);g.fill()}g.globalAlpha=1}};
+window.__stMock=(cv,k,t,sc,ox,oy,f,atk)=>{const pg=g;g=cv.getContext('2d');g.save();g.translate(ox,oy);g.scale(sc,sc);g.lineJoin='round';try{drawChar0('ac',{c:'ac',f:f||1,wk:0,mv:false,sit:false,dead:false,hair:'#d9d9e8',hs:2,wt:'none',ws:'',sd:'',ax:[],atkA:atk?t-90:-1e9,skn:k,name:'m'+k},t)}finally{g.restore();g=pg}};

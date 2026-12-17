@@ -1,0 +1,22 @@
+/* v0.8.27: helmet + shield sets */
+Object.assign(IT,{
+ xh_abyss:{n:'หมวกเพชฌฆาตอเวจี',k:'eq',sl:'head',ic:'cap',hv:'abyss',c:'#3a3a44',def:14,mdef:8,str:5,vit:5,ls:2,cs:1,w:40,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตอเวจี'},
+ xs_abyss:{n:'โล่ปราการอเวจี',k:'eq',sl:'shield',ic:'shield',c:'#3a3a44',def:18,mdef:6,dr_demon:15,hpP:5,cs:1,w:100,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตอเวจี'},
+ xh_coni:{n:'หน้ากากไซเบอร์โอนิ',k:'eq',sl:'head',ic:'cap',hv:'coni',c:'#c8d0dc',def:10,mdef:6,agi:6,dex:4,crit:5,cs:1,w:40,s:60000,lv:115,d:'แลกเหรียญหอคอย · เซ็ตไซเบอร์โอนิ'},
+ xs_coni:{n:'โล่ไซเบอร์อีจิส',k:'eq',sl:'shield',ic:'shield',c:'#c8d0dc',def:14,mdef:6,flee:8,mvs:5,cs:1,w:100,s:60000,lv:115,d:'แลกเหรียญหอคอย · เซ็ตไซเบอร์โอนิ'},
+ xh_aseraph:{n:'หมวกเซราฟแห่งเอเธอร์',k:'eq',sl:'head',ic:'cap',hv:'aseraph',c:'#f2d36a',def:10,mdef:14,int:6,healP:10,cs:1,w:40,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตเซราฟ'},
+ xs_aseraph:{n:'โล่ตราเซราฟ',k:'eq',sl:'shield',ic:'shield',c:'#f2d36a',def:14,mdef:12,elu:15,dr_undead:10,cs:1,w:100,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตเซราฟ'},
+ xh_waste:{n:'หมวกจักรกลแดนร้าง',k:'eq',sl:'head',ic:'cap',hv:'waste',c:'#8a5232',def:12,mdef:8,vit:6,hpP:5,res_psn:30,cs:1,w:40,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตแดนร้าง'},
+ xs_waste:{n:'โล่เศษเหล็กแดนร้าง',k:'eq',sl:'shield',ic:'shield',c:'#8a5232',def:17,mdef:6,res_stun:25,dr_brute:10,cs:1,w:100,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตแดนร้าง'},
+ xh_void:{n:'หมวกผู้เดินในความว่าง',k:'eq',sl:'head',ic:'cap',hv:'void',c:'#5a4aa8',def:10,mdef:12,int:6,matkP:5,sp:150,cs:1,w:40,s:60000,lv:120,d:'คราฟต์จากเศษปริซึม · เซ็ตความว่าง'},
+ xs_void:{n:'โล่หลุมดำ',k:'eq',sl:'shield',ic:'shield',c:'#5a4aa8',def:13,mdef:12,cst:8,sdr:2,cs:1,w:100,s:60000,lv:120,d:'คราฟต์จากเศษปริซึม · เซ็ตความว่าง'},
+ xh_chrono:{n:'หมวกนาฬิกาโครนอส',k:'eq',sl:'head',ic:'cap',hv:'chrono',c:'#c9952e',def:10,mdef:10,dex:6,int:3,cst:6,cs:1,w:40,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตโครนอส'},
+ xs_chrono:{n:'โล่เฟืองโครนอส',k:'eq',sl:'shield',ic:'shield',c:'#c9952e',def:14,mdef:10,hit:10,mvs:5,cs:1,w:100,s:60000,lv:115,d:'คราฟต์จากเศษปริซึม · เซ็ตโครนอส'},
+ xh_bone:{n:'หมวกกระดูกบีฮีมอธ',k:'eq',sl:'head',ic:'cap',hv:'bone',c:'#e6d8b8',def:13,mdef:8,str:6,r_dragon:10,cs:1,w:40,s:60000,lv:125,d:'ดรอปจากมังกรดาราอนันต์ · เซ็ตบีฮีมอธ'},
+ xs_bone:{n:'โล่กำแพงกระดูกมังกร',k:'eq',sl:'shield',ic:'shield',c:'#e6d8b8',def:18,mdef:8,dr_dragon:15,szl:5,cs:1,w:100,s:60000,lv:125,d:'ดรอปจากมังกรดาราอนันต์ · เซ็ตบีฮีมอธ'},
+ xh_valk:{n:'หมวกวาลคิรี Mk.IV',k:'eq',sl:'head',ic:'cap',hv:'valk',c:'#28b8d6',def:11,mdef:9,dex:6,agi:3,hit:10,cs:1,w:40,s:60000,lv:115,d:'แลกเหรียญนักผจญภัย · เซ็ตวาลคิรี'},
+ xs_valk:{n:'โล่ปราบจลาจลวาลคิรี',k:'eq',sl:'shield',ic:'shield',c:'#28b8d6',def:16,mdef:8,flee:6,res_frz:25,cs:1,w:100,s:60000,lv:115,d:'แลกเหรียญนักผจญภัย · เซ็ตวาลคิรี'},
+ xh_plague:{n:'หน้ากากราชาโรคระบาด',k:'eq',sl:'head',ic:'cap',hv:'plague',c:'#4aff8a',def:10,mdef:10,int:4,luk:5,kh:50,cs:1,w:40,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตโรคระบาด'},
+ xs_plague:{n:'โล่กระถางกำยานมรณะ',k:'eq',sl:'shield',ic:'shield',c:'#4aff8a',def:14,mdef:10,res_psn:40,r_insect:10,cs:1,w:100,s:60000,lv:110,d:'แลกเหรียญนักผจญภัย · เซ็ตโรคระบาด'},
+ xh_shogun:{n:'หมวกโชกุนพิโรธ',k:'eq',sl:'head',ic:'cap',hv:'shogun',c:'#c22a26',def:13,mdef:8,str:6,dex:4,crit:3,cs:1,w:40,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตโชกุน'},
+ xs_shogun:{n:'โล่หน้ากากโอนิ',k:'eq',sl:'shield',ic:'shield',c:'#c22a26',def:17,mdef:7,atk:20,szm:5,cs:1,w:100,s:60000,lv:120,d:'แลกเหรียญหอคอย · เซ็ตโชกุน'}});

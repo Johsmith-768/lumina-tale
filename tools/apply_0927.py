@@ -1,0 +1,22 @@
+import sys
+P=sys.argv[1] if len(sys.argv)>1 else 'index.html'
+s=open(P).read()
+def rep(a,b,n=1):
+    global s;c=s.count(a);assert c==n,(a[:70],c);s=s.replace(a,b)
+rep("const sknOf=p=>{",open('tools/v0927_lumina.js').read()+"\nlet SKO=null;const sknOf=p=>{")
+rep("function drawChar0(c,o,t){const SK=","function drawChar0(c,o,t){SKO=o;const SK=")
+rep("const sqLast=SQC.length-1;",open('tools/v0927.js').read()+"const sqLast=SQC.length-1;")
+rep("if(S&&S.k==='boss'&&MAP&&MAP.id===S.map&&MAPS[S.map].boss&&MT[MAPS[S.map].boss.t]===T){","if(S&&S.k==='boss'&&MAP&&MAP.id===S.map&&((MAPS[S.map].boss&&MT[MAPS[S.map].boss.t]===T)||(S.mini&&T.mini))){")
+rep("if(S.k==='mural'){if(!ent)return;fx();sqNext();sqMural(S);return}","if(S.k==='mural'){if(!ent)return;fx();sqNext();sqMural(S);return}if(S.k==='finale'){if(!ent)return;fx();sqFinaleGo();return}")
+rep("function sqMural(S){openDlg('📜 ภาพบนผนัง',","function sqMural(S){openDlg(S.h||'📜 ภาพบนผนัง',")
+rep("if(S.k==='mural')return{x:S.P[0][0],y:S.P[0][1]};","if(S.k==='mural'||S.k==='finale')return{x:S.P[0][0],y:S.P[0][1]};")
+rep("if(!S||S.k!=='spot'||","if(!S||(S.k!=='spot'&&S.k!=='finale')||")
+rep("else cur=`<p class=\"note\" style=\"margin-top:8px\">✨ บทต่อไปกำลังมา… ลองไปคุยกับลูมิดูนะ</p>`;","else cur=q.c>SQN?`<div style=\"margin-top:8px;border-radius:12px;padding:10px;background:linear-gradient(135deg,#fff6d6,#f3e6ff);border:2px solid #e8c050;font-size:13.5px;line-height:1.6\">🌸 <b>จบเนื้อเรื่องภาค 1 แล้ว</b><br>ลูมินายังเปิดคลังอยู่ที่เดิม… เธอรู้ความลับนี้แค่คนเดียว</div>`:`<p class=\"note\" style=\"margin-top:8px\">✨ บทต่อไปกำลังมา… ลองไปคุยกับลูมิดูนะ</p>`;")
+rep("const ACHM=Object.fromEntries","ACH.push(['lumina','ผู้ได้รับพรลูมินา','ตามหาเทพธิดาลูมินาครบ 8 บท',p=>[(p.cn&&p.cn.sqd)|0,1]]);\nconst ACHM=Object.fromEntries")
+rep("starBon(p,b);return b}","starBon(p,b);if(p.sq&&p.sq.c>SQN)for(const k of['str','agi','vit','int','dex','luk'])b[k]=(b[k]||0)+1;return b}")
+rep("else{npcLife(n,t);drawNpcBody(n,t)}","else{npcLife(n,t);if(n.k==='stor'&&sqGod())drawGoddessLumi(n,t);else drawNpcBody(n,t);if((n.k==='stor'||n.k==='kout')&&sqDone())lumiSpark(n,t)}")
+rep("if((sqS().c|0)>9){}","if(sqDone()){g.strokeStyle='rgba(70,76,92,.85)';g.lineWidth=1;g.beginPath();g.arc(-3.2,-61,1.8,.25,2.9);g.moveTo(5,-61);g.arc(3.2,-61,1.8,.25,2.9);g.stroke();g.beginPath();g.arc(0,-57,2,.35,2.8);g.stroke();cGlow(0,-50,34,'255,240,190',.28+.1*Math.sin(t/500))}")
+rep(" sk_seraph:{n:'สกินเทวทูตทองคำ'"," sk_dawn:{n:'สกินแสงอรุณ',k:'eq',sl:'skin',ic:'skin',skn:'lumina',c:'#fff0c0',cs:0,w:10,s:0,uq:1,d:'ชุดเทพธิดาแห่งแสงอรุณ (เปลี่ยนหน้าตาอย่างเดียว ไม่มีสเตตัส) · ชุดขาวเรียบ รัศมีเทพ ปีกเศษแสงอรุณ · รางวัลจบเนื้อเรื่องตามหาเทพธิดาลูมินา'},\n sk_seraph:{n:'สกินเทวทูตทองคำ'")
+rep("const VER='0.9.26',NEWSD='11 ธ.ค.',NEWSN=14;","const VER='0.9.27',NEWSD='11 ธ.ค.',NEWSN=15;")
+rep("ภาพบนผนังเล่าอดีตของลูมินา'];","ภาพบนผนังเล่าอดีตของลูมินา','📖 เนื้อเรื่องครบ 8 บทแล้ว! บท 5–8: ปราสาทน้ำแข็ง (Lv 40) · ภูเขาไฟอัคนี (Lv 70) · ซากเมืองใต้สมุทร (Lv 80) · วิหารดาราร้าง (Lv 104) · ด่านบอสใช้ได้ทั้งบอสใหญ่หรือมินิบอส · ตอนจบมีความลับรออยู่ที่ด่านพักลูมินา 🌸'];")
+open(P,'w').write(s);print('ok')
