@@ -1,0 +1,36 @@
+exec(open('/tmp/t80.py').read().split('\nasync def main')[0])
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();errs=[]
+    ctx=await b.new_context(viewport={'width':390,'height':844},locale='th-TH');await ctx.add_init_script(path='/tmp/fake3.js')
+    A=await page2(ctx,errs,'A',sv('Alice','kn',90,'roomT',[{'u':'d1','id':'dbranch','q':5,'r':0,'c':[]},{'u':'b1','id':'bbranch','q':2,'r':0,'c':[]}],1000,jlv=50))
+    B=await page2(ctx,errs,'B',sv('Bob','wz',40,'roomT',[{'u':'d2','id':'dbranch','q':3,'r':0,'c':[]}],1000,jlv=50),slot=1)
+    await A.wait_for_timeout(2500)
+    print('host A',await A.evaluate("__g.isHost()"))
+    # in town -> refuse
+    await A.evaluate("()=>{const m=__g.me;m.x=1600;m.y=1650;m.tx=m.x;m.ty=m.y}");await A.wait_for_timeout(300)
+    await A.evaluate("()=>useItem('dbranch')")
+    print('town refuse count', await A.evaluate("__g.invCount('dbranch')"))
+    for P,x in((A,1600),(B,1660)):await P.evaluate("x=>{const m=__g.me;m.x=x;m.y=2200;m.tx=m.x;m.ty=m.y}",x)
+    await A.wait_for_timeout(1500)
+    await A.evaluate("()=>useItem('dbranch')");await A.wait_for_timeout(400)
+    await B.evaluate("()=>useItem('dbranch')");await A.wait_for_timeout(3000)
+    r=await A.evaluate("()=>[...__g.mobs.values()].filter(m=>m.sm).map(m=>[__g.MT[m.t].n,__g.MT[m.t].lv,m.sm,!!m.ex])");print('A sees',r)
+    r2=await B.evaluate("()=>[...__g.mobs.values()].filter(m=>m.sm).map(m=>[__g.MT[m.t].n,__g.MT[m.t].lv,m.sm])");print('B sees',r2)
+    print('my6',await A.evaluate("__g.my6()"),await B.evaluate("__g.my6()"))
+    print('banner',await B.evaluate("document.getElementById('smnB')&&document.getElementById('smnB').textContent"))
+    print('cooldown',await A.evaluate("()=>{useItem('dbranch');return __g.invCount('dbranch')}"))
+    # boss
+    print('pool',await A.evaluate("()=>{const L=[];for(let i=0;i<__g.MT.length;i++){const T=__g.MT[i];if(!T.d||T.pvp||T.raid||T.wb)continue;if((T.boss&&!T.minion)||T.mini)L.push(T.n)}return L.length}"))
+    await A.wait_for_timeout(600)
+    print('sync',await A.evaluate("()=>{const before=__g.mobs.size;const r=useItem('bbranch');return [before,__g.mobs.size,[...__g.mobs.values()].filter(m=>m.sme).map(m=>__g.MT[m.t].n),__g.me.smB]}"));await A.wait_for_timeout(500)
+    print('A boss',await A.evaluate("()=>[...__g.mobs.values()].filter(m=>m.sm||__g.MT[m.t].boss||__g.MT[m.t].mini).map(m=>[__g.MT[m.t].n,!!__g.MT[m.t].boss,!!__g.MT[m.t].mini,m.sme?1:0])"),await A.evaluate("()=>__g.mobs.size"))
+    await A.wait_for_timeout(3000)
+    r=await B.evaluate("()=>[...__g.mobs.values()].filter(m=>m.sm&&(__g.MT[m.t].boss||__g.MT[m.t].mini)).map(m=>[__g.MT[m.t].n,Math.round((m.sme-performance.now())/1000)])");print('B sees boss',r)
+    print('2nd boss refused',await A.evaluate("()=>{__g.me.smB=0;useItem('bbranch');return __g.invCount('bbranch')}"))
+    await A.screenshot(path='/tmp/v8/smn_test.png')
+    # expiry: normal summons idle 5 min
+    await A.evaluate("()=>{for(const m of __g.mobs.values())if(m.sm&&!m.sme)m.lh=performance.now()-400000}");await A.wait_for_timeout(2500)
+    print('after expiry',await B.evaluate("()=>[...__g.mobs.values()].filter(m=>m.sm).length"))
+    print('ERR',errs);await b.close()
+asyncio.run(main())
