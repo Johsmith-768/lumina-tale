@@ -4,7 +4,7 @@ function arOf(p){if(!p||!p.eq||!Array.isArray(p.inv))return 0;let m=99;for(const
 const weOf=e=>WEP[e]?e:'';
 function shOf(p){const u=p&&p.eq&&p.eq.shield;if(!u||!Array.isArray(p.inv))return'';const x=p.inv.find(y=>y&&y.u===u);if(!x||!IT[x.id])return'';return(SHV[x.id]||'k')+cl(x.r|0,0,10)}
 /* v0.8.26 refine visuals: hat +7..9 glow, +10 rainbow halo behind head + front sparks; shield +9 sheen, +10 rainbow sparks */
-function hatGlowOn(l,t){if(l>=7&&l<10&&GFX>0)glowOn(l,t,8)}
+function hatGlowOn(l,t){if(l>=7&&l<10&&GFX>0)glowOn(l,t,8,GBH)}
 const HALOC={};function haloSpr(b){let c=HALOC[b];if(c)return c;c=HALOC[b]=document.createElement('canvas');c.width=c.height=216;const x=c.getContext('2d');x.translate(108,108);x.scale(3,3);const N=14;
  for(let i=0;i<N;i++){const a=i/N*6.283,long=i%2===0,len=long?33:23,w=long?3.4:2.4,[r,g2,bb]=hsl2((i*360/N+b*15)%360,1,.58),al=long?.62:.48;x.save();x.rotate(a);const gr=x.createLinearGradient(0,-9,0,-len);gr.addColorStop(0,`rgba(${r},${g2},${bb},${al})`);gr.addColorStop(1,`rgba(${r},${g2},${bb},0)`);x.fillStyle=gr;x.beginPath();x.moveTo(-1,-9);x.lineTo(-w,-len);x.lineTo(w,-len);x.lineTo(1,-9);x.closePath();x.fill();x.restore()}return c}
 function hatHalo(l,t){if(!(l>=10)||GFX<1)return;emiPush({k:'halo',l});const cy=-43;g.save();g.translate(0,cy);g.globalCompositeOperation='lighter';
@@ -186,7 +186,7 @@ function shBody(ty,t){const OL='#2a1d1a';g.lineJoin='round';
 }
 function cShield(sd,c,o,t){const ty=sd[0],r=+sd.slice(1)||0,big=c==='kn'||c==='rk'||c==='tp'||c==='lu'?1.12:1,OL='#2a1d1a';g.save();
  if(o.sit){g.translate(-14,-6);g.rotate(-.35)}else{g.translate(-10.5,-21+(o.atkA&&t-o.atkA<180?-1.5:0));g.rotate(-.08)}g.scale(big,big);g.lineJoin='round';
- if(r>=7&&GFX>0)glowOn(r,t,15);
+ if(r>=7&&GFX>0)glowOn(r,t,15,GBS);
  if(ty==='k'&&(c==='tp'||c==='lu'))tpShield(c,t);else shBody(ty,t);
  glowOff();shSheen(r,t);shSparks(r,t)
  g.restore()}
