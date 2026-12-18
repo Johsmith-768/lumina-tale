@@ -70,6 +70,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#24461f;font:14px/1.4 
 #menupop{position:fixed!important;left:8px!important;top:calc(8px + var(--ih,150px))!important;bottom:auto!important;z-index:9}
 #mhint{bottom:auto!important;top:calc(12px + var(--ih,150px))}#mhint::after{bottom:auto!important;top:-7px;border-top-color:transparent!important;border-bottom:7px solid #ffe38a!important;border-top:0!important}
 #atmo{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+body.gpNoHud>*:not(#cv):not(#gpP):not(#atmo){visibility:hidden!important}
 #atmo.at-grass{background:radial-gradient(ellipse at 50% 50%,rgba(20,40,10,0) 58%,rgba(20,40,10,.24))}
 #atmo.at-forest{background:radial-gradient(ellipse at 50% 50%,rgba(6,30,10,0) 50%,rgba(6,30,10,.45))}
 #atmo.at-forest::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:220%;background:repeating-linear-gradient(105deg,rgba(255,245,190,0) 0 90px,rgba(255,245,190,.075) 90px 150px,rgba(255,245,190,0) 150px 330px);animation:atRay 26s linear infinite alternate}

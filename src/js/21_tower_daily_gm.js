@@ -134,6 +134,8 @@ function gmUI2(msg){if(!cloud.gm)return;if(gmTab==='mod'){modUI();return}const H
   H('โทษที่ยังมีผล')+(Object.entries(GMS.sanc).filter(([,s])=>s.until>t).map(([by,s])=>`<div class="vrow"><span class="vn">${esc(s.n)} · ${s.k==='mute'?'ปิดแชท':s.k==='kick'?'เตะ':'แบน'} ถึง ${new Date(s.until).toLocaleString()}</span>${bt(by,'clear','ยกเลิก')}</div>`).join('')||'<p class="note">ไม่มี</p>')+`<p class="note">แบนถาวรอยู่ในแท็บแบน หรือแตะตัวผู้เล่นในแมพ</p>`}
  openDlg('🛠️ เครื่องมือเจ้าของเกม',h,null,'gmt')}
 async function gmClick(d){if(!cloud.gm)return false;const t=gmNow();
+ if(d.gmgpu){closeDlg();setTimeout(gpuProbe,300);return true}
+ if(d.gmcvop){CVOP=CVOP?0:1;try{localStorage.setItem('lumina-cvop',CVOP?'1':'0')}catch(e){}toast(CVOP?'เปิดผืนผ้าใบทึบ · รีโหลดหน้าเพื่อใช้':'ปิดผืนผ้าใบทึบ · รีโหลดหน้าเพื่อใช้');if(gmTab==='mod')modUI();else gmUI2();return true}
  if(d.gmperf){PERF=!PERF;try{localStorage.setItem('lumina-perf',PERF?'1':'0')}catch(e){}perfTick();if(gmTab==='mod')modUI();else gmUI2();return true}
  if(d.gmtab){gmTab=d.gmtab;gmUI2();return true}
  if(d.gmxm){const v=d.gmxm==='auto'?null:d.gmxm;const p={xm:v};if(v==='on')p.notice=GMS.notice.concat([{id:uid(),s:'🎄 อีเวนต์คริสต์มาสเริ่มแล้ว! เก็บถุงเท้าไปแลกของกับซานต้าที่ด่านพักลูมินา',at:t,ttl:12000}]).slice(-12);if(await gmPut(p)){if(!v)delete GMS.xm;xmApply.done=0;xmApply();gmUI2(v==='on'?'เปิดอีเวนต์คริสต์มาสแล้ว':v==='off'?'ปิดอีเวนต์แล้ว':'ตั้งเป็นอัตโนมัติแล้ว')}return true}
@@ -156,8 +158,8 @@ async function gmClick(d){if(!cloud.gm)return false;const t=gmNow();
   await gmPut({sanc});if(dlgKind==='pmenu')playerUI(dlgPeer);else gmUI2(d.k==='clear'?'ยกเลิกโทษแล้ว':'ลงโทษแล้ว');return true}
  if(d.gmgo){const P=gmOnline().find(p=>p.by===d.gmgo);if(!P||!MAPS[P.mp]){gmUI2('ผู้เล่นไม่ได้อยู่ในแมพ');return true}closeDlg();gmFollow=P.by;if(!MAP||MAP.id!==P.mp){const M=MAPS[P.mp];warp(P.mp,M.arrive?M.arrive.x:WS/2,M.arrive?M.arrive.y:WS/2)}return true}
  return false}
-const GMCK=['gmxm','gmperf','gmtab','gmsay','gmdel','gmpin','gmbon','gmspawn','gmgi','gmgift','gmgdel','gmsan','gmgo'];
-function gmTabsH(){const tabs=[['say','📢 ประกาศ'],['ev','🎉 อีเวนต์'],['gift','🎁 แจกของ'],['pl','👥 ผู้เล่น'],['mod','🛡️ แบน']];return`<div class="crTabs">${tabs.map(([k,t])=>`<button data-gmtab="${k}" class="${gmTab===k?'on':''}">${t}</button>`).join('')}</div><button data-gmperf="1" style="width:100%;margin:2px 0 8px">📊 แถบวัดผล (เห็นเฉพาะคุณ): <b>${PERF?'เปิด':'ปิด'}</b></button>`}
+const GMCK=['gmxm','gmperf','gmgpu','gmcvop','gmtab','gmsay','gmdel','gmpin','gmbon','gmspawn','gmgi','gmgift','gmgdel','gmsan','gmgo'];
+function gmTabsH(){const tabs=[['say','📢 ประกาศ'],['ev','🎉 อีเวนต์'],['gift','🎁 แจกของ'],['pl','👥 ผู้เล่น'],['mod','🛡️ แบน']];return`<div class="crTabs">${tabs.map(([k,t])=>`<button data-gmtab="${k}" class="${gmTab===k?'on':''}">${t}</button>`).join('')}</div><button data-gmperf="1" style="width:100%;margin:2px 0 8px">📊 แถบวัดผล (เห็นเฉพาะคุณ): <b>${PERF?'เปิด':'ปิด'}</b></button>${PERF?`<button data-gmgpu="1" style="width:100%;margin:0 0 6px">🧪 ทดสอบการ์ดจอ (~35 วินาที, อยู่นิ่งๆ)</button><button data-gmcvop="1" style="width:100%;margin:0 0 8px">ผืนผ้าใบทึบ (alpha:false): <b>${CVOP?'เปิด':'ปิด'}</b> · รีโหลดเอง</button>`:''}`}
 function gmPB(by){const s=GMS.sanc[by],act=s&&s.until>gmNow(),b=(k,l,c)=>`<button data-gmsan="${esc(by)}" data-k="${k}" ${c?`class="${c}"`:''} style="flex:1;min-width:30%">${l}</button>`;
  return`<p class="note" style="margin:8px 0 4px">🛠️ เจ้าของเกม · บัญชี ${esc(by.slice(0,8))}…${act?` · <b class="no">${s.k==='mute'?'ปิดแชทอยู่':s.k==='kick'?'ถูกเตะ':'ถูกแบน'}</b>`:''}</p><div style="display:flex;gap:4px;flex-wrap:wrap">${b('mute','ปิดแชท 30น.')}${b('kick','เตะ 10น.','warn')}${b('ban1','แบน 1วัน','warn')}${b('ban7','แบน 7วัน','warn')}${act?b('clear','ยกเลิกโทษ'):''}</div>`}
 
