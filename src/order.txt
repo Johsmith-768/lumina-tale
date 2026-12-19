@@ -51,6 +51,7 @@ js/32_input_pets_vending.js
 js/32b_joystick.js
 js/33_gfx_salon_guide.js
 js/34_story.js
+js/34b_murals.js
 js/35_templar.js
 js/35b_newbie.js
 js/36_ach_album_worldboss.js
