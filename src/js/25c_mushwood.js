@@ -80,4 +80,4 @@ function mwProps(t){const vw=W/Z/2+260,vh=H/Z/2+260;g.save();
   g.fillStyle='rgba(255,255,255,.7)';el(-8,-10,3,1.4);el(6,-11,2.4,1.2);g.restore()}
  // drifting spores
  for(let i=0;i<70;i++){const x=(i*397+Math.sin(t/2000+i)*60)%WS,y=((i*733-t*.02)%WS+WS)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.globalAlpha=.4+.4*Math.sin(t/400+i);g.fillStyle=['#bff6ff','#e6c8ff','#fff3a8'][i%3];g.beginPath();g.arc(x,y,1.5+(i%3)*.6,0,7);g.fill()}
- g.globalAlpha=1;g.restore()}
+ g.globalAlpha=1;g.restore();mwBloomFx(t)}

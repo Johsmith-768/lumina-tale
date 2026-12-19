@@ -1,0 +1,20 @@
+#!/bin/bash
+# usage: bash tools/ship.sh VERSION "commit msg" "HANDOFF line" ARTIFACT_VERSION
+# copies the built game + src/tools/tests/HANDOFF to the GitHub clone, pushes, and makes the project zip
+set -e
+P=/home/claude/src/proj; G=/home/claude/lumina-tale; V=$1
+cd $P
+python3 - "$3" "$4" <<'PY'
+import sys
+p='HANDOFF.md';L=open(p).read().split('\n');line,av=sys.argv[1],sys.argv[2]
+i=max(k for k,l in enumerate(L) if l.startswith('## Session state'))
+j=i
+while j>0 and not L[j-1].strip():j-=1
+L.insert(j,line)
+for k,l in enumerate(L):
+    if l.startswith('- Live: v'):L[k]='- Live: v%s, artifact version `%s`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, HANDOFF.md).'%(line.split()[1].lstrip('v'),av)
+open(p,'w').write('\n'.join(L))
+PY
+cd $G && git pull -q && rm -rf src && cp -r $P/src src && cp -r $P/tools/. tools/ && cp -r $P/tests/. tests/ && cp $P/HANDOFF.md . && cp $P/online/index.html index.html
+git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "$2" && git -c push.negotiate=true push -q origin main && git log --oneline -1
+cd /home/claude/src && rm -f /home/claude/lumina-tale-v*.zip && zip -qr /home/claude/lumina-tale-v$V.zip proj -x 'proj/node_modules/*' && echo zip ok

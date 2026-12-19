@@ -153,6 +153,7 @@ function useItem(id){if(!me||me.dead||now()<me.potCd)return;if(me.lfk){toast('เน
  else if(id==='xgift_r'||id==='xgift_b'||id==='xgift_g')xmOpen(id);
  else if(id==='lure'){if(!petLure())return}
  else if(id==='wbox')openWBox();
+ else if(id==='mwbloom'){if(!mwUseBloom())return}
  else if(id==='pfood'){if(!petFeed())return}
  else if(id==='dbranch'||id==='bbranch'){if(!smnUse(id))return}
  else if(id==='bfly'){const A=MAPS.field.arrive;if(MAP.id!=='field')warp('field',A.x+R()*60-30,A.y);else teleport(A.x+R()*60-30,A.y)}

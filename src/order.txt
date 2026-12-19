@@ -38,6 +38,7 @@ js/27_flight_frame.js
 js/27b_gpu_probe.js
 js/28_hotbar_hud.js
 js/29_side_chapter.js
+js/29b_mushwood_quest.js
 js/30_hotkey_exp.js
 js/31_dialogs_quests_trade.js
 js/32_input_pets_vending.js

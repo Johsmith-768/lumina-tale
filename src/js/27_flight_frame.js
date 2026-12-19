@@ -60,7 +60,7 @@ let crowdN=0,crowdHi=0,crowdLo=0;function crowdTick(t){if(t<crowdN)return;crowdN
  if(n>=4){crowdLo=0;if(!crowdHi)crowdHi=t;if(!CROWD&&t-crowdHi>=1000){CROWD=1;DRSP=1}}else if(n<=2){crowdHi=0;if(!crowdLo)crowdLo=t;if(CROWD&&t-crowdLo>=3000){CROWD=0;DRSP=1}}else{crowdHi=0;crowdLo=0}}
 let last=now(),lastRaf=0;
 function logic(){const t=now(),dt=Math.min(.25,(t-last)/1000);last=t;try{pvSync()}catch(e){}if(me&&me.wsD)wsTick(t);
- if(me){updMe(dt);lfTick(t);cbTick(t);fqTick(t);if(t-(fqTick.h||0)>400){fqTick.h=t;fqHud()}}botTick(dt);const H=isHost();if(H)hostTick(dt);
+ if(me){updMe(dt);lfTick(t);cbTick(t);fqTick(t);if(t-(fqTick.h||0)>400){fqTick.h=t;fqHud();mwHud()}}botTick(dt);const H=isHost();if(H)hostTick(dt);
  for(let i=gi.length-1;i>=0;i--)if(t-gi[i].t>(gi[i].life||60000))gi.splice(i,1);
  if(MAP&&me&&!me.dead)stepDust(me,t);if(MAP)for(const o of others.values())stepDust(o,t);
  const it=t-IDELAY;
