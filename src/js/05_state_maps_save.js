@@ -147,7 +147,7 @@ function tsNext(p){return Math.max(Date.now(),(+p||0)+1)}
 function storSave(){if(KICKED)return;STOR.ts=tsNext(STOR.ts);try{localStorage.setItem(STK,JSON.stringify(STOR))}catch(e){}if(cloud.db&&!cloud.ro)cloud.db.doc(`data/users/${cloud.uid}/stor`).set(STOR).catch(()=>{})}
 let kv='hub',kSide='stor',kCat='all',kQ='',kSort='new',kSel='',kN=1,kPaid=null,kUseP=0;const KOUT={};
 const KTH={sea:'🌊',forest:'🌲',sand:'🏜️',stone:'💀',ice:'❄️',lava:'🌋',grass:'🌿'};
-function kOut(M){if(!KWIDS.includes(M.id))return[];if(!KOUT[M.id]){const A=M.arrive,side=A.x<400,G=M.garden;KOUT[M.id]={n:'ลูมิ (จุดพัก)',k:'kout',x:G?G.x+90:side?A.x+60:A.x+95,y:G?G.y+62:side?A.y-95:A.y-15,c:'ac',hair:'#7a2e3a'}}return[KOUT[M.id]]}
+function kOut(M){if(!KWIDS.includes(M.id))return[];if(!KOUT[M.id]){const A=M.arrive,side=A.x<400,G=M.garden;KOUT[M.id]={n:'ลูมิ (จุดพัก)',k:'kout',x:M.kpos?M.kpos.x:G?G.x+90:side?A.x+60:A.x+95,y:M.kpos?M.kpos.y:G?G.y+62:side?A.y-95:A.y-15,c:'ac',hair:'#7a2e3a'}}return[KOUT[M.id]]}
 const kOpenMap=id=>!!me&&(!!me.gm||(Array.isArray(me.vis)&&me.vis.includes(id)));
 function kLvl(id){for(const M of Object.values(MAPS))for(const p of (M.portals||[]))if(p.to===id&&/Lv/.test(p.n))return p.n.split('Lv')[1].trim();return''}
 function kEarn(c){if(me.gm||c<=0)return;STOR.kr=(STOR.kr|0)+c;STOR.kp=(STOR.kp|0)+Math.floor(STOR.kr/100);STOR.kr%=100;storSave()}

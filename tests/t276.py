@@ -15,11 +15,11 @@ async def main():
     ctx=await b.new_context(viewport={'width':390,'height':780},locale='th-TH');await ctx.add_init_script(path='/tmp/fake3.js')
     A=await page(ctx,errs,'A',sv('สวน','kn',60,'main',[],100))
     chk('VER 0.9.84+',await A.evaluate("__g['(VER)']>='0.9.84'"))
-    r=json.loads(await A.evaluate("__g['(JSON.stringify([kOut(MAPS.forest)[0],kOut(MAPS.desert)[0],MAPS.desert.arrive]))']"));print(r[0],r[1])
+    r=json.loads(await A.evaluate("__g['(JSON.stringify([kOut(MAPS.forest)[0],kOut(MAPS.icecastle)[0],MAPS.icecastle.arrive]))']"));print(r[0],r[1])
     inG=lambda x,y:((x-1200)**2+((y-1200)/.82)**2)<210**2
     chk('forest Lumi inside the garden',inG(r[0]['x'],r[0]['y']))
     chk('forest flag inside the garden',inG(r[0]['x']-46,r[0]['y']-4))
-    chk('desert Lumi unchanged (by arrive)',abs(r[1]['x']-r[2]['x'])<=95 and abs(r[1]['y']-r[2]['y'])<=95)
+    chk('icecastle Lumi unchanged (by arrive; desert moved to the oasis in 0.9.86)',abs(r[1]['x']-r[2]['x'])<=95 and abs(r[1]['y']-r[2]['y'])<=95)
     # Lumi warp from town to the forest
     await A.evaluate("()=>{const m=__g.me;m.vis=(m.vis||[]).concat(['forest']);m.z=99999;const n=__g.NPC.find(n=>n.k==='stor');m.x=n.x;m.y=n.y+30;m.tx=m.x;m.ty=m.y;__g.openNpc(n)}");await A.wait_for_timeout(500)
     await A.evaluate("()=>{const b=document.createElement('button');b.dataset.kw='forest';b.id='tkw';document.querySelector('#dB').appendChild(b)}")

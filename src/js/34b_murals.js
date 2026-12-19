@@ -205,7 +205,27 @@ const MURAL2={
   const bf=(x,y,s,col)=>{c.fillStyle=col;c.strokeStyle=MC.ink;c.lineWidth=.6;c.beginPath();c.ellipse(x-3*s,y-2*s,3.4*s,2.8*s,-.5,0,7);c.ellipse(x+3*s,y-2*s,3.4*s,2.8*s,.5,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(x-2.4*s,y+2*s,2.2*s,1.8*s,.4,0,7);c.ellipse(x+2.4*s,y+2*s,2.2*s,1.8*s,-.4,0,7);c.fill();c.fillStyle=MC.ink;c.fillRect(x-.5,y-3*s,1,6*s)};
   const bc=['#8fe0f0','#f0a8d8','#f6e47a','#b8a0f0','#8af0c0'];for(let i=0;i<9;i++)bf(w*.6+Math.sin(i*1.7)*40+i*6,h*.8-i*9-r()*8,1.1,bc[i%5]);
   bf(ax+6,ay-86,1.2,'#f0c840');
-  frame(c,w,h);age(c,w,h,61)}
+  frame(c,w,h);age(c,w,h,61)},
+ /* 3½ · The traveller (back of the oasis wall). Lumina kneels at the oasis and drinks; keys in her other hand; one key falls into the reeds. */
+ m35(c,w,h){plaster(c,w,h,35,'#e8c890','#d8b47a');const gy=h*.6;
+  const sk=c.createLinearGradient(0,12,0,gy);sk.addColorStop(0,'#e0a860');sk.addColorStop(1,'#f4dca0');c.fillStyle=sk;c.fillRect(12,12,w-24,gy-12);
+  c.fillStyle='#ffe9a0';c.beginPath();c.arc(w*.82,gy*.42,16,0,7);c.fill();c.strokeStyle='rgba(255,230,150,.6)';c.lineWidth=1.5;for(let i=0;i<12;i++){const a=i*.52;c.beginPath();c.moveTo(w*.82+Math.cos(a)*20,gy*.42+Math.sin(a)*20);c.lineTo(w*.82+Math.cos(a)*27,gy*.42+Math.sin(a)*27);c.stroke()}
+  const dune=(y,col,amp,ph)=>{c.fillStyle=col;c.beginPath();c.moveTo(12,h-12);for(let x=12;x<=w-12;x+=6)c.lineTo(x,y+Math.sin(x*.02+ph)*amp);c.lineTo(w-12,h-12);c.fill()};
+  dune(gy-6,'#d9b070',6,1);dune(gy+6,'#cda060',5,3);
+  // footprints across the desert
+  c.fillStyle='rgba(120,80,30,.45)';for(let i=0;i<8;i++){c.beginPath();c.ellipse(w-30-i*18,gy+10+i*3+(i%2)*3,2.6,1.3,0,0,7);c.fill()}
+  // oasis: water + palms
+  c.fillStyle='#4aa8c0';c.strokeStyle=MC.ink;c.lineWidth=1.2;c.beginPath();c.ellipse(w*.42,h*.82,64,14,0,0,7);c.fill();c.stroke();
+  c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(w*.36,h*.8,16,2.5,0,0,7);c.fill();
+  const palm=(x,y,hh,ln)=>{c.strokeStyle='#6a4a22';c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+ln*.5,y-hh*.5,x+ln,y-hh);c.stroke();for(let k=0;k<6;k++){const a=-Math.PI/2+(k-2.5)*.6;c.strokeStyle=k%2?'#4a7a34':'#5f9040';c.lineWidth=3;c.beginPath();c.moveTo(x+ln,y-hh);c.quadraticCurveTo(x+ln+Math.cos(a)*16,y-hh+Math.sin(a)*12-6,x+ln+Math.cos(a)*28,y-hh+Math.sin(a)*14+10);c.stroke()}};
+  palm(w*.16,h*.84,62,8);palm(w*.7,h*.8,54,-8);palm(w*.24,h*.86,44,10);
+  // reeds with a falling key
+  for(let k=0;k<8;k++){c.strokeStyle=k%2?'#3e7a30':'#5a9a44';c.lineWidth=1.6;c.beginPath();c.moveTo(w*.6+k*3,h*.86);c.quadraticCurveTo(w*.6+k*3-2,h*.8,w*.6+k*3.4,h*.72-(k%3)*4);c.stroke()}
+  c.save();c.translate(w*.62,h*.74);c.rotate(.7);c.strokeStyle='#c07a3a';c.lineWidth=1.6;c.beginPath();c.arc(0,-4,2.6,0,7);c.moveTo(0,-1.4);c.lineTo(0,6);c.lineTo(2.4,6);c.stroke();c.restore();
+  c.strokeStyle='rgba(192,122,58,.55)';c.setLineDash([2,3]);c.beginPath();c.moveTo(w*.54,h*.7);c.quadraticCurveTo(w*.6,h*.66,w*.62,h*.73);c.stroke();c.setLineDash([]);
+  // Lumina kneeling, cupping water
+  person(c,w*.47,h*.86,.7,{robe:MC.white,mantle:'#c9b48a',dir:1,pose:'kneel',hair:MC.hair,halo:true,eyesClosed:true,keys:true});
+  frame(c,w,h);age(c,w,h,35)}
 };
 
 return MURAL2})();

@@ -3,7 +3,7 @@
    Standing inside (3 s after the last hit taken) restores HP/SP 3x faster; monsters cannot enter. ===== */
 MAPS.forest.garden={x:1200,y:1200,r:210};MAPS.forest.kwa={x:1200,y:1320};
 const BFGY=.82;
-const inGarden=(x,y)=>{const G=MAP&&MAP.garden;if(!G)return false;const dx=x-G.x,dy=(y-G.y)/BFGY;return dx*dx+dy*dy<G.r*G.r};
+const inGarden=(x,y)=>{const G=MAP&&(MAP.garden||MAP.oasis);if(!G)return false;const dx=x-G.x,dy=(y-G.y)/(G.e||BFGY);return dx*dx+dy*dy<G.r*G.r};
 const BFG={cv:null,id:'',acc:0,accS:0,nt:0,inT:0,was:0,ban:0,el:null};
 function bfgRand(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 /* pond + arch position (world) */
@@ -59,14 +59,14 @@ function bfgOver(t){const G=MAP.garden;if(!G)return;if(Math.abs(cam.x-G.x)>W/Z/2
 function bfgRegen(D,dt){if(!me||me.dead||!inGarden(me.x,me.y)){BFG.inT=0;return}const t=now();if(!BFG.inT)BFG.inT=t;if(t-(me.huT||0)<3000)return;
  const h0=me.hp,s0=me.sp;me.hp=Math.min(D.mhp,me.hp+(D.mhp*.004+D.s.vit*.05+L(me,'hpr')*.6)*2*dt);me.sp=Math.min(D.msp,me.sp+(D.msp*.006+D.s.int*.04+L(me,'spr')*.35)*2*dt);
  BFG.acc+=me.hp-h0;BFG.accS+=me.sp-s0;if(t>BFG.nt){BFG.nt=t+2000;const a=Math.round(BFG.acc),b=Math.round(BFG.accS);if(a>0)num(me.x-10,me.y-64,'+'+a,'#6dff8a',.85);if(b>0)num(me.x+16,me.y-50,'+'+b,'#7ac8ff',.8);BFG.acc=0;BFG.accS=0}}
-function bfgHud(t){bfgArchBtn(t);const on=!!(me&&!me.dead&&inGarden(me.x,me.y));if(on!==!!BFG.was){BFG.was=on;if(!BFG.el){const d=document.createElement('div');d.id='bfgB';d.style.cssText='position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:30;pointer-events:none;background:rgba(20,60,40,.85);border:1px solid #7dff9a;color:#d8ffe0;font:600 12px Mitr,sans-serif;padding:4px 9px;border-radius:10px;transition:opacity .4s;opacity:0';d.textContent='🌸 พักในสวน · ฟื้น HP/SP ×3';document.body.appendChild(d);BFG.el=d}BFG.el.style.opacity=on?1:0;
-  if(on&&t-BFG.ban>600000){BFG.ban=t;bfgBanner()}}
+function bfgHud(t){bfgArchBtn(t);const on=!!(me&&!me.dead&&inGarden(me.x,me.y));if(on!==!!BFG.was){BFG.was=on;if(!BFG.el){const d=document.createElement('div');d.id='bfgB';d.style.cssText='position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:30;pointer-events:none;background:rgba(20,60,40,.85);border:1px solid #7dff9a;color:#d8ffe0;font:600 12px Mitr,sans-serif;padding:4px 9px;border-radius:10px;transition:opacity .4s;opacity:0';d.textContent='🌸 พักในสวน · ฟื้น HP/SP ×3';document.body.appendChild(d);BFG.el=d}if(on){const oa=!!(MAP&&MAP.oasis);BFG.el.textContent=oa?'💧 พักที่โอเอซิส · ฟื้น HP/SP ×3':'🌸 พักในสวน · ฟื้น HP/SP ×3';BFG.el.style.background=oa?'rgba(16,56,70,.88)':'rgba(20,60,40,.85)';BFG.el.style.borderColor=oa?'#7ae0f0':'#7dff9a';BFG.el.style.color=oa?'#d8f8ff':'#d8ffe0'}BFG.el.style.opacity=on?1:0;
+  const bk='ban'+(MAP&&MAP.id);if(on&&t-(BFG[bk]||-1e9)>600000){BFG[bk]=t;bfgBanner()}}
  if(on&&me){const p=(t%1400)/1400;g.save();g.globalAlpha=.5*(1-p);g.strokeStyle='#a0ffb8';g.lineWidth=1.5;g.beginPath();g.ellipse(me.x,me.y,14+p*16,(14+p*16)*.4,0,0,7);g.stroke();g.restore();
   for(let i=0;i<4;i++){const q=((t/1200)+i/4)%1;g.fillStyle=`rgba(${i%2?'190,230,255':'200,255,212'},${(1-q)*.8})`;g.font='9px sans-serif';g.textAlign='center';g.fillText(i%2?'✦':'+',me.x-14+i*9,me.y-8-q*40)}}}
 function bfgBanner(){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:28%;text-align:center;z-index:30;pointer-events:none;color:#fff;text-shadow:0 0 10px #2a6a2a,0 1px 3px #000;transition:opacity .8s;opacity:0';
- d.innerHTML='<div style="font:800 22px Mitr,sans-serif;letter-spacing:1px">🦋 สวนผีเสื้อแสงจันทร์</div><div style="font:500 12px Mitr,sans-serif;opacity:.9;margin-top:2px">ที่ที่ป่านิลวันเงียบที่สุด</div>';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.opacity=1});setTimeout(()=>{d.style.opacity=0},2600);setTimeout(()=>d.remove(),3600)}
+ const oa=!!(MAP&&MAP.oasis);d.innerHTML=oa?'<div style="font:800 22px Mitr,sans-serif;letter-spacing:1px">🌴 โอเอซิสสุริยา</div><div style="font:500 12px Mitr,sans-serif;opacity:.9;margin-top:2px">แหล่งน้ำสุดท้ายกลางทะเลทราย</div>':'<div style="font:800 22px Mitr,sans-serif;letter-spacing:1px">🦋 สวนผีเสื้อแสงจันทร์</div><div style="font:500 12px Mitr,sans-serif;opacity:.9;margin-top:2px">ที่ที่ป่านิลวันเงียบที่สุด</div>';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.opacity=1});setTimeout(()=>{d.style.opacity=0},2600);setTimeout(()=>d.remove(),3600)}
 /* host mob AI: keep monsters out of the garden */
-function bfgPush2(m){const G=MAP&&MAP.garden;if(!G)return;let dx=m.x-G.x,dy=(m.y-G.y)/BFGY,d=Math.hypot(dx,dy);const R=G.r+24;if(d<R){if(d<1){dx=0;dy=1;d=1}const k=R/d;m.x=G.x+dx*k;m.y=G.y+dy*k*BFGY}}
+function bfgPush2(m){const G=MAP&&(MAP.garden||MAP.oasis);if(!G)return;const E=G.e||BFGY;let dx=m.x-G.x,dy=(m.y-G.y)/E,d=Math.hypot(dx,dy);const R=G.r+24;if(d<R){if(d<1){dx=0;dy=1;d=1}const k=R/d;m.x=G.x+dx*k;m.y=G.y+dy*k*E}}
 
 /* ===== v0.9.85: the garden is where Lumina knelt in mural 4 ===== */
 Object.assign(IT,ITJ.garden||{});
