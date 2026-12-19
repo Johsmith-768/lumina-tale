@@ -30,7 +30,7 @@ const HMZ0={
   g.beginPath();g.arc(-5,-42,4.6,0,7);cF('#c8d0da',-9,-46,0,-38);g.beginPath();g.arc(-5,-42,2.4,0,7);g.fillStyle='#5af0ff';g.fill();if(GFX>0)cGlow(-5,-42,6,'80,230,255',.6);
   g.fillStyle='#10161e';g.beginPath();g.moveTo(1.5,-47.5);g.lineTo(8,-44.4);g.lineTo(13.3,-47.5);g.lineTo(13.4,-44.2);g.lineTo(8,-41.4);g.lineTo(1.8,-44.4);g.closePath();g.fill();const p=.75+.25*Math.sin(t/300);g.fillStyle=`rgba(110,240,255,${p})`;g.beginPath();g.moveTo(2.8,-46.6);g.lineTo(8,-43.9);g.lineTo(12.6,-46.6);g.lineTo(12.6,-45.1);g.lineTo(8,-42.6);g.lineTo(2.8,-45.2);g.closePath();g.fill();if(GFX>0)cGlow(8,-44.4,9,'80,230,255',.75*p);
   g.fillStyle='#3a424e';for(let i=0;i<3;i++)g.fillRect(6+i*2.2,-37,1.1,3)},
- /* 5 Baphomet's Horn -> iron goat */
+ /* 5 goat horns -> iron goat */
  bph:t=>{for(const s of[-1,1]){g.save();g.translate(s<0?-9:8,-50);g.scale(s,1);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(4,-9,13,-8,13,0);g.bezierCurveTo(13,6,6,8,4,3);g.bezierCurveTo(7,4,9,1,8,-2);g.bezierCurveTo(6,-5,2,-3,2,2);g.closePath();const gr=g.createLinearGradient(0,-8,13,6);gr.addColorStop(0,'#c8a878');gr.addColorStop(1,'#6a4a2a');g.fillStyle=gr;g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();g.strokeStyle='rgba(60,40,20,.5)';g.lineWidth=.5;for(let i=1;i<5;i++){g.beginPath();g.arc(7,0,i*1.3+1,-2.6,0);g.stroke()}g.restore()}
   hBase('#4a4e56','#a8aeb8','#6a707a');g.fillStyle='#14161c';g.fillRect(2,-46.5,10.8,2.4);g.fillRect(6.4,-46.5,2.4,12);rivets([[-8,-50],[-9.5,-44],[-9.5,-38],[0,-55],[11,-37],[2,-36.5]]);g.strokeStyle='rgba(30,30,36,.6)';g.lineWidth=.7;g.beginPath();g.moveTo(-3,-52);g.lineTo(-1,-48);g.lineTo(-3,-46);g.stroke()},
  /* 6 Oni Shogun */
