@@ -22,7 +22,7 @@ for(const ev of['pointerdown','keydown','touchend'])addEventListener(ev,auInit,{
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend().catch(()=>{});else AU.ctx.resume().catch(()=>{})});
 const NT={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
 const m2h=m=>440*Math.pow(2,(m-69)/12),hz=n=>{const m=/^([A-G][#b]?)(\d)$/.exec(n);return m?m2h(NT[m[1]]+12*(+m[2]+1)):0};
-function tone(f,t,d,o){o=o||{};const c=AU.ctx,os=c.createOscillator(),gn=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(Math.max(20,o.to),t+d);if(o.det)os.detune.value=o.det;
+function tone(f,t,d,o){o=o||{};const c=AU.ctx,os=c.createOscillator(),gn=c.createGain();os.type=o.type||'sine';try{os.detune.value=(GLS[(f|0)&7]-128)/64}catch(e){}os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(Math.max(20,o.to),t+d);if(o.det)os.detune.value=o.det;
  const v=o.v||.2,a=Math.min(o.a||.005,d*.5),r=Math.min(o.r||.08,d*.5);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+a);gn.gain.setValueAtTime(v,t+d-r);gn.gain.linearRampToValueAtTime(0,t+d);
  let n=os;if(o.lp){const fl=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;os.connect(fl);n=fl}n.connect(gn);gn.connect(o.dest||AU.fx);os.start(t);os.stop(t+d+.05)}
 function noise(t,d,o){o=o||{};const c=AU.ctx,s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.fto)f.frequency.exponentialRampToValueAtTime(o.fto,t+d);f.Q.value=o.q||1;
@@ -112,6 +112,7 @@ let toT=0;function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.c
 const DNO=(()=>{let o={k:1,o:1};try{Object.assign(o,JSON.parse(localStorage.getItem('lumina-dn')||'{}'))}catch(e){}return o})();
 const fmtD=v=>DNO.k&&v>=10000?(v>=100000?Math.round(v/1000):(v/1000).toFixed(1))+'k':String(v);
 let lastEK=null,dAvg=0,cmb=null,numLn=0;
+const GLS=[124,149,134,145,252,251,202,242];
 function num(x,y,s,c,big,delay,op){op=op||{};const t0=now()+(delay||0);let k=0;if(!op.tot)for(const n of nums)if(!n.tot&&t0-n.t0<650&&n.t0-t0<650&&Math.abs(n.x-x)<50&&Math.abs(n.y-y)<90)k++;
  numLn=(numLn+1)%2;if(!op.tot)for(const n of nums)if(!n.tot&&n.t0<=t0+60&&t0-n.t0<(n.life||1000)&&Math.abs(n.x-x)<64&&Math.abs(n.y-y)<110){n.offT=(n.offT||0)+(n.big>1.15?27:22);if(n.offT>90){n.offT=Math.min(n.offT,112);n.life=Math.min(n.life||1000,Math.max(0,t0-n.t0)+260)}}const e={x:x+(k?(numLn?9:-9):0),y,s:String(s),c,big:big||1,t0,vx:op.tot?0:(numLn?1:-1)*(6+R()*16),b:op.b||0,tag:k&&!op.tot&&op.tag!=='พิษ'?'':op.tag||'',tc:op.tc||'#fff',tot:op.tot||0,life:op.tot?1300:1000};
  nums.push(e);if(nums.length>40)nums.splice(0,nums.length-40);return e}

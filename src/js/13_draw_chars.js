@@ -345,7 +345,8 @@ function cWeapon0(wt,o,t,c){const a=t-(o.atkA||0)<240?(t-o.atkA)/240:0,PZ=CPZ;if
   else{const ab=c==='ab',pr=c==='pr';cP(-1.5,-20,3,26,1.5);cF('#7b5230',-2,-20,2,6);if(c==='mc'||c==='bs'||c==='mt'){cP(-7,-28,14,9,2);cF(c==='mt'?'#8a9aaa':'#6a6e78',-7,-28,7,-19);if(c==='mt')cGlow(0,-23.5,7,'255,180,60',.4)}else if(ab||pr){cGlow(0,-23,9,'255,240,160',.45);g.beginPath();g.moveTo(0,-30);g.lineTo(5,-23);g.lineTo(0,-16);g.lineTo(-5,-23);g.closePath();cF('#ffe58a',-5,-30,5,-16);cCross(0,-23,3,ab?'#7a2a8a':'#2f4f8f')}else{g.fillStyle=OL;for(let i=0;i<6;i++){const q=i*Math.PI/3;g.beginPath();g.moveTo(Math.cos(q)*5,-22+Math.sin(q)*5);g.lineTo(Math.cos(q+.25)*7.5,-22+Math.sin(q+.25)*7.5);g.lineTo(Math.cos(q+.5)*5,-22+Math.sin(q+.5)*5);g.fill()}orb(0,-22,5.4,EP?EP.b:'#a9b2bf')}if(EP&&GFX>0)weFx(we,26,t)}}
  glowOff();if(GFX>0&&o.wr>=9&&wt!=='bow'&&wt!=='none')wSheen(o.wr,t,wt==='staff'?40:wt==='dagger'?22:28);if(GFX>0&&o.wr>=10&&wt!=='none')rbSparks(t,wt==='staff'?42:wt==='dagger'?24:30,6);if(!(PZ&&PZ.nh)){g.beginPath();g.arc(0,0,3,0,7);cF(CSK,-3,-3,3,3)}g.restore()}
 const PZE=x=>1-(1-x)*(1-x);let CPZ=null;
-const PHC=new Map();function idPh(o){const n=o.name||o.id;if(!n)return o.x||0;let h=PHC.get(n);if(h===undefined){h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))|0;h=((h>>>0)%62832)/10000;PHC.set(n,h)}return h}
+const PHC=new Map();const PHX=[176,81,111,248,105,86,125,203];
+function idPh(o){const n=o.name||o.id;if(!n)return o.x||0;let h=PHC.get(n);if(h===undefined){h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i)+PHX[i&7])|0;h=((h>>>0)%62832)/10000;PHC.set(n,h)}return h}
 function idleOf(c,o,t,P){const L=CLS[c]&&CLS[c].base||c,b=Math.sin(t/640+idPh(o));
  if(L==='sw'){P.ww=2.98+.03*b;P.wx=-2.5;P.wy=-1;P.arm=.5;P.lean=-.02;P.sy=1+.02*b;P.sx=1-.011*b;return P}
  if(L==='mg'){const f=Math.sin(t/520+idPh(o));P.dy=-4-1.8*f;P.ww=.02;P.wy=-3;P.arm=.3+.06*f;P.fl2=1;return P}

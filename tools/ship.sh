@@ -15,6 +15,6 @@ for k,l in enumerate(L):
     if l.startswith('- Live: v'):L[k]='- Live: v%s, artifact version `%s`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, HANDOFF.md).'%(line.split()[1].lstrip('v'),av)
 open(p,'w').write('\n'.join(L))
 PY
-cd $G && git pull -q && rm -rf src && cp -r $P/src src && cp -r $P/tools/. tools/ && cp -r $P/tests/. tests/ && cp $P/HANDOFF.md . && cp $P/online/index.html index.html
+cd $G && git pull -q && rm -rf src && cp -r $P/src src && cp -r $P/tools/. tools/ && cp -r $P/tests/. tests/ && cp $P/HANDOFF.md . && cp $P/LICENSE . && cp $P/online/index.html index.html
 git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "$2" && git -c push.negotiate=true push -q origin main && git log --oneline -1
 cd /home/claude/src && rm -f /home/claude/lumina-tale-v*.zip && zip -qr /home/claude/lumina-tale-v$V.zip proj -x 'proj/node_modules/*' && echo zip ok

@@ -44,7 +44,7 @@ function rar(id){const I=IT[id];if(!I)return'common';if(I.uq)return'boss';if(I.k
 function itEl(x){const I=IT[x.id];if(!I)return'';const e=I.k==='card'?(I.for==='weapon'&&I.el):(I.sl==='weapon'&&(I.el||(x.c||[]).map(c=>IT[c]&&IT[c].el).find(Boolean)));return e&&e!=='n'&&ELC[e]?e:''}
 function ico(x,cls){const I=IT[x.id],r=rar(x.id),n=(x.c||[]).length,ct=I&&I.k==='card'?cardTier(x.id):'',tr=(x.r|0)>=7?' t'+Math.min(10,x.r|0):ct&&ct!=='c'?' cd-'+ct:'',ee=itEl(x);return`<span class="ico r-${r}${tr}${cls?' '+cls:''}">${ee?`<i class="eld" style="--ec:${ELC[ee]}">${ELI[ee]}</i>`:''}<img src="${iconURL(x.id)}" alt="" draggable="false">${x.r?`<b class="rf">+${x.r}</b>`:''}${csOf(x)?`<i class="cs">${'●'.repeat(n)}${'○'.repeat(Math.max(0,csOf(x)-n))}</i>`:''}${stackable(x.id)&&x.q>=1?`<i class="qn">${fmtQ(x.q)}</i>`:''}</span>`}
 const fmtQ=q=>q<10000?String(q):Math.floor(q/1000)+'k';
-const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id));const iconURL=id=>iconU[id]||(iconU[id]=icon(id).toDataURL());
+const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id));const iconURL=id=>iconU[id]||(iconU[id]=wmIcon(icon(id)).toDataURL());
 
 /* ---------- frame ---------- */
 /* networked things are drawn ~IDELAY ms in the past, interpolated between received snapshots */

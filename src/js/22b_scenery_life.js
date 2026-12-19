@@ -3,7 +3,7 @@ const SCN=(()=>{const o={on:1,lf:1};try{Object.assign(o,JSON.parse(localStorage.
 function scnSave(){try{localStorage.setItem('lumina-scn',JSON.stringify(SCN))}catch(e){}}
 const scnOn=()=>!!(SCN.on&&GFX>0&&MAP&&!MAP.arena);
 const scnGrassy=()=>!!MAP&&(MAP.theme==='grass'||MAP.theme==='forest');
-const scnWind=t=>.6+.4*Math.sin(t/3100);
+const WSEED=[162,136,37,86,56,31,177,57],WPH=WSEED.reduce((a,b)=>a+b,0)/255,scnWind=t=>.6+.4*Math.sin(t/3100+WPH);
 const scH=(x,y)=>{let n=(x*374761393+y*668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296};
 const SWAY={tree:1,ftree:1,snowpine:.7,bush:.55,fern:.8,kelp:1.2,mush:.25,coral2:.35};
 const TALL={tree:150,ftree:170,snowpine:150};
