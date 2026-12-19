@@ -38,7 +38,7 @@ function starAct(a){if(!me)return;stSane(me);let msg='';
  else{const[k,q]=a.split(':'),r=SPT.find(r=>r[0]===k);if(!r)return;const n=Math.min(+q||1,stFree(me),r[3]-(me.sta[k]|0));if(n<=0)return;me.sta[k]=(me.sta[k]|0)+n;sfx('equip');msg=`${r[2]} +${n} → ${r[4](me.sta[k])}`}
  me._eb=null;fixHp();renderBar();save();starUI(msg)}
 function gainExp(v,jv){if(me&&me.xpbU>Date.now()){v*=2;jv=(jv||0)*2}{const k=gmExpK();if(k>1){v=Math.floor(v*k);jv=Math.floor((jv||0)*k)}}me.exp+=v;num(me.x,me.y-72,`+${v} EXP`,'#a8e8ff',.75);
- while(me.lv<maxLv(me)&&me.exp>=need(me.lv)){me.exp-=need(me.lv);me.lv++;me.free+=3+(me.lv/5|0);const D=der(me);me.hp=D.mhp;me.sp=D.msp;pushFx('lvl',me.x,me.y,0,0,me.lv);toast(`Base Level Up! Lv ${me.lv} — ได้แต้มสเตตัส`);logAdd(`<span class="l">Base Level ${me.lv}!</span>`)}starTick();
+ while(me.lv<maxLv(me)&&me.exp>=need(me.lv)){me.exp-=need(me.lv);me.lv++;me.free+=3+(me.lv/5|0);const D=der(me);me.hp=D.mhp;me.sp=D.msp;pushFx('lvl',me.x,me.y,0,0,me.lv);toast(`Base Level Up! Lv ${me.lv} — ได้แต้มสเตตัส`);logAdd(`<span class="l">Base Level ${me.lv}!</span>`);try{mlkLv(me.lv)}catch(e){}}starTick();
  const jm=jmax(me.c);if(me.jlv<jm){me.jexp+=jv;while(me.jlv<jm&&me.jexp>=jneed(me.c,me.jlv)){me.jexp-=jneed(me.c,me.jlv);me.jlv++;me.skp++;me._eb=null;{const L2=JB[me.c],st=jbStep(me.c);if(L2&&me.jlv%st===0&&me.jlv/st<=L2.length)logAdd(`<span class="j">Job Bonus: ${L2[me.jlv/st-1].toUpperCase()} +1</span>`)}pushFx('jlvl',me.x,me.y,0,0,me.jlv);toast(`Job Level Up! Job ${me.jlv} — ได้ Skill Point`);logAdd(`<span class="j">Job Level ${me.jlv}! ได้ Skill Point +1</span>`)}if(me.jlv>=jm)me.jexp=0}
  save()}
 /* ---------- drops (each player rolls their own loot, like instanced drops) ---------- */
