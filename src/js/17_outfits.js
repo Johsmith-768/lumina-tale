@@ -219,8 +219,8 @@ function drawChar0(c,o,t){SKO=o;const HZK=!(o.skn&&SKN[o.skn])&&typeof o.hv==='s
  if(!SK&&o.hv&&!o.dead&&o.hrf>=10)hatHalo(o.hrf|0,t);
  if(SK)SK.back(t);else cBack(c,o,t);
  if(!(SK&&SK.full)&&!HZK)cHair(o,true);
- /* back arm */
- g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));cP(-2.3,0,4.6,14,2.3);cF(J.sl||J.b,-2.3,0,2.3,14);if(LC[c])bracer(c);g.beginPath();g.arc(0,15,2.6,0,7);cF(CSK,-3,12,3,18);cAccH(o,t);g.restore();
+ /* back arm (not drawn while a weapon stance draws both arms itself) */
+ if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));cP(-2.3,0,4.6,14,2.3);cF(J.sl||J.b,-2.3,0,2.3,14);if(LC[c])bracer(c);g.beginPath();g.arc(0,15,2.6,0,7);cF(CSK,-3,12,3,18);cAccH(o,t);g.restore()}
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
  if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
