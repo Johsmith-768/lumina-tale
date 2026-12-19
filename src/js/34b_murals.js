@@ -180,7 +180,32 @@ const MURAL2={
   for(let i=0;i<22;i++){c.fillStyle=`rgba(40,110,100,${.18+r()*.25})`;c.beginPath();c.arc(r()<.5?8+r()*26:w-8-r()*26,r()*h,2+r()*6,0,7);c.fill()}
   c.fillStyle='rgba(240,240,230,.75)';for(let i=0;i<10;i++){c.beginPath();c.arc(w-14-r()*20,8+r()*30,1+r()*1.5,0,7);c.fill()}
   // gilded frame
-  const fb=10;const fg=c.createLinearGradient(0,0,w,h);fg.addColorStop(0,'#f2d27a');fg.addColorStop(.5,'#a87a22');fg.addColorStop(1,'#e8c060');c.strokeStyle=fg;c.lineWidth=fb;c.strokeRect(fb/2,fb/2,w-fb,h-fb);c.strokeStyle='rgba(60,30,10,.7)';c.lineWidth=1.2;c.strokeRect(fb,fb,w-fb*2,h-fb*2);c.strokeRect(1,1,w-2,h-2)}
+  const fb=10;const fg=c.createLinearGradient(0,0,w,h);fg.addColorStop(0,'#f2d27a');fg.addColorStop(.5,'#a87a22');fg.addColorStop(1,'#e8c060');c.strokeStyle=fg;c.lineWidth=fb;c.strokeRect(fb/2,fb/2,w-fb,h-fb);c.strokeStyle='rgba(60,30,10,.7)';c.lineWidth=1.2;c.strokeRect(fb,fb,w-fb*2,h-fb*2);c.strokeRect(1,1,w-2,h-2)},
+ /* 6 · The first bloom (garden). Lumina kneels by the stone arch; the first flowers and butterflies rise from her hand. Hidden: one gold butterfly on the feather carving. */
+ m6(c,w,h){plaster(c,w,h,61,'#cfe0b8','#e6d6a4');const gy=h*.62;
+  // forest edge (layers)
+  const tr=(x,y,s,col)=>{c.fillStyle='#5a3e22';c.fillRect(x-2*s,y-14*s,4*s,14*s);c.fillStyle=col;c.beginPath();c.arc(x,y-20*s,12*s,0,7);c.arc(x-8*s,y-14*s,8*s,0,7);c.arc(x+8*s,y-14*s,8*s,0,7);c.fill()};
+  for(let i=0;i<9;i++)tr(18+i*(w-36)/8,gy-4,.9,'rgba(70,110,70,.55)');for(let i=0;i<6;i++)tr(24+i*(w-48)/5+12,gy+6,1.15,'#4f7f40');
+  // clearing ground
+  const gg=c.createRadialGradient(w*.5,h*.86,10,w*.5,h*.86,w*.6);gg.addColorStop(0,'#9cc878');gg.addColorStop(1,'#78a85a');c.fillStyle=gg;c.beginPath();c.ellipse(w*.5,h*.88,w*.48,h*.3,0,0,7);c.fill();
+  // pond
+  c.fillStyle='#6fb6cc';c.strokeStyle=MC.ink;c.lineWidth=1.2;c.beginPath();c.ellipse(w*.76,h*.84,34,10,0,0,7);c.fill();c.stroke();c.fillStyle='#3e8a4a';c.beginPath();c.arc(w*.72,h*.84,4,.3,6);c.fill();c.fillStyle='#f0b8d0';c.beginPath();c.arc(w*.8,h*.83,3,0,7);c.fill();
+  // stone arch
+  const ax=w*.3,ay=h*.86;c.fillStyle='#b4b0a0';c.strokeStyle=MC.ink;c.lineWidth=1.5;c.fillRect(ax-26,ay-62,11,62);c.strokeRect(ax-26,ay-62,11,62);c.fillRect(ax+15,ay-62,11,62);c.strokeRect(ax+15,ay-62,11,62);
+  c.beginPath();c.moveTo(ax-29,ay-62);c.quadraticCurveTo(ax,ay-92,ax+29,ay-62);c.lineTo(ax+29,ay-54);c.quadraticCurveTo(ax,ay-80,ax-29,ay-54);c.closePath();c.fill();c.stroke();
+  c.strokeStyle=MC.leaf;c.lineWidth=1.6;c.beginPath();c.moveTo(ax-22,ay);c.quadraticCurveTo(ax-32,ay-30,ax-18,ay-70);c.stroke();
+  feather(c,ax,ay-80,.42,0);
+  // Lumina kneeling, hand on the ground
+  person(c,w*.5,h*.92,.72,{robe:MC.white,mantle:'#c9b48a',dir:1,pose:'kneel',hair:MC.hair,halo:true,eyesClosed:true,keys:true});
+  // first flowers spreading from her hand
+  const r=mR(66),cols=['#e05a7a','#f0c040','#f6f0e0','#8a6ad0','#6ac8e8'];
+  for(let i=0;i<60;i++){const a=r()*6.28,R=6+r()*90,x=w*.6+Math.cos(a)*R*1.5,y=h*.9+Math.sin(a)*R*.16;if(y<h*.74||y>h-16||x<18||x>w-18)continue;flower(c,x,y,1.4+(1-R/96)*1.8,cols[i%5])}
+  const gl=c.createRadialGradient(w*.6,h*.9,2,w*.6,h*.9,40);gl.addColorStop(0,'rgba(255,245,190,.7)');gl.addColorStop(1,'rgba(255,245,190,0)');c.fillStyle=gl;c.beginPath();c.arc(w*.6,h*.9,40,0,7);c.fill();
+  // butterflies rising
+  const bf=(x,y,s,col)=>{c.fillStyle=col;c.strokeStyle=MC.ink;c.lineWidth=.6;c.beginPath();c.ellipse(x-3*s,y-2*s,3.4*s,2.8*s,-.5,0,7);c.ellipse(x+3*s,y-2*s,3.4*s,2.8*s,.5,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(x-2.4*s,y+2*s,2.2*s,1.8*s,.4,0,7);c.ellipse(x+2.4*s,y+2*s,2.2*s,1.8*s,-.4,0,7);c.fill();c.fillStyle=MC.ink;c.fillRect(x-.5,y-3*s,1,6*s)};
+  const bc=['#8fe0f0','#f0a8d8','#f6e47a','#b8a0f0','#8af0c0'];for(let i=0;i<9;i++)bf(w*.6+Math.sin(i*1.7)*40+i*6,h*.8-i*9-r()*8,1.1,bc[i%5]);
+  bf(ax+6,ay-86,1.2,'#f0c840');
+  frame(c,w,h);age(c,w,h,61)}
 };
 
 return MURAL2})();
