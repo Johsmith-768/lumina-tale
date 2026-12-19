@@ -17,8 +17,6 @@ for a,b in R:
 json.loads(s);open(p,'w').write(s)
 rep("const VER='0.9.74',NEWSD='19 ธ.ค.',NEWSN=58;","const VER='0.9.75',NEWSD='19 ธ.ค.',NEWSN=59;")
 rep("ดรอป 1% ฮีโร่ 4%'];","ดรอป 1% ฮีโร่ 4%','อุปกรณ์ใหม่: อาวุธ Lv65 ครบ 6 แบบ + เซ็ตหุบผาวายุ (เกราะ ผ้าคลุม รองเท้า) จากหุบผาวายุ ภูเขาไฟ และราชินีหิมะ · เซ็ตป่าเห็ด (หมวกดอกเห็ด ผ้าคลุม รองเท้า โล่) · อาวุธเกล็ดมังกรแรงขึ้น'];")
-done()
 # (second step) shield look letter N for โล่ดอกเห็ดหมี (M is the moonlight shield)
-from srcpatch import rep as rep2,done as done2
-rep2("SDRE=/^[wkdA-JKMS]","SDRE=/^[wkdA-JKMNS]")
-done2()
+rep("SDRE=/^[wkdA-JKMS]","SDRE=/^[wkdA-JKMNS]")
+done()

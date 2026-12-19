@@ -12,7 +12,7 @@ function poseOf(o,t,wt,c){const P=poseOf0(o,t,wt,c);const k=stOf(o,wt);if(!P||!k
  if(o.emo&&o.et&&t-o.et<1800&&o.emo===EMO['/hi'])return P;
  const at=o.atkA?t-o.atkA:1e9,A=at>=0&&at<420,mv=!!o.mv,ph=+o.wk||0,br=Math.sin(t/640+idPh(o));P.st=k;return stPose(P,k,o,t,wt,at,A,mv,ph,br)};
 function stPose(P,k,o,t,wt,at,A,mv,ph,br){
- if(k==='kat'){const n=o.stN!=null?o.stN:Math.floor((o.atkA||0)/97)%3,q=A?Math.sin(Math.PI*Math.min(1,at/260)):0,f=n===1?0:q,b=n===0?0:q;
+ if(k==='kat'){const n=o.stN!=null?o.stN:o.h3P&&t-o.h3P.t<420?2:Math.floor((o.atkA||0)/97)%2,q=A?Math.sin(Math.PI*Math.min(1,at/260)):0,f=n===1?0:q,b=n===0?0:q;
   P.ww=1.2-.15*f+(mv?Math.sin(ph)*.08:0);P.wx=1+12*f;P.wy=-4+(mv?Math.sin(ph)*1.2:br*.6);P.arm=null;P.offR=1.45;P.offX=12*b;P.lean=.08+(A?.1*q:0);P.dy=(P.dy||0)+1.5;
   P.armA=stArm(-1+P.offX*.7,-18+(mv?-Math.sin(ph)*1.2:0));P.arm=P.armA;P.sl=null;return P}
  if(k==='bow'){if(A){const pq=at<260?STE(at/260):1-STE(Math.min(1,(at-260)/160));P.bw=-.05;P.wy=-3;P.wx=1;P.pull=-15*pq;P.arrow=at<270;P.lean=-.06*pq}else{P.bw=.3+(mv?Math.sin(ph)*.06:0);P.wy=5;P.wx=-1;P.pull=0;P.arrow=0}

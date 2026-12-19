@@ -10,10 +10,7 @@ for a,b in [("function cWeapon(wt,o,t,c){","function cWeapon0(wt,o,t,c){"),("fun
 open(p,'w').write(s)
 rep("const VER='0.9.76',NEWSD='19 ธ.ค.',NEWSN=60;","const VER='0.9.77',NEWSD='19 ธ.ค.',NEWSN=61;")
 rep("ได้หน้าตาเฉพาะของตัวเอง'];","ได้หน้าตาเฉพาะของตัวเอง','ท่าถืออาวุธใหม่ เห็นแขนและศอกชัด: กาตาร์สวมสองมือ · ธนูง้างสายพร้อมลูกธนู · ดาบสองมือและค้อนใหญ่พาดบ่า จับสองมือ · ไม้เท้าตั้งตรง ชูขึ้นตอนร่าย'];")
-done()
 # step 2: skip the hidden back arm while a stance is active (rotating it forward was slow on some outfits, and it is covered anyway)
-import sys;sys.path.insert(0,'tools')
-from srcpatch import rep as rep2,done as done2
-rep2(" /* back arm */\n g.save();g.translate(-8.4,-31);"," /* back arm (not drawn while a weapon stance draws both arms itself) */\n if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);")
-rep2("cF(CSK,-3,12,3,18);cAccH(o,t);g.restore();\n if(SK)SK.torso","cF(CSK,-3,12,3,18);cAccH(o,t);g.restore()}\n if(SK)SK.torso")
-done2()
+rep(" /* back arm */\n g.save();g.translate(-8.4,-31);"," /* back arm (not drawn while a weapon stance draws both arms itself) */\n if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);")
+rep("cF(CSK,-3,12,3,18);cAccH(o,t);g.restore();\n if(SK)SK.torso","cF(CSK,-3,12,3,18);cAccH(o,t);g.restore()}\n if(SK)SK.torso")
+done()
