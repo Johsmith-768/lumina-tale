@@ -6,7 +6,7 @@ applyGfx();
 {let fs=0,fn=0,fl=0,t0=0,good=0,bad=0,lockT=0;const st=[1,1,.85,.72,.6];let k=0;/* step 1 = shadow glow off, same resolution */
  const tick=t=>{if(fl&&me&&!document.hidden&&!(typeof GP!=='undefined'&&GP.on)){const d=t-fl;if(d<250){fs+=d;fn++}if(!t0)t0=t;if(t-t0>2000){const a=fn>20?fs/fn:0;
    if(a>24){if(++bad>=2&&k<st.length-1){k++;bad=0;good=0;lockT=t+60000;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else bad=0;
-   if(a&&a<12.5&&k>0&&t>lockT){if(++good>=5){k--;good=0;lockT=t+30000;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else if(!(a&&a<12.5))good=0;fs=0;fn=0;t0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+   if(a&&a<18&&!FPSC&&k>0&&t>lockT){if(++good>=5){k--;good=0;lockT=t+30000;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else if(!(a&&a<18&&!FPSC))good=0;fs=0;fn=0;t0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 /* auto quality: only while the player has never picked a graphics level themselves */
 {let gUser=false;try{gUser=localStorage.getItem('lumina-gfx')!==null}catch(e){}let fs=0,fn=0,fl=0,ft0=0;
  const tick=t=>{if(fl&&me&&!document.hidden&&!gUser&&GFX>0){const d=t-fl;if(d<250){fs+=d;fn++}if(!ft0)ft0=t;if(t-ft0>6000){if(fn>30&&fs/fn>30){GFX--;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0;toast(`ลดคุณภาพกราฟิกอัตโนมัติให้ลื่นขึ้น (${['ต่ำ','กลาง','สูง'][GFX]}) · ปรับเองได้ที่ ☰ → ตั้งค่า`)}fs=0;fn=0;ft0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick);

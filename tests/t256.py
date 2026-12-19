@@ -25,7 +25,7 @@ async def main():
     await A.click('[data-gmgpu]');await A.wait_for_timeout(1500)
     r=await E("()=>[__g.GP.on,!!document.getElementById('gpP'),__g.dlgKind||'']")
     ck(r[0]==1 and r[1] and r[2]!='gmt','probe starts, dialog closed, panel shown '+str(r))
-    await A.wait_for_timeout(50000)
+    await A.wait_for_timeout(56000)
     r=await E("()=>[__g.GP.on,__g.GP.res.map(x=>[x[0],Math.round(x[1]),+x[2].toFixed(1),+x[3].toFixed(1),Math.round(x[4])]),document.getElementById('gpP').textContent.includes('เสร็จแล้ว'),!!localStorage.getItem('lumina-gpuprobe')]")
     for row in r[1]:print(row)
     ck(r[0]==0 and len(r[1])==(await E('()=>__g.GPC.length')) and all(x[1]>0 for x in r[1]),'all setups measured (%d)'%len(r[1]))

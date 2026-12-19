@@ -280,7 +280,7 @@ function drawWings(k,o,t,hi){const W=WNG[k];if(!W)return;if(hi&&DRS<.8)hi=false;
 let LK=0,EMQ=[],EMIN=0,EMH=false;
 function lightK(){if(!MAP||GFX<1||window.__EMI===0)return 0;let k=ngMode()==='light'?0:duskK();if(MAP.dark||(typeof etHas==='function'&&etHas('dark')))k=Math.max(k,.55);return k}
 let EMLG=null,EMX=0,EMY=0;const EBC=[];let EBI=0;
-function emiPush(a){if(LK>0&&!EMIN&&!EMH&&(g===main||g===EMLG||(GB.x&&g===GB.x))&&EMQ.length<400){a.M=g.getTransform();if(g===EMLG){a.M.e+=EMX;a.M.f+=EMY}else if(g===GB.x){a.M.e+=GB.ox;a.M.f+=GB.oy}a.A=g.globalAlpha;EMQ.push(a)}}
+function emiPush(a){if(LK>0&&!EMIN&&!EMH&&(g===main||g===EMLG)&&EMQ.length<400){a.M=g.getTransform();if(g===EMLG){a.M.e+=EMX;a.M.f+=EMY}a.A=g.globalAlpha;EMQ.push(a)}}
 const chLv=o=>Math.max(o.wr|0,o.ar|0,o.hrf|0,+String(o.sd||'').slice(1)||0);
 /* draw the body once into a device-pixel layer, blit it now and again in emiPass */
 function bodyLayer(e,c,o,t){const M=e.M;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of[[-75,-140],[75,-140],[-75,40],[75,40]]){const X=M.a*x+M.c*y+M.e,Y=M.b*x+M.d*y+M.f;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}

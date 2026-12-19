@@ -225,7 +225,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=!(o.skn&&SKN[o.skn])&&typeof o.hv==='s
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
  if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
  cAccN(o,t);
- if(HZK){if(o.hrf>=7)glowOn(o.hrf|0,t,10,GBH);HZK(t);if(o.hrf>=7)glowOff();if(o.hrf>=10)hatSparks(o.hrf|0,t)}else if(SK){if(!SK.full)cHair(o,false);SK.head(t)}else{ const hood=c==='as'||c==='gx'||c==='rg',helm=c==='kn'||c==='rk'||c==='mt';
+ if(HZK){if(o.hrf>=7)glowOn(o.hrf|0,t,10);HZK(t);if(o.hrf>=7)glowOff();if(o.hrf>=10)hatSparks(o.hrf|0,t)}else if(SK){if(!SK.full)cHair(o,false);SK.head(t)}else{ const hood=c==='as'||c==='gx'||c==='rg',helm=c==='kn'||c==='rk'||c==='mt';
  if(!hood&&!helm)cHair(o,false);else if(c==='rg'&&!o.hv)cHair(o,false);
  if(o.hv){if(hood||helm)cHair(o,false);if(c==='as'||c==='gx')cMaskAs(c,J);hatGlowOn(o.hrf|0,t);drawHead(o.hv,t);glowOff();hatSparks(o.hrf|0,t)}else cHat(c,o,t,J);}
  if(!(SK&&SK.full)&&!HZK){if(o.ey||o.mo)cFaceAcc(o);
