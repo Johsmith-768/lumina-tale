@@ -41,6 +41,7 @@ js/25f_look_fix.js
 js/25g_stances.js
 js/25h_plain_looks.js
 js/25i_credit.js
+js/25j_mech_wings.js
 js/26_mail_newyear.js
 js/27_flight_frame.js
 js/27b_gpu_probe.js
