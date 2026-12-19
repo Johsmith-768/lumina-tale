@@ -1,7 +1,7 @@
 /* ===== v0.9.83: Moonlight Butterfly Garden (สวนผีเสื้อแสงจันทร์) in the middle of Nilwan Forest.
    A clearing with flowers, a pond and an old stone arch; small glowing butterflies and fireflies.
    Standing inside (3 s after the last hit taken) restores HP/SP 3x faster; monsters cannot enter. ===== */
-MAPS.forest.garden={x:1200,y:1200,r:210};
+MAPS.forest.garden={x:1200,y:1200,r:210};MAPS.forest.kwa={x:1200,y:1320};
 const BFGY=.82;
 const inGarden=(x,y)=>{const G=MAP&&MAP.garden;if(!G)return false;const dx=x-G.x,dy=(y-G.y)/BFGY;return dx*dx+dy*dy<G.r*G.r};
 const BFG={cv:null,id:'',acc:0,accS:0,nt:0,inT:0,was:0,ban:0,el:null};

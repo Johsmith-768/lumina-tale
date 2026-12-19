@@ -464,7 +464,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.cqd)cqDaily();else if(d.cqs)cqStep();
  else if(d.kw){const w=KW.find(x=>x[0]===d.kw);if(!w||!dlgNpc||dlgNpc.k!=='stor'||MAP.id!=='field')return;if(!kOpenMap(w[0])){storUI(dlgNpc,'ต้องเดินไปถึงแมพนี้ด้วยตัวเองก่อนค่ะ');return}
   if(kUseP&&!me.gm){if((STOR.kp|0)<100){storUI(dlgNpc,'แต้มไม่พอค่ะ');return}STOR.kp-=100;storSave()}else if(!me.gm){if(me.z<w[1]){storUI(dlgNpc,'เงินไม่พอค่ะ');return}me.z-=w[1];kEarn(w[1])}
-  me.lw=w[0];save(true);closeDlg();const A=MAPS[w[0]].arrive;warp(w[0],A.x+R()*60-30,A.y)}
+  me.lw=w[0];save(true);closeDlg();const A=MAPS[w[0]].kwa||MAPS[w[0]].arrive;warp(w[0],A.x+R()*60-30,A.y)}
  else if(d.kret){if(!dlgNpc||dlgNpc.k!=='kout'||MAP.id==='field')return;if(!me.gm&&!kPay(300)){storUI(dlgNpc,'เงินไม่พอค่ะ (300 z)');return}closeDlg();const A=MAPS.field.arrive;warp('field',A.x+R()*60-30,A.y)}
  else if(d.kopen){const n=dlgNpc;if(!n||me.gm)return;if(n.k==='kout'&&kPaid!==n){if(!kPay(50)){storUI(n,'เงินไม่พอค่ะ (ค่าเปิดคลัง 50 z)');return}kPaid=n}kv=d.kopen==='bank'?'bank':'stor';storOp(()=>'')}
  else if(d.kv){if(!dlgNpc)return;kv=d.kv;kSel='';if(kv==='stor'||kv==='bank')storOp(()=>'');else storUI(dlgNpc)}
