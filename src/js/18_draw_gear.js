@@ -1,5 +1,5 @@
 /* ---------- shields on the character: small buckler on the off-hand (style A) ---------- */
-const SHV={guard:'w',bshield:'k',dshield:'d',kshield:'K',stshield:'S',xs_abyss:'A',xs_coni:'B',xs_aseraph:'C',xs_waste:'D',xs_void:'E',xs_chrono:'F',xs_bone:'G',xs_valk:'H',xs_plague:'I',xs_shogun:'J'},SDRE=/^[wkdA-JKMS]\d{1,2}$/;
+const SHV={guard:'w',bshield:'k',dshield:'d',kshield:'K',stshield:'S',xs_abyss:'A',xs_coni:'B',xs_aseraph:'C',xs_waste:'D',xs_void:'E',xs_chrono:'F',xs_bone:'G',xs_valk:'H',xs_plague:'I',xs_shogun:'J'},SDRE=/^[wkdA-JKMNS]\d{1,2}$/;
 function arOf(p){if(!p||!p.eq||!Array.isArray(p.inv))return 0;let m=99;for(const sl of['armor','garment','shoes']){const u=p.eq[sl],x=u&&p.inv.find(y=>y&&y.u===u);if(!x)return 0;m=Math.min(m,x.r|0)}return m===99?0:cl(m,0,10)}
 const weOf=e=>WEP[e]?e:'';
 function shOf(p){const u=p&&p.eq&&p.eq.shield;if(!u||!Array.isArray(p.inv))return'';const x=p.inv.find(y=>y&&y.u===u);if(!x||!IT[x.id])return'';return(SHV[x.id]||'k')+cl(x.r|0,0,10)}

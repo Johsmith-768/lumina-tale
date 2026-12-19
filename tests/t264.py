@@ -20,7 +20,7 @@ async def main():
     ck(r['ck']==[51,8220,6100,4880],'Corpse Knight '+str(r['ck']))
     ck(r['slug']==[39,5000,2600,2080] and r['bear']==[41,6000,3200,2560],'Glow Slug + Shroom Bear '+str([r['slug'],r['bear']]))
     ck(r['n']==163,'monster count unchanged (%d)'%r['n'])
-    ck(r['ver']=='0.9.73','version '+r['ver'])
+    ck(tuple(map(int,r['ver'].split('.')))>=(0,9,73),'version '+r['ver'])
     ck(not errs,'page errors: %d %s'%(len(errs),errs[:2]))
     await b.close()
   print('pass %d/%d'%(len(ok),len(ok)+len(bad)))

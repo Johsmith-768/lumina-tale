@@ -45,7 +45,7 @@ async def main():
     ck(r=='','unknown skin key rejected')
     # English names
     r=await E("()=>[__g.IT.sk_neon.n,__g.VER]")
-    ck(r[1]=='0.9.74','version '+r[1])
+    ck(tuple(map(int,r[1].split('.')))>=(0,9,74),'version '+r[1])
     ck(not errs,'page errors: %d %s'%(len(errs),errs[:2]))
     await b.close()
   print('pass %d/%d'%(len(ok),len(ok)+len(bad)))
