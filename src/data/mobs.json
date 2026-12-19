@@ -19,10 +19,10 @@
   {"n":"ราชาโครงกระดูก","lv":42,"hp":22000,"atk":190,"exp":15000,"jx":12000,"sp":60,"ag":1,"d":"sking","r":36,"h":112,"boss":1,"el":"u","sz":"l","dr":[["kbone",1],["blue",1],["smace",0.3],["gbow",0.3],["saber",0.3],["skull",0.5],["c_skking",0.1],["bring",0.03]],"mvp":[["blue",1],["c_skking",0.1],["gstaff",0.3],["smace",0.3],["helm",0.3]]}
  ],
  "ice_castle":[
-  {"n":"หมาป่าน้ำแข็ง","lv":42,"hp":4200,"atk":150,"exp":2600,"jx":2100,"sp":100,"ag":1,"d":"iwolf","r":20,"h":42,"el":"w","sz":"m","dr":[["icefang",0.55],["orange",0.15],["fboots",0.01],["frostblade",0.004],["lbow",0.004],["c_iwolf",0.005]]},
-  {"n":"โกเลมน้ำแข็ง","lv":50,"hp":9000,"atk":210,"exp":5200,"jx":4200,"sp":45,"ag":1,"d":"igolem","r":34,"h":112,"el":"w","sz":"l","dr":[["icecore",0.5],["orange",0.2],["fplate",0.01],["tsword",0.004],["c_igolem",0.005]]},
+  {"n":"หมาป่าน้ำแข็ง","lv":42,"hp":4200,"atk":150,"exp":2900,"jx":2340,"sp":100,"ag":1,"d":"iwolf","r":20,"h":42,"el":"w","sz":"m","dr":[["icefang",0.55],["orange",0.15],["fboots",0.01],["frostblade",0.004],["lbow",0.004],["c_iwolf",0.005]]},
+  {"n":"โกเลมน้ำแข็ง","lv":50,"hp":7200,"atk":210,"exp":6400,"jx":5120,"sp":45,"ag":1,"d":"igolem","r":34,"h":112,"el":"w","sz":"l","dr":[["icecore",0.5],["orange",0.2],["fplate",0.01],["tsword",0.004],["c_igolem",0.005]]},
   {"n":"ภูตหิมะ","lv":46,"hp":3600,"atk":170,"exp":3400,"jx":2700,"sp":90,"ag":1,"d":"snowsp","r":16,"h":50,"el":"w","sz":"s","dr":[["snowdust",0.55],["blue",0.08],["srobe",0.01],["astaff",0.004],["c_spirit",0.005]]},
-  {"n":"อัศวินน้ำแข็ง","lv":55,"hp":8000,"atk":240,"exp":6500,"jx":5200,"sp":70,"ag":1,"d":"fknight","r":18,"h":56,"el":"u","sz":"m","dr":[["frostplate",0.5],["orange",0.2],["scape",0.01],["hmace",0.004],["fplate",0.006],["c_fknight",0.005]]},
+  {"n":"อัศวินน้ำแข็ง","lv":55,"hp":8000,"atk":240,"exp":7400,"jx":5920,"sp":70,"ag":1,"d":"fknight","r":18,"h":56,"el":"u","sz":"m","dr":[["frostplate",0.5],["orange",0.2],["scape",0.01],["hmace",0.004],["fplate",0.006],["c_fknight",0.005]]},
   {"n":"ราชินีหิมะ","lv":65,"hp":90000,"atk":320,"exp":60000,"jx":48000,"sp":55,"ag":1,"d":"squeen","r":36,"h":148,"boss":1,"raid":1,"el":"w","sz":"l","dr":[["qtear",1],["blue",1],["ftiara",0.2],["qring",0.2],["scape",0.4],["frostblade",0.25],["c_queen",0.1]],"mvp":[["blue",1],["c_queen",0.1],["ftiara",0.3],["qring",0.3],["astaff",0.2],["tsword",0.2],["lbow",0.2],["hmace",0.2]]},
   {"n":"เกล็ดน้ำแข็ง","lv":40,"hp":2500,"atk":120,"exp":500,"jx":400,"sp":85,"ag":1,"d":"shard","r":16,"h":52,"el":"w","sz":"s","minion":1,"dr":[["snowdust",0.3],["c_shard",0.02]]}
  ],
@@ -49,7 +49,7 @@
  "cathedral":[
   {"n":"โครงกระดูกผู้แสวงบุญ","lv":34,"hp":2900,"atk":115,"exp":1550,"jx":1240,"sp":70,"ag":1,"d":"skel","hue":30,"r":18,"h":52,"el":"u","sz":"m","dr":[["shroud",0.5],["orange",0.12],["hwater",0.06],["rosary",0.008],["chain",0.008],["c_pilg",0.005]]},
   {"n":"ดวงวิญญาณสวดมนต์","lv":38,"hp":3300,"atk":128,"exp":1950,"jx":1560,"sp":60,"ag":1,"d":"ghost","hue":40,"r":16,"h":54,"el":"u","sz":"s","dr":[["c_thirst",0.003],["shroud",0.45],["hwater",0.1],["blue",0.05],["mantle",0.012],["c_pray",0.005]]},
-  {"n":"อัศวินศพ","lv":51,"hp":7800,"atk":205,"exp":4900,"jx":3900,"sp":65,"ag":1,"d":"fknight","hue":250,"r":18,"h":56,"el":"u","sz":"m","dr":[["shroud",0.5],["orange",0.2],["pmantle",0.006],["helm",0.012],["tmace",0.003],["c_dkn",0.005],["gmace",0.006],["sarmor",0.005],["kshield",0.006]]},
+  {"n":"อัศวินศพ","lv":51,"hp":6850,"atk":205,"exp":6100,"jx":4880,"sp":65,"ag":1,"d":"fknight","hue":250,"r":18,"h":56,"el":"u","sz":"m","dr":[["shroud",0.5],["orange",0.2],["pmantle",0.006],["helm",0.012],["tmace",0.003],["c_dkn",0.005],["gmace",0.006],["sarmor",0.005],["kshield",0.006]]},
   {"n":"ผีดวงเทียน","lv":47,"hp":3900,"atk":168,"exp":3050,"jx":2450,"sp":90,"ag":1,"d":"wisp","hue":20,"rc0":"undead","r":18,"h":50,"el":"u","sz":"s","dr":[["shroud",0.4],["hwater",0.15],["blue",0.06],["pmantle",0.005],["c_cwisp",0.005],["bstaff",0.005],["fbow",0.006]]},
   {"n":"แม่ชีวิญญาณ","lv":62,"hp":9600,"atk":255,"exp":7700,"jx":6150,"sp":60,"ag":1,"d":"ghost","hue":280,"r":16,"h":54,"el":"u","sz":"s","mg":{"r":230,"c":"#c58af0","n":"Dark Prayer","m":1},"dr":[["c_thirst",0.004],["shroud",0.45],["hwater",0.15],["hrosary",0.004],["pmantle",0.006],["c_nun",0.005],["shdag",0.005],["bstaff",0.006],["sarmor",0.005]]},
   {"n":"ปีศาจเงา","lv":66,"hp":11200,"atk":292,"exp":8900,"jx":7100,"sp":110,"ag":1,"d":"imp","hue":230,"r":16,"h":62,"el":"u","sz":"s","dr":[["shroud",0.4],["orange",0.25],["tmace",0.004],["hrosary",0.003],["c_simp",0.005],["shdag",0.008],["skatar",0.006],["gmace",0.005],["fbow",0.005]]},
@@ -85,7 +85,7 @@
  "mushwood":[
   {"n": "เห็ดกระโดด", "lv": 34, "hp": 3300, "atk": 124, "exp": 1450, "jx": 1160, "sp": 90, "ag": 1, "d": "hopshr", "r": 16, "h": 40, "el": "e", "sz": "s", "rc": "plant", "dr": [["mwcap", 0.5], ["orange", 0.12], ["lboots", 0.006], ["epatch", 0.006], ["c_hopshr", 0.005], ["dbranch", 0.005]]},
   {"n": "ผีเสื้อสปอร์", "lv": 37, "hp": 3100, "atk": 134, "exp": 1800, "jx": 1440, "sp": 70, "ag": 1, "d": "smoth", "r": 16, "h": 60, "el": "a", "sz": "s", "rc": "insect", "mg": {"r": 200, "c": "#e6c8ff", "n": "Spore", "m": 1}, "dr": [["mwdust", 0.45], ["blue", 0.08], ["mantle", 0.01], ["gstaff", 0.006], ["c_smoth", 0.005], ["dbranch", 0.005]]},
-  {"n": "ทากเรืองแสง", "lv": 39, "hp": 5000, "atk": 138, "exp": 2150, "jx": 1720, "sp": 55, "ag": 1, "d": "gslug", "r": 22, "h": 28, "el": "w", "sz": "m", "rc": "insect", "dr": [["mwslime", 0.5], ["orange", 0.15], ["chain", 0.008], ["nmask", 0.006], ["c_gslug", 0.005], ["dbranch", 0.005]]},
-  {"n": "หมีเห็ด", "lv": 41, "hp": 6000, "atk": 166, "exp": 2600, "jx": 2080, "sp": 95, "ag": 1, "d": "sbear", "r": 24, "h": 52, "el": "e", "sz": "m", "rc": "brute", "dr": [["mwfur", 0.5], ["orange", 0.2], ["saber", 0.006], ["bshield", 0.008], ["fbow", 0.004], ["c_sbear", 0.005], ["dbranch", 0.005]]}
+  {"n": "ทากเรืองแสง", "lv": 39, "hp": 5000, "atk": 138, "exp": 2600, "jx": 2080, "sp": 55, "ag": 1, "d": "gslug", "r": 22, "h": 28, "el": "w", "sz": "m", "rc": "insect", "dr": [["mwslime", 0.5], ["orange", 0.15], ["chain", 0.008], ["nmask", 0.006], ["c_gslug", 0.005], ["dbranch", 0.005]]},
+  {"n": "หมีเห็ด", "lv": 41, "hp": 6000, "atk": 166, "exp": 3200, "jx": 2560, "sp": 95, "ag": 1, "d": "sbear", "r": 24, "h": 52, "el": "e", "sz": "m", "rc": "brute", "dr": [["mwfur", 0.5], ["orange", 0.2], ["saber", 0.006], ["bshield", 0.008], ["fbow", 0.004], ["c_sbear", 0.005], ["dbranch", 0.005]]}
  ]
 }
