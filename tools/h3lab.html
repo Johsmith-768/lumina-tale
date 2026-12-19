@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:600;src:url(mitr-thai-600-normal.woff2)}@font-face{font-family:M;font-weight:600;src:url(mitr-latin-600-normal.woff2);unicode-range:U+0000-00FF}
+*{margin:0;box-sizing:border-box}html,body{background:transparent;width:420px;height:327px;overflow:hidden;font-family:M,sans-serif}
+.t{position:absolute;left:8px;top:8px;background:rgba(14,18,40,.82);color:#fff;border-radius:12px;padding:4px 12px;font-size:17px;font-weight:600;border:2px solid rgba(255,215,110,.7)}
+.p{position:absolute;right:10px;top:9px;display:flex;gap:5px}.p i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:16px;background:rgba(14,18,40,.55);color:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.35)}
+.p i.on{background:#ffd23a;color:#3a2405;border-color:#fff3b0;box-shadow:0 0 10px #ffd23a}.p i.on3{background:#ff6a2a;color:#fff;border-color:#ffd0a0;box-shadow:0 0 14px #ff6a2a;transform:scale(1.15)}
+</style></head><body><div id="r"></div><script>
+const q=new URLSearchParams(location.search),k=q.get('k'),s=+q.get('s');
+const T={sword:'⚔️ ดาบ · ฟันหมุนรอบตัว',bow:'🏹 ธนู · ยิง 3 ดอกพัด',dagger:'🗡️ มีด · แทงสวนเลือดไหล',mace:'🔨 กระบอง · ทุบพื้นมึน',katar:'⚜️ กาตาร์ · ไขว้คริ',staff:'🪄 ไม้เท้า · ลูกแสงระเบิด'};
+document.getElementById('r').innerHTML=`<div class="t">${T[k]}</div><div class="p">${[1,2,3].map(i=>`<i class="${i<=s?(i===3&&s===3?'on3':'on'):''}">${i}</i>`).join('')}</div>`;
+</script></body></html>

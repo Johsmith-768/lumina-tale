@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1a1d26;font-family:'Noto Sans Thai','Sarabun',sans-serif;display:flex;gap:18px;padding:16px;width:820px}
+.ph{width:390px;height:844px;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(#5b8f4a,#3f7a34)}
+.h{color:#ffe9a8;font:800 15px sans-serif;margin:0 0 6px}
+.dlg{position:absolute;left:10px;right:10px;top:60px;bottom:110px;background:#f6f3ec;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.4);padding:10px;overflow:hidden}
+.tt{display:flex;justify-content:space-between;align-items:center;font:800 17px sans-serif;color:#3a2a10;margin-bottom:6px}.tt button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:2px 10px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs b{flex:1;text-align:center;padding:6px;border-radius:10px;background:#e6e0d2;font-size:13px;color:#6a5a40}.tabs b.on{background:linear-gradient(#b89aff,#7a52e0);color:#fff}
+.cl{display:flex;gap:6px;margin-bottom:8px}.cl div{flex:1;border-radius:10px;padding:5px;text-align:center;font-size:11px;background:#fff;border:2px solid #ddd;color:#555}.cl div.on{border-color:#7a52e0;background:#f1ebff;color:#3a2280;font-weight:700}
+.ed{background:#fff;border:1px solid #e0d8c8;border-radius:12px;padding:8px;margin-bottom:8px}
+.nm{display:flex;gap:6px;align-items:center;margin-bottom:6px}.nm input{flex:1;border:1px solid #ccc;border-radius:8px;padding:5px 8px;font-size:14px}.ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(#d6c6ff,#7050d8);display:flex;align-items:center;justify-content:center;font-size:18px}
+.seq{display:flex;align-items:center;gap:3px}.st{width:62px;height:62px;border-radius:10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 11.5px sans-serif;border:2px solid rgba(0,0,0,.25);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}.st small{font-weight:500;font-size:9.5px;opacity:.85}.st i{position:absolute;top:-6px;left:-6px;width:18px;height:18px;border-radius:50%;background:#3a2280;color:#fff;font:800 11px sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}.st u{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#e04040;color:#fff;font:800 10px sans-serif;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.ar{color:#9a8ac8;font-size:14px}.add{border:2px dashed #b8a8e8;background:#faf8ff;color:#7a52e0;font-size:22px}
+.atk{background:linear-gradient(#ffd0c6,#f0705a)}.sup{background:linear-gradient(#d4f6c8,#5cc464)}.def{background:linear-gradient(#d0e8ff,#5a9ef0)}
+.sum{font-size:11.5px;color:#5a4a70;margin-top:7px;line-height:1.5}.sum b{color:#3a2280}
+.pk h5{margin:4px 0;font-size:12px;color:#6a5a40}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.grid .st{width:auto;height:52px;font-size:10.5px}
+.btns{display:flex;gap:6px;margin-top:8px}.btns button{flex:1;padding:8px;border-radius:10px;border:0;font:700 13px sans-serif}.p{background:linear-gradient(#b89aff,#7a52e0);color:#fff}.s{background:#e6e0d2;color:#5a4a30}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 14px;display:flex;gap:4px;background:linear-gradient(rgba(10,20,40,0),rgba(10,20,40,.6))}
+.sq{flex:1;aspect-ratio:1/1.08;border-radius:10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 10.5px sans-serif;border:2px solid rgba(0,0,0,.3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),0 2px 4px rgba(0,0,0,.25);overflow:hidden}.sq small{font-size:8.5px;font-weight:500}.sq em{position:absolute;top:1px;left:4px;font-size:8.5px;opacity:.7;font-style:normal}
+.ba{background:linear-gradient(#fff3cc,#efc85a)}.lf{background:linear-gradient(#d6c6ff,#7050d8);color:#fff}.emp{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.5)}.pg{flex:0 0 40px;background:#eef2fb}
+.cb{background:linear-gradient(135deg,#ff9ad0,#9a6aff 55%,#5a3ad0);color:#fff;border-color:#2a1a70}.cb .dots{display:flex;gap:2px;margin-top:2px}.cb .dots span{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}.cb .dots span.d{background:#fff}.cb .dots span.c{background:#ffe070;box-shadow:0 0 4px #ffe070}
+.cb.run{box-shadow:0 0 12px 3px rgba(255,200,255,.9),inset 0 -3px 0 rgba(0,0,0,.14)}
+.char{position:absolute;left:150px;top:380px;width:90px;height:110px}
+.pop{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;background:rgba(20,14,40,.9);border:1px solid rgba(220,190,255,.6);border-radius:14px;padding:7px 10px;color:#fff;font:700 13px sans-serif;display:flex;align-items:center;gap:6px;white-space:nowrap}.pop .s1{opacity:.45;font-weight:500}.pop .s2{color:#ffe070}
+.cap{position:absolute;left:10px;right:10px;top:14px;color:#fff;font:700 13px sans-serif;background:rgba(0,0,0,.45);padding:8px 10px;border-radius:10px;line-height:1.5}
+.tg{position:absolute;left:220px;top:300px;font:800 22px sans-serif;color:#ffd070;text-shadow:0 2px 0 #000}
+</style></head><body>
+<div><p class="h">① หน้าตั้งคอมโบ (หน้าสกิล → แท็บคอมโบ)</p><div class="ph">
+<div class="dlg"><div class="tt">สกิล · เทมพลาร์<button>ปิด</button></div>
+<div class="tabs"><b>สกิล</b><b>ปุ่มพื้นฐาน</b><b class="on">⚡ คอมโบ</b></div>
+<div class="cl"><div class="on">⚡ คอมโบ 1<br>บุกล้างบาง</div><div>🛡 คอมโบ 2<br>ตั้งรับ</div><div>＋<br>ว่าง</div><div>＋<br>ว่าง</div></div>
+<div class="ed"><div class="nm"><div class="ic">⚡</div><input value="บุกล้างบาง"></div>
+<div class="seq"><div class="st sup"><i>1</i><u>×</u>คำสาบาน<small>40 SP</small></div><span class="ar">›</span><div class="st atk"><i>2</i><u>×</u>ฟาดแรง<small>8 SP</small></div><span class="ar">›</span><div class="st atk"><i>3</i><u>×</u>ดาบแสง<small>64 SP</small></div><span class="ar">›</span><div class="st add">＋</div></div>
+<div class="sum">รวม <b>112 SP</b> · ใช้เวลาประมาณ <b>2.4 วิ</b><br>ลากเพื่อสลับลำดับ · แตะ × เพื่อเอาออก</div></div>
+<div class="pk"><h5>แตะสกิลเพื่อเพิ่มต่อท้าย (สูงสุด 4)</h5><div class="grid">
+<div class="st atk">ฟาดแรง<small>8</small></div><div class="st atk">ดาบแสง<small>64</small></div><div class="st atk">โล่พิฆาต<small>28</small></div><div class="st atk">ดาบระเบิด<small>30</small></div><div class="st atk">ค้อนศักดิ์<small>24</small></div>
+<div class="st sup">พรอัศวิน<small>34</small></div><div class="st sup">คำสาบาน<small>40</small></div><div class="st def">อดทน<small>10</small></div><div class="st def">โล่อีจิส<small>36</small></div><div class="st sup">พรจันทรา<small>50</small></div></div></div>
+<div class="btns"><button class="s">ลบคอมโบ</button><button class="p">💾 บันทึก แล้ววางลงช่อง</button></div>
+</div>
+<div class="bar"><div class="sq ba"><em>1</em>🎯<small>เป้า</small></div><div class="sq lf"><em>2</em>🌙<small>เรียกหุ่น</small></div><div class="sq atk"><em>3</em>ฟาดแร<small>8 SP</small></div><div class="sq atk"><em>4</em>ดาบแส<small>64 SP</small></div><div class="sq def"><em>5</em>อดทน<small>10 SP</small></div><div class="sq emp"><em>6</em></div><div class="sq emp"><em>7</em></div><div class="sq emp"><em>8</em></div><div class="sq pg">1/2<small>หน้า</small></div></div>
+</div></div>
+<div><p class="h">② ในเกม: กดปุ่มคอมโบครั้งเดียว ร่ายต่อกันเอง</p><div class="ph">
+<div class="cap">ปุ่มคอมโบสีม่วงชมพู · จุดใต้ชื่อบอกลำดับ<br>⚪ ยังไม่ถึง · 🟡 กำลังร่าย · ⚪ทึบ ร่ายแล้ว</div>
+<div class="tg">ฟาดแรง! 1,284</div>
+<svg class="char" viewBox="0 0 90 110"><ellipse cx="45" cy="104" rx="22" ry="5" fill="rgba(0,0,0,.25)"/><rect x="33" y="50" width="24" height="40" rx="6" fill="#dfe3ea" stroke="#222" stroke-width="2"/><circle cx="45" cy="38" r="14" fill="#c4cad4" stroke="#222" stroke-width="2"/><rect x="38" y="35" width="14" height="4" fill="#8ce6ff"/><path d="M58 60 L86 30" stroke="#f4f0dc" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="70" r="30" fill="none" stroke="#ffe070" stroke-width="2" opacity=".6"/></svg>
+<div class="pop">⚡ บุกล้างบาง <span class="s1">คำสาบาน ✓</span> › <span class="s2">ฟาดแรง</span> › <span>ดาบแสง</span></div>
+<div class="bar"><div class="sq ba"><em>1</em>🎯<small>เป้า</small></div><div class="sq lf"><em>2</em>🌙<small>เรียกหุ่น</small></div><div class="sq cb run"><em>3</em>⚡<small>บุกล้าง</small><div class="dots"><span class="d"></span><span class="c"></span><span></span></div></div><div class="sq cb"><em>4</em>🛡<small>ตั้งรับ</small><div class="dots"><span></span><span></span></div></div><div class="sq atk"><em>5</em>ฟาดแร<small>8 SP</small></div><div class="sq atk"><em>6</em>ดาบแส<small>64 SP</small></div><div class="sq def"><em>7</em>อดทน<small>10 SP</small></div><div class="sq emp"><em>8</em></div><div class="sq pg">1/2<small>หน้า</small></div></div>
+</div></div>
+</body></html>

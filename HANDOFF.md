@@ -671,8 +671,10 @@ The owner writes Thai → **always reply in Thai**.
 
 - v0.9.70 (19 ธ.ค.) new-player path — new src/js/35b_newbie.js (after 35_templar). MLK level gates for menu buttons (friend/ach/ny 5, pet/album 10, guild/vend 15, lf 30; star only for 3rd job) applied in hud() via mlkApply (key lv|third); mlkLv(lv) after each Base Level up → toast + logAdd + "ใหม่" chip on #iMenu (me.__mlkNew, cleared on click). Story arrow (sq.nv) on by default below Lv 40 once per char (sq.nd, kept by sqSane). sqTarget: mapHop(from,to) BFS over MAPS[].portals for the next hop; kill/boss steps point at the nearest fitting mob. #bossI hidden when the map boss is >15 levels above; #wbI hidden below WB lv-20. #mhint top = below #info/.sqh/.tut. Tests: tests/t260.py 14/14, t259 10/10, t258 5/5, t255 14/14, t204 22/0, fuzz 0. Artifact `1797650530-1731`.
 
+- v0.9.71 (19 ธ.ค. 2026): แมพใหม่ ป่าเห็ดเรืองแสง `mushwood` Lv34–41 — src/js/25c_mushwood.js (ลายมอน nHopShroom/nSporeMoth/nGlowSlug/nShroomBear, MW0=MT.length=158, มินิบอส ราชาหมีเห็ดเรืองแสง MT[162] การ์ด c_mbear, mwProps) + กลุ่ม "mushwood" ท้าย mobs.json/items.json. ประตู: สุสานทราย(ขอบบน 1200,80) ⇄ mushwood ⇄ วิหาร(ขอบขวา 2520,1300). เพิ่มใน KWIDS/KWMIN/KW(1400)/sanitizer W,L/visit list/VSMAPS/ALBM+ALBB(al_mush)/SONGS. tools/apply_0971.py, tests/t261.py 13/13; fuzz/t260/t259/t255/t204 ผ่าน. artifact 1797651280-a80e
+
 ## Session state (17 ธ.ค. 2026) — start here in a new chat
-- Live: v0.9.70, artifact version `1797650530-1731`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, HANDOFF.md).
+- Live: v0.9.71, artifact version `1797651280-a80e`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, HANDOFF.md).
 - Source of truth = `src/` (page/*.html, js/*.js, data/*.json, order.txt). Patches: tools/apply_09XX.py via tools/srcpatch.py (`rep(old,new,n)`, `done()` rebuilds index.html). Never restore src from a snapshot after adding files.
 - Online build: copy i18n output to dist.html, then `cd online && python3 build.py` → online/index.html (includes fbshim.js) → GitHub. The artifact gets dist.html (publish_files), not online/index.html.
 - NOTE: this HANDOFF was overwritten by a 6-line file during v0.9.59–0.9.64 and restored from the v0.9.58 zip on 17 ธ.ค.; the 6 version lines above cover that gap.

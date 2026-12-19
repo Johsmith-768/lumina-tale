@@ -1,0 +1,39 @@
+<html><body style="margin:0;background:linear-gradient(#141a2e,#0b0f1c);font-family:sans-serif;color:#fff;width:900px;padding:16px 16px 4px;box-sizing:border-box">
+<div style="font:800 30px sans-serif;color:#ffd86a">✨ สัญลักษณ์ของลูมินา · 3 แบบ</div>
+<div style="font-size:15px;color:#9fb0d0;margin:4px 0 10px">ใช้กับเสื้อคลุม โล่ รูปปั้น ธง และไอคอนเควส · ขวา: บนเสื้อคลุม/โล่ขนาดจริง</div>
+<div id=gr></div>
+<script>
+const OL='#2a1d1a';let g;
+function gold(x0,y0,x1,y1,a='#fff4b8',b='#e0a830',c='#9a6a10'){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,a);gr.addColorStop(.55,b);gr.addColorStop(1,c);return gr}
+function glow(x,y,r,rgb,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${rgb},${a})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function star4(x,y,R,r,f){g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?r:R;g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L)}g.closePath();g.fillStyle=f;g.fill();g.lineWidth=.8;g.strokeStyle=OL;g.stroke()}
+// 1 crescent cradling star
+function cres(R,cx,cy,r){const d=Math.hypot(cx,cy),A=(R*R-r*r+d*d)/(2*d),h=Math.sqrt(R*R-A*A),ux=cx/d,uy=cy/d,px=A*ux,py=A*uy,I1=[px-h*uy,py+h*ux],I2=[px+h*uy,py-h*ux];
+ const a1=Math.atan2(I1[1],I1[0]),a2=Math.atan2(I2[1],I2[0]);g.beginPath();g.arc(0,0,R,a1,a2+(a2<a1?Math.PI*2:0));g.arc(cx,cy,r,Math.atan2(I2[1]-cy,I2[0]-cx),Math.atan2(I1[1]-cy,I1[0]-cx),true);g.closePath()}
+function E1(){glow(0,0,16,'255,220,120',.35);cres(10,3.6,-3.2,8.2);g.fillStyle=gold(-10,-10,10,10);g.fill();g.lineWidth=1.1;g.strokeStyle=OL;g.stroke();
+ star4(3.2,-2.6,5.6,1.6,'#fff8d8');g.fillStyle='#fff';[[-3,-9.6],[10.6,3]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,.8,0,7);g.fill()})}
+// 2 dawn star: 8-point star rising over horizon arc
+function E2(){glow(0,-1,17,'255,200,110',.4);for(let i=0;i<12;i++){const a=i*Math.PI/6;g.save();g.rotate(a);g.beginPath();g.moveTo(-1,-7);g.lineTo(0,-14);g.lineTo(1,-7);g.closePath();g.fillStyle='rgba(255,214,120,.8)';g.fill();g.restore()}
+ g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,L=i%4==0?11:i%2?3.4:6.5;g.lineTo(Math.cos(a)*L,Math.sin(a)*L)}g.closePath();g.fillStyle=gold(-10,-10,10,10);g.fill();g.lineWidth=1;g.strokeStyle=OL;g.stroke();
+ g.beginPath();g.arc(0,0,3,0,7);g.fillStyle='#fff6d0';g.fill();g.strokeStyle=OL;g.lineWidth=.7;g.stroke();
+ g.beginPath();g.moveTo(-12,7);g.quadraticCurveTo(0,3,12,7);g.lineTo(12,9);g.quadraticCurveTo(0,5,-12,9);g.closePath();g.fillStyle='#e0a830';g.fill();g.stroke()}
+// 3 wings around a light drop
+function E3(){glow(0,-1,18,'200,230,255',.4);for(const sx of[-1,1]){g.save();g.scale(sx,1);
+ const F=[[1.45,9,2.2,'#dfe9ff'],[1.15,12,2.5,'#e6eeff'],[.85,14,2.7,'#eef4ff'],[.55,15,2.8,'#f6f9ff'],[.28,13.5,2.6,'#ffffff']];
+ for(const[a,L,w,c]of F){g.save();g.translate(3.2,2.4);g.rotate(a);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w*1.4,-L*.5,0,-L);g.quadraticCurveTo(-w*.9,-L*.5,0,0);g.closePath();g.fillStyle=c;g.fill();g.lineWidth=.6;g.strokeStyle='#3a3a5a';g.stroke();g.restore()}
+ g.restore()}
+ g.beginPath();g.moveTo(0,-10.5);g.quadraticCurveTo(5.8,-1,4.6,3.8);g.quadraticCurveTo(0,8.8,-4.6,3.8);g.quadraticCurveTo(-5.8,-1,0,-10.5);g.closePath();g.fillStyle=gold(-4,-10,4,8);g.fill();g.lineWidth=1.1;g.strokeStyle=OL;g.stroke();
+ g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(-1.5,0,1,2.6,.2,0,7);g.fill();star4(0,11.2,2.4,.7,'#ffe48a')}
+function shield(f){g.beginPath();g.moveTo(-14,-18);g.quadraticCurveTo(0,-22,14,-18);g.lineTo(14,-2);g.quadraticCurveTo(12,12,0,22);g.quadraticCurveTo(-12,12,-14,-2);g.closePath();g.fillStyle='#f4f0e6';g.fill();g.lineWidth=2;g.strokeStyle=OL;g.stroke();g.save();g.clip();g.lineWidth=5;g.strokeStyle='#1e3a7a';g.stroke();g.restore();g.save();g.translate(0,0);g.scale(1.05,1.05);f();g.restore()}
+function tabard(f){g.beginPath();g.moveTo(-12,-22);g.lineTo(12,-22);g.lineTo(13,20);g.lineTo(0,16);g.lineTo(-13,20);g.closePath();g.fillStyle='#f6f2e8';g.fill();g.lineWidth=2;g.strokeStyle=OL;g.stroke();g.save();g.translate(0,-4);g.scale(.85,.85);f();g.restore()}
+const N=[[E1,'🌙 จันทร์เสี้ยวโอบดาว','แสงที่ยังส่องในคืนมืด แม้เทพธิดาจะหายไป','ผู้คน "ยังรอ" นางกลับมา · เข้ากับตราที่เพิ่งใส่'],
+ [E2,'🌅 ดาวรุ่งอรุณ','ดาว 8 แฉกโผล่พ้นขอบฟ้า = การกลับมาของแสง','ตรงกับสกินรุ่งอรุณที่ได้ตอนจบเควส'],
+ [E3,'🕊️ ปีกโอบหยดแสง','ปีกเอกลักษณ์ของลูมินาโอบประกายแสงแรกที่สร้างโลก','ผูกกับชุดเทพธิดา · ดูศักดิ์สิทธิ์ที่สุด']];
+const G=document.getElementById('gr');
+for(const[f,nm,d1,d2]of N){const el=document.createElement('div');el.style.cssText='display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 12px;margin-bottom:8px';
+ el.innerHTML='<canvas width=280 height=280 style="width:140px;height:140px"></canvas><div style="flex:1"><div style="font:800 22px sans-serif;color:#ffe9a8">'+nm+'</div><div style="font-size:16px;color:#bfe0ff;margin-top:4px">'+d1+'</div><div style="font-size:14px;color:#9fb0d0;margin-top:3px">'+d2+'</div></div><canvas width=120 height=120 style="width:60px;height:60px"></canvas><canvas width=120 height=120 style="width:60px;height:60px"></canvas>';
+ G.appendChild(el);const C=el.querySelectorAll('canvas');
+ g=C[0].getContext('2d');g.lineJoin='round';g.translate(140,140);g.scale(7,7);f();
+ g=C[1].getContext('2d');g.lineJoin='round';g.translate(60,60);g.scale(2.2,2.2);tabard(f);
+ g=C[2].getContext('2d');g.lineJoin='round';g.translate(60,60);g.scale(2.2,2.2);shield(f)}
+</script></body></html>
