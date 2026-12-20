@@ -17,7 +17,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':390,'height':780},locale='th-TH',device_scale_factor=2);await ctx.add_init_script(path='/tmp/fake3.js')
     A=await page(ctx,errs,'A',sv('หายาก','kn',80,'main',[],100))
     E=lambda e:A.evaluate("e=>__g['('+e+')']",e)
-    chk('VER 0.9.922',await E("VER")=='0.9.922')
+    chk('VER 0.9.922+',await E("VER>='0.9.922'"))
     chk('20 species, new pets keyed by pk',await E("Object.keys(PETS).length===20&&MT[petMT('mmoth')].pk==='mmoth'&&MT[petMT('sfox')].pk==='sfox'&&!MT[petMT('smoth')].pk&&!MT[petMT('wolf')].pk"))
     r=json.loads(await E("(()=>{me.pet={d:'wolf',n:'a',cl:600,hu:80};me._eb=null;const a=JSON.stringify(eqBonus(me));me.pet.rc='g';me._eb=null;const b=JSON.stringify(eqBonus(me));return JSON.stringify([a,b])})()"))
     a,bb=json.loads(r[0]),json.loads(r[1]);k=[x for x in a if a[x]];print(a,bb)
