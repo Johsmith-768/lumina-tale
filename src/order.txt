@@ -30,6 +30,7 @@ js/22_scenery.js
 js/22b_scenery_life.js
 js/22c_garden.js
 js/22d_oasis.js
+js/22e_ambience.js
 js/23_item_icons.js
 js/24_xmas.js
 js/25_boss_framework.js

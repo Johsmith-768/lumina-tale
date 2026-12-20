@@ -104,7 +104,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dB
 
 /* ---------- ui helpers ---------- */
 const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};const logL=[];const logAll=[];function logAdd(h){logL.push({h,t:now()});if(logL.length>3)logL.shift();logAll.push(h);if(logAll.length>80)logAll.shift();logDraw()}
-function logDraw(){const t=now();$('#log').innerHTML=logL.map(x=>`<div class="${t-x.t>5000?'old':''}">${x.h}</div>`).join('')}
+function logDraw(){const t=now();$('#log').innerHTML=logL.map(x=>`<div class="${t-x.t>3500?'old':''}">${x.h}</div>`).join('')}
 setInterval(()=>{if(logL.some(x=>now()-x.t>5000&&now()-x.t<6200))logDraw()},500);
 function logUI(){if(!me)return;openDlg('ประวัติข้อความ',`<div class="lgh">${logAll.slice().reverse().map(x=>`<div>${x}</div>`).join('')||'<p class="note">ยังไม่มีข้อความ</p>'}</div>`,null,'log')}
 const sys=t=>logAdd(`<span class="s">${esc(t)}</span>`);
