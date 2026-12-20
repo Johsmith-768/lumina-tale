@@ -67,5 +67,6 @@ js/36_ach_album_worldboss.js
 js/37_lobby_friends.js
 js/38_anticheat_shop.js
 js/38b_journal.js
+js/38c_npc_talk.js
 js/39_start_news.js
 page/tail.html
