@@ -36,7 +36,7 @@ async def main():
     print('lure',res)
     chk('caught slime, wolf moved to pen, book 2',got and await E("me.pens.length===1&&me.pens[0].d==='wolf'&&pdexN()===2"))
     # heal skill
-    await E("(me.pet.cl=950,PSKT.n=0,me.hp=Math.round(der(me).mhp*.5),0)");h0=await E("me.hp")
+    h0=await E("(me.pet.cl=950,PSKT.n=0,me.hp=Math.round(der(me).mhp*.5))")
     await A.wait_for_timeout(1200);h1=await E("me.hp");mh=await E("der(me).mhp");print('heal',h0,h1,mh)
     chk('heal skill restores ~4% HP',h1-h0>=mh*.035)
     # bite skill
