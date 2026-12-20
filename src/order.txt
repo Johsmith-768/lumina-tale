@@ -53,6 +53,7 @@ js/31_dialogs_quests_trade.js
 js/32_input_pets_vending.js
 js/32b_petpen.js
 js/32c_petol.js
+js/32d_rarepet.js
 js/32b_joystick.js
 js/33_gfx_salon_guide.js
 js/34_story.js

@@ -36,15 +36,15 @@ document.addEventListener('visibilitychange',()=>{if(!me)return;if(document.hidd
 
 /* ---------- pets ---------- */
 const PETS={slime:{c:40,b:{hpP:3}},shroom:{c:35,b:{res_psn:15,vit:1}},bee:{c:30,b:{agi:2,flee:5}},wolf:{c:25,b:{atk:12,crit:3}},moth:{c:30,b:{dex:2,hit:6}},bat:{c:30,b:{flee:8,agi:1}},skel:{c:20,b:{def:4,dr_undead:5}},ghost:{c:20,b:{mdef:6,matkP:3}},iwolf:{c:18,b:{atk:15,de_w:5}},salam:{c:15,b:{atkP:3,de_f:8}},imp:{c:15,b:{matkP:5,sp:40}},drake:{c:8,b:{atk:20,hp:300}}};
-const petMT=d=>{for(let i=0;i<MT.length;i++){const T=MT[i];if(T.d===d&&!T.mini&&!T.boss&&!T.minion)return i}return -1};
+const petMT=d=>{for(let i=0;i<MT.length;i++){const T=MT[i];if((T.pk?T.pk===d:T.d===d)&&!T.mini&&!T.boss&&!T.minion)return i}return -1};
 const petTier=p=>!p?0:p.cl>=500?1:p.cl>=250?.5:0;
 const petMood=p=>p.cl>=900?'รักมาก':p.cl>=500?'สนิทกัน':p.cl>=250?'ปกติ':p.cl>=100?'ห่างเหิน':'ไม่ไว้ใจ';
 function petBonusTxt(d,k){const P=PETS[d];if(!P)return'';const L=Object.fromEntries(STK2);return Object.entries(P.b).map(([kk,v])=>`${L[kk]||kk} +${Math.round(v*(k||1))}`).join(' · ')}
 function petLure(){const m=mobs.get(me.at)||nearestMob(240);if(!m){toast('เลือกมอนที่จะล่อก่อน (แตะมอนแล้วกดใช้ขนมล่อ)');return false}
- const T=MT[m.t],P=PETS[T.d];if(!P||T.mini||T.boss||T.minion||m.ex){toast(`${T.n} เลี้ยงไม่ได้`);return false}if(me.pet&&penArr().length>=PEN_MAX){toast('มีสัตว์เลี้ยงอยู่แล้วและคอกเต็ม (6 ตัว) ปล่อยตัวเดิมก่อน (เมนู ☰ → สัตว์เลี้ยง)');return false}
+ const T=MT[m.t],P=PETS[T.pk||T.d];if(!P||T.mini||T.boss||T.minion||m.ex){toast(`${T.n} เลี้ยงไม่ได้`);return false}if(me.pet&&penArr().length>=PEN_MAX){toast('มีสัตว์เลี้ยงอยู่แล้วและคอกเต็ม (6 ตัว) ปล่อยตัวเดิมก่อน (เมนู ☰ → สัตว์เลี้ยง)');return false}
  if(dist(me.x,me.y,m.rx,m.ry)>260){toast('เข้าใกล้มอนอีกนิด');return false}
  const ch=cl(P.c*(1.6-m.hp/mxh(m)),2,95);addFx('ring',m.rx,m.ry,0,0,500,{r:40,c:'#ff8ab0'});
- if(R()*100<ch){if(me.pet)penArr().push(me.pet);pdexAdd(T.d);me.pet={d:T.d,n:T.n,cl:250,hu:70};me._eb=null;dealt(m,Math.ceil(m.hp)+1);for(let i=0;i<8;i++)addFx('pt',m.rx,m.ry-20,(R()-.5)*120,-R()*120,700,{c:'#ff8ab0'});sfx('jlvl');toast(`จับ ${T.n} ได้แล้ว! ตั้งชื่อได้ที่เมนู ☰ → สัตว์เลี้ยง`);logAdd(`<span class="j">ได้สัตว์เลี้ยง: ${esc(T.n)}</span>`);me.petX=m.rx;me.petY=m.ry;save(true)}
+ if(R()*100<ch){if(me.pet)penArr().push(me.pet);const pk=T.pk||T.d,rc=petRareRoll();pdexAdd(pk,rc);me.pet={d:pk,n:T.n,cl:250,hu:70};if(rc)me.pet.rc=rc;me._eb=null;dealt(m,Math.ceil(m.hp)+1);for(let i=0;i<8;i++)addFx('pt',m.rx,m.ry-20,(R()-.5)*120,-R()*120,700,{c:'#ff8ab0'});sfx('jlvl');toast(`จับ ${T.n} ได้แล้ว! ตั้งชื่อได้ที่เมนู ☰ → สัตว์เลี้ยง`);logAdd(`<span class="j">ได้สัตว์เลี้ยง: ${esc(T.n)}</span>`);me.petX=m.rx;me.petY=m.ry;save(true)}
  else{toast(`ล่อไม่สำเร็จ (โอกาส ${ch|0}%) — ตีให้เลือดลดก่อนจะง่ายขึ้น`);sfx('miss')}return true}
 function petFeed(){if(!me.pet){toast('ยังไม่มีสัตว์เลี้ยง');return false}const p=me.pet,h=p.hu,t0=petTier(p);p.hu=Math.min(100,h+25);p.cl=cl(p.cl+(h>90?-8:h<40?12:5),0,1000);if(petTier(p)!==t0)me._eb=null;
  me.petEmo={s:h>90?'อิ่มแล้ว…':'♥',t:now()};toast(h>90?`${p.n} อิ่มเกินไป ความสนิทลดลง`:`ให้อาหาร ${p.n} แล้ว`);return true}

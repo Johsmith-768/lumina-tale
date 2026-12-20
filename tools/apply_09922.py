@@ -1,0 +1,22 @@
+# v0.9.922 rare pets: src/js/32d_rarepet.js (rare colour forms 1%, ผีเสื้อแสงจันทร์ mmoth + จิ้งจอกทรายตะวัน sfox with spawner, fox dig) + edits in 32b/32c (book ✨, UI line, drawPet rc/flt).
+import os,sys,shutil
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+o=open(R+'/src/order.txt').read()
+if 'js/32d_rarepet.js' not in o:open(R+'/src/order.txt','w').write(o.replace('js/32c_petol.js\n','js/32c_petol.js\njs/32d_rarepet.js\n'))
+shutil.copy('/tmp/v89/32d_rarepet.js',R+'/src/js/32d_rarepet.js')
+sys.path.insert(0,R+'/tools')
+from srcpatch import rep,done
+rep("const T=MT[i];if(T.d===d&&!T.mini&&!T.boss&&!T.minion)return i","const T=MT[i];if((T.pk?T.pk===d:T.d===d)&&!T.mini&&!T.boss&&!T.minion)return i")
+rep("const T=MT[m.t],P=PETS[T.d];","const T=MT[m.t],P=PETS[T.pk||T.d];")
+rep("if(me.pet)penArr().push(me.pet);pdexAdd(T.d);me.pet={d:T.d,n:T.n,cl:250,hu:70};","if(me.pet)penArr().push(me.pet);const pk=T.pk||T.d,rc=petRareRoll();pdexAdd(pk,rc);me.pet={d:pk,n:T.n,cl:250,hu:70};if(rc)me.pet.rc=rc;")
+rep("for(const[kk,v]of Object.entries(PETS[p.pet.d].b))b[kk]=(b[kk]||0)+Math.round(v*k)}","for(const[kk,v]of Object.entries(PETS[p.pet.d].b))b[kk]=(b[kk]||0)+Math.round(v*k*(p.pet.rc?1.5:1))}")
+rep("rb:s.pet.rb?1:0}","rb:s.pet.rb?1:0,rc:['g','s','l'].includes(s.pet.rc)?s.pet.rc:0}")
+rep("hu:cl(+p.hu||0,0,100),rb:p.rb?1:0}))","hu:cl(+p.hu||0,0,100),rb:p.rb?1:0,rc:['g','s','l'].includes(p.rc)?p.rc:0}))")
+rep("for(const d in PETS)if(q[d])o[d]=1;if(s.pet)o[s.pet.d]=1;for(const p of s.pens)o[p.d]=1;","for(const d in PETS){if(q[d])o[d]=1;if(q[d+'*'])o[d+'*']=1}if(s.pet){o[s.pet.d]=1;if(s.pet.rc)o[s.pet.d+'*']=1}for(const p of s.pens){o[p.d]=1;if(p.rc)o[p.d+'*']=1}")
+rep("pt:me.pet?[me.pet.d,clip(me.pet.n,12),me.pet.rb?1:0]","pt:me.pet?[me.pet.d,clip(me.pet.n,12),me.pet.rb?1:0,me.pet.rc||0]")
+rep("t,o.petMv,null,p.pt[2]===1)","t,o.petMv,null,p.pt[2]===1,['g','s','l'].includes(p.pt[3])?p.pt[3]:0)")
+rep("drawPet(me.petX,me.petY,me.pet.d,me.petF||1,me.pet.n,t,me.petMv,me.petEmo,!!me.pet.rb);","drawPet(me.petX,me.petY,me.pet.d,me.petF||1,me.pet.n,t,me.petMv,me.petEmo,!!me.pet.rb,me.pet.rc);")
+rep("if(BOSS&&!boss){","spTick(t);if(BOSS&&!boss){")
+rep("const VER='0.9.921',NEWSD='20 ธ.ค.',NEWSN=76;","const VER='0.9.922',NEWSD='20 ธ.ค.',NEWSN=77;")
+rep("แยกจากมอนได้ง่ายขึ้น'];","แยกจากมอนได้ง่ายขึ้น','สัตว์เลี้ยงหายาก: จับได้มีโอกาส 1% เป็นร่างสีหายาก (ทอง/เงินจันทร์/เรืองแสง) โบนัส ×1.5 · ผีเสื้อแสงจันทร์ออกมาตอนกลางคืนในสวนผีเสื้อ · จิ้งจอกทรายตะวันออกมาตอนคาราวานอยู่ที่โอเอซิส'];")
+done()

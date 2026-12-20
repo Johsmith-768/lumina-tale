@@ -13,7 +13,7 @@ function hostTick(dt){if(!MAP||!peersSeen||MAP.arena)return;smnTick(now());wbHos
  else for(let b=0;b<NB;b++)if(cnt[b]<BANDS[b].q&&t>=spawnT[b]){const s=pickSpawn(b,livePos());uniqRoll(eliteRoll(spawnMob(s.t,s.x,s.y,b)));spawnT[b]=t+RESPAWN}
  if(MAP.tower){if(MAP.endless){if(!livePos().length){if(!twEmpty)twEmpty=t;if(t-twEmpty>20000&&TW.s){mobs.clear();TW={r:'',f:0,s:0,t:0,m:[]}}}else{twEmpty=0;etTick(t)}}else towerTick(t)}
  {const MI=MINI[MAP.id];if(MI&&filled){let alive=false;for(const m of mobs.values())if(m.t===MI.t){alive=true;break}if(alive)miniAt=0;else if(!miniAt)miniAt=t+180000+R()*120000;else if(t>miniAt){const B=BANDS.find(B=>B.t.some(e=>MT[e[0]].d===MT[MI.t].d))?BANDS.findIndex(B=>B.t.some(e=>MT[e[0]].d===MT[MI.t].d)):0,sp=pickSpawn(B,livePos());spawnMob(MI.t,sp.x,sp.y,-2);miniAt=0;sys(`★ ${MT[MI.t].n} ปรากฏตัวแล้ว!`)}}}
- if(BOSS&&!boss){if(!bossAt)bossAt=t+BOSS.first;else if(t>bossAt){spawnMob(BOSS.t,BOSS.x,BOSS.y,-1);bossAt=0;sys(`${MT[BOSS.t].n} ปรากฏตัวแล้ว!`)}}
+ spTick(t);if(BOSS&&!boss){if(!bossAt)bossAt=t+BOSS.first;else if(t>bossAt){spawnMob(BOSS.t,BOSS.x,BOSS.y,-1);bossAt=0;sys(`${MT[BOSS.t].n} ปรากฏตัวแล้ว!`)}}
  const pl=[];if(me&&!me.dead&&!inTown(me.x,me.y))pl.push({p:my6(),x:me.x,y:me.y,hid:me.hid>t,cast:!!me.cast});
  for(const[k,o]of others){const p=o.p;if(!p.dead&&!inTown(+p.x,+p.y))pl.push({p:k.slice(0,6),x:+p.x,y:+p.y,hid:!!p.hid,cast:!!p.cast})}
  for(const b of allBots())if(!b.dead&&!inTown(b.x,b.y))pl.push({p:b.id,x:b.x,y:b.y,hid:false,cast:false});
