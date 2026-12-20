@@ -141,7 +141,7 @@ function useSk(id){if(!me||me.dead)return;if(me.lfk){toast('ขณะขับ�
  if(s.tg==='mob'){let m=me.at?mobs.get(me.at):null;if(!m){m=nearestMob(450);if(!m){toast('ไม่มีมอนสเตอร์ใกล้ ๆ');return}me.at=m.id}me.pend=id;me.npc=null;me.sit=false;return}
  if(t<me.acd)return;me.sit=false;begin(id,null)}
 function teleport(x,y){const ox=me.x,oy=me.y;addFx('ring',ox,oy,0,0,500,{r:50,c:'#8fd3ff'});me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.pend='';me.pick=0;me.npc=null;me.cast=null;cam.x=x;cam.y=y-26;pushFx('warp',x,y,0,0,0)}
-function useItem(id){if(!me||me.dead||now()<me.potCd)return;if(me.lfk){toast('ใช้ไอเทมไม่ได้ขณะขับจักรกล');return}if(stunned(now())){toast('ขยับไม่ได้!');return}const I=IT[id];if(!I||I.k!=='use')return;const x=me.inv.find(y=>y.id===id);if(!x){toast(`${I.n}หมด — ซื้อได้ที่ร้านยาในเมือง`);return}
+function useItem(id){if(!me||me.dead||now()<me.potCd)return;if(me.lfk){toast('ใช้ไอเทมไม่ได้ขณะขับจักรกล');return}if(stunned(now())){toast('ขยับไม่ได้!');return}const I=IT[id];if(!I||I.k!=='use')return;const x=me.inv.find(y=>y.id===id);if(!x){toast(`${I.n}หมด — ซื้อได้ที่ร้านยาในเมือง · กดค้างแล้วลากออกนอกแถบเพื่อเอาออกจากช่องลัด`);return}
  const D=der(me);me.potCd=now()+350;if(id==='uegg'){uEgg(x);return}if(id==='lcore'){const S=lfS();if(S.c>=LF_MAXC){toast('แกนจันทราเต็มแล้ว (สูงสุด 3)');return}S.c=Math.min(LF_MAXC,S.c+1);delItem(x,1);sfx('equip');toast('🌙 แกนจันทรา +1');save();return}if(id==='nyfw'||id==='nyexp'){nyUse(x,id);return}
  if(id!=='fly'&&id!=='bfly')sfx('potion');
  if(id==='green'){if(me.sts)me.sts.psn=0;num(me.x,me.y-60,'หายพิษ','#8dff6a')}else if(id==='red'||id==='orange'){const a=Math.round((id==='red'?60:180)*(1+D.s.vit*.02));me.hp=Math.min(D.mhp,me.hp+a);num(me.x,me.y-60,'+'+a,'#6dff8a')}
