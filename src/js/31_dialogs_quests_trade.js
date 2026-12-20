@@ -509,6 +509,8 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.gfx!=null){setGfx(+d.gfx);soundUI()}
   else if(d.ngt){setNight(d.ngt);soundUI()}
   else if(d.fpsc!=null){setFpm(d.fpsc==='1'?'30':d.fpsc==='0'?'60':d.fpsc);soundUI()}
+ else if(d.pstore){penStore();petUI()}
+ else if(d.ppen!=null){penSwap(+d.ppen);petUI()}
  else if(d.pfeed){if(!invCount('pfood')){petUI('ไม่มีอาหาร ซื้อได้ที่ร้านยา');return}const x=me.inv.find(y=>y.id==='pfood');if(petFeed()){delItem(x,1);save()}petUI()}
  else if(d.pname){if(!me.pet)return;const n=prompt('ตั้งชื่อสัตว์เลี้ยง',me.pet.n);if(n!=null){me.pet.n=clip(n.trim(),12)||me.pet.n;save()}petUI()}
  else if(d.prel){if(!me.pet)return;if(!me.petRel){me.petRel=1;petUI();setTimeout(()=>{me.petRel=0},4000);return}me.petRel=0;const n=me.pet.n;me.pet=null;me._eb=null;me.petX=null;save(true);toast(`ปล่อย ${n} กลับสู่ธรรมชาติแล้ว`);closeDlg()}
