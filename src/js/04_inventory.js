@@ -105,11 +105,11 @@ const S99=[['str','💪','ATK +5% · ตีปกติ 10% ทุบเกร�
 const x99=p=>{const t=p&&p.st||{};return{str:t.str>=99,agi:t.agi>=99,vit:t.vit>=99,int:t.int>=99,dex:t.dex>=99,luk:t.luk>=99}};
 function st99Info(){const X=x99(me);return`<b>⭐ โบนัสขีดสุด (ค่าพื้นฐาน 99):</b><br>${S99.map(([k,ic,d])=>`<span style="${X[k]?'color:#b07800;font-weight:700':'opacity:.6'}">${X[k]?'⭐':'☆'} ${k.toUpperCase()} ${ic} ${d}</span>`).join('<br>')}`}
 function der(p){const X9=x99(p),eb=p._eb||(p._eb=eqBonus(p)),s=eff(p,eb),c=CLS[p.c]||CLS.nv,lv=p.lv,W=wep(p),WI=W&&IT[W.id],wt=WI?WI.wt:'none',bow=wt==='bow';
- const dm=(wt==='sword'&&act(p,'thq')?.7:1)*(act(p,'adrn')?.7:1),draw=(1400-s.agi*14-s.dex*4)*dm,xf=draw<250?Math.min(s.agi,Math.floor((250-draw)/(14*dm))):0;
+ const dm=(wt==='sword'&&act(p,'thq')?.7:1)*(act(p,'adrn')?.7:1)*(1-(eb.luas||0)/100),draw=(1400-s.agi*14-s.dex*4)*dm,xf=draw<250?Math.min(s.agi,Math.floor((250-draw)/(14*dm))):0;
  const watk=WI?WI.atk+(W.r|0)*7:0,adef=eqItems(p).reduce((a,x)=>a+(IT[x.id].sl!=='weapon'?(x.r|0):0),0);
  const cel=W&&(W.c||[]).map(c=>IT[c]&&IT[c].el).find(Boolean);
  return{s,eb,wt,el:WI&&WI.el||cel||'n',mhp:Math.floor(((35+lv*14)*c.hp*(1+s.vit*.02)+s.vit*3+(eb.hp||0))*(1+((eb.hpP||0)+L(p,'kmast')*2+L(p,'rkm')*2+L(p,'mcm')*2+L(p,'lum')*2+(X9.vit?5:0))/100)),msp:Math.floor((10+lv*3)*c.sp*(1+s.int*.02)+s.int*2+(eb.sp||0)),
- atk:Math.floor(((bow?s.dex*2+(s.str/4|0):s.str*2+(s.dex/4|0))+statAtk(s,bow)+lv+watk+(eb.atk||0)+L(p,'swm')*4+L(p,'db')*3+L(p,'bbane')*4+L(p,'rkm')*6+L(p,'rgm')*5+(wt==='katar'?L(p,'ktm')*3:0)+L(p,'gxm')*5+L(p,'wpr')*3+L(p,'mcm')*6+L(p,'rpd')*4+act(p,'impo'))*(1+((eb.atkP||0)+act(p,'pwt')+(X9.str?5:0))/100)),matk:Math.floor((s.int*3+(s.int*s.int/10|0)+lv)*(1+((eb.matkP||0)+L(p,'wlm')*3+L(p,'abm')*3+(X9.int?5:0))/100)),
+ atk:Math.floor(((bow?s.dex*2+(s.str/4|0):s.str*2+(s.dex/4|0))+statAtk(s,bow)+lv+watk+(eb.atk||0)+L(p,'swm')*4+L(p,'db')*3+L(p,'bbane')*4+L(p,'rkm')*6+L(p,'rgm')*5+(wt==='katar'?L(p,'ktm')*3:0)+L(p,'gxm')*5+L(p,'wpr')*3+L(p,'mcm')*6+L(p,'rpd')*4+act(p,'impo'))*(1+((eb.atkP||0)+act(p,'pwt')+(X9.str?5:0)+(eb.luas&&draw<250?eb.luas:0))/100)),matk:Math.floor((s.int*3+(s.int*s.int/10|0)+lv)*(1+((eb.matkP||0)+L(p,'wlm')*3+L(p,'abm')*3+(X9.int?5:0))/100)),
  delay:Math.max(250,draw),xf,hit:lv+s.dex+(s.luk/3|0)+(X9.dex?20:0)+L(p,'vul')+L(p,'wpr')*2+L(p,'rgm')*2+(eb.hit||0),flee:lv+s.agi+(s.luk/5|0)+(X9.agi?10:0)+(eb.flee||0)+L(p,'idg')*3+xf,pdg:1+s.luk/10,mdef:s.int+(s.vit/2|0)+(eb.mdef||0),crit:(1+s.luk*.3+(eb.crit||0)+L(p,'gxm')+(X9.luk?5:0))*(wt==='katar'?2:1),
  def:(s.vit*.6|0)+(eb.def||0)+adef+L(p,'dp')+L(p,'abm')*2+L(p,'tpm')*2+L(p,'lum')*3+act(p,'ang')+act(p,'end'),rng:bow?300+L(p,'vul')*15:c.rng,maxw:2000+s.str*30+L(p,'enw')*200,x9:X9}}
 
