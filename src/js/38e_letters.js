@@ -4,15 +4,15 @@
    nmTick every 5 s: sealed letters that are due come first (no daily cap), otherwise at most ONE townsfolk letter per local day, picked by nmPick from what the player has done.
    Kept letters (⭐, max 20) never expire and are never pushed out of the 50-mail cap (mlTrim). GM menu: nmall / nmfut. ===== */
 const NM={lumi:{n:'ลูมิ',st:'#d5e8ff',st2:'#6f9fdc',ink:'#4a3a52',f:'Mali'},
- smith:{n:'ช่างตีบวก',c:'sw',hair:'#3a3a3a',st:'#ffd9a8',st2:'#c8702a',ink:'#3d2412',f:'Mali'},
- nurse:{n:'ป้าพยาบาล',c:'ac',hair:'#6a3b2a',st:'#ffdbe4',st2:'#e07a98',ink:'#5c3440',f:'Mali'},
+ smith:{n:'ช่างตีบวก',c:'sw',hair:'#5a3c2a',hs:5,skn:'n_refine',st:'#ffd9a8',st2:'#c8702a',ink:'#3d2412',f:'Mali'},
+ nurse:{n:'ป้าพยาบาล',c:'ac',hair:'#7a4a34',hs:14,skn:'n_heal',st:'#ffdbe4',st2:'#e07a98',ink:'#5c3440',f:'Mali'},
  myst:{n:'ไม่ลงชื่อ',st:'#1c2450',st2:'#c9b26a',ink:'#efe6c8',f:'Charmonman'},
  self:{n:'ตัวฉันในวันนั้น',st:'#e2f3d6',st2:'#77ab58',ink:'#33475e',f:'Mali'}};
 const nmK=m=>m&&typeof m.k==='string'&&Object.prototype.hasOwnProperty.call(NM,m.k)?m.k:'';
 const NMFC={};
-function nmFace(k,L){const D=NM[k],sn=L&&L.sn||{},cc=k==='self'?(CLS[sn.c]?sn.c:me.c):D.c,hi=k==='self'?(sn.hr!=null?sn.hr|0:me.hr|0):0,hs=k==='self'?cl((sn.hs!=null?sn.hs:me.hs)|0,0,19):0,key=k+cc+hi+'_'+hs;if(NMFC[key])return NMFC[key];
+function nmFace(k,L){const D=NM[k],sn=L&&L.sn||{},cc=k==='self'?(CLS[sn.c]?sn.c:me.c):D.c,hi=k==='self'?(sn.hr!=null?sn.hr|0:me.hr|0):0,hs=k==='self'?cl((sn.hs!=null?sn.hs:me.hs)|0,0,19):D.hs|0,key=k+cc+hi+'_'+hs;if(NMFC[key])return NMFC[key];
  const c=document.createElement('canvas');c.width=c.height=168;const q=c.getContext('2d'),og=g;g=q;q.setTransform(4,0,0,4,84,292);
- try{drawChar(cc,{f:1,wk:0,mv:false,hair:k==='self'?HAIR[cl(hi,0,HAIR.length-1)]:D.hair,hs,atkA:-1e9,x:0},600)}catch(e){}finally{g=og}return NMFC[key]=c.toDataURL()}
+ try{drawChar(cc,{f:1,wk:0,mv:false,hair:k==='self'?HAIR[cl(hi,0,HAIR.length-1)]:D.hair,hs,skn:D.skn,wt:D.skn?'none':undefined,atkA:-1e9,x:0},600)}catch(e){}finally{g=og}return NMFC[key]=c.toDataURL()}
 function nmStamp(k,w,L){const D=NM[k],h=w*1.2;let d='';const nx=8,ny=10,sx=80/nx,sy=96/ny;d='M0 0';for(let i=0;i<nx;i++)d+=`h${sx*.25}a${sx*.25} ${sx*.25} 0 0 0 ${sx*.5} 0h${sx*.25}`;for(let i=0;i<ny;i++)d+=`v${sy*.25}a${sy*.25} ${sy*.25} 0 0 0 0 ${sy*.5}v${sy*.25}`;for(let i=0;i<nx;i++)d+=`h${-sx*.25}a${sx*.25} ${sx*.25} 0 0 0 ${-sx*.5} 0h${-sx*.25}`;for(let i=0;i<ny;i++)d+=`v${-sy*.25}a${sy*.25} ${sy*.25} 0 0 0 0 ${-sy*.5}v${-sy*.25}`;
  const art=k==='lumi'?`<circle cx="40" cy="42" r="28" fill="#fff" opacity=".6"/>${nmSprig(30,66,.62,-20,'#8dbb8c')}${nmSprig(50,66,.62,20,'#a5cc9c')}${nmFlower(27,34,1.05,'#8fb4ee')}${nmFlower(53,36,.95,'#f3a9c4')}${nmFlower(40,25,1.2,'#b9a2ea')}<g fill="none" stroke="#c8922a" stroke-width="2.6" stroke-linecap="round"><circle cx="40" cy="49" r="7.5"/><path d="M36 56l-5 14m0-4l-4-1.5M40 57v15m0-4h4.5M44 56l5 14m-1.4-4l4-1.5"/></g>`:k==='myst'?`<circle cx="40" cy="42" r="26" fill="#2c3878"/><circle cx="40" cy="42" r="15" fill="#ffe9a0" opacity=".25"/>${nmLamp(40,42,.62)}`:`<circle cx="40" cy="44" r="28" fill="#fff" opacity=".55"/><image href="${nmFace(k,L)}" x="8" y="10" width="64" height="64"/>`;
  return`<svg viewBox="-1 -1 82 98" width="${w}" height="${h}" style="display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))"><path d="${d}Z" fill="#fffdf6"/><rect x="6" y="6" width="68" height="84" rx="2" fill="${D.st}"/><rect x="8.5" y="8.5" width="63" height="79" rx="1" fill="none" stroke="${D.st2}" stroke-width="1.4"/><svg x="8" y="8" width="64" height="66" viewBox="8 8 64 66">${art}</svg><rect x="8.5" y="74" width="63" height="13.5" fill="${D.st2}"/><text x="40" y="84" text-anchor="middle" font-family="Mitr" font-size="8.5" font-weight="500" fill="${k==='myst'?'#1c2450':'#fff'}">${k==='myst'?'? ? ?':'ลูมินา'}</text></svg>`}

@@ -83,8 +83,8 @@ drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return
  const r=Math.max(.9,S<4?1.1*S:4.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x,self=(x,y)=>b.drawImage(B.c,0,0,bw,bh,x,y,bw,bh);
  b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<3;i++)self(0,0);b.globalCompositeOperation='source-in';b.fillStyle='#2e1830';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
  a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';
- if(S<4){const q=r*.8;self(q,0);self(-q,0);self(0,q);self(0,-q);a.drawImage(B.c,0,0,bw,bh,bx,by,bw,bh)}
- else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.cos(q)*r,by+Math.sin(q)*r,bw,bh)}}a.restore();b.restore();
+ if(S<4){const q=Math.max(1,Math.round(r*.8));/* whole pixels: a fractional shift would sample stale rows outside the box */self(q,0);self(-q,0);self(0,q);self(0,-q);a.drawImage(B.c,0,0,bw,bh,bx,by,bw,bh)}
+ else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.round(Math.cos(q)*r),by+Math.round(Math.sin(q)*r),bw,bh)}}a.restore();b.restore();
  og.save();og.setTransform(1,0,0,1,0,0);og.shadowBlur=0;og.shadowColor='transparent';og.drawImage(A.c,0,0,w,h,x0,y0,w,h);og.restore();
  for(const[f,q,T]of fq){og.save();og.setTransform(T.a,T.b,T.c,T.d,T.e+x0,T.f+y0);try{f(...q)}finally{og.restore()}}};
 /* NPC looks: Lumi's own outfit everywhere she stands, eye shapes for the others */
