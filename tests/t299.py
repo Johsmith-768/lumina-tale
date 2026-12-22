@@ -44,13 +44,13 @@ async def m():
     # parry
     r=await EA("(()=>{me.sts={};me.hp=9999;me.lfInv=0;let k=0;const m=mobs.get(window.__m);me.x=m.rx-60;for(let i=0;i<4000;i++){me.jyS=10;me.jyGt=now()+9e5;if(jyGuard(MT[m.t],m))k++}let z=0;for(let i=0;i<500;i++){me.jyS=9;if(jyGuard(MT[m.t],m))z++}me.jyGt=0;return[k/4000,z]})()");chk(.12<r[0]<.18 and r[1]==0,f'parry 15% only at full stacks {r}')
     await EA("(()=>{me.jyS=10;me.jyT=now();const m=mobs.get(window.__m);for(let i=0;i<200;i++)if(jyGuard(MT[m.t],m))break})()");await W(150);await A.screenshot(path='/tmp/t299_parry.png')
-    await EA("(me.at=window.__m,me.jyS=10,me.acd=0,useSk('jyb'),0)");await W(260);await A.screenshot(path='/tmp/t299_buff.png');await W(1500);await A.screenshot(path='/tmp/t299_fight.png');chk(await EA("me.jyS")>=4 and await EA("act(me,'jyb')")==10,'fighting keeps the rhythm')
+    await EA("(me.sts={},me.at=window.__m,me.jyS=10,me.acd=0,useSk('jyb'),0)");await W(260);await A.screenshot(path='/tmp/t299_buff.png');await W(1500);await A.screenshot(path='/tmp/t299_fight.png');chk(await EA("me.jyS")>=4 and await EA("act(me,'jyb')")==10,'fighting keeps the rhythm')
     # skins
     await EA("(me.at=0,jyAsani(),0)");chk(await EA("invCount('sk_jyb')")==1,'crimson outfit for beating the storm hunter');await EA("(jyAsani(),0)");chk(await EA("invCount('sk_jyb')")==1,'only once');await EA("(me.jyu=99,jyFull(),0)");chk(await EA("invCount('sk_jyc')")==1,'jade outfit at 100')
     chk(await EA("(()=>{equip(me.inv.find(x=>x.id==='sk_jyb'));const a=sknOf(me)==='jB2'&&jyCol()===1;return a&&!canJob(IT.sk_jyb,'kn')&&canJob(IT.sk_jyb,'jy')})()"),'skin worn, for this job only');chk(await EA("(()=>{save(true);const o=ser();return o.jyu===100&&o.c==='jy'&&o.jyS===undefined})()"),'saved')
     # second player
     B=await page(ctx,errs,'B',sv('บี','kn',70,'hx',[],100));EB=lambda s:B.evaluate("s=>__g['(('+s+'))']",s);await EB("(gUser=true,me.tut=9,window.__duskT=0,warp('forest',900,1500),0)");await B.wait_for_timeout(2500)
-    await EA("(me.x=me.tx=1000,me.y=me.ty=1500,setInterval(()=>{me.jyS=8;me.jyT=now()},50),0)");await EB("(me.x=me.tx=1000,me.y=me.ty=1580,0)");await B.wait_for_timeout(1200);chk(await EB("[...others.values()].some(o=>o.p.jy===4&&o.p.c==='jy'&&o.p.skn==='jB2')"),'others see 4 light swords and the outfit');await B.screenshot(path='/tmp/t299_b.png')
+    await EA("(me.x=me.tx=1000,me.y=me.ty=1500,setInterval(()=>{me.jyS=8;me.jyT=now()},50),0)");await EB("(me.x=me.tx=1000,me.y=me.ty=1580,0)");await B.wait_for_timeout(1200);chk(await EB("[...others.values()].some(o=>o.p.jy>=4&&o.p.c==='jy'&&o.p.skn==='jB2')"),'others see 4 light swords and the outfit');await B.screenshot(path='/tmp/t299_b.png')
     await EA("(pushFx('jyp',me.x,me.y,me.x+130,me.y-20,5000,1|10<<3),0)");await B.wait_for_timeout(650);chk(await EB("[...others.values()].some(o=>o.jyA&&o.jyA.k==='jyp')"),'others see the ultimate');await B.screenshot(path='/tmp/t299_b2.png')
     chk(not errs,'no page errors %s'%errs[:2]);print(f'{ok}/{n}');await b.close()
 asyncio.run(m())

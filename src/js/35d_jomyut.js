@@ -23,7 +23,7 @@ function jyTick(t){if(!me||!jyJob(me.c)){if(me&&me.jyS)me.jyS=0;return}const D=m
 /* skills with their own cooldown: [field on me, ms] */
 const JYCD={jyd:['jyC',4000],jmd:['jmC',8000],jmu:['jmU',20000]};
 function jyCdW(id,t){const k=JYCD[id],w=k&&me?(me[k[0]]||0)-t:0;return w>0?Math.min(100,w/k[1]*100)+'%':''}
-function jyReq(id){const t=now();if(!jyArm(me)){toast(me.eq&&me.eq.shield?'ถอดโล่ก่อน จอมยุทธใช้กระบี่มือเดียว':'ต้องถือดาบมือเดียว');return false}
+function jyReq(id){const t=now();if(!jyArm(me)){toast(me.eq&&me.eq.shield?`ถอดโล่ก่อน ${CLS[me.c].n}ใช้กระบี่มือเดียว`:'ต้องถือดาบมือเดียว');return false}
  {const k=JYCD[id],w=k?(me[k[0]]||0)-t:0;if(w>0){toast(`${SKL[id].n} พร้อมในอีก ${(w/1000).toFixed(1)} วิ`);return false}}if((id==='jyp'||id==='jmu')&&(me.jyS|0)<4){toast('ต้องมีอย่างน้อย 4 จังหวะ (กระบี่แสง 2 เล่ม)');return false}return true}
 const jyCk=k=>k==='jB2'?1:k==='jC2'||k==='jC3'?2:k==='jB3'?3:0,jyCol=()=>jyCk(sknOf(me));
 function jyExec(id,m,l,T,tx,ty){const t=now();if(!jyArm(me))return;
@@ -51,7 +51,7 @@ const jyPt=(p,d)=>{const hx=7+p.wx+Math.sin(p.ww)*d,hy=-24+p.wy-Math.cos(p.ww)*d
 function jyTrail(K,u,k){const N=9,A=[],B=[];for(let i=0;i<=N;i++){const p=jyKf(K,Math.max(0,u-.24*i/N));A.push(jyPt(p,35));B.push(jyPt(p,15))}let L0=0;for(let i=0;i<N;i++)L0+=Math.hypot(A[i+1][0]-A[i][0],A[i+1][1]-A[i][1]);if(L0<12)return;const C=JYP[k];g.lineCap='round';for(let i=0;i<N;i++){const q=1-i/N;g.fillStyle=`rgba(${C.m},${.6*q*q})`;g.beginPath();g.moveTo(...A[i]);g.lineTo(...A[i+1]);g.lineTo(...B[i+1]);g.lineTo(...B[i]);g.closePath();g.fill();g.strokeStyle=`rgba(255,255,255,${.95*q})`;g.lineWidth=1.7*q+.2;g.beginPath();g.moveTo(...A[i]);g.lineTo(...A[i+1]);g.stroke()}}
 const jyK=o=>jyCk(o.skn);
 {const _d=drawPlayer;drawPlayer=function(o,x,y,t,mine){if(!o||!jyJob(o.c)||o.__w||o.lfk)return _d(o,x,y,t,mine);const src=mine?me:o.lnk,k=jyK(o),n=o.dead?0:mine?(me.jyS|0)>>1:cl((o.jyn|0)&7,0,7),A=src&&src.jyA;if(A)o.jyA=A;o.jh=mine?me.jmh|0:(o.jyn|0)&8?1:0;
- try{if(!o.dead&&GFX>0&&A&&(A.k==='jyd'||A.k==='jmd')&&t-A.t<340){const q=(t-A.t)/340,m=Math.min(1,(t-A.t)/130);for(let i=5;i>0;i--){const u=m-i*.17;if(u<=0)continue;g.save();g.translate(A.x0+(A.x1-A.x0)*u,A.y0+(A.y1-A.y0)*u);g.globalAlpha*=(.42-i*.05)*(1-q);pcDraw(o.c,Object.assign({},o,{mv:true,wk:1.2,atkA:-1e9,huT:0,chT:0,emo:0,jyA:null}),t);g.restore()}}
+ try{if(!o.dead&&GFX>0&&A&&(A.k==='jyd'||A.k==='jmd')&&t-A.t<340){const q=(t-A.t)/340,m=Math.min(1,(t-A.t)/130);for(let i=5;i>0;i--){const u=m-i*.17;if(u<=0)continue;g.save();g.translate(A.x0+(A.x1-A.x0)*u,A.y0+(A.y1-A.y0)*u);g.globalAlpha*=(.42-i*.05)*(1-q);pcDraw(o.c,Object.assign({},o,{mv:true,wk:1.2,atkA:-1e9,huT:0,chT:0,emo:0,jyA:null},o.c==='jm'&&!o.skn&&!o.jh?{hair:JMHAIR}:null),t);g.restore()}}
   if(n){g.save();g.translate(x,y-(WEV[o.ey]?20:0));if(o.sit)g.translate(0,7);jyFan(n,k,t);g.restore()}}catch(e){}
  const r=_d(o,x,y,t,mine);
  try{if(!o.dead&&!o.sit&&GFX>0&&(mine||!CROWD)&&o.wt==='sword'){const M=jyMove(o,t);if(M&&M[0]!=='jyb'&&M[0]!=='jmf'&&!(o.ws&&STW.two.has(o.ws))){g.save();g.translate(x,y);g.scale(o.f||1,1);jyTrail(JYM[M[0]][1],M[1],k);g.restore()}}

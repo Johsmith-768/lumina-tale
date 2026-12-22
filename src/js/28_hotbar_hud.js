@@ -41,7 +41,7 @@ function cbTick(t){if(!CMB||!me)return;const C=me.cmb[CMB.i];if(!C||me.dead||me.
  if(t-CMB.t0>25000){cbStop('');return}if(me.pend&&!(me.at&&mobs.has(me.at))){me.pend='';cbStop('คอมโบหยุด: เป้าหมายล้มแล้ว');return}
  if(me.cast||me.pend||t<me.acd||t<CMB.nx)return;
  const id=C.s[CMB.k],s=SKL[id],l=L(me,id),skip=()=>{CMB.st[CMB.k]=2;CMB.k++;CMB.tw=0;cbHud()};
- if(!s||!l||me.sp<SV(s.sp,l)){skip();return}
+ if(!s||!l||me.sp<SV(s.sp,l)||(JYCD[id]&&(me[JYCD[id][0]]||0)>t+1200)||((id==='jyp'||id==='jmu')&&(me.jyS|0)<4)){skip();return}
  if(s.tg==='mob'&&!(me.at&&mobs.has(me.at))&&!nearestMob(450)){cbStop('คอมโบหยุด: ไม่มีมอนสเตอร์ใกล้ ๆ');return}
  if(!CMB.tw)CMB.tw=t;if(t-CMB.tw>1500){skip();return}
  const a0=me.acd,sp0=me.sp;CMB.nx=t+300;CMBin=1;try{useSk(id)}finally{CMBin=0}
