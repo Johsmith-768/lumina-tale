@@ -460,7 +460,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.qdo!=null)questClaim(+d.qdo);
  else if(d.qtab){qTab=d.qtab;questUI(dlgNpc)}else if(d.hbdo!=null)hbClaim(+d.hbdo);else if(d.hbrr!=null)hbReroll(+d.hbrr);else if(d.hbchest)hbChest();else if(d.chdo!=null)chClaim(+d.chdo);else if(d.wkdo)wkClaim();
  else if(d.alt){albTab=d.alt;albSel='';albumUI()}else if(d.alc){albSel=albSel===d.alc?'':d.alc;albumUI()}
- else if(d.crt){crTab=d.crt;craftUI(dlgNpc)}else if(d.crm){craftDo(+d.crm)}else if(d.xmr!=null&&d.xmr!==''){santaDo(+d.xmr)}else if((d.mlo||d.mlc||d.mlb||d.mlall)&&mailClick(d)){}
+ else if(d.crt){crTab=d.crt;craftUI(dlgNpc)}else if(d.crm){craftDo(+d.crm)}else if(d.xmr!=null&&d.xmr!==''){santaDo(+d.xmr)}else if((d.mlo||d.mlc||d.mlb||d.mlall||d.mlt||d.mlw||d.mld||d.mls||d.mlf)&&mailClick(d)){}
  else if(d.cqd)cqDaily();else if(d.cqs)cqStep();
  else if(d.kw){const w=KW.find(x=>x[0]===d.kw);if(!w||!dlgNpc||dlgNpc.k!=='stor'||MAP.id!=='field')return;if(!kOpenMap(w[0])){storUI(dlgNpc,'ต้องเดินไปถึงแมพนี้ด้วยตัวเองก่อนค่ะ');return}
   if(kUseP&&!me.gm){if((STOR.kp|0)<100){storUI(dlgNpc,'แต้มไม่พอค่ะ');return}STOR.kp-=100;storSave()}else if(!me.gm){if(me.z<w[1]){storUI(dlgNpc,'เงินไม่พอค่ะ');return}me.z-=w[1];kEarn(w[1])}

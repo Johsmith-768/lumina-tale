@@ -57,11 +57,11 @@ function nyBurst(x,y,seed){const rnd=wSR((seed|0)%2147483646+1),P=['255,210,90',
  for(let i=0;i<3;i++){const dx=(rnd()-.5)*260,dy=-230-rnd()*170,rgb=P[(rnd()*P.length)|0],at=now()+i*280;
   bfq.push({at,fn:()=>{const X=x+dx,Y=y+dy;VFX('shards',X,Y,0,0,1500,{r:90,n:28,rgb,sz:4,grav:.4,lift:0});VFX('motes',X,Y,0,0,1500,{r:75,n:16,shape:'spark',rgb,up:20});VFX('flash',X,Y,0,0,200,{rgb,a:.04});if(me&&dist(me.x,me.y,x,y)<900)sfxAt('buff',X,Y,.6)}})}}
 
-function mailAdd(m){if(!me)return false;me.ml=Array.isArray(me.ml)?me.ml:[];if(me.ml.some(x=>x.id===m.id))return false;me.ml.push({id:String(m.id),ic:m.ic||'✉️',t:clip(String(m.t||''),40),s:clip(String(m.s||''),300),it:(m.it||[]).filter(e=>IT[e[0]]).slice(0,5),z:m.z|0,at:m.at||gmNow(),exp:m.exp||0,got:0});me.ml=me.ml.slice(-50);save(true);mailBar(true);return true}
+function mailAdd(m){if(!me)return false;me.ml=Array.isArray(me.ml)?me.ml:[];if(me.ml.some(x=>x.id===m.id))return false;me.ml.push({id:String(m.id),ic:m.ic||'✉️',t:clip(String(m.t||''),40),s:clip(String(m.s||''),300),it:(m.it||[]).filter(e=>IT[e[0]]).slice(0,5),z:m.z|0,at:m.at||gmNow(),exp:m.exp||0,got:0});me.ml=mlTrim(me.ml);save(true);mailBar(true);return true}
 function mailList(){if(!me)return[];const t=gmNow(),L=[];me.gc=Array.isArray(me.gc)?me.gc:[];
  if(typeof GMS!=='undefined'&&cloud.uid)for(const g of GMS.gifts){if(g.to!=='all'&&g.to!==cloud.uid)continue;const got=me.gc.includes(g.id);if(g.until&&t>g.until&&!got)continue;if(got&&t-(g.t||0)>ML_KEEP)continue;
   L.push({id:'g:'+g.id,gid:g.id,ic:'🎁',from:'เจ้าของเกม',t:g.msg||'ของขวัญจากเจ้าของเกม',s:g.msg||'ของขวัญจากเจ้าของเกม ขอให้สนุกกับการผจญภัยนะ!',it:g.it,z:g.z|0,at:g.t||0,exp:g.until||0,got:got?1:0})}
- for(const m of Array.isArray(me.ml)?me.ml:[]){if(m.exp&&t>m.exp&&!m.got)continue;if(m.got&&t-(m.at||0)>ML_KEEP)continue;L.push(Object.assign({from:'ระบบ'},m,{id:'m:'+m.id,mid:m.id}))}
+ for(const m of Array.isArray(me.ml)?me.ml:[]){if(m.exp&&t>m.exp&&!m.got)continue;if(m.got&&!m.fv&&t-(m.at||0)>ML_KEEP)continue;L.push(Object.assign({from:'ระบบ'},m,{id:'m:'+m.id,mid:m.id}))}
  return L.sort((a,b)=>(b.at||0)-(a.at||0))}
 const mlHas=m=>(m.it&&m.it.length)||m.z>0;
 const mlNew=()=>mailList().filter(m=>!m.got).length;
