@@ -46,6 +46,7 @@ js/25i_credit.js
 js/25j_mech_wings.js
 js/25k_char_v2.js
 js/25l_npc_outfits.js
+js/25m_poses.js
 js/26_mail_newyear.js
 js/27_flight_frame.js
 js/27b_gpu_probe.js
@@ -73,5 +74,6 @@ js/38b_journal.js
 js/38c_npc_talk.js
 js/38d_asani.js
 js/38e_letters.js
+js/38f_lantern.js
 js/39_start_news.js
 page/tail.html

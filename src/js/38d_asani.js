@@ -234,7 +234,7 @@ function ahHP(){const L=me.lv,a=MT.filter(T=>T&&!T.boss&&!T.mini&&!T.minion&&!T.
 
 /* ---------- flow ---------- */
 function ahWarn(){if(AH.s)return;AH.s=1;AH.t=now()+10000;sfx('zap');bBanner('⚡ มีบางอย่างจ้องมองคุณอยู่…','ฟ้าคำราม · อีก 10 วินาที','#9fd8ff');ahEdge(1);sys('⚡ ฟ้าคำรามอยู่ไกลๆ… มีบางอย่างกำลังตามกลิ่นคุณ')}
-function ahStart(){AH.s=2;AH.end=now()+AHDUR;const lv=Math.min(160,me.lv+5);AH.mhp=AH.hp=ahHP();Object.assign(MT[AHT],{lv,hp:AH.mhp});ahMe().cd=Date.now()+AHCD;ahSpawn();
+function ahStart(){AH.s=2;AH.end=now()+AHDUR;const lv=Math.min(160,me.lv+5);AH.mhp=AH.hp=ahHP();AH.hl=new Map();Object.assign(MT[AHT],{lv,hp:AH.mhp});ahMe().cd=Date.now()+AHCD;ahSpawn();
  bBanner('⚡ อสนีกาฬ ออกล่า!','หนีเข้าเมือง · รอดให้ครบ 3 นาที · หรือล้มมัน','#9fd8ff');sfx('mvp');shake=Math.max(shake,8);ahEdge(2)}
 function ahSpawn(){const a=R()*6.283;let x=cl(me.x+Math.cos(a)*620,80,WS-80),y=cl(me.y+Math.sin(a)*620,80,WS-80);
  const m={id:AHID,t:AHT,b:-2,x,y,rx:x,ry:y,hp:AH.hp,sx:x,sy:y,dx:x,dy:y,wt:0,tg:'',f:x<me.x?1:-1,ph:0,fl:0,cd:0,atkA:0,ah:1,pz:0,cd2:now()+2500,fz:0};
@@ -244,14 +244,31 @@ function ahEnd(why){const m=AH.m;if(mobs.get(AHID))mobs.delete(AHID);if(me&&me.a
  else if(why==='time'){A.e=(A.e|0)+1;bBanner('รอดแล้ว!','อสนีกาฬเลิกล่า แล้วหายไปกับสายฟ้า','#cfe8ff');jrAdd('ah','รอดจากอสนีกาฬครบ 3 นาที','มันจ้องอยู่ครู่หนึ่ง ก่อนจะหายไปกับสายฟ้า',1);if(m)for(let i=0;i<3;i++)ahBolt(m.x+(R()-.5)*60,m.y,0)}
  else if(why==='caught'){A.c=(A.c|0)+1;bBanner('ถูกจับได้…','บัฟหายหมด · SP เหลือ 0 · ช็อกไฟฟ้า 5 นาที','#ff9a9a');jrAdd('ah','ถูกอสนีกาฬจับได้','ตัวยังชาอยู่เลย… ครั้งหน้าต้องหนีให้พ้น')}
  save()}
-function ahWin(m){const A=ahMe();A.k=(A.k|0)+1;mobs.delete(AHID);if(me.at===AHID)me.at=0;AH.m=null;AH.s=0;ahEdge(0);ahHudSet(null);AH.chk=now()+600000;
+function ahWin(m){const A=ahMe();AH.w=[(AH.w?AH.w[0]:Date.now()%1e9)+1,...[...(AH.hl||[])].filter(e=>e[1]>=AH.mhp*.02).map(e=>e[0]).slice(0,12)];AH.wT=now();try{gsPush('asani')}catch(e){}A.k=(A.k|0)+1;mobs.delete(AHID);if(me.at===AHID)me.at=0;AH.m=null;AH.s=0;ahEdge(0);ahHudSet(null);AH.chk=now()+600000;
  addItem('ah_fang');for(let i=0;i<6;i++)ahBolt(m.x+(R()-.5)*120,m.y+(R()-.5)*40,i*80);for(let i=0;i<30;i++)addFx('pt',m.x,m.y-60,(R()-.5)*300,-R()*260,900+R()*400,{c:['#ffffff','#9fd8ff','#cfe8ff'][i%3]});
  bBanner('⚡ ล้มอสนีกาฬได้!','ได้รับ เขี้ยวอสนี · ฉายา ผู้ปราบพายุ','#ffe066');sfx('mvp');shake=Math.max(shake,10);sys(`⚡ ${me.n} ล้มอสนีกาฬได้!`);
- jrAdd('ah','ล้มอสนีกาฬได้!','นักล่าแห่งพายุล้มลงต่อหน้าฉัน… มือยังสั่นอยู่เลย',1);try{achCheck()}catch(e){}save()}
+ jrAdd('ah','ล้มอสนีกาฬได้!',AH.w.length>1?'ล้มมันได้ เพราะมีคนยืนอยู่ข้างๆ':'นักล่าแห่งพายุล้มลงต่อหน้าฉัน… มือยังสั่นอยู่เลย',1);netTick(true);try{achCheck()}catch(e){}save()}
 function ahCaught(){me.buffs={};me.sp=0;me.ahShk=now()+300000;me.hp=Math.max(1,me.hp);ahEnd('caught')}
 
+/* ---------- party help (v0.9.937) ----------
+   The hunted player owns the hunter. Presence: ah [x,y,hp,mhp,facing,pz,frozen,tx,ty,lv] while it hunts, ahw [seq,…6-char ids] for 8 s after a win.
+   Others in the same map get a copy (m.ah=2, m.own=peer, own negative id); their hits go out as aq [seq, owner6, dmg] and the owner applies them (same damage check as normal hits).
+   Lobby presence ah:1 tells party members in other maps. Helpers who did ≥2% of its HP get 5,000 z, a fang (50%) and me.ah.h+1. */
+let ahq=[],ahs=0,AHN=0;const ahrOut=()=>AH.s===2&&AH.m&&AH.mapId===(MAP&&MAP.id)?(m=>[m.x|0,m.y|0,Math.max(0,Math.ceil(m.hp)),AH.mhp|0,m.pz?(m.tx2<m.x?-1:1):(me.x>m.x?1:-1),m.pz|0,m.fz>now()?1:0,m.tx2|0,m.ty2|0,MT[AHT].lv|0])(AH.m):0;
+const ahwOut=()=>AH.w&&now()-AH.wT<8000?AH.w:0;
+function ahRemote(peer,o,pr){const e=pr.ah,ok=Array.isArray(e)&&+e[3]>0&&!pr.dead&&!(MAP&&MAP.arena)&&!susOf(o);let m=o.ahId?mobs.get(o.ahId):null;
+ if(!ok){if(o.ahId){mobs.delete(o.ahId);if(me&&me.at===o.ahId)me.at=0;o.ahId=0}return}
+ const x=cl(+e[0]||0,0,WS),y=cl(+e[1]||0,0,WS);if(!m){o.ahId=-(1000+(++AHN));m={id:o.ahId,t:AHT,b:-2,x,y,rx:x,ry:y,sx:x,sy:y,dx:x,dy:y,wt:0,tg:'',f:1,ph:0,fl:0,cd:0,atkA:0,ah:2,own:peer,pt:0,seen:now()};mobs.set(o.ahId,m);if(me&&!me.dead){toast(`⚡ อสนีกาฬกำลังล่า ${clip(pr.n,14)} · ช่วยกันตีมัน!`);sfx('zap')}}
+ const hp=cl(+e[2]||0,1,1e9);if(m.hp!=null&&hp<m.hp-1)m.fl=now();m.hp=hp;m.mhp=cl(+e[3]||1,1,1e9);m.x=x;m.y=y;m.rf=e[4]<0?-1:1;const z=cl(e[5]|0,0,2);if(z===1&&m.pz!==1)m.pt=now()+500;m.pz=z;m.fz=e[6]?now()+400:0;m.tx2=+e[7]||x;m.ty2=+e[8]||y;m.lv=cl(e[9]|0,1,200);if(AH.s!==2)MT[AHT].lv=m.lv}
+function ahRemTick(dt){for(const m of mobs.values())if(m.ah===2){const o=others.get(m.own);if(!o||o.ahId!==m.id||now()-(o.lu||0)>5000){if(o)o.ahId=0;mobs.delete(m.id);if(me.at===m.id)me.at=0;continue}const k=1-Math.exp(-dt*11);m.sn=null;m.rx+=(m.x-m.rx)*k;m.ry+=(m.y-m.ry)*k}}
+function ahIngest(peer,o,pr){const p6=peer.slice(0,6),s=o.s;ahRemote(peer,o,pr);
+ if(Array.isArray(pr.aq)){const l=s.aq||0;if(AH.s===2&&AH.m&&!susOf(o)){const hc=hitCap(pr);for(const h of pr.aq)if(Array.isArray(h)&&h[0]>l&&h[1]===my6()&&AH.m)ahHit(AH.m,dmgChk(o,h[2],hc),p6)}s.aq=Math.max(l,mx(pr.aq))}
+ if(Array.isArray(pr.ahw)&&+pr.ahw[0]>(s.ahw||0)){s.ahw=+pr.ahw[0];if(pr.ahw.slice(1,20).includes(my6()))ahHelped(pr)}}
+function ahHelped(pr){if(!me)return;const A=ahMe();A.h=(A.h|0)+1;me.z+=5000;const f=R()<.5;if(f)addItem('ah_fang');renderBar();bBanner('⚡ ช่วยล้มอสนีกาฬได้!',`+5,000 z${f?' · เขี้ยวอสนี':''} · ${clip(pr.n,14)} รอดเพราะคุณ`,'#ffe066');sfx('mvp');jrAdd('ah',`ช่วย ${clip(pr.n,14)} ล้มอสนีกาฬ`,'ไม่มีใครต้องหนีพายุคนเดียว',1);save()}
 /* ---------- hits ---------- */
-function ahHit(m,dmg){dmg=cl(+dmg|0,0,99999);if(!(dmg>0)||AH.s!==2)return;m.hp-=dmg;m.fl=now();AH.hp=m.hp;if(m.hp<=0)ahWin(m)}
+function ahHit(m,dmg,by){if(m.ah===2){dmg=cl(+dmg|0,0,99999);const w=others.get(m.own);if(!(dmg>0)||!w)return;Q(ahq,[++ahs,String(m.own).slice(0,6),dmg],30);m.fl=now();m.hp=Math.max(1,m.hp-dmg);return}
+ if(by&&AH.hl&&AH.s===2)AH.hl.set(by,(AH.hl.get(by)||0)+Math.min(m.hp,cl(+dmg|0,0,99999)));
+dmg=cl(+dmg|0,0,99999);if(!(dmg>0)||AH.s!==2)return;m.hp-=dmg;m.fl=now();AH.hp=m.hp;if(m.hp<=0)ahWin(m)}
 function ahBite(m){if(!me||me.dead)return;if(me.ahInv>now()){num(me.x,me.y-50,'🛡','#ffe08a',.9);return}if(me.gm&&me.god){num(me.x,me.y-50,'0','#ffb0b0',.8);return}
  const D=der(me);if(me.hp<=D.mhp*.25){ahCaught();return}
  const d=Math.round(D.mhp*.22);me.hp=Math.max(1,me.hp-d);me.sit=false;num(me.x,me.y-58,'⚡ '+d,'#9fd8ff',1.3);sfx('hurt');shake=Math.max(shake,9);ahBolt(me.x,me.y,0);
@@ -265,7 +282,7 @@ function ahGuardTry(m){const A=ahMe(),dk=new Date().toDateString();if(A.gd===dk&
  jrAdd('gd','มีใครบางคนยืนรับสายฟ้าแทนฉัน','พอหันกลับไปก็ไม่เห็นแล้ว… เหลือแค่ขนนกสีทอง',1);save()}
 
 /* ---------- tick ---------- */
-function ahTick(dt){if(!me||!MAP)return;const t=now();
+function ahTick(dt){if(!me||!MAP)return;const t=now();ahRemTick(dt);
  if(AH.fe&&t>AH.fe.until)AH.fe=null;
  if(AH.fe&&AH.fe.map===MAP.id&&!me.dead&&dist(me.x,me.y,AH.fe.x,AH.fe.y)<46&&!(AH.g&&!AH.g.out)){addItem('ah_feather');toast('✨ ได้รับ ขนนกทอง');sfx('pick');AH.fe=null;save()}
  if(AH.g){const G=AH.g;if(!G.out&&(t>G.until||dist(me.x,me.y,G.x,G.y)>520)){G.out=t;for(let i=0;i<16;i++)addFx('pt',G.x,G.y-50,(R()-.5)*160,-R()*200,700+R()*300,{c:['#fff6c0','#ffd84a','#ffffff'][i%3]})}if(G.out&&t>G.out+600)AH.g=null}
@@ -296,15 +313,15 @@ function ahJag(c,x0,y0,x1,y1,s,w){let S=s||1;const r=()=>(S=(S*16807)%2147483647
 function ahFrame(i,t){let f=AH.gc[3+i];if(f)return f;if(AH.bk===t)return null;AH.bk=t;const K=1,cv=document.createElement('canvas');cv.width=620*K;cv.height=380*K;const c=cv.getContext('2d');ahBeastDraw(c,330*K,350*K,K,7+i*131,{breath:i%2===0});AH.gc[3+i]=cv;return cv}
 function ahDraw(m,t){const fi=((t/110)|0)%4,cv=ahFrame(fi,t)||AH.gc.slice(3).find(Boolean);const fz=m.fz>t,W=0.5;
  if(m.pz===1){const k=1-(m.pt-t)/500;g.save();g.globalAlpha=.35+.4*k;g.strokeStyle='#ff7070';g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.moveTo(m.rx,m.ry);g.lineTo(m.tx2,m.ty2);g.stroke();g.setLineDash([]);g.fillStyle='rgba(255,90,90,.25)';g.beginPath();g.ellipse(m.tx2,m.ty2,72*k,30*k,0,0,7);g.fill();g.restore()}
- g.save();g.translate(m.rx,m.ry);const f=m.pz?(m.tx2<m.rx?-1:1):(me&&me.x>m.rx?1:-1);
+ g.save();g.translate(m.rx,m.ry);const f=m.ah===2?m.rf||1:m.pz?(m.tx2<m.rx?-1:1):(me&&me.x>m.rx?1:-1);
  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,4,100,13,0,0,7);g.fill();
  if(m.pz===1){g.scale(1.04,.9)}else if(m.pz===2){g.translate(0,-26);g.rotate(f>0?.12:-.12)}
  if(fz){g.globalAlpha=.75}
  if(f>0)g.scale(-1,1);if(t-m.fl<120)g.translate((R()-.5)*5,0);
  if(cv)g.drawImage(cv,-330*W-(-20*W),-350*W,620*W,380*W);else{g.fillStyle='#0a0c14';g.beginPath();g.ellipse(0,-50,90,40,0,0,7);g.fill()}
  g.restore();
- const bw=110,hp=cl(m.hp/(AH.mhp||1),0,1);g.fillStyle='rgba(10,14,30,.8)';g.fillRect(m.rx-bw/2,m.ry-142,bw,8);g.fillStyle='#7fd0ff';g.fillRect(m.rx-bw/2+1,m.ry-141,(bw-2)*hp,6);
- g.font='bold 13px sans-serif';g.textAlign='center';g.fillStyle='#cfe8ff';g.strokeStyle='rgba(0,0,0,.7)';g.lineWidth=3;const nm=`⚡ อสนีกาฬ Lv${MT[AHT].lv}`;g.strokeText(nm,m.rx,m.ry-148);g.fillText(nm,m.rx,m.ry-148);
+ const bw=110,hp=cl(m.hp/((m.ah===2?m.mhp:AH.mhp)||1),0,1);g.fillStyle='rgba(10,14,30,.8)';g.fillRect(m.rx-bw/2,m.ry-142,bw,8);g.fillStyle='#7fd0ff';g.fillRect(m.rx-bw/2+1,m.ry-141,(bw-2)*hp,6);
+ g.font='bold 13px sans-serif';g.textAlign='center';g.fillStyle='#cfe8ff';g.strokeStyle='rgba(0,0,0,.7)';g.lineWidth=3;const nm=`⚡ อสนีกาฬ Lv${m.ah===2?m.lv:MT[AHT].lv}`;g.strokeText(nm,m.rx,m.ry-148);g.fillText(nm,m.rx,m.ry-148);
  if(fz){g.save();g.globalAlpha=.5+.3*Math.sin(t/90);g.fillStyle='#cfe8ff';g.font='bold 22px sans-serif';g.fillText('⚡',m.rx+(R()-.5)*30,m.ry-90);g.restore()}}
 function ahGuardImg(k){let c=AH.gc[k];if(!c){c=AH.gc[k]=ahGuardBake(k,1.2)}return c}
 function ahOver(t){

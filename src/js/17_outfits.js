@@ -75,7 +75,7 @@ globalThis.MSL={shield:t=>{const p=()=>{g.beginPath();g.moveTo(-8.5,-12);g.quadr
 function sh2(path,dark,lite){g.save();path();g.clip();const gr=g.createLinearGradient(-12,0,12,0);gr.addColorStop(0,dark||'rgba(20,14,30,.28)');gr.addColorStop(.45,'rgba(0,0,0,0)');gr.addColorStop(.8,lite||'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-14,-40,28,40);g.restore()}
 function legs2(J,o){const mv=o.mv,ph=+o.wk||0;for(const i of[0,1]){const p=ph+(i?Math.PI:0),s=mv?Math.sin(p):0,c=mv?Math.cos(p):0,a1=s*.55,a2=mv?Math.max(0,-c)*1.05+.08:0,hx=i?2.6:-3.4,hy=-12*Math.cos(.55*Math.abs(mv?Math.sin(ph):0));
   g.save();g.translate(hx,hy);g.rotate(-a1);const dk=i?0:1;cP(-2.6,-1,5.2,7.4,2.2);cF(J.lg,-2.6,-1,2.6,6.4);if(dk){g.fillStyle='rgba(0,0,0,.12)';g.fill()}
-  g.translate(0,5.8);g.rotate(a2);cP(-2.4,0,4.8,5.4,2);cF(J.lg,-2.4,0,2.4,5.4);g.beginPath();g.moveTo(-2.8,2.4);g.lineTo(2.6,2.4);g.quadraticCurveTo(5.6,3,5.6,5.6);g.lineTo(5.6,6.4);g.lineTo(-2.8,6.4);g.closePath();g.fillStyle=OL;g.save();g.lineWidth=2.2;g.strokeStyle=OL;g.stroke();g.restore();cF(J.bt,-2.8,2.4,5.6,6.4);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(-2,3,3,.8);if(dk){g.fillStyle='rgba(0,0,0,.14)';g.fill()}g.restore()}}
+  g.translate(0,5.8);g.rotate(a2);cP(-2.4,0,4.8,5.4,2);cF(J.lg,-2.4,0,2.4,5.4);if(mv){g.translate(0,3.8);g.rotate((a1-a2)*.62);g.translate(0,-3.8)}g.beginPath();g.moveTo(-2.8,2.4);g.lineTo(2.6,2.4);g.quadraticCurveTo(5.6,3,5.6,5.6);g.lineTo(5.6,6.4);g.lineTo(-2.8,6.4);g.closePath();g.fillStyle=OL;g.save();g.lineWidth=2.2;g.strokeStyle=OL;g.stroke();g.restore();cF(J.bt,-2.8,2.4,5.6,6.4);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(-2,3,3,.8);if(dk){g.fillStyle='rgba(0,0,0,.14)';g.fill()}g.restore()}}
 const T2={
  sw(t,J,o){const sw=o.mv?Math.sin(+o.wk||0)*1.3:Math.sin(t/700)*.25;
   for(const s of[-1,1]){g.beginPath();g.moveTo(s*1,-14);g.lineTo(s*8.4,-14);g.lineTo(s*8.6+sw*.6,-6);g.quadraticCurveTo(s*5+sw*.8,-5,s*1.5+sw*.5,-6.5);g.closePath();cF(s<0?'#6a4428':'#7a5030',-9,-14,9,-5)}
@@ -220,7 +220,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=!(o.skn&&SKN[o.skn])&&typeof o.hv==='s
  if(SK)SK.back(t);else cBack(c,o,t);
  if(!(SK&&SK.full)&&!HZK)cHair(o,true);
  /* back arm (not drawn while a weapon stance draws both arms itself) */
- if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));cP(-2.3,0,4.6,14,2.3);cF(J.sl||J.b,-2.3,0,2.3,14);if(LC[c])bracer(c);g.beginPath();g.arc(0,15,2.6,0,7);cF(CSK,-3,12,3,18);cAccH(o,t);g.restore()}
+ if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c])bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
  if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}

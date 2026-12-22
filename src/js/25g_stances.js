@@ -37,7 +37,7 @@ function stArm2(x0,y0,x1,y1,col,up,rel,out){let dx=x1-x0,dy=y1-y0,d=Math.hypot(d
  g.lineCap='round';seg(x0,y0,ex,ey,col,4.6);seg(ex,ey,x1,y1,shd(col,.12),4);
  g.beginPath();g.arc(ex,ey,2.9,0,7);cF(shd(col,-.32),ex-2.9,ey-2.9,ex+2.9,ey+2.9);g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1.3;g.beginPath();g.moveTo(x0+1,y0-1.2);g.lineTo(ex+.6,ey-1.4);g.moveTo(ex+.5,ey-1.3);g.lineTo(x1-(x1-ex)*.35,y1-(y1-ey)*.35-1.2);g.stroke();
  /* cuff near the hand */const cx=x1-(x1-ex)*.28,cy=y1-(y1-ey)*.28;g.strokeStyle=shd(col,-.3);g.lineWidth=5;g.beginPath();g.moveTo(cx-(y1-ey)*.06,cy+(x1-ex)*.06);g.lineTo(cx+(y1-ey)*.06,cy-(x1-ex)*.06);g.stroke()}
-function stHand(x,y){g.beginPath();g.arc(x,y,2.8,0,7);cF(CSK,x-3,y-3,x+3,y+3)}
+function stHand(x,y){poFist(x,y)}
 function cWeapon(wt,o,t,c){const P=CPZ;if(!P||!P.st){cWeapon0(wt,o,t,c);return}const col=stPal(c,o),fx=7+(P.wx||0),fy=-24+(P.wy||0);
  let bx=null,by=null;if(P.st==='bow'&&P.hand2){const c2=Math.cos(P.bw||0),s2=Math.sin(P.bw||0);bx=fx+P.pull*c2;by=fy+P.pull*s2}else if(P.st==='bow'){bx=-4;by=-17}else if(P.hx!=null){bx=P.hx;by=P.hy}else if(P.st==='kat'){bx=-1+(P.offX||0)*.8;by=-19}else if(P.st==='stf'){if(o.castP!=null){bx=fx-1.5;by=fy+9}else{const sw=o.mv?Math.sin(+o.wk||0)*3:0;bx=-8.5-sw;by=-16.5+Math.abs(sw)*.3}}
  const rel=P.st==='stf'&&o.castP==null;if(bx!=null)stArm2(-6.5,-30.5,bx,by,shd(col,-.18),0,rel);
