@@ -9,7 +9,7 @@ function mobWhite(S){if(S.wh)return S.wh;const c=document.createElement('canvas'
 function hitFeel(m){const t=now(),cr=m.crT&&t-m.crT<60;m.kbT=t;m.kbA=me?Math.atan2(m.ry-me.y,m.rx-me.x):0;m.hsT=t;m.hsD=cr?95:45;if(cr){shake=Math.max(shake,4);const T=MT[m.t];if(T&&GFX>0)addFx('ring',m.rx,m.ry-T.r*(T.sc||1),0,0,260,{r:22,c:'#fff3b0'})}}
 function dealt(m,dmg,prov,st,sd){if(!(dmg>0)&&!m.pv&&m.msT>now()-200)return;m.fl=now();try{hitFeel(m)}catch(e){}if(m.pv){pvHit(m,dmg);return}if(m.ah){ahHit(m,dmg);return}dmg=bHitMod(m,uHitMod(m,dmg));if(isHost())hostHit(m.id,dmg,my6(),prov,st,sd);else{Q(hits,[++hs,m.id,dmg,prov?1:0,st|0,sd|0],30);m.hp=Math.max(1,m.hp-dmg);if(st&&!MT[m.t].boss)m.st=st}}
 function aoe(x,y,r,fn,delay,stf,cap){let i=0;for(const m of[...mobs.values()]){if(dist(m.rx,m.ry,x,y)>r+MT[m.t].r)continue;if(i>=(cap||12))break;const d=fn(m);if(!(d>0))continue;i++;pushFx('n',0,0,m.rx,m.ry-MT[m.t].r,d,(delay||0)/10);{const st=stf&&stf(m);dealt(m,d,0,st?st[0]:0,st?st[1]:0);if(st&&!MT[m.t].boss)m.st=st[0]}}}
-function blitzHit(m,l){const D=der(me),n=Math.min(5,l),per=(D.s.dex+D.s.int/2+me.lv/2)*2+40*l;pushFx('blitz',me.x,me.y-40,m.rx,m.ry,0);aoe(m.rx,m.ry,60,mm=>Math.round(per*n*(.9+R()*.2)),380)}
+function blitzHit(m,l){const D=der(me),n=Math.min(5,l),per=(D.s.dex+D.s.int/2+me.lv/2)*2+40*l;pushFx('blitz',me.x,me.y-40,m.rx,m.ry,0);aoe(m.rx,m.ry,60,mm=>{const d=Math.round(per*n*(.9+R()*.2));return mm.pv?pvCap(mm,d*.6):d},380)}
 function basic(m){if(me.wsD)return;me.atkA=now();me.hid=0;const D=der(me),T=MT[m.t],S3=h3Step(m,D),K3=(S3<3?95:H3P[D.wt]||120)/100,cr=R()*100<D.crit||(S3===3&&D.wt==='katar'),hit=cr||R()*100<(m.pv?cl(80+D.hit-m.flee,5,95):cl(78+D.hit-T.lv*1.6,8,98));
  lastEK={k:elemK(D.el,T.el),mg:0,t:now()};const dmg=!hit?-1:m.pv?pvPd(m,Math.round(K3*100),0,cr):(Math.max(1,Math.round(D.atk*(.9+R()*.2)*K3*(cr?(D.x9.luk?1.5:1.4):1)*provK(m)*elemK(D.el,T.el)*(WSZ[D.wt]||WSZ.none)[T.sz]*(1+(D.eb['sz'+T.sz]||0)/100)*(1+(D.eb['r_'+T.rc]||0)/100)*GMX())-T.lv));
  if(dmg<0&&!m.pv)hitWarn(m,D,T);const d2=dmg>0&&D.wt==='dagger'&&R()*100<L(me,'dbl')*5?dmg*2:dmg,dbl=d2!==dmg;if(dbl)setTimeout(()=>{if(me)me.atkA=now()},130);const stun=S3===3&&D.wt==='mace'&&dmg>0&&!m.pv&&!T.boss&&!T.wb&&R()<.25;if(S3===3)pushFx('h3',me.x,me.y-28,m.rx,m.ry-T.r,d2,(cr?1:0)|(dbl?2:0)|((H3I[D.wt]||0)<<2)|(stun?32:0));else pushFx(D.wt==='bow'?'ar':'sw',me.x,me.y-28,m.rx,m.ry-T.r,d2,(cr?1:0)|(dbl?2:0));if(dmg>0){jyHit();if(D.x9.str&&!m.pv&&R()<.1&&!(m.brkU>now()))pushFx('brk',m.rx,m.ry-T.r,0,0,m.id);if(cr)m.crT=now();if(act(me,'epo'))dealt(m,d2,0,3,6000);else if(stun)dealt(m,d2,0,2,1500);else dealt(m,d2);if(S3===3&&!m.pv){if(D.wt==='sword')aoe(me.x,me.y,95,mm=>mm===m?0:Math.round(d2*.4));else if(D.wt==='staff')aoe(m.rx,m.ry,70,mm=>mm===m?0:Math.round(d2*.4));else if(D.wt==='dagger')h3Bleed(m,dmg)}if(L(me,'gank')&&R()*100<L(me,'gank')*1.5)steal(m,true);if(cr&&D.wt==='katar'&&(me.c==='as'||me.c==='gx')&&R()<.2){const sp=Math.round(d2*.5);aoe(m.rx,m.ry,90,mm=>mm===m?0:sp)}if(D.wt==='bow'&&L(me,'blitz')&&R()*100<D.s.luk/3)blitzHit(m,L(me,'blitz'));cardProc(m,d2)}}
@@ -17,7 +17,7 @@ function buffMe(k,v,d){me.buffs[k]={v,until:now()+d}}
 function applySup(kind,v,d){if(!me)return;if(kind==='res'){if(me.dead){me.dead=false;$('#dead').hidden=true;me.hp=Math.max(1,Math.floor(der(me).mhp*cl(+v||10,1,100)/100));pushFx('resu',me.x,me.y,0,0,0);toast('ได้รับการชุบชีวิต!')}return}if(me.dead)return;
  if(kind==='kyrie'){const mh=der(me).mhp;me.buffs.kyrie={v:Math.floor(mh*cl(+v||0,0,40)/100),until:now()+120000};return}if(kind==='heal'){const D=der(me);me.hp=Math.min(D.mhp,me.hp+Math.round(cl(+v||0,0,9999)*(1+(D.eb.hrcv||0)/100)))}else if(BUFN[kind])buffMe(kind,cl(+v||0,0,30),cl(+d||0,0,300000))}
 function party(kind,v,d,fx){fx=fx||(kind==='heal'?'heal':'b_'+kind);applySup(kind,v,d);pushFx(fx,me.x,me.y,0,0,kind==='heal'?v:0);
- for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420)continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(fx,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
+ for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420||inArena(o.rx,o.ry))continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(fx,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
 function exec(id,m,l){CPK=(me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1)*skmK(id);try{return exec0(id,m,l)}finally{CPK=1}}
 function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m?m.ry-T.r:0;me.atkA=t;if(m)me.f=m.rx<me.x?-1:1;
  switch(id){
@@ -56,7 +56,7 @@ function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m
   case'jt':{let d=0;for(let i=0;i<l+2;i++)d+=md(m,100,'a');pushFx('jt',me.x,me.y-30,tx,ty,d,l+2);dealt(m,d);break}
   case'blitz':blitzHit(m,l);break;
   case'snare':pushFx('snare',0,0,m.rx,m.ry,0);dealt(m,0,0,2,(4+l)*1000);m.st=MT[m.t].boss?0:2;break;
-  case'clay':{const base=(D.s.dex*(3+l)+D.s.int*5)/2+75;pushFx('clay',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,90,mm=>Math.round(base*(.9+R()*.2)*elemK('f',MT[mm.t].el)),160);break}
+  case'clay':{const base=(D.s.dex*(3+l)+D.s.int*5)/2+75;pushFx('clay',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,90,mm=>{const d=Math.round(base*(.9+R()*.2)*elemK('f',MT[mm.t].el));return mm.pv?pvCap(mm,d*.6):d},160);break}
   case'kyrie':party('kyrie',10+2*l,0);break;
   case'impo':party('impo',5*l,60000);break;
   case'sanct':{const dur=(3+l)*1000,amt=60+40*l;zones.push({x:me.x,y:me.y,end:t+dur,next:t,amt});pushFx('sanct',me.x,me.y,0,0,Math.round(dur/100));break}
@@ -90,7 +90,7 @@ function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m
 const zones=[];
 function zoneTick(t){for(let i=zones.length-1;i>=0;i--){const z=zones[i];if(t>z.end){zones.splice(i,1);continue}if(t<z.next)continue;z.next=t+1000;
  if(me&&!me.dead&&dist(me.x,me.y,z.x,z.y)<120){me.hp=Math.min(der(me).mhp,me.hp+z.amt);num(me.x,me.y-38,'+'+z.amt,'#6dff8a',.9,0,{hl:1})}
- for(const[k,o]of others){const p=o.p;if(!p.dead&&dist(+p.x,+p.y,z.x,z.y)<120)Q(sups,[++ss,k.slice(0,6),'heal',z.amt,0],12)}
+ for(const[k,o]of others){const p=o.p;if(!p.dead&&!inArena(o.rx,o.ry)&&dist(+p.x,+p.y,z.x,z.y)<120)Q(sups,[++ss,k.slice(0,6),'heal',z.amt,0],12)}
  aoe(z.x,z.y,120,mm=>MT[mm.t].el==='u'?Math.floor(z.amt/2):0)}}
 const castK=D=>Math.max(0,1-D.s.dex/150)*(1-(D.eb&&D.eb.cst||0)/100)*(D.x9&&D.x9.dex?.9:1);
 function skReq(id){if(id==='jyb'||id==='jyd'||id==='jyp'||id==='jmf'||id==='jmd'||id==='jmu')return jyReq(id);const D=der(me);if((id==='snb'||id==='grm')&&D.wt!=='katar'){toast(`${SKL[id].n} ต้องใช้คาทาร์`);return false}if(id==='raid'&&!(me.hid>now())){toast('จู่โจมเงา ต้องใช้ตอนซ่อนตัว');return false}if(id==='mam'&&me.z<100*L(me,'mam')){toast('เงินไม่พอใช้ ทุบถุงทอง');return false}return true}

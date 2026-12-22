@@ -90,15 +90,20 @@ function pvSync(){if(!MAP||!MAP.arena||!me)return;const on=pvOn(),keep=new Set()
  if(on)for(const[k,o]of others){const p=o.p;if(!p||p.dead||p.hid||p.gm||!Array.isArray(p.pv)||!inArena(o.rx,o.ry))continue;
   let id=PVID.get(k);if(!id){id=-(1000+(++pvc));PVID.set(k,id)}keep.add(id);let m=mobs.get(id);
   if(!m){m={id,t:PVT,pv:1,peer:k,p6:k.slice(0,6),x:o.rx,y:o.ry,rx:o.rx,ry:o.ry,hp:1,f:1,ph:0,fl:0,cd:0,atkA:0,st:0,tg:''};mobs.set(id,m)}
-  m.x=m.rx=o.rx;m.y=m.ry=o.ry;m.sn=null;m.hp=Math.max(1,+p.hp||1);m.mhp=Math.max(1,+p.mhp||1);m.def=cl(+p.pv[0]||0,0,999);m.mdef=cl(+p.pv[1]||0,0,999);m.vit=cl(+p.pv[2]||0,0,999);m.flee=cl(+p.pv[3]||0,0,999);m.nm=clip(p.n,14);m.lv=p.lv|0}
+  m.x=m.rx=o.rx;m.y=m.ry=o.ry;m.sn=null;m.st=0;m.hp=Math.max(1,+p.hp||1);m.mhp=Math.max(1,+p.mhp||1);m.def=cl(+p.pv[0]||0,0,999);m.mdef=cl(+p.pv[1]||0,0,999);m.vit=cl(+p.pv[2]||0,0,999);m.flee=cl(+p.pv[3]||0,0,999);m.nm=clip(p.n,14);m.lv=p.lv|0}
  for(const[id,m]of[...mobs])if(m.pv&&!keep.has(id)){mobs.delete(id);if(me.at===id)me.at=0}}
 /* PvP damage: physical ×0.6 (crit ×1.3 ignores DEF), magic ×0.3, one hit never above 30% of the target's MaxHP */
-function pvPd(m,pct,el,cr){const D=der(me);let d=D.atk*(.9+R()*.2)*pct/100*elemK(el||D.el,'n')*(WSZ[D.wt]||WSZ.none).m;d=cr?d*1.3:d*100/(100+m.def)-m.vit/2;return Math.max(1,Math.round(Math.min(d*.6,m.mhp*.3)))}
-function pvMd(m,pct,el){const D=der(me);const d=D.matk*.88*(.85+R()*.3)*pct/100*elemK(el||'n','n')*100/(100+m.mdef*1.5)*.3;return Math.max(1,Math.round(Math.min(d,m.mhp*.3)))}
+/* all hits of one skill use together stay under 30% of the target's MaxHP (what the target would accept) */
+let PVB=null;
+function pvCap(m,d){if(!PVB){PVB={};queueMicrotask(()=>{PVB=null})}const u=PVB[m.id]||0,v=Math.max(u?0:1,Math.min(Math.round(d),Math.ceil(m.mhp*.3)-u));PVB[m.id]=u+v;return v}
+function pvPd(m,pct,el,cr){const D=der(me);let d=D.atk*(.9+R()*.2)*pct/100*elemK(el||D.el,'n')*(WSZ[D.wt]||WSZ.none).m;d=cr?d*1.3:d*100/(100+m.def)-m.vit/2;return pvCap(m,d*.6)}
+function pvMd(m,pct,el){const D=der(me);const d=D.matk*.88*(.85+R()*.3)*pct/100*elemK(el||'n','n')*100/(100+m.mdef*1.5)*.3;return pvCap(m,d)}
 function pvHit(m,d){if(!pvOn())return;d=Math.max(1,Math.round(d));Q(phq,[++phs,m.p6,d],12);m.hp=Math.max(1,m.hp-d)}
 function pvHurt(peer,o,d){if(!MAP||!MAP.arena||!me||me.dead||!pvOn())return;const p=o.p;if(!p||p.dead)return;const px=+p.x||0,py=+p.y||0;if(!(inArena(o.rx,o.ry)||inArena(px,py))||Math.min(dist(o.rx,o.ry,me.x,me.y),dist(px,py,me.x,me.y))>900)return;
- const D=der(me);d=cl(Math.round(+d||0),1,Math.ceil(D.mhp*.3));me.hp-=d;me.huT=now();num(me.x,me.y-50,'-'+d,'#ff7070',.85);if(me.hp<=0)pvDie(peer,o)}
-function pvDie(peer,o){const D=der(me),k6=peer.slice(0,6);me.pvd=(me.pvd|0)+1;Q(kfq,[++kfs,k6,my6()],6);sys(`⚔ ${clip(o.p.n,14)} ล้มคุณในลานประลอง`);
+ const D=der(me);d=cl(Math.round(+d||0),1,Math.ceil(D.mhp*.3));if(!me.lfk){d=pvGuard(peer,d);if(!(d>0))return}me.sit=false;me.hp-=d;me.huT=now();num(me.x,me.y-50,'-'+d,'#ff7070',.85);if(me.hp<=0)pvDie(peer,o)}
+/* the same guards as against monsters: dash dodge, parry, shield block, moon blessing, party cuts, โล่ศรัทธา. returns the damage left (0 = nothing got through) */
+function pvGuard(peer,d){const say=(s,c)=>{num(me.x,me.y-50,s,c,.9);sfx('equip',.6);return 0},jg=jyGuard(MT[PVT],mobs.get(PVID.get(peer)));if(jg)return say(jg,'#9fe6ff');const z=tpHurt(d);if(z<0)return say(z===-2?'อมตะ':'Block',z===-2?'#cfe0ff':'#ffe08a');d=z;const k=me.buffs.kyrie;if(k&&k.until>now()&&k.v>0){const ab=Math.min(k.v,d);k.v-=ab;d-=ab;if(k.v<=0)delete me.buffs.kyrie;if(!(d>0))return say('Block','#bfe8ff')}return d}
+function pvDie(peer,o){me.jyDs=null;me.jyS=0;me.hid=0;me.sit=false;me.melee=0;GZ.length=0;zones.length=0;const D=der(me),k6=peer.slice(0,6);me.pvd=(me.pvd|0)+1;Q(kfq,[++kfs,k6,my6()],6);sys(`⚔ ${clip(o.p.n,14)} ล้มคุณในลานประลอง`);
  const s=R()<.5?0:1,x=s?1750:250,y=1000+R()*80-40;me.hp=D.mhp;me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.cast=null;me.pend='';me.sts={};me._inA=false;cam.x=x;cam.y=y-26;
  pushFx('hbt',x,y,0,0,D.mhp);toast('แพ้แล้ว! กลับมาที่ค่ายพัก · ไม่เสีย EXP');save()}
 function pvFeed(h){const k=String(h[1]||'').slice(0,6),v=String(h[2]||'').slice(0,6);if(!k||!v)return;const kn=k===my6()?me.n:nameOf(k),vn=v===my6()?me.n:nameOf(v);
