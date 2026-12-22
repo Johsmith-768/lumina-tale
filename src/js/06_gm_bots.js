@@ -10,7 +10,7 @@ function botGear(c,lv,mode){const inv=[],eq={};if(mode==='none')return{inv,eq};c
  const two=w&&IT[w].two;for(const sl of['armor','head','garment','shoes','shield','acc']){if(sl==='shield'&&two)continue;const id=pick(I=>I.sl===sl,I=>(I.def||0)*3+(I.mdef||0)*2+(I.hpP||0)*4+(I.atkP||0)*5+(I.matkP||0)*5+(I.str||0)+(I.int||0)+(I.agi||0)+(I.dex||0)+(I.vit||0)+(I.flee||0)+(I.lv||0)*.05);if(!id)continue;const u='x'+sl;inv.push({u,id,q:1,r:sl==='acc'?0:r,c:[]});eq[sl==='acc'?'acc1':sl]=u}
  return{inv,eq}}
 function botMake(c,lv,gm){lv=cl(lv|0,1,maxLv({c,lv}));const G=botGear(c,lv,gm);let n=rndName();if(BOTS.some(b=>b.n===n))n+=BOTS.length+1;
- const b={id:'b'+uid().replace(/[^a-z0-9]/g,'0').slice(0,5),own:me,map:MAP.id,n,c,lv,jlv:Math.min(50,jmax(c)),st:botStats(c,lv),sk:{},buffs:{},sts:{},inv:G.inv,eq:G.eq,hr:R()*HAIR.length|0,hs:R()*5|0,x:me.x+R()*80-40,y:me.y+60,f:1,mode:'follow',at:0,cd:0,hcd:0,atkA:0,dead:0,rt:0,hit:{},wk:0};
+ const b={id:'b'+uid().replace(/[^a-z0-9]/g,'0').slice(0,5),own:me,map:MAP.id,n,c,lv,jlv:Math.min(50,jmax(c)),st:botStats(c,lv),sk:{},buffs:{},sts:{},inv:G.inv,eq:G.eq,hr:R()*HAIR.length|0,hs:R()*20|0,x:me.x+R()*80-40,y:me.y+60,f:1,mode:'follow',at:0,cd:0,hcd:0,atkA:0,dead:0,rt:0,hit:{},wk:0};
  for(const sl of SLOTS)if(!(sl in b.eq))b.eq[sl]=null;const D=der(b);b.hp=D.mhp;b.mhp=D.mhp;return b}
 function botHit(b,m,D){const T=MT[m.t],mg=baseOf(b.c)==='mg',cr=!mg&&R()*100<D.crit,hit=mg||cr||R()*100<cl(78+D.hit-T.lv*1.6,8,98);b.atkA=now();
  const dmg=hit?Math.max(1,Math.round((mg?D.matk*1.6:D.atk)*(.9+R()*.2)*(cr?1.4:1)*GMX())-T.lv):-1;

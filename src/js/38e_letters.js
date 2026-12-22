@@ -10,7 +10,7 @@ const NM={lumi:{n:'ลูมิ',st:'#d5e8ff',st2:'#6f9fdc',ink:'#4a3a52',f:'Mal
  self:{n:'ตัวฉันในวันนั้น',st:'#e2f3d6',st2:'#77ab58',ink:'#33475e',f:'Mali'}};
 const nmK=m=>m&&typeof m.k==='string'&&Object.prototype.hasOwnProperty.call(NM,m.k)?m.k:'';
 const NMFC={};
-function nmFace(k,L){const D=NM[k],sn=L&&L.sn||{},cc=k==='self'?(CLS[sn.c]?sn.c:me.c):D.c,hi=k==='self'?(sn.hr!=null?sn.hr|0:me.hr|0):0,hs=k==='self'?cl((sn.hs!=null?sn.hs:me.hs)|0,0,4):0,key=k+cc+hi+'_'+hs;if(NMFC[key])return NMFC[key];
+function nmFace(k,L){const D=NM[k],sn=L&&L.sn||{},cc=k==='self'?(CLS[sn.c]?sn.c:me.c):D.c,hi=k==='self'?(sn.hr!=null?sn.hr|0:me.hr|0):0,hs=k==='self'?cl((sn.hs!=null?sn.hs:me.hs)|0,0,19):0,key=k+cc+hi+'_'+hs;if(NMFC[key])return NMFC[key];
  const c=document.createElement('canvas');c.width=c.height=168;const q=c.getContext('2d'),og=g;g=q;q.setTransform(4,0,0,4,84,292);
  try{drawChar(cc,{f:1,wk:0,mv:false,hair:k==='self'?HAIR[cl(hi,0,HAIR.length-1)]:D.hair,hs,atkA:-1e9,x:0},600)}catch(e){}finally{g=og}return NMFC[key]=c.toDataURL()}
 function nmStamp(k,w,L){const D=NM[k],h=w*1.2;let d='';const nx=8,ny=10,sx=80/nx,sy=96/ny;d='M0 0';for(let i=0;i<nx;i++)d+=`h${sx*.25}a${sx*.25} ${sx*.25} 0 0 0 ${sx*.5} 0h${sx*.25}`;for(let i=0;i<ny;i++)d+=`v${sy*.25}a${sy*.25} ${sy*.25} 0 0 0 0 ${sy*.5}v${sy*.25}`;for(let i=0;i<nx;i++)d+=`h${-sx*.25}a${sx*.25} ${sx*.25} 0 0 0 ${-sx*.5} 0h${-sx*.25}`;for(let i=0;i<ny;i++)d+=`v${-sy*.25}a${sy*.25} ${sy*.25} 0 0 0 0 ${-sy*.5}v${-sy*.25}`;

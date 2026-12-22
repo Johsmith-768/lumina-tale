@@ -523,7 +523,8 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.vstart)vendStart();
  else if(friendClick(b)){}
  else if(d.hhr!=null){hairSel.hr=+d.hhr;hairUI(dlgNpc)}
- else if(d.hhs!=null){hairSel.hs=+d.hhs;hairUI(dlgNpc)}
+ else if(d.hhs!=null){hairSel.hs=+d.hhs+5*(hairSel.hs/5|0);hairUI(dlgNpc)}
+ else if(d.hes!=null){hairSel.hs=hairSel.hs%5+5*(+d.hes);hairUI(dlgNpc)}
  else if(d.hok)hairOk();else if(d.hrn)rnOk();
  else if(d.nyc!==undefined){nyClaim()}else if(d.ttl!==undefined){me.ttl=d.ttl&&ACHM[d.ttl]&&me.ach&&me.ach[d.ttl]?d.ttl:'';save(true);netTick(true);achUI()}
  else if(d.vclose)vendClose('ปิดร้านแล้ว');
