@@ -47,6 +47,7 @@ js/25j_mech_wings.js
 js/25k_char_v2.js
 js/25l_npc_outfits.js
 js/25m_poses.js
+js/25n_jomyut_look.js
 js/26_mail_newyear.js
 js/27_flight_frame.js
 js/27b_gpu_probe.js
@@ -66,6 +67,7 @@ js/34b_murals.js
 js/35_templar.js
 js/35b_statue.js
 js/35c_lumina_set.js
+js/35d_jomyut.js
 js/35b_newbie.js
 js/36_ach_album_worldboss.js
 js/37_lobby_friends.js

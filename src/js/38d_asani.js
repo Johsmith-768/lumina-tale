@@ -245,7 +245,7 @@ function ahEnd(why){const m=AH.m;if(mobs.get(AHID))mobs.delete(AHID);if(me&&me.a
  else if(why==='caught'){A.c=(A.c|0)+1;bBanner('ถูกจับได้…','บัฟหายหมด · SP เหลือ 0 · ช็อกไฟฟ้า 5 นาที','#ff9a9a');jrAdd('ah','ถูกอสนีกาฬจับได้','ตัวยังชาอยู่เลย… ครั้งหน้าต้องหนีให้พ้น')}
  save()}
 function ahWin(m){const A=ahMe();AH.w=[(AH.w?AH.w[0]:Date.now()%1e9)+1,...[...(AH.hl||[])].filter(e=>e[1]>=AH.mhp*.02).map(e=>e[0]).slice(0,12)];AH.wT=now();try{gsPush('asani')}catch(e){}A.k=(A.k|0)+1;mobs.delete(AHID);if(me.at===AHID)me.at=0;AH.m=null;AH.s=0;ahEdge(0);ahHudSet(null);AH.chk=now()+600000;
- addItem('ah_fang');for(let i=0;i<6;i++)ahBolt(m.x+(R()-.5)*120,m.y+(R()-.5)*40,i*80);for(let i=0;i<30;i++)addFx('pt',m.x,m.y-60,(R()-.5)*300,-R()*260,900+R()*400,{c:['#ffffff','#9fd8ff','#cfe8ff'][i%3]});
+ addItem('ah_fang');setTimeout(()=>{try{jyAsani()}catch(e){}},2600);for(let i=0;i<6;i++)ahBolt(m.x+(R()-.5)*120,m.y+(R()-.5)*40,i*80);for(let i=0;i<30;i++)addFx('pt',m.x,m.y-60,(R()-.5)*300,-R()*260,900+R()*400,{c:['#ffffff','#9fd8ff','#cfe8ff'][i%3]});
  bBanner('⚡ ล้มอสนีกาฬได้!','ได้รับ เขี้ยวอสนี · ฉายา ผู้ปราบพายุ','#ffe066');sfx('mvp');shake=Math.max(shake,10);sys(`⚡ ${me.n} ล้มอสนีกาฬได้!`);
  jrAdd('ah','ล้มอสนีกาฬได้!',AH.w.length>1?'ล้มมันได้ เพราะมีคนยืนอยู่ข้างๆ':'นักล่าแห่งพายุล้มลงต่อหน้าฉัน… มือยังสั่นอยู่เลย',1);netTick(true);try{achCheck()}catch(e){}save()}
 function ahCaught(){me.buffs={};me.sp=0;me.ahShk=now()+300000;me.hp=Math.max(1,me.hp);ahEnd('caught')}
