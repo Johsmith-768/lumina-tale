@@ -16,7 +16,7 @@ function onGlob(ch){const live=new Set();for(const p of ch.peers){if(p.sameTab||
 function roomList(){const R=new Map([['main',Object.assign({},MAINRM,{n:0,pl:[]})]]);const add=(m,pl)=>{const M=lbMeta(m);if(!M)return;let r=R.get(M.k);if(!r){r=Object.assign(M,{n:0,pl:[]});R.set(M.k,r)}else if(r.k!=='main'&&!r.by&&M.by)Object.assign(r,M,{n:r.n,pl:r.pl});r.n++;r.pl.push(pl)};
  for(const p of globPeers.values())if(p.st===1&&p.rm)add(p.rm,p);if(me&&me.rmeta)add(me.rmeta,{n:me.n,c:me.c,lv:me.lv,mp:MAP?MAP.id:''});return[...R.values()]}
 function lbRender(){if($('#sxLob').hidden)return;const s=lbChar();const on=glob?globPeers.size+1:0;
- $('#lbOn').innerHTML=glob?`<span class="lbDot"></span> ออนไลน์ <b>${on}</b> คน`:roomOK===false?'เล่นคนเดียว (ไม่ได้เชื่อมต่อ)':'<span class="lbDot"></span>กำลังเชื่อมต่อ…';{const o=$('#lbOff');if(o)o.hidden=roomOK!==false}
+ $('#lbOn').innerHTML=glob?`<span class="lbDot"></span> ออนไลน์ <b>${on}</b> คน`:roomOK===false?'🎮 โหมดเล่นคนเดียว':'<span class="lbDot"></span>กำลังเชื่อมต่อ…';{const o=$('#lbOff');if(o)o.hidden=roomOK!==false}
  $('#lbMe').innerHTML=s?`<canvas width="100" height="112" data-lbme="1"></canvas><div><div class="n">${esc(clip(s.n,14))}</div><div class="j">${(CLS[s.c]||CLS.nv).n} · Lv ${s.lv|0}</div></div>${s.ttl&&ACHM[s.ttl]?`<div class="tl">«${esc(ACHM[s.ttl][1])}»</div>`:''}`:'';
  const lv=s?s.lv|0:1,all=roomList().filter(r=>!r.h),f=all.filter(r=>lbTab==='all'||(lbTab==='lv'&&lv>=r.ml&&r.n<r.mx)||(lbTab==='open'&&!r.pw)||(lbTab==='pvp'&&r.pv));
  $('#lbTabs').innerHTML=[['all',`ทั้งหมด ${all.length}`],['lv','เข้าได้'],['open','ไม่ล็อก'],['pvp','PvP']].map(([k,n])=>`<button data-lbt="${k}" class="${lbTab===k?'on':''}">${n}</button>`).join('');

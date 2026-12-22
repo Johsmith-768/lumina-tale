@@ -6,7 +6,7 @@ function updNet(){if(!me||!MAP)return;const ml=`<b style="color:#ffe38a">${esc(M
  $('#net').innerHTML=ml;const pc=$('#pchip');if(!lob&&!rm){pc.innerHTML=netMsg&&netMsg.includes('ไม่ได้')?'ออฟไลน์':'เล่นคนเดียว';return}
  pc.innerHTML=online||lob?`● ปาร์ตี้ ${lobOthers.size+1}${pBonus().b?` <b class="pbn">+${pBonus().b}%</b>`:''} ${partyOpen?'▴':'▾'}`:'เชื่อมต่อ…'}
 async function joinRoom(code){setNet('กำลังเชื่อมต่อ…');const ns=await roomP;
- if(!ns){setNet('เล่นคนเดียว<br><span style="opacity:.75">ลิงก์นี้เล่นออนไลน์ได้เฉพาะเจ้าของเกม</span>');return}roomNS=ns;
+ if(!ns){setNet('โหมดเล่นคนเดียว');return}roomNS=ns;
  await lobJoin();await joinMap()}
 async function lobJoin(){if(!roomNS||!me||lob||KICKED)return;const code=me.code;try{const r=await roomNS.join('lf-'+code);if(lob||!me||me.code!==code||KICKED){r.leave().catch(()=>{});return}lob=r;r.onPeers(onLobby,()=>{if(lob===r){lob=null;lobOthers.clear();updNet();setTimeout(lobJoin,3000)}})}catch(e){setTimeout(lobJoin,6000)}}
 let peersSeen=true,joinTok=0,elT=0;
