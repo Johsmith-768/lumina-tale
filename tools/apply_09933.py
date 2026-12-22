@@ -1,0 +1,9 @@
+# v0.9.933 GM tools for อสนีกาฬ: start hunt now, force guardian on next low-HP bite, reset cooldown/guardian day, stop hunt. Hunter hidden from GM mob-spawn list.
+import os,sys
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');sys.path.insert(0,R+'/tools')
+from srcpatch import rep,done
+rep("const VER='0.9.932',NEWSD='22 ธ.ค.',NEWSN=86;","const VER='0.9.933',NEWSD='22 ธ.ค.',NEWSN=86;")
+rep("H('วาร์ป')+`<div ${row}>${Object.values(MAPS)","H('⚡ อสนีกาฬ / ผู้พิทักษ์')+`<div ${row}><button data-gma=\"ahgo\" class=\"${AH.s?'sel':''}\">⚡ เรียกอสนีกาฬ</button><button data-gma=\"ahgf\" class=\"${AH.gf?'sel':''}\">🛡 ผู้พิทักษ์มาแน่: ${AH.gf?'เปิด':'ปิด'}</button><button data-gma=\"ahrs\">ล้างคูลดาวน์</button><button data-gma=\"ahst\" ${AH.s?'':'disabled'}>หยุดการล่า</button></div><p class=\"note\" style=\"margin:4px 0 0\">ต้องอยู่นอกเมือง · ผู้พิทักษ์ลงมาตอนโดนตะครุบจน HP ต่ำกว่า 20% · ถ้าเปิดโหมดอมตะ จะไม่โดนตะครุบ</p>`+H('วาร์ป')+`<div ${row}>${Object.values(MAPS)")
+rep("else if(a==='nyprev'){","else if(a==='ahgo'){if(AH.s)msg='กำลังล่าอยู่แล้ว';else if(ahSafe())msg='ออกนอกเมืองก่อน (ยอดเขา/หอคอย/อารีน่าเรียกไม่ได้)';else{AH.chk=0;ahWarn();AH.t=now()+3000;closeDlg();return}}else if(a==='ahgf'){AH.gf=AH.gf?0:1;msg=AH.gf?'ผู้พิทักษ์จะลงมาแน่ในครั้งถัดไป':'ผู้พิทักษ์กลับเป็นโอกาส 30% วันละครั้ง'}else if(a==='ahrs'){const A=ahMe();A.cd=0;A.gd='';AH.chk=0;me.ahShk=0;save();msg='ล้างคูลดาวน์อสนีกาฬและวันผู้พิทักษ์แล้ว'}else if(a==='ahst'){if(AH.s){mobs.delete(AHID);AH.m=null;AH.s=0;ahEdge(0);ahHudSet(null);msg='หยุดการล่าแล้ว'}}else if(a==='nyprev'){")
+rep("${MT.map((T,i)=>`<option value=\"${i}\">${esc(T.n)} Lv${T.lv}${T.boss?' (บอส)':''}</option>`).join('')}","${MT.map((T,i)=>T.ahu?'':`<option value=\"${i}\">${esc(T.n)} Lv${T.lv}${T.boss?' (บอส)':''}</option>`).join('')}")
+done()
