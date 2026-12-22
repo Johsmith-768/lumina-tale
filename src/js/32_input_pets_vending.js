@@ -103,10 +103,10 @@ function drawVendSign(x,y,n){g.font='600 11px Mitr,sans-serif';const w=Math.min(
 function cardProc(m,d){const D=der(me),e=D.eb||{},T=MT[m.t];if(!T||(m.pv&&R()<.5))return;
  if(e.ls&&d>0){const h=Math.max(1,Math.round(d*e.ls/100));me.hp=Math.min(D.mhp,me.hp+h);num(me.x,me.y-64,'+'+h,'#6dff8a',.7)}
  if(e.sdr&&d>0&&me.sp<D.msp){const h=Math.max(1,Math.min(Math.round(d*e.sdr/100),Math.round(D.msp*.03)+2));me.sp=Math.min(D.msp,me.sp+h);num(me.x+14,me.y-58,'+'+h+' SP','#6ab8ff',.7)}
- const ac=(k,fx,el,nm)=>{if(!e[k]||R()*100>=e[k])return false;me.shout={s:'Auto '+nm+'!!',t:now()};
+ const ac=(k,fx,el,nm)=>{if(!e[k]||R()*100>=e[k])return false;
   if(fx==='fball'){pushFx('fball',me.x,me.y-30,m.rx,m.ry-T.r,0);aoe(m.rx,m.ry,100,mm=>md(mm,250,'f'),320)}
-  else{let dd=0;for(let i=0;i<3;i++)dd+=md(m,100,el);pushFx(fx,me.x,me.y-30,m.rx,m.ry-T.r,dd,3);dealt(m,dd)}return true};
+  else{let dd=0;for(let i=0;i<3;i++)dd+=md(m,100,el);pushFx(fx,me.x,me.y-30,m.rx,m.ry-T.r,dd,3);dealt(m,dd)}me.shout={s:'Auto '+nm+'!!',t:now()};return true};
  ac('acF','fb','f','ศรเพลิง')||ac('acC','cb','w','ศรน้ำแข็ง')||ac('acL','lb','a','ศรสายฟ้า')||ac('acM','fball','f','Meteor')||msProc(m,e)||luswProc(m,e)}
-function cardHurt(){const e=(der(me).eb)||{};if(e.acN&&R()*100<e.acN){me.shout={s:'Auto Frost Nova!!',t:now()};pushFx('sg',0,0,me.x,me.y,0);aoe(me.x,me.y,120,mm=>md(mm,150,'w'),0,()=>[1,3000])}}
+function cardHurt(){const e=(der(me).eb)||{};if(e.acN&&R()*100<e.acN){pushFx('sg',0,0,me.x,me.y,0);me.shout={s:'Auto Frost Nova!!',t:now()};aoe(me.x,me.y,120,mm=>md(mm,150,'w'),0,()=>[1,3000])}}
 function cardKill(){const D=der(me),e=D.eb||{};if(e.kh)me.hp=Math.min(D.mhp,me.hp+e.kh);if(e.ks)me.sp=Math.min(D.msp,me.sp+e.ks)}
 

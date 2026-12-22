@@ -1,0 +1,46 @@
+# v0.9.942 what skills show: overhead names, damage numbers, effect timing. New effect keys hl hh kbl ctm (own names), heu (heal on undead) and hbt (healed by a bot / nurse) without a name.
+import os,sys
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');sys.path.insert(0,R+'/tools')
+from srcpatch import rep,done
+rep("const VER='0.9.941',NEWSD='22 ธ.ค.',NEWSN=96;","const VER='0.9.942',NEWSD='23 ธ.ค.',NEWSN=97;")
+rep("คอมโบข้ามสกิลที่ยังไม่พร้อมทันที'];","คอมโบข้ามสกิลที่ยังไม่พร้อมทันที','✨ ตรวจการแสดงผลสกิลทุกอาชีพ: ชื่อสกิลบนหัวถูกต้อง · ตัวเลขดาเมจขึ้นตรงจังหวะระเบิด · เงากระบี่ไร้รอยมีตัวเลขดาเมจแล้ว · รถเข็นถล่มเห็นรถเข็นจริง'];")
+# --- names
+rep("const FXN={mam:'ทุบถุงทอง!!',","const FXN={mam:'ทุบถุงทอง!!',ctm:'รถเข็นถล่ม!!',hl:'แสงศักดิ์สิทธิ์!!',hh:'ฮีลสวรรค์!!',kbl:'พรอัศวิน!!',")
+rep("const FXA={mam:'bash',","const FXA={hl:'adr',heu:'adr',hh:'heal',kbl:'heal',hbt:'heal',ctm:'bash',mam:'bash',")
+rep("function party(kind,v,d){applySup(kind,v,d);pushFx(kind==='heal'?'heal':'b_'+kind,","function party(kind,v,d,fx){fx=fx||(kind==='heal'?'heal':'b_'+kind);applySup(kind,v,d);pushFx(fx,")
+rep("pushFx(kind==='heal'?'heal':'b_'+kind,o.rx","pushFx(fx,o.rx")
+rep("lastEK={k:2,mg:1,t};pushFx('adr',","lastEK={k:2,mg:1,t};pushFx('heu',")
+rep("const d=md(m,50+15*l,'h');pushFx('adr',","const d=md(m,50+15*l,'h');pushFx('hl',")
+rep("*(1+(D.eb.healP||0)/100));party('heal',a,0);aoe(me.x,me.y,170,mm=>MT[mm.t]","*(1+(D.eb.healP||0)/100));party('heal',a,0,'hh');aoe(me.x,me.y,170,mm=>MT[mm.t]")
+rep("/8)*(3+4*l));party('heal',a,0);return}","/8)*(3+4*l));party('heal',a,0,'kbl');return}")
+rep("pushFx('heal',w.x,w.y,0,0,amt);","pushFx('hbt',w.x,w.y,0,0,amt);")
+rep("pushFx('heal',x,y,0,0,D.mhp);toast('แพ้แล้ว!","pushFx('hbt',x,y,0,0,D.mhp);toast('แพ้แล้ว!")
+rep("me.sp=D.msp;pushFx('heal',me.x,me.y,0,0,D.mhp);openDlg","me.sp=D.msp;pushFx('hbt',me.x,me.y,0,0,D.mhp);openDlg")
+# card procs: the effect's own name replaced "Auto …"
+rep("me.shout={s:'Auto '+nm+'!!',t:now()};\n","\n")
+rep("dealt(m,dd)}return true};\n ac(","dealt(m,dd)}me.shout={s:'Auto '+nm+'!!',t:now()};return true};\n ac(")
+rep("me.shout={s:'Auto Frost Nova!!',t:now()};pushFx('sg',0,0,me.x,me.y,0);","pushFx('sg',0,0,me.x,me.y,0);me.shout={s:'Auto Frost Nova!!',t:now()};")
+# --- cart hit of ctm
+rep("pushFx('mam',me.x,me.y-28,tx,ty,d);dealt(m,d);break}\n case'mam'","pushFx('ctm',me.x,me.y-28,tx,ty,d);dealt(m,d);break}\n case'mam'")
+rep(" crv(x1,y1,x2,y2,c,t){VFX('cart'"," ctm(x1,y1,x2,y2,c,t){VFX('cart',x2,y2+22,0,0,700,{});VFX('boom',x2,y2+4,0,0,480,{t0:t+380,pal:'gold',r:62,n:16,nosmoke:1});VFX('dust',x2,y2+20,0,0,800,{t0:t+380,r:70,n:8});VFX('crack',x2,y2+20,0,0,800,{t0:t+380,r:56,n:7,pal:'gold'});SHK(x2,y2,5,380);return 380},\n crv(x1,y1,x2,y2,c,t){VFX('cart'")
+# --- numbers that never showed / came before the hit
+rep("VFX('jmcut',x1,y1,0,0,760,{t0:t+90+(c>>3)*28,jc:c&7});return null}","VFX('jmcut',x1,y1,0,0,760,{t0:t+90+(c>>3)*28,jc:c&7});return 140+(c>>3)*28}")
+rep("aoe(m.rx,m.ry,95,mm=>pd(mm,150+15*l));","aoe(m.rx,m.ry,95,mm=>pd(mm,150+15*l),380);")
+rep("mm=>pd(mm,150+30*l),0,()=>[2,","mm=>pd(mm,150+30*l),160,()=>[2,")
+rep("mm=>pd(mm,100+20*l,'f'));","mm=>pd(mm,100+20*l,'f'),160);")
+rep("mm=>md(mm,70+10*l));","mm=>md(mm,70+10*l),300);")
+rep("pd(mm,100+40*l)+pd(mm,100+40*l));","pd(mm,100+40*l)+pd(mm,100+40*l),130);")
+rep("elemK('f',MT[mm.t].el)));","elemK('f',MT[mm.t].el)),160);")
+rep("mm=>pd(mm,500+80*l,'f'));","mm=>pd(mm,500+80*l,'f'),380);")
+rep("mm=>pd(mm,150+30*l));if(me._wh)","mm=>pd(mm,150+30*l),80);if(me._wh)")
+rep("mm=>pd(mm,300+40*l));","mm=>pd(mm,300+40*l),200);")
+rep("mm=>pd(mm,350+50*l),150);","mm=>pd(mm,350+50*l),320);")
+rep("up:70,rot:1,sz:4});SHK(x2,y2,3,80);return 0}","up:70,rot:1,sz:4});SHK(x2,y2,3,80);return 80}")
+rep("pal:'blood',r:50,n:14,nosmoke:1});SHK(x2,y2,4,170);return 0}","pal:'blood',r:50,n:14,nosmoke:1});SHK(x2,y2,4,170);return 170}")
+# --- waves: numbers of wave 1 and 2 landed together; อสนีถล่มฟ้า also played พายุฟ้าคะนอง (its name, and what โจรมายา copied)
+rep("[0,400,800,1200].map((at,i)=>[at,()=>{if(i)pushFx('ts',0,0,x,y,0,2);aoe(x,y,150,mm=>md(mm,100+30*l,'a'),i?0:500,0,cap)}]),1600)","[0,580,910,1240].map((at,i)=>[at,()=>aoe(x,y,150,mm=>md(mm,100+30*l,'a'),i?0:250,0,cap)]),1600)")
+rep("[0,500,1000].map(at=>[at,()=>aoe(x,y,110,mm=>md(mm,100+30*l,'h'),at?0:500)]),1300)","[0,600,950].map(at=>[at,()=>aoe(x,y,110,mm=>md(mm,100+30*l,'h'),at?0:250)]),1300)")
+# --- heal number sat on top of the skill name
+rep("if(d>0)num(x,y-60,'+'+d,'#6dff8a',1.05)}","if(d>0)num(x,y-38,'+'+d,'#6dff8a',1.05)}")
+rep("num(me.x,me.y-60,'+'+z.amt,","num(me.x,me.y-38,'+'+z.amt,")
+done()

@@ -29,7 +29,7 @@ function tpExec(id,m,l,T,tx,ty){const t=now();
  if(id==='sms'){if(!me.eq.shield){toast('โล่พิพากษา ต้องถือโล่');return}const d=Math.round(pd(m,150+30*l,'h')*tpHK());pushFx('sms',me.x,me.y-28,tx,ty,d);dealt(m,d,0,2,Math.round((1+.2*l)*1000));return}
  if(id==='hcr'){const k=(T.rc==='undead'||T.rc==='demon')?1.5:1;let d=0;for(let i=0;i<2;i++)d+=pd(m,120+25*l,'h');d=Math.round(d*k*tpHK());pushFx('hcr',me.x,me.y-28,tx,ty,d,2);dealt(m,d);return}
  if(id==='dvo'){party('dvo',l,60000);return}
- if(id==='kbl'){const D=der(me),a=Math.max(10,Math.floor((me.lv+D.s.int+D.s.vit)/8)*(3+4*l));party('heal',a,0);return}
+ if(id==='kbl'){const D=der(me),a=Math.max(10,Math.floor((me.lv+D.s.int+D.s.vit)/8)*(3+4*l));party('heal',a,0,'kbl');return}
  if(id==='gns'){const k=tpHK();pushFx('gns',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,160,mm=>Math.round(pd(mm,450+70*l,'h')*k),420);return}
  if(id==='aeg'){party('aeg',l,6000);return}}
 /* damage taken: shield block (tpm) + party damage cuts (dvo, aeg) */

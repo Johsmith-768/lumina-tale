@@ -25,7 +25,7 @@ function botTick(dt){if(!BOTS.length)return;if(!me||!me.gm||!MAP||BOTS[0].own!==
   if(b.dead)continue;
   if(['ac','pr','ab'].includes(b.c)&&b.mode!=='stay'&&t>b.hcd){let w=null;const C=[{me:1,h:me.hp,mh:MD.mhp,x:me.x,y:me.y}].concat(BOTS.filter(o=>!o.dead).map(o=>({o,h:o.hp,mh:o.mhp,x:o.x,y:o.y})));
    for(const q of C){if(q.me&&me.dead)continue;if(q.h/q.mh<.75&&dist(q.x,q.y,b.x,b.y)<320&&(!w||q.h/q.mh<w.h/w.mh))w=q}
-   if(w){const amt=Math.round(D.matk*1.4+b.lv*8);if(w.me)me.hp=Math.min(w.mh,me.hp+amt);else w.o.hp=Math.min(w.mh,w.o.hp+amt);pushFx('heal',w.x,w.y,0,0,amt);b.hcd=t+2600;b.atkA=t}}
+   if(w){const amt=Math.round(D.matk*1.4+b.lv*8);if(w.me)me.hp=Math.min(w.mh,me.hp+amt);else w.o.hp=Math.min(w.mh,w.o.hp+amt);pushFx('hbt',w.x,w.y,0,0,amt);b.hcd=t+2600;b.atkA=t}}
   let tx=null,ty=null;
   if(b.mode==='fight'){let m=b.at&&mobs.get(b.at);if(!m||dist(m.x,m.y,me.x,me.y)>650){m=null;let bd=450;for(const q of mobs.values()){const d=dist(q.x,q.y,me.x,me.y);if(d<bd){bd=d;m=q}}b.at=m?m.id:0}
    if(m){const T=MT[m.t],mg=baseOf(b.c)==='mg',rng=(mg?260:D.rng||60)+T.r*.6,d=dist(b.x,b.y,m.rx,m.ry);if(d>rng){tx=m.rx;ty=m.ry}else{b.f=m.rx<b.x?-1:1;if(t>b.cd){b.cd=t+(mg?1500:D.delay);botHit(b,m,D)}}}}

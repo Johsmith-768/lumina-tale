@@ -13,7 +13,7 @@ const jmLn=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],q=((x-a[0])*dx+(y-a[1])*d
 function jmExec(id,m,l,T){const t=now(),C=jyCol();if(!jyArm(me))return;
  if(id==='jmf'){buffMe('jmf',l,15000);me.jmFT=t+500;pushFx('b_jmf',me.x,me.y,0,0,0,C);return}
  if(id==='jmd'){const a=Math.atan2(m.ry-me.y,m.rx-me.x),D=Math.max(230,dist(m.rx,m.ry,me.x,me.y)+T.r+50),A=[me.x,me.y],B=[cl(me.x+Math.cos(a)*D,40,WS-40),cl(me.y+Math.sin(a)*D,40,WS-40)];me.jmC=t+JYCD.jmd[1];me.jyDg=t+600;pushFx('jmd',A[0],A[1],B[0],B[1],0,C);me.jyDs={x0:A[0],y0:A[1],x1:B[0],y1:B[1],t};let n=0;
-  for(const mm of[...mobs.values()].map(q=>[q,jmLn(q.rx,q.ry,A,B)]).filter(e=>e[0]===m||e[1][0]<MT[e[0].t].r+34).sort((p,q)=>p[1][1]-q[1][1]).slice(0,12)){const q=mm[0],d=pd(q,400+50*l);pushFx('jmx',q.rx,q.ry-MT[q.t].r*.7,0,0,d,C|n<<3);if(d>0)dealt(q,d);n++}jyAdd(5);return}
+  for(const mm of[...mobs.values()].map(q=>[q,jmLn(q.rx,q.ry,A,B)]).filter(e=>e[0]===m||e[1][0]<MT[e[0].t].r+34).sort((p,q)=>p[1][1]-q[1][1]).slice(0,12)){const q=mm[0],d=pd(q,400+50*l);pushFx('jmx',q.rx,q.ry-MT[q.t].r*.7,q.rx,q.ry-MT[q.t].r,d,C|n<<3);if(d>0)dealt(q,d);n++}jyAdd(5);return}
  if(id==='jmu'){const S=cl(me.jyS|0,0,jyMax(me));if(S<4)return;me.jmU=t+JYCD.jmu[1];me.jyS=0;pushFx('jmu',me.x,me.y,m.rx,m.ry,0,C|S<<3);aoe(m.rx,m.ry,150,mm=>pd(mm,S*(100+10*l)),810);if(S>=JYMAX)jyFull()}}
 /* flying swords of jmf */
 function jmFly(t){const l=me.buffs.jmf?act(me,'jmf'):0;if(!l||t<(me.jmFT||0))return;me.jmFT=t+500;if(!jyArm(me)||stunned(t)||me.lfk||me.sit)return;const c=me.at?mobs.get(me.at):null;let m=c&&!c.dying&&dist(c.rx,c.ry,me.x,me.y)<300?c:null;if(!m||R()<.35){let b=null,bd=280;for(const q of mobs.values()){if(q.dying||q===c)continue;if(!(q.tg===my6()||q===c||(c&&dist(q.rx,q.ry,c.rx,c.ry)<130)))continue;const d=dist(q.rx,q.ry,me.x,me.y);if(d<bd){bd=d;b=q}}m=b||m}if(!m)return;const d=pd(m,(20+4*l)*skmK('jmf'));me.jmFi=((me.jmFi|0)+1)%7;pushFx('jmfly',me.x,me.y,m.rx,m.ry-MT[m.t].r*.7,d,jyCol()|me.jmFi<<3);if(d>0)dealt(m,d)}
@@ -23,7 +23,7 @@ Object.assign(FXA,{b_jmf:'b_end',jmd:'dil',jmu:'crk',jmx:'cxi',jmfly:'ar'});
 Object.assign(MFX,{
  b_jmf(x1,y1,x2,y2,c,t){const C=JYP[c&7]||JYP[0];VFX('circle',x1,y1,0,0,800,{r:56,rgb:C.m});VFX('glow',x1,y1-46,0,0,600,{r:80,rgb:C.m,a:.6});return null},
  jmd(x1,y1,x2,y2,c,t){VFX('jyline',x1,y1-26,x2,y2-26,560,{jc:c&7,big:1});VFX('dust',x1,y1+2,0,0,500,{r:34,n:7});return null},
- jmx(x1,y1,x2,y2,c,t,d){VFX('jmcut',x1,y1,0,0,760,{t0:t+90+(c>>3)*28,jc:c&7});return null},
+ jmx(x1,y1,x2,y2,c,t,d){VFX('jmcut',x1,y1,0,0,760,{t0:t+90+(c>>3)*28,jc:c&7});return 140+(c>>3)*28},
  jmfly(x1,y1,x2,y2,c,t){VFX('jmsw',x1,y1,x2,y2,460,{jc:c&7,i:c>>3});return 170},
  jmu(x1,y1,x2,y2,c,t){VFX('jmbig',x1,y1,x2,y2,1500,{jc:c&7,n:Math.max(2,Math.min(7,(c>>3)/2|0))});VFX('circle',x2,y2,0,0,1250,{r:130,rgb:c%8===3?'255,214,110':(JYP[c&7]||JYP[0]).m});SHK(x2,y2,9,800);VFX('crack',x2,y2,0,0,900,{t0:t+800,r:110,n:10,pal:c%8===3?'void':c%8===1?'fire':'ice'});if(vQual>0)VFX('flash',x2,y2,0,0,260,{t0:t+800,rgb:'225,240,255',a:.28});return null}});
 Object.assign(NFX,{

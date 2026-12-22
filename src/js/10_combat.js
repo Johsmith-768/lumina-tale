@@ -16,47 +16,47 @@ function basic(m){if(me.wsD)return;me.atkA=now();me.hid=0;const D=der(me),T=MT[m
 function buffMe(k,v,d){me.buffs[k]={v,until:now()+d}}
 function applySup(kind,v,d){if(!me)return;if(kind==='res'){if(me.dead){me.dead=false;$('#dead').hidden=true;me.hp=Math.max(1,Math.floor(der(me).mhp*cl(+v||10,1,100)/100));pushFx('resu',me.x,me.y,0,0,0);toast('ได้รับการชุบชีวิต!')}return}if(me.dead)return;
  if(kind==='kyrie'){const mh=der(me).mhp;me.buffs.kyrie={v:Math.floor(mh*cl(+v||0,0,40)/100),until:now()+120000};return}if(kind==='heal'){const D=der(me);me.hp=Math.min(D.mhp,me.hp+Math.round(cl(+v||0,0,9999)*(1+(D.eb.hrcv||0)/100)))}else if(BUFN[kind])buffMe(kind,cl(+v||0,0,30),cl(+d||0,0,300000))}
-function party(kind,v,d){applySup(kind,v,d);pushFx(kind==='heal'?'heal':'b_'+kind,me.x,me.y,0,0,kind==='heal'?v:0);
- for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420)continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(kind==='heal'?'heal':'b_'+kind,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
+function party(kind,v,d,fx){fx=fx||(kind==='heal'?'heal':'b_'+kind);applySup(kind,v,d);pushFx(fx,me.x,me.y,0,0,kind==='heal'?v:0);
+ for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420)continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(fx,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
 function exec(id,m,l){CPK=(me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1)*skmK(id);try{return exec0(id,m,l)}finally{CPK=1}}
 function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m?m.ry-T.r:0;me.atkA=t;if(m)me.f=m.rx<me.x?-1:1;
  switch(id){
-  case'ctm':{const d=pd(m,Math.min(1200,150+45*l+Math.floor(weight(me)/1000)*100));pushFx('mam',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
+  case'ctm':{const d=pd(m,Math.min(1200,150+45*l+Math.floor(weight(me)/1000)*100));pushFx('ctm',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
  case'mam':{const c=100*l;if(me.z<c){toast('เงินไม่พอใช้ ทุบถุงทอง');break}me.z-=c;const d=pd(m,150+50*l);pushFx('mam',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
-  case'crv':pushFx('crv',m.rx,m.ry,0,0,0);aoe(m.rx,m.ry,95,mm=>pd(mm,150+15*l));break;
+  case'crv':pushFx('crv',m.rx,m.ry,0,0,0);aoe(m.rx,m.ry,95,mm=>pd(mm,150+15*l),380);break;
   case'adrn':buffMe('adrn',1,30000*l);pushFx('b_adrn',me.x,me.y,0,0,0);break;
   case'pwt':buffMe('pwt',5*l,20000*l);pushFx('b_pwt',me.x,me.y,0,0,0);break;
-  case'hmf':pushFx('hmf',me.x,me.y,0,0,0);aoe(me.x,me.y,110,mm=>pd(mm,150+30*l),0,()=>[2,(1+l*.5)*1000]);break;
+  case'hmf':pushFx('hmf',me.x,me.y,0,0,0);aoe(me.x,me.y,110,mm=>pd(mm,150+30*l),160,()=>[2,(1+l*.5)*1000]);break;
   case'acn':pushFx('acn',me.x,me.y-30,tx,ty,0);aoe(m.rx,m.ry,90,mm=>pd(mm,600+100*l),320);break;
   case'axt':pushFx('axt',me.x,me.y,0,0,0);aoe(me.x,me.y,130,mm=>pd(mm,400+60*l));break;
   case'fln':pushFx('fln',me.x,me.y-30,tx,ty,0);aoe(m.rx,m.ry,100,mm=>pd(mm,500+60*l,'f'),250);break;
   case'aid':me.hp=Math.min(D.mhp,me.hp+5);pushFx('aid',me.x,me.y,0,0,5);break;
   case'bash':{const d=pd(m,100+30*l);pushFx('bash',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
   case'prov':m.provU=t+30000;m.provP=5+3*l;pushFx('prov',me.x,me.y,tx,ty,0);dealt(m,0,1);break;
-  case'mag':pushFx('mb',me.x,me.y,0,0,0);aoe(me.x,me.y,115,mm=>pd(mm,100+20*l,'f'));break;
+  case'mag':pushFx('mb',me.x,me.y,0,0,0);aoe(me.x,me.y,115,mm=>pd(mm,100+20*l,'f'),160);break;
   case'end':buffMe('end',l*2,10000+3000*l);pushFx('b_end',me.x,me.y,0,0,0);break;
   case'fb':case'cb':case'lb':{const e2={fb:'f',cb:'w',lb:'a'}[id];let d=0;for(let i=0;i<l;i++)d+=md(m,100,e2);pushFx(id,me.x,me.y-30,tx,ty,d,l);dealt(m,d);break}
-  case'nb':pushFx('nb',0,0,tx,ty,0);aoe(m.rx,m.ry,70,mm=>md(mm,70+10*l));break;
+  case'nb':pushFx('nb',0,0,tx,ty,0);aoe(m.rx,m.ry,70,mm=>md(mm,70+10*l),300);break;
   case'fball':pushFx('fball',me.x,me.y-30,tx,ty,0);aoe(m.rx,m.ry,95,mm=>md(mm,100+15*l,'f'),320);break;
   case'ts':pushFx('ts',0,0,m.rx,m.ry,0,l);aoe(m.rx,m.ry,120,mm=>{let d=0;for(let i=0;i<l;i++)d+=md(mm,80,'a');return d},l*130);break;
   case'ds':{const d=pd(m,100+10*l)+pd(m,100+10*l);pushFx('ds',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
   case'as':pushFx('as',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,85,mm=>pd(mm,80+5*l),300);break;
   case'ic':buffMe('ic',l+2,dur(l));pushFx('b_ic',me.x,me.y,0,0,0);break;
-  case'heal':{const a=Math.round(Math.max(12,Math.floor((me.lv+D.s.int)/8)*(4+8*l))*(1+(D.eb.healP||0)/100));if(m&&T.el==='u'&&mobs.has(m.id)){const d=Math.max(1,Math.round(a*1.5*(1+(D.eb.r_undead||0)/100)*GMX()));lastEK={k:2,mg:1,t};pushFx('adr',me.x,me.y-30,tx,ty,d,1);dealt(m,d)}party('heal',a,0);aoe(me.x,me.y,170,mm=>mm===m?0:MT[mm.t].el==='u'?Math.floor(a/2):0);break}
-  case'hl':{const d=md(m,50+15*l,'h');pushFx('adr',me.x,me.y-30,tx,ty,d,1);dealt(m,d);break}
+  case'heal':{const a=Math.round(Math.max(12,Math.floor((me.lv+D.s.int)/8)*(4+8*l))*(1+(D.eb.healP||0)/100));if(m&&T.el==='u'&&mobs.has(m.id)){const d=Math.max(1,Math.round(a*1.5*(1+(D.eb.r_undead||0)/100)*GMX()));lastEK={k:2,mg:1,t};pushFx('heu',me.x,me.y-30,tx,ty,d,1);dealt(m,d)}party('heal',a,0);aoe(me.x,me.y,170,mm=>mm===m?0:MT[mm.t].el==='u'?Math.floor(a/2):0);break}
+  case'hl':{const d=md(m,50+15*l,'h');pushFx('hl',me.x,me.y-30,tx,ty,d,1);dealt(m,d);break}
   case'inca':party('agi',l+2,dur(l));break;
   case'bless':party('bless',l,dur(l));break;
   case'ang':party('ang',l*2,30000*l);break;
   case'thq':buffMe('thq',30,30000*l);pushFx('b_thq',me.x,me.y,0,0,0);if(D.wt!=='sword')toast('เร่งดาบ ใช้ได้เมื่อถือดาบ');break;
   case'pierce':{const n={s:1,m:2,l:3}[T.sz];let d=0;for(let i=0;i<n;i++)d+=pd(m,100+10*l);pushFx('pierce',me.x,me.y-28,tx,ty,d,n);dealt(m,d);break}
-  case'bb':pushFx('bb',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,95,mm=>pd(mm,100+40*l)+pd(mm,100+40*l));break;
+  case'bb':pushFx('bb',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,95,mm=>pd(mm,100+40*l)+pd(mm,100+40*l),130);break;
   case'sg':pushFx('sg',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,160,mm=>{let d=0;for(let i=0;i<3;i++)d+=md(mm,100+40*l,'w');return d},600,mm=>R()*100<30+3*l?[1,3000+300*l]:null);break;
   case'ms':{const n=Math.ceil(l/2)+1;pushFx('ms',0,0,m.rx,m.ry,0,n);aoe(m.rx,m.ry,130,mm=>{let d=0;for(let i=0;i<n;i++)if(R()<.75)d+=md(mm,150,'f');return d},700);break}
   case'lov':pushFx('lov',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,150,mm=>{let d=0;for(let i=0;i<4;i++)d+=md(mm,100+30*l,'a');return d},500);break;
   case'jt':{let d=0;for(let i=0;i<l+2;i++)d+=md(m,100,'a');pushFx('jt',me.x,me.y-30,tx,ty,d,l+2);dealt(m,d);break}
   case'blitz':blitzHit(m,l);break;
   case'snare':pushFx('snare',0,0,m.rx,m.ry,0);dealt(m,0,0,2,(4+l)*1000);m.st=MT[m.t].boss?0:2;break;
-  case'clay':{const base=(D.s.dex*(3+l)+D.s.int*5)/2+75;pushFx('clay',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,90,mm=>Math.round(base*(.9+R()*.2)*elemK('f',MT[mm.t].el)));break}
+  case'clay':{const base=(D.s.dex*(3+l)+D.s.int*5)/2+75;pushFx('clay',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,90,mm=>Math.round(base*(.9+R()*.2)*elemK('f',MT[mm.t].el)),160);break}
   case'kyrie':party('kyrie',10+2*l,0);break;
   case'impo':party('impo',5*l,60000);break;
   case'sanct':{const dur=(3+l)*1000,amt=60+40*l;zones.push({x:me.x,y:me.y,end:t+dur,next:t,amt});pushFx('sanct',me.x,me.y,0,0,Math.round(dur/100));break}
@@ -64,32 +64,32 @@ function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m
   case'sms':case'hcr':case'dvo':case'kbl':case'gns':case'aeg':tpExec(id,m,l,T,tx,ty);break;
   case'jyb':case'jyd':case'jyp':jyExec(id,m,l,T,tx,ty);break;
   case'jmf':case'jmd':case'jmu':jmExec(id,m,l,T);break;
-  case'ib':pushFx('ib',me.x,me.y,0,0,0);aoe(me.x,me.y,170,mm=>pd(mm,500+80*l,'f'));break;
+  case'ib':pushFx('ib',me.x,me.y,0,0,0);aoe(me.x,me.y,170,mm=>pd(mm,500+80*l,'f'),380);break;
   case'hsp':{let d=0;for(let i=0;i<3;i++)d+=pd(m,(900+120*l)/3);pushFx('hsp',me.x,me.y-28,tx,ty,d,3);dealt(m,d);break}
   case'crk':pushFx('crk',0,0,m.rx,m.ry,0,3);aoe(m.rx,m.ry,170,mm=>md(mm,300+50*l,'f'),700);break;
   case'sxp':pushFx('sxp',0,0,tx,ty,0);aoe(m.rx,m.ry,80,mm=>md(mm,260+34*l),200);break;
   case'aim':{const d=Math.round(pd(m,600+80*l)*(m.st===2?1.5:1));pushFx('aim',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
   case'ars':pushFx('ars',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,150,mm=>pd(mm,300+50*l),300);break;
   case'adr':{const d=md(m,400+60*l,'h');pushFx('adr',me.x,me.y-30,tx,ty,d,4);dealt(m,d);break}
-  case'hh':{const a=Math.floor(Math.max(12,Math.floor((me.lv+D.s.int)/8)*84)*(1.5+.3*l)*(1+(D.eb.healP||0)/100));party('heal',a,0);aoe(me.x,me.y,170,mm=>MT[mm.t].el==='u'?Math.floor(a/2):0);break}
+  case'hh':{const a=Math.floor(Math.max(12,Math.floor((me.lv+D.s.int)/8)*84)*(1.5+.3*l)*(1+(D.eb.healP||0)/100));party('heal',a,0,'hh');aoe(me.x,me.y,170,mm=>MT[mm.t].el==='u'?Math.floor(a/2):0);break}
   case'stl':steal(m,false);break;
   case'hide':if(me._wh){me.hid=0;toast('เลิกซ่อนตัว')}else{me.hid=t+(10+3*l)*1000;me.at=0;me.pend='';pushFx('hide',me.x,me.y,0,0,0);toast('ซ่อนตัวแล้ว มอนจะเลิกไล่')}break;
   case'env':{const d=pd(m,100+15*l);pushFx('env',me.x,me.y-28,tx,ty,d);dealt(m,d,0,3,(3+l)*1000);break}
   case'snb':{if(D.wt!=='katar'){toast('ฟันพริบตา ต้องใช้คาทาร์');break}let d=0;for(let i=0;i<8;i++)d+=pd(m,(500+70*l)/8);pushFx('snb',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
-  case'grm':if(D.wt!=='katar'){toast('เขี้ยวเงา ต้องใช้คาทาร์');break}pushFx('grm',0,0,tx,ty,0);aoe(m.rx,m.ry,80,mm=>pd(mm,150+30*l));if(me._wh){me.at=0;me.pend=''}break;
+  case'grm':if(D.wt!=='katar'){toast('เขี้ยวเงา ต้องใช้คาทาร์');break}pushFx('grm',0,0,tx,ty,0);aoe(m.rx,m.ry,80,mm=>pd(mm,150+30*l),80);if(me._wh){me.at=0;me.pend=''}break;
   case'epo':buffMe('epo',1,(30+10*l)*1000);pushFx('b_epo',me.x,me.y,0,0,0);break;
   case'bst':{const d=Math.round(pd(m,700+60*l)*(me._wh?1.3:1));pushFx('bst',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
-  case'raid':if(!me._wh){toast('จู่โจมเงา ต้องใช้ตอนซ่อนตัว');break}pushFx('raid',me.x,me.y,0,0,0);aoe(me.x,me.y,140,mm=>pd(mm,300+40*l));break;
+  case'raid':if(!me._wh){toast('จู่โจมเงา ต้องใช้ตอนซ่อนตัว');break}pushFx('raid',me.x,me.y,0,0,0);aoe(me.x,me.y,140,mm=>pd(mm,300+40*l),200);break;
   case'cxi':{let d=0;for(let i=0;i<7;i++)d+=pd(m,(900+120*l)/7);pushFx('cxi',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
   case'rct':pushFx('rct',me.x,me.y,0,0,0);aoe(me.x,me.y,150,mm=>pd(mm,300+50*l));break;
   case'dil':{const a=Math.atan2(me.y-m.ry,me.x-m.rx),nx=cl(m.rx-Math.cos(a)*50,40,WS-40),ny=cl(m.ry-Math.sin(a)*30,40,WS-40);pushFx('dil',me.x,me.y,nx,ny,0);me.x=nx;me.y=ny;me.tx=nx;me.ty=ny;cam.x=nx;cam.y=ny-26;me.f=m.rx<me.x?-1:1;const d=pd(m,400+50*l);pushFx('n',0,0,m.rx,m.ry-T.r,d,30);dealt(m,d);break}
   case'tsh':{let d=0;for(let i=0;i<3;i++)d+=pd(m,(900+120*l)/3);pushFx('tsh',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
-  case'fmn':pushFx('fmn',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,120,mm=>pd(mm,350+50*l),150);break;
+  case'fmn':pushFx('fmn',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,120,mm=>pd(mm,350+50*l),320);break;
   case'resu':{let hit=0;for(const[k,o]of others){const p=o.p;if(!p.dead||dist(+p.x,+p.y,me.x,me.y)>320)continue;Q(sups,[++ss,k.slice(0,6),'res',[10,30,50,80][l-1],0],12);pushFx('resu',o.rx,o.ry,0,0,0);hit++}if(!hit)toast('ไม่มีเพื่อนที่หมดสติอยู่ใกล้ ๆ');break}}}
 /* sanctuary zones placed by me: heal everyone of my party standing inside, burn undead */
 const zones=[];
 function zoneTick(t){for(let i=zones.length-1;i>=0;i--){const z=zones[i];if(t>z.end){zones.splice(i,1);continue}if(t<z.next)continue;z.next=t+1000;
- if(me&&!me.dead&&dist(me.x,me.y,z.x,z.y)<120){me.hp=Math.min(der(me).mhp,me.hp+z.amt);num(me.x,me.y-60,'+'+z.amt,'#6dff8a',.9)}
+ if(me&&!me.dead&&dist(me.x,me.y,z.x,z.y)<120){me.hp=Math.min(der(me).mhp,me.hp+z.amt);num(me.x,me.y-38,'+'+z.amt,'#6dff8a',.9,0,{hl:1})}
  for(const[k,o]of others){const p=o.p;if(!p.dead&&dist(+p.x,+p.y,z.x,z.y)<120)Q(sups,[++ss,k.slice(0,6),'heal',z.amt,0],12)}
  aoe(z.x,z.y,120,mm=>MT[mm.t].el==='u'?Math.floor(z.amt/2):0)}}
 const castK=D=>Math.max(0,1-D.s.dex/150)*(1-(D.eb&&D.eb.cst||0)/100)*(D.x9&&D.x9.dex?.9:1);
@@ -112,10 +112,10 @@ function execG0(id,x,y,l){const t=now();me.atkA=t;me.f=x<me.x?-1:1;const cap=GAO
   case'ts':pushFx('ts',0,0,x,y,0,l);gzAdd(id,x,y,Array.from({length:l},(_,i)=>[i*150,()=>aoe(x,y,120,mm=>md(mm,80,'a'),0)]),l*150+200);break;
   case'sg':{const P=(30+3*l)/100,pw=1-Math.pow(1-P,1/3);gzAdd(id,x,y,[0,700,1400].map(at=>[at,()=>{pushFx('sg',0,0,x,y,0);aoe(x,y,160,mm=>md(mm,100+40*l,'w'),300,mm=>R()<pw?[1,3000+300*l]:null,cap)}]),2000);break}
   case'ms':{const n=Math.ceil(l/2)+1;gzAdd(id,x,y,Array.from({length:n},(_,i)=>{const a=R()*6.283,rr=R()*70,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr*.6;return[i*320,()=>{pushFx('ms',0,0,px,py,0,1);aoe(px,py,105,mm=>md(mm,150,'f'),650,0,cap)}]}),n*320+700);break}
-  case'lov':pushFx('lov',0,0,x,y,0);gzAdd(id,x,y,[0,400,800,1200].map((at,i)=>[at,()=>{if(i)pushFx('ts',0,0,x,y,0,2);aoe(x,y,150,mm=>md(mm,100+30*l,'a'),i?0:500,0,cap)}]),1600);break;
+  case'lov':pushFx('lov',0,0,x,y,0);gzAdd(id,x,y,[0,580,910,1240].map((at,i)=>[at,()=>aoe(x,y,150,mm=>md(mm,100+30*l,'a'),i?0:250,0,cap)]),1600);break;
   case'crk':pushFx('crk',0,0,x,y,0,3);aoe(x,y,170,mm=>md(mm,300+50*l,'f'),700,0,cap);break;
   case'sxp':pushFx('sxp',0,0,x,y,0);aoe(x,y,80,mm=>md(mm,260+34*l),200,0,cap);break;
-  case'magnus':pushFx('magnus',0,0,x,y,0);gzAdd(id,x,y,[0,500,1000].map(at=>[at,()=>aoe(x,y,110,mm=>md(mm,100+30*l,'h'),at?0:500)]),1300);break}
+  case'magnus':pushFx('magnus',0,0,x,y,0);gzAdd(id,x,y,[0,600,950].map(at=>[at,()=>aoe(x,y,110,mm=>md(mm,100+30*l,'h'),at?0:250)]),1300);break}
  try{if(!localStorage.getItem('lumina-aimtip')){localStorage.setItem('lumina-aimtip','1');setTimeout(()=>toast('เคล็ดลับ: กดปุ่มเวทวงกว้างค้างแล้วลากขึ้น เพื่อเล็งจุดเอง'),900)}}catch(e){}}
 let AIM=null;
 function gRing(x,y,r,col,fillA,dash,lw,t){g.save();g.translate(x,y);g.scale(1,.42);g.beginPath();g.arc(0,0,r,0,7);if(fillA){g.globalAlpha=fillA;g.fillStyle=col;g.fill();g.globalAlpha=1}if(dash){g.setLineDash(dash);g.lineDashOffset=-(t||0)/40}g.lineWidth=lw||2.5;g.strokeStyle=col;g.stroke();g.setLineDash([]);g.restore()}

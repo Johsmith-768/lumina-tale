@@ -100,7 +100,7 @@ function pvHurt(peer,o,d){if(!MAP||!MAP.arena||!me||me.dead||!pvOn())return;cons
  const D=der(me);d=cl(Math.round(+d||0),1,Math.ceil(D.mhp*.3));me.hp-=d;me.huT=now();num(me.x,me.y-50,'-'+d,'#ff7070',.85);if(me.hp<=0)pvDie(peer,o)}
 function pvDie(peer,o){const D=der(me),k6=peer.slice(0,6);me.pvd=(me.pvd|0)+1;Q(kfq,[++kfs,k6,my6()],6);sys(`⚔ ${clip(o.p.n,14)} ล้มคุณในลานประลอง`);
  const s=R()<.5?0:1,x=s?1750:250,y=1000+R()*80-40;me.hp=D.mhp;me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.cast=null;me.pend='';me.sts={};me._inA=false;cam.x=x;cam.y=y-26;
- pushFx('heal',x,y,0,0,D.mhp);toast('แพ้แล้ว! กลับมาที่ค่ายพัก · ไม่เสีย EXP');save()}
+ pushFx('hbt',x,y,0,0,D.mhp);toast('แพ้แล้ว! กลับมาที่ค่ายพัก · ไม่เสีย EXP');save()}
 function pvFeed(h){const k=String(h[1]||'').slice(0,6),v=String(h[2]||'').slice(0,6);if(!k||!v)return;const kn=k===my6()?me.n:nameOf(k),vn=v===my6()?me.n:nameOf(v);
  if(k===my6()){me.pvk=(me.pvk|0)+1;cnt('pvk');chEv('pvp');toast(`⚔ คุณล้ม ${vn} ได้!`);sfx('jlvl');save()}sys(`⚔ ${kn} ล้ม ${vn}`)}
 function arenaWorld(M,sr){const A=M.arena,camp=[[250,1000],[1750,1000]];
