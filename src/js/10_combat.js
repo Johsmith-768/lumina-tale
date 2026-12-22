@@ -63,6 +63,7 @@ function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m
   case'magnus':pushFx('magnus',0,0,m.rx,m.ry,0);aoe(m.rx,m.ry,110,mm=>{let d=0;for(let i=0;i<3;i++)d+=md(mm,100+30*l,'h');return d},500);break;
   case'sms':case'hcr':case'dvo':case'kbl':case'gns':case'aeg':tpExec(id,m,l,T,tx,ty);break;
   case'jyb':case'jyd':case'jyp':jyExec(id,m,l,T,tx,ty);break;
+  case'jmf':case'jmd':case'jmu':jmExec(id,m,l,T);break;
   case'ib':pushFx('ib',me.x,me.y,0,0,0);aoe(me.x,me.y,170,mm=>pd(mm,500+80*l,'f'));break;
   case'hsp':{let d=0;for(let i=0;i<3;i++)d+=pd(m,(900+120*l)/3);pushFx('hsp',me.x,me.y-28,tx,ty,d,3);dealt(m,d);break}
   case'crk':pushFx('crk',0,0,m.rx,m.ry,0,3);aoe(m.rx,m.ry,170,mm=>md(mm,300+50*l,'f'),700);break;
@@ -92,7 +93,7 @@ function zoneTick(t){for(let i=zones.length-1;i>=0;i--){const z=zones[i];if(t>z.
  for(const[k,o]of others){const p=o.p;if(!p.dead&&dist(+p.x,+p.y,z.x,z.y)<120)Q(sups,[++ss,k.slice(0,6),'heal',z.amt,0],12)}
  aoe(z.x,z.y,120,mm=>MT[mm.t].el==='u'?Math.floor(z.amt/2):0)}}
 const castK=D=>Math.max(0,1-D.s.dex/150)*(1-(D.eb&&D.eb.cst||0)/100)*(D.x9&&D.x9.dex?.9:1);
-function skReq(id){if(id==='jyb'||id==='jyd'||id==='jyp')return jyReq(id);const D=der(me);if((id==='snb'||id==='grm')&&D.wt!=='katar'){toast(`${SKL[id].n} ต้องใช้คาทาร์`);return false}if(id==='raid'&&!(me.hid>now())){toast('จู่โจมเงา ต้องใช้ตอนซ่อนตัว');return false}if(id==='mam'&&me.z<100*L(me,'mam')){toast('เงินไม่พอใช้ ทุบถุงทอง');return false}return true}
+function skReq(id){if(id==='jyb'||id==='jyd'||id==='jyp'||id==='jmf'||id==='jmd'||id==='jmu')return jyReq(id);const D=der(me);if((id==='snb'||id==='grm')&&D.wt!=='katar'){toast(`${SKL[id].n} ต้องใช้คาทาร์`);return false}if(id==='raid'&&!(me.hid>now())){toast('จู่โจมเงา ต้องใช้ตอนซ่อนตัว');return false}if(id==='mam'&&me.z<100*L(me,'mam')){toast('เงินไม่พอใช้ ทุบถุงทอง');return false}return true}
 const GAOE={fball:{r:95,c:'#ff9a4a'},ts:{r:120,c:'#ffe066'},sg:{r:160,c:'#9fe4ff',big:1},ms:{r:130,c:'#ff7a3a',big:1},lov:{r:150,c:'#ffe066',big:1},crk:{r:170,c:'#ff6a3a',big:1},sxp:{r:80,c:'#c58af0',big:1},magnus:{r:110,c:'#fff0a0'}};
 const GZ=[];
 function aoeSpot(id){const s=SKL[id],R=GAOE[id].r,rng=s.rng||330,tg=me.at?mobs.get(me.at):null;let best=null,bs=0;const ms=[...mobs.values()].filter(m=>!m.dying&&dist(m.rx,m.ry,me.x,me.y)<rng+R);

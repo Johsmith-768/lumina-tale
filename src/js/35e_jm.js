@@ -1,0 +1,39 @@
+/* ===== v0.9.940 ปรมาจารย์กระบี่ (jm): 3rd job of จอมยุทธ. Everything of 35d applies (jyJob); looks 25o. Stacks go to 15 with jmm (7 light swords); each one above 10 = +2% ATK.
+   jmf = me.buffs.jmf: a light sword flies at the nearest target every 0.5 s (jmFly). jmd = line dash, jmu = giant sword, spends every stack. Own cooldowns: JYCD. ===== */
+Object.assign(CLS,{jm:{n:'ปรมาจารย์กระบี่',hp:1.95,sp:1.25,rng:62,d:'กระบี่แสง 7 เล่มบินสู้เอง พุ่งฟันทั้งแถว กระบี่ยักษ์จากฟ้า',base:'sw',prev:'jy',t3:1}});
+NEXT.jy='jm';PAL.jm={b:'#f3f5fb',b2:'#7fa8e8',tr:'#9fd0ff'};CJ.jm=Object.assign({},CJ.kn,SKN.jA3.p);DEFW.jm='sword';JB.jm='str agi dex str agi vit str luk agi str dex agi str vit luk'.split(' ');
+Object.assign(SKL,{
+ jmm:{n:'เจตจำนงกระบี่',j:'jm',max:10,pas:1,d:l=>`ATK +${5*l} · จังหวะสูงสุด ${10+(l>>1)} · จังหวะที่เกิน 10 เพิ่ม ATK จังหวะละ 2%`},
+ jmf:{n:'กระบี่เหินฟ้า',j:'jm',max:10,sp:l=>40+2*l,tg:'self',acd:500,d:l=>`15 วิ กระบี่แสงบินแทงศัตรูใกล้ตัวเอง วินาทีละ 2 ครั้ง ครั้งละ ${20+4*l}%`},
+ jmd:{n:'เงากระบี่ไร้รอย',j:'jm',max:10,sp:l=>30+2*l,tg:'mob',rng:300,acd:900,d:l=>`พุ่งผ่านศัตรูทั้งแถว ตัวละ ${400+50*l}% · ได้ 5 จังหวะ · หลบทุกอย่าง 0.6 วิ · ใช้ซ้ำได้ทุก 8 วิ`},
+ jmu:{n:'กระบี่อสนีสวรรค์',j:'jm',max:10,sp:l=>40+3*l,tg:'mob',rng:320,acd:1500,d:l=>`กระบี่ยักษ์ฟาดวงกว้าง ใช้จังหวะทั้งหมด จังหวะละ ${100+10*l}% (เต็ม 15 = ${(1500+150*l).toLocaleString()}%) · ต้องมีอย่างน้อย 4 จังหวะ · ใช้ซ้ำได้ทุก 20 วิ`}});
+BUFN.jmf='กระบี่เหินฟ้า';Object.assign(FXN,{b_jmf:'กระบี่เหินฟ้า!!',jmd:'เงากระบี่ไร้รอย!!',jmu:'กระบี่อสนีสวรรค์!!'});
+/* distance of a point to the dash line, and how far along it is (0..1) */
+const jmLn=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],q=((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),u=cl(q,0,1);return[Math.hypot(x-a[0]-dx*u,y-a[1]-dy*u),q]};
+function jmExec(id,m,l,T){const t=now(),C=jyCol();if(!jyArm(me))return;
+ if(id==='jmf'){buffMe('jmf',l,15000);me.jmFT=t+500;pushFx('b_jmf',me.x,me.y,0,0,0,C);return}
+ if(id==='jmd'){const a=Math.atan2(m.ry-me.y,m.rx-me.x),D=Math.max(230,dist(m.rx,m.ry,me.x,me.y)+T.r+50),A=[me.x,me.y],B=[cl(me.x+Math.cos(a)*D,40,WS-40),cl(me.y+Math.sin(a)*D,40,WS-40)];me.jmC=t+JYCD.jmd[1];me.jyDg=t+600;pushFx('jmd',A[0],A[1],B[0],B[1],0,C);me.jyDs={x0:A[0],y0:A[1],x1:B[0],y1:B[1],t};let n=0;
+  for(const mm of[...mobs.values()].map(q=>[q,jmLn(q.rx,q.ry,A,B)]).filter(e=>e[0]===m||e[1][0]<MT[e[0].t].r+34).sort((p,q)=>p[1][1]-q[1][1]).slice(0,12)){const q=mm[0],d=pd(q,400+50*l);pushFx('jmx',q.rx,q.ry-MT[q.t].r*.7,0,0,d,C|n<<3);if(d>0)dealt(q,d);n++}jyAdd(5);return}
+ if(id==='jmu'){const S=cl(me.jyS|0,0,jyMax(me));if(S<4)return;me.jmU=t+JYCD.jmu[1];me.jyS=0;pushFx('jmu',me.x,me.y,m.rx,m.ry,0,C|S<<3);aoe(m.rx,m.ry,150,mm=>pd(mm,S*(100+10*l)),810);if(S>=JYMAX)jyFull()}}
+/* flying swords of jmf */
+function jmFly(t){const l=me.buffs.jmf?act(me,'jmf'):0;if(!l||t<(me.jmFT||0))return;me.jmFT=t+500;if(!jyArm(me)||stunned(t))return;const c=me.at?mobs.get(me.at):null;let m=c&&!c.dying&&dist(c.rx,c.ry,me.x,me.y)<300?c:null;if(!m||R()<.35){let b=null,bd=280;for(const q of mobs.values()){if(q.dying||q===c)continue;if(!(q.tg===my6()||q===c||(c&&dist(q.rx,q.ry,c.rx,c.ry)<130)))continue;const d=dist(q.rx,q.ry,me.x,me.y);if(d<bd){bd=d;b=q}}m=b||m}if(!m)return;const d=pd(m,20+4*l);me.jmFi=((me.jmFi|0)+1)%7;pushFx('jmfly',me.x,me.y,m.rx,m.ry-MT[m.t].r*.7,d,jyCol()|me.jmFi<<3);if(d>0)dealt(m,d)}
+{const _t=jyTick;jyTick=function(t){_t(t);if(me&&me.c==='jm'&&!me.dead)jmFly(t)}}
+/* ---------- effects ---------- */
+Object.assign(FXA,{b_jmf:'b_end',jmd:'dil',jmu:'crk',jmx:'cxi',jmfly:'ar'});
+Object.assign(MFX,{
+ b_jmf(x1,y1,x2,y2,c,t){const C=JYP[c&7]||JYP[0];VFX('circle',x1,y1,0,0,800,{r:56,rgb:C.m});VFX('glow',x1,y1-46,0,0,600,{r:80,rgb:C.m,a:.6});return null},
+ jmd(x1,y1,x2,y2,c,t){VFX('jyline',x1,y1-26,x2,y2-26,560,{jc:c&7,big:1});VFX('dust',x1,y1+2,0,0,500,{r:34,n:7});return null},
+ jmx(x1,y1,x2,y2,c,t,d){VFX('jmcut',x1,y1,0,0,760,{t0:t+90+(c>>3)*28,jc:c&7});return null},
+ jmfly(x1,y1,x2,y2,c,t){VFX('jmsw',x1,y1,x2,y2,460,{jc:c&7,i:c>>3});return 170},
+ jmu(x1,y1,x2,y2,c,t){VFX('jmbig',x1,y1,x2,y2,1500,{jc:c&7,n:Math.max(2,Math.min(7,(c>>3)/2|0))});VFX('circle',x2,y2,0,0,1250,{r:130,rgb:c%8===3?'255,214,110':(JYP[c&7]||JYP[0]).m});SHK(x2,y2,9,800);VFX('crack',x2,y2,0,0,900,{t0:t+800,r:110,n:10,pal:c%8===3?'void':c%8===1?'fire':'ice'});if(vQual>0)VFX('flash',x2,y2,0,0,260,{t0:t+800,rgb:'225,240,255',a:.28});return null}});
+Object.assign(NFX,{
+ jmcut(e,p,t){const C=JYP[e.jc]||JYP[0],a=jyC(0,.2,p),z=1-jyC(.62,1,p);g.save();g.translate(e.x,e.y);g.globalAlpha=z;for(const r of[-.6,.75]){g.save();g.rotate(r);const l=44*a;nP(-l,0,[0,-3,l,0],[0,3,-l,0]);g.fillStyle='#fff';g.fill();g.strokeStyle=`rgba(${C.m},.9)`;g.lineWidth=2;g.stroke();g.restore()}g.restore();if(p>.5&&e.q){const q=(p-.5)/.5;if(!e.bz){e.bz=1;VFX('glow',e.x,e.y,0,0,320,{r:58,rgb:C.m,a:.8})}jyPet(e.x,e.y,46,e.q===2?10:5,q,C,e.s%6)}},
+ jmsw(e,p,t){const k=e.i%7,h=jyFanP(7,k),x0=e.x+h[0],y0=e.y+h[1],q=jyEz(jyC(0,.4,p)),b=jyEz(jyC(.5,1,p)),A=Math.atan2(e.y2-y0,e.x2-x0)+1.5708,X=(u)=>x0+(e.x2-x0)*u,Y=u=>y0+(e.y2-y0)*u-Math.sin(Math.PI*u)*22,C=JYP[e.jc]||JYP[0];g.save();if(p<.5){for(let i=3;i>0;i--){const u=Math.max(0,q-i*.12);if(q>.05)jySw(e.jc,X(u),Y(u),A,.9,.3-i*.07)}jySw(e.jc,X(q),Y(q),h[2]+(A-h[2])*Math.min(1,q*1.8),1)}else jySw(e.jc,X(1-b),Y(1-b)-Math.sin(Math.PI*b)*26,A,.95,1-b*.8);
+  const s=(p-.4)/.3;if(s>0&&s<1){const r=16*(.4+s);g.globalAlpha=1-s;g.strokeStyle='#fff';g.lineCap='round';for(let j=0;j<6;j++){const a=j*1.047+k;g.lineWidth=(j%2?1.2:2.2)*(1-s*.6);g.beginPath();g.moveTo(e.x2+Math.cos(a)*r*.4,e.y2+Math.sin(a)*r*.4);g.lineTo(e.x2+Math.cos(a)*r,e.y2+Math.sin(a)*r);g.stroke()}}g.restore()},
+ jmbig(e,p,t){const C=JYP[e.jc]||JYP[0],n=e.n;g.save();
+  for(let i=0;i<n;i++){const q=jyEz(jyC(.06+i*.014,.3+i*.008,p));if(q>=1||p>.34)continue;const h=jyFanP(n,i),x0=e.x+h[0],y0=e.y+h[1]-10;jySw(e.jc,x0+(e.x2-x0)*q,y0+(e.y2-190-y0)*q-Math.sin(Math.PI*q)*16,h[2]+(Math.PI-h[2])*q,1+q*.5)}
+  const f=jyC(.27,.34,p),d=jyC(.47,.54,p),z=1-jyC(.78,.93,p);if(f>0&&z>0){const L0=170,tip=e.y2-150+150*d*d,S=L0/31*(.35+.65*f);g.save();g.translate(e.x2,tip+(d>=1?8:0));g.rotate(Math.PI);g.scale(S,S);g.translate(0,31);g.globalAlpha=Math.min(f,z);const G=g.createLinearGradient(0,4,0,-31);G.addColorStop(0,C.g[0]);G.addColorStop(.5,C.g[1]);G.addColorStop(1,'#fff');g.lineJoin='round';nP(-3,2,[-2.6,-25],[0,-31],[2.6,-25],[3,2]);g.strokeStyle=`rgba(${C.o},.55)`;g.lineWidth=1.7;g.stroke();g.fillStyle=G;g.fill();g.strokeStyle='#fff';g.lineWidth=.32;g.stroke();nP(-.7,2,[-.5,-24],[0,-27],[.5,-24],[.7,2]);g.fillStyle='rgba(255,255,255,.85)';g.fill();nP(-7,1.4,[-4,-1.4,0,.2],[4,-1.4,7,1.4],[4,4.4,0,3.8],[-4,4.4,-7,1.4]);g.fillStyle='#f0c850';g.fill();g.strokeStyle='#8a6414';g.lineWidth=.35;g.stroke();g.beginPath();g.arc(0,2,1.2,0,7);g.fillStyle=`rgb(${C.m})`;g.fill();nP(-1,4,[1,4],[1,10],[-1,10]);g.fillStyle='#e6eefc';g.fill();g.stroke();g.restore();if(e.q&&Math.floor(t/60)%2){const P=vJag(e.x2,tip-150,e.x2,tip-6,8,13,vSR(e.s+Math.floor(t/50)));vStroke(P,6,`rgba(${C.o},.4)`);vStroke(P,1.8,'#fff')}}
+  if(p>.535){const q=(p-.535)/.465;if(!e.bz){e.bz=1;VFX('glow',e.x2,e.y2-24,0,0,620,{r:170,rgb:C.m,a:.95});if(e.q)VFX('shards',e.x2,e.y2-10,0,0,760,{r:120,n:20,rgb:'235,248,255',sz:5,lift:34})}g.save();g.translate(e.x2,e.y2);g.scale(1,.42);for(const[k,w]of[[1,7],[.66,4]]){g.strokeStyle=`rgba(${k<1?'255,226,140':C.m},${1-q})`;g.lineWidth=w*(1-q)+.6;g.beginPath();g.arc(0,0,20+q*150*k,0,7);g.stroke()}g.restore();if(e.q)jyPet(e.x2,e.y2-26,120,e.q===2?30:12,q,C,e.s%6)}g.restore()}});
+/* own hair colour or the silver of เซียนจันทรา */
+const jmRow=()=>`<div class="ia" style="margin-top:8px"><button data-jmh="1" style="width:100%">สีผมชุดเซียนจันทรา: <b>${me.jmh?'สีของตัวเอง':'สีเงิน'}</b></button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jmh]');if(!b||!me)return;me.jmh=me.jmh?0:1;save();if(dlgNpc)jobUI(dlgNpc)});

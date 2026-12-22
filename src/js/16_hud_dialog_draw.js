@@ -106,4 +106,4 @@ SKN.lumina={wg:1,n:'แสงอรุณ',p:{b:'#fffcf4',b2:'#e8c870',tr:'#ffd8
  fx(t){for(let i=0;i<7;i++){const p=(t/2600+i/7)%1,x=Math.sin(i*2.3+t/1100)*20,y=-6-p*66;g.globalAlpha=Math.sin(p*Math.PI)*.85;g.fillStyle=i%2?'#fff6d0':'#ffffff';g.beginPath();g.moveTo(x,y-2.2);g.lineTo(x+.7,y);g.lineTo(x,y+2.2);g.lineTo(x-.7,y);g.fill()}g.globalAlpha=1}};
 
 
-let SKO=null;const sknOf=p=>{if(!p||p.skh||!p.eq||!Array.isArray(p.inv))return'';const u=p.eq.skin,x=u&&p.inv.find(y=>y&&y.u===u),I=x&&IT[x.id];return I&&I.skn&&SKN[I.skn]?I.skn:(msFull(p)?'lset':'')},sknIn=k=>typeof k==='string'&&SKN[k]?k:'';
+let SKO=null;const sknOf=p=>{if(!p||p.skh||!p.eq||!Array.isArray(p.inv))return'';const u=p.eq.skin,x=u&&p.inv.find(y=>y&&y.u===u),I=x&&IT[x.id];return I&&I.skn&&SKN[I.skn]?jySkn(p,I.skn):(msFull(p)?'lset':'')},sknIn=k=>typeof k==='string'&&SKN[k]?k:'';

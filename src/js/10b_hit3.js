@@ -21,7 +21,7 @@ function h3Play(x1,y1,x2,y2,dmg,c,o){const w=H3K[(c>>2)&7]||'none',t=now(),who=o
  num(x2,y2-10,fmtD(dmg),w==='dagger'?'#ff7070':(c&1)?'#ffde3b':'#ffd25a',o?1.05:1.4,dl,{b:1,tag:'ฮิต 3!',tc:'#ffe9a0'})}
 // body pose for hit 3 (drawn inside drawPlayer, origin at the feet)
 function h3Pose(o,t){const h=o.h3P;if(!h||o.dead||o.lfk)return;const a=(t-h.t)/380;if(!(a>=0&&a<1))return;const f=o.f||1,s=Math.sin(Math.PI*a);
- if(h.k==='sword'){if(o.c==='jy')return;const c=Math.cos(a*Math.PI*2);g.scale(Math.abs(c)<.15?.15*Math.sign(c||1):c,1)}
+ if(h.k==='sword'){if(jyJob(o.c))return;const c=Math.cos(a*Math.PI*2);g.scale(Math.abs(c)<.15?.15*Math.sign(c||1):c,1)}
  else if(h.k==='bow'){g.translate(0,0);g.rotate(-.16*s*f)}
  else if(h.k==='dagger')g.translate(f*18*s,0);
  else if(h.k==='mace'){g.translate(0,-22*Math.sin(Math.PI*Math.min(1,a*1.25)));if(a>.75)g.scale(1+.12*(1-a)*4,1-.12*(1-a)*4)}
