@@ -7,7 +7,7 @@ function pd(m,pct,el){if(m.pv)return pvPd(m,pct,el);const D=der(me),T=MT[m.t];if
 function md(m,pct,el){if(m.pv)return pvMd(m,pct,el);const D=der(me),T=MT[m.t];lastEK={k:elemK(el||'n',T.el),mg:1,t:now()};return Math.max(1,Math.round(D.matk*.88*(.85+R()*.3)*pct/100*provK(m)*elemK(el||'n',T.el)*(1+(el==='h'?(D.eb.hlP||0):0)/100)*(1+(D.eb['el'+T.el]||0)/100)*(1+(D.eb['r_'+T.rc]||0)/100)*(1+(D.eb['ae'+(el||'n')]||0)/100)*GMX()))}
 function mobWhite(S){if(S.wh)return S.wh;const c=document.createElement('canvas');c.width=S.c.width;c.height=S.c.height;const q=c.getContext('2d');q.drawImage(S.c,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#fff';q.fillRect(0,0,c.width,c.height);return S.wh=c}
 function hitFeel(m){const t=now(),cr=m.crT&&t-m.crT<60;m.kbT=t;m.kbA=me?Math.atan2(m.ry-me.y,m.rx-me.x):0;m.hsT=t;m.hsD=cr?95:45;if(cr){shake=Math.max(shake,4);const T=MT[m.t];if(T&&GFX>0)addFx('ring',m.rx,m.ry-T.r*(T.sc||1),0,0,260,{r:22,c:'#fff3b0'})}}
-function dealt(m,dmg,prov,st,sd){if(!(dmg>0)&&!m.pv&&m.msT>now()-200)return;m.fl=now();try{hitFeel(m)}catch(e){}if(m.pv){pvHit(m,dmg);return}dmg=bHitMod(m,uHitMod(m,dmg));if(isHost())hostHit(m.id,dmg,my6(),prov,st,sd);else{Q(hits,[++hs,m.id,dmg,prov?1:0,st|0,sd|0],30);m.hp=Math.max(1,m.hp-dmg);if(st&&!MT[m.t].boss)m.st=st}}
+function dealt(m,dmg,prov,st,sd){if(!(dmg>0)&&!m.pv&&m.msT>now()-200)return;m.fl=now();try{hitFeel(m)}catch(e){}if(m.pv){pvHit(m,dmg);return}if(m.ah){ahHit(m,dmg);return}dmg=bHitMod(m,uHitMod(m,dmg));if(isHost())hostHit(m.id,dmg,my6(),prov,st,sd);else{Q(hits,[++hs,m.id,dmg,prov?1:0,st|0,sd|0],30);m.hp=Math.max(1,m.hp-dmg);if(st&&!MT[m.t].boss)m.st=st}}
 function aoe(x,y,r,fn,delay,stf,cap){let i=0;for(const m of[...mobs.values()]){if(dist(m.rx,m.ry,x,y)>r+MT[m.t].r)continue;if(i>=(cap||12))break;const d=fn(m);if(!(d>0))continue;i++;pushFx('n',0,0,m.rx,m.ry-MT[m.t].r,d,(delay||0)/10);{const st=stf&&stf(m);dealt(m,d,0,st?st[0]:0,st?st[1]:0);if(st&&!MT[m.t].boss)m.st=st[0]}}}
 function blitzHit(m,l){const D=der(me),n=Math.min(5,l),per=(D.s.dex+D.s.int/2+me.lv/2)*2+40*l;pushFx('blitz',me.x,me.y-40,m.rx,m.ry,0);aoe(m.rx,m.ry,60,mm=>Math.round(per*n*(.9+R()*.2)),380)}
 function basic(m){if(me.wsD)return;me.atkA=now();me.hid=0;const D=der(me),T=MT[m.t],S3=h3Step(m,D),K3=(S3<3?95:H3P[D.wt]||120)/100,cr=R()*100<D.crit||(S3===3&&D.wt==='katar'),hit=cr||R()*100<(m.pv?cl(80+D.hit-m.flee,5,95):cl(78+D.hit-T.lv*1.6,8,98));
@@ -180,7 +180,7 @@ function evTick(t){for(let i=lev.length-1;i>=0;i--){const v=lev[i];if(!v.done&&t
 function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me.hp>me._lh)me.hp=me._lh+Math.ceil((me.hp-me._lh)/2);me._lh=me.hp}if(me.vd){if(!inTown(me.x,me.y)||me.dead)vendClose('ปิดร้านแล้ว');else{me.tx=me.x;me.ty=me.y;me.at=0;me.sit=true;me.pend='';me.pick=0}}const t=now(),D=der(me),rf=me.sit?3:1;astTick(t,D);if(me.gm){if(me.isp)me.sp=D.msp;if(me.god&&!me.dead)me.hp=D.mhp}
  stsTick(t,dt);const wr=weight(me)/D.maxw;if(!me.dead&&wr<.5){if(!(me.sts&&(me.sts.psn||0)>t))me.hp=Math.min(D.mhp,me.hp+(D.mhp*.004+D.s.vit*.05+L(me,'hpr')*.6)*rf*dt);me.sp=Math.min(D.msp,me.sp+(D.msp*.006+D.s.int*.04+L(me,'spr')*.35)*rf*dt*(D.x9.int?1.2:1))}
   if(MAP&&MAP.fonts&&!me.dead)for(const f of MAP.fonts)if(dist(me.x,me.y,f.x,f.y)<85){me.sp=Math.min(D.msp,me.sp+D.msp*.03*dt);me.hp=Math.min(D.mhp,me.hp+D.mhp*.01*dt);break}
-  bfgRegen(D,dt);petSkTick(D);if(MAP.peak)pkClamp();
+  bfgRegen(D,dt);petSkTick(D);if(MAP.peak)pkClamp();try{ahTick(dt)}catch(e){}
  if(me.dead)return;
  if(stunned(t)){me.tx=me.x;me.ty=me.y;me.mv=false;return}
  const kx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),ky=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);
@@ -197,7 +197,7 @@ function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me
  if(me.cast&&t>=me.cast.end){const c=me.cast,s=SKL[c.id],mm=c.mid?mobs.get(c.mid):null;me.cast=null;if(c.gx!=null)execG(c.id,c.gx,c.gy,L(me,c.id));else if(s.tg!=='mob'||mm)exec(c.id,mm,L(me,c.id))}
  gzTick(t);
  if(typeof me.wk!=='number'||!isFinite(me.wk)){if(me.wk&&typeof me.wk==='object'&&!me.wkq)me.wkq=me.wk;me.wk=0}const dx=me.tx-me.x,dy=me.ty-me.y,dd=Math.hypot(dx,dy);me.mv=dd>2&&!me.cast;
- if(me.mv){const s=Math.min(dd,165*dt*(1+(((me._eb||{}).mvs||0)+(me.st&&me.st.agi>=99?5:0))/100)*(me.slowU>t?.55:1));me.x+=dx/dd*s;me.y+=dy/dd*s;if(Math.abs(dx)>1)me.f=dx<0?-1:1;me.sit=false;me.wk+=dt*13}else me.wk+=dt*3;
+ if(me.mv){const s=Math.min(dd,165*dt*(1+(((me._eb||{}).mvs||0)+(me.st&&me.st.agi>=99?5:0))/100)*(me.slowU>t?.55:1)*(me.ahSpd>t?1.4:1)*(me.ahShk>t?.8:1));me.x+=dx/dd*s;me.y+=dy/dd*s;if(Math.abs(dx)>1)me.f=dx<0?-1:1;me.sit=false;me.wk+=dt*13}else me.wk+=dt*3;
  me.x=cl(me.x,30,WS-30);me.y=cl(me.y,30,WS-30);
  if(TOWN&&dist(me.x,me.y,TOWN.x,TOWN.y)<FOUNT+12){const a=Math.atan2(me.y-TOWN.y,me.x-TOWN.x)||0;me.x=TOWN.x+Math.cos(a)*(FOUNT+12);me.y=TOWN.y+Math.sin(a)*(FOUNT+12)}
  if(!warping){let near=99999,hit=null;for(const p of MAP.portals){const d=dist(me.x,me.y,p.x,p.y);if(d<near){near=d;hit=p}}if(me.plock){if(near>90)me.plock=0}else if(hit&&near<38){if(hit.to==='arena'&&me.lv<PVLV){me.plock=1;toast(`ลานประลองต้อง Base Lv ${PVLV} ขึ้นไป`)}else{warp(hit.to,hit.ax,hit.ay);return}}}
