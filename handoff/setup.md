@@ -40,3 +40,8 @@ Artifact, files, source layout, i18n, debug server, tests. (Moved out of HANDOFF
 - Version scripts: `sys.path.insert(0,'tools'); from srcpatch import rep, add, done` → `rep(old,new)` finds the one src file that holds the text; `done()` writes parts and rebuilds. Then i18n/debug/tests/publish exactly as before.
 - The split was verified byte-identical to v0.9.49 (tools/split.py, one-time).
 - Source split (12 ธ.ค., commit 3685f1b): game file unchanged, not republished.
+
+## Test helpers in a fresh container (22 ธ.ค. 2026)
+- `cp tests/h.py tests/fuzz.py tools/fake3.js tools/add*.py /tmp/ && mkdir -p /tmp/srv && cp tools/mkdbg.py /tmp/srv/` then build i18n output (/tmp/i18n/out.html), `cd /tmp/srv && python3 mkdbg.py && for f in adddrop addui adddm addcz addns; do python3 /tmp/$f.py; done; bash tools/up.sh` (check paths inside mkdbg.py / up.sh first).
+- Tests: `cp tests/t2*.py /tmp && cd /tmp && python3 t293.py`. Fuzz: `timeout 280 python3 -u fuzz.py SEED 100` → "page errors: 0".
+- Proxy eval in tests: `A.evaluate("s=>__g['(('+s+'))']", expr)` avoids quote problems; the test page runs in English, so compare flags, not Thai names.
