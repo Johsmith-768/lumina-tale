@@ -426,7 +426,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  if(d.kdx){kSel='';const g2=$('#kGrid'),dt=$('#kDet');if(g2)g2.innerHTML=kGrid();if(dt)dt.innerHTML=kDet();return}
  if(d.isort){invSort=d.isort;invUI();return}if(d.sqt){sqTalk();if(sqLN&&dlgKind==='stor')storUI(sqLN);else closeDlg();return}if(d.sqnav){const q=sqS();q.nv=q.nv?0:1;save();sqUI();return}if(d.stu){starAct(d.stu);return}if(d.skh){me.skh=me.skh?0:1;sfx('equip');save();invUI();toast(me.skh?'ซ่อนสกินแล้ว (คนอื่นเห็นชุดปกติ)':'แสดงสกินแล้ว');return}
  if(d.itab){invTab=d.itab;invSel='';invUI()}
- else if(d.iuse){useItem(d.iuse);invUI()}
+ else if(d.iuse){useItem(d.iuse);if(dlgKind!=='mp')invUI()}
  else if(d.ihot){const h='i:'+d.ihot;if(!hotToggle(h))toast('ช่องลัดเต็มทั้ง 2 หน้าแล้ว');renderBar();save();invUI()}
  else if(d.ieq){const x=invFind(d.ieq);if(x&&equip(x))invSel='';invUI()}
  else if(d.iuneq){unequip(d.iuneq);invSel='';invUI()}

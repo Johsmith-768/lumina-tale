@@ -77,5 +77,6 @@ js/38c_npc_talk.js
 js/38d_asani.js
 js/38e_letters.js
 js/38f_lantern.js
+js/38g_magic_potion.js
 js/39_start_news.js
 page/tail.html
