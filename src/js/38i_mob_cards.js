@@ -43,7 +43,7 @@ function mcCard(x,id,X,Y,S){if(!cardMob)iconCardMob();const Q=900,og=g,I=IT[id],
  x.save();rr(32,84,W-64,372,20);x.clip();mcScene(x,hk);
  q=x.createRadialGradient(250,300,20,250,300,190);q.addColorStop(0,'rgba(255,255,255,.62)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(32,84,W-64,372);
  // monster: draw big once, trim, fit
- const o=document.createElement('canvas');o.width=o.height=Q;g=o.getContext('2d');g.translate(Q*.5,Q*.77);const z0=Math.min(Q/260,Q*.66/Math.max(110,(T.h||60)*1.5));g.scale(z0,z0);const xm0=XMA;XMA=0;const DM=()=>drawMob({t:ti,rx:0,ry:0,fl:-1e9,atkA:-1e9,f:1,ph:0,hp:1,st:0},0,true);try{fOut(DM,0,.62*Math.min(1.7,Math.max(.8,(T.h||60)/70)))}catch(e){}XMA=xm0;g=og;
+ const o=document.createElement('canvas');o.width=o.height=Q;g=o.getContext('2d');g.translate(Q*.5,Q*.77);const z0=Math.min(Q/260,Q*.66/Math.max(110,(T.h||60)*1.5));g.scale(z0,z0);const xm0=XMA;XMA=0;const DM=()=>cardDM(id,ti);try{fOut(DM,0,.62*Math.min(1.7,Math.max(.8,(T.h||60)/70)))}catch(e){}XMA=xm0;g=og;
  const d=o.getContext('2d').getImageData(0,0,Q,Q).data;let x0=Q,y0=Q,x1=0,y1=0;for(let b=0;b<Q;b+=3)for(let a=0;a<Q;a+=3)if(d[(b*Q+a)*4+3]>70){if(a<x0)x0=a;if(a>x1)x1=a;if(b<y0)y0=b;if(b>y1)y1=b}
  if(x1>x0){const w=x1-x0+4,h=y1-y0+4,big=T.boss?1:.86,k=Math.min(392*big/w,322*big/h);x.fillStyle='rgba(20,16,40,.28)';x.beginPath();x.ellipse(250,430,Math.min(170,w*k*.4),15,0,0,7);x.fill();if(tr==='e'||tr==='w'){x.shadowColor=tr==='e'?`rgb(${ERGB[I.ec]||'255,90,90'})`:'rgb(255,200,80)';x.shadowBlur=34}x.drawImage(o,x0,y0,w,h,250-w*k/2,436-h*k,w*k,h*k);x.shadowBlur=0}
  for(let i=0;i<14;i++){const a=52+(i*97)%396,b=100+(i*61)%290,r=1.4+i%3;x.fillStyle='rgba(255,255,255,.9)';x.fillRect(a-r*3,b-.7,r*6,1.4);x.fillRect(a-.7,b-r*3,1.4,r*6)}

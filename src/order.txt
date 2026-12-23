@@ -90,5 +90,6 @@ js/38m_bats_cores.js
 js/38n_imps_dragons.js
 js/38o_minis.js
 js/38p_first8.js
+js/38q_desert4.js
 js/39_start_news.js
 page/tail.html

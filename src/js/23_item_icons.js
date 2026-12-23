@@ -158,11 +158,13 @@ function iconEtc(I,V,col){const v=V.v||I.ic;
  case'tail':for(let i=0;i<4;i++){g.beginPath();g.ellipse(-9+i*5,8-i*4.6,4.4-i*.4,3.6,-.7,0,7);shade(col,-14+i*5,4-i*4.6,-4+i*5,12-i*4.6)}g.beginPath();g.moveTo(9,-9);g.quadraticCurveTo(15,-13,13,-4);g.quadraticCurveTo(12,-8,8,-6);g.closePath();shade('#2a2117',8,-13,15,-4,1);break;
  case'twig':stroke2(2.8,'#8a5a32',()=>{g.moveTo(-12,12);g.quadraticCurveTo(-2,2,10,-12);g.moveTo(-3,3);g.lineTo(-10,-4)});for(const[x,y,a]of[[10,-12,.4],[-10,-4,-.6],[3,-3,.9]]){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,-3,2.6,4.6,0,0,7);shade('#4fae4a',-3,-8,3,2,1);g.restore()}break;
  default:g.beginPath();g.moveTo(0,-14);g.lineTo(12,-3);g.lineTo(0,14);g.lineTo(-12,-3);g.closePath();shade(col,-12,-14,12,14);g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(0,-14);g.lineTo(5,-3);g.lineTo(-5,-3);g.fill()}}
+/* CDV: cards whose picture differs from their monster (two cards of one monster) */
+const CDV={c_mmoth:'f8mana',pc_c_mmoth:'f8mana'};function cardDM(id,ti){const T=MT[ti],o=T.dv,k=CDV[id];if(k)T.dv=k;try{drawMob({t:ti,rx:0,ry:0,fl:-1e9,atkA:-1e9,f:1,ph:0,hp:1,st:0},0,true)}finally{if(k)T.dv=o}}
 function iconCard(I,id,col){if(!cardMob)iconCardMob();
  const tr=cardTier(id),mi=tr==='b'||tr==='w'||tr==='e',fr=(CTR[tr]||CTR.c)[1];
  rrp(-13,-17,26,34,3);shade(mi?'#fff0c8':'#f6efd9',-13,-17,13,17,1.4);rrp(-12,-16,24,32,2.6);g.lineWidth=1.8;g.strokeStyle=fr;g.stroke();rrp(-10.5,-14.5,21,22,2);{const gr=g.createLinearGradient(0,-14,0,8);gr.addColorStop(0,shd(col,.65));gr.addColorStop(1,shd(col,.2));g.fillStyle=gr;g.fill();g.lineWidth=1;g.strokeStyle=fr;g.stroke()}
  const ti=cardMob[id];let ok=false;if(ti!==undefined&&typeof drawMob==='function'){try{const T=MT[ti],oc=rcv(260,260);const sg=g;g=oc.getContext('2d');g.translate(130,190);
-   try{drawMob({t:ti,rx:0,ry:0,fl:-1e9,atkA:-1e9,f:1,ph:0,hp:1,st:0},0,true)}finally{g=sg}
+   try{cardDM(id,ti)}finally{g=sg}
    const D=oc.getContext('2d').getImageData(0,0,260,260).data;let x0=260,y0=260,x1=0,y1=0;for(let y=0;y<260;y+=2)for(let x=0;x<260;x+=2)if(D[(y*260+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1>x0&&y1>y0){const bw=x1-x0+2,bh=y1-y0+2,k=Math.min(19/bw,19/bh,1.2);g.save();rrp(-10.5,-14.5,21,22,2);g.clip();g.drawImage(oc,x0,y0,bw,bh,-bw*k/2,-3.5-bh*k/2,bw*k,bh*k);g.restore();ok=true}}catch(e){}}
  if(!ok){orb(0,-4,6,col)}
