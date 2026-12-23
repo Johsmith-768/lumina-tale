@@ -181,7 +181,7 @@ function santaDo(i){if(!dlgNpc||dlgNpc.k!=='santa'||!XMA)return;const r=XMR[i];i
  for(const[m,n]of mats){let left=n;for(const x of[...me.inv])if(x.id===m&&left>0){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
  addItem(id,q);sfx('buff');logAdd(`<span class="j">แลก ${esc(IT[id].n)}${q>1?' x'+q:''} กับซานต้าแล้ว</span>`);renderBar();save(true);santaUI(dlgNpc,`ได้ ${IT[id].n}${q>1?' x'+q:''} แล้ว!`)}
 function xmOpen(id){const r=R();let got='';const add=(k,q)=>{addItem(k,q);got=IT[k].n+(q>1?' x'+q:'')};
- if(id==='xgift_r'){if(r<.35)add('orange',5);else if(r<.55)add('blue',3);else if(r<.8)add('xsock',5+(R()*11|0));else if(r<.95)add('xcane',3);else{const z=3000+(R()*5001|0);me.z+=z;got=z.toLocaleString()+' z'}}
+ if(id==='xgift_r'){if(r<.35)add('orange',5);else if(r<.55)add('blue',3);else if(r<.8)XMA?add('xsock',5+(R()*11|0)):add('orange',3);else if(r<.95)add('xcane',3);else{const z=3000+(R()*5001|0);me.z+=z;got=z.toLocaleString()+' z'}}
  else if(id==='xgift_b'){if(r<.15)add('smithc',1);else if(r<.4){const cs=Object.keys(IT).filter(k=>IT[k].k==='card'&&(IT[k].s||0)<=800);add(cs[R()*cs.length|0],1)}else if(r<.65)add('orange',15);else if(r<.85)add('xsock',20+(R()*21|0));else add('xgift_r',2)}
  else{const C=XCOS.filter(k=>!me.inv.some(x=>x.id===k)&&!Object.values(me.eq||{}).some(x=>x&&(x.id===k||x===k)));if(r<.04)add('xc_frost',1);else if(r<.64&&C.length)add(C[R()*C.length|0],1);else add('xsock',80+(R()*71|0))}
  toast('เปิดกล่องได้ '+got);logAdd(`<span class="j">${esc(IT[id].n)}: ${esc(got)}</span>`);sfx('buff')}
