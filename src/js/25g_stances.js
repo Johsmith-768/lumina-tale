@@ -23,7 +23,7 @@ function stPose(P,k,o,t,wt,at,A,mv,ph,br){
  if(k==='ham'){let ww,wx,wy;if(A){const up=at<160?STE(at/160):1,dn=at>=160?STE(Math.min(1,(at-160)/110)):0;ww=-.8+.6*up+2.3*dn;wx=-3+3*up+5*dn;wy=-8-6*up+16*dn;if(at>270&&at<380){const s=Math.sin(Math.PI*(at-270)/110)*.1;P.sy=1-s;P.sx=1+s}P.dy=-3*up*(1-dn);P.sl=null}
   else{ww=-.8+(mv?Math.sin(ph)*.05:br*.03);wx=-3;wy=-8+(mv?Math.sin(ph)*1:0)}
   P.ww=ww;P.wx=wx;P.wy=wy;const gx=7+wx+Math.sin(ww)*-5,gy=-24+wy+Math.cos(ww)*5;P.arm=stArm(gx,gy);P.hand2=1;P.hx=gx;P.hy=gy;return P}
- if(k==='stf'){if(o.castP!=null){P.ww=0;P.wx=2;P.wy=-12+Math.sin(t/200)*1;P.tipGlow=1}else if(A){const q=Math.sin(Math.PI*Math.min(1,at/420));P.ww=.15+.5*q;P.wx=3+3*q;P.wy=2-4*q}else{P.ww=-.02+(mv?Math.sin(ph)*.06:0);P.wx=5.5;P.wy=4+(mv?Math.sin(ph)*1.2:0)}return P}
+ if(k==='stf'){if(o.castP!=null){P.ww=0;P.wx=2;P.wy=-12+Math.sin(t/hT(200))*1;P.tipGlow=1}else if(A){const q=Math.sin(Math.PI*Math.min(1,at/420));P.ww=.15+.5*q;P.wx=3+3*q;P.wy=2-4*q}else{P.ww=-.02+(mv?Math.sin(ph)*.06:0);P.wx=5.5;P.wy=4+(mv?Math.sin(ph)*1.2:0)}return P}
  return P}
 /* arms drawn over the body for these stances (owner: "ให้เห็นแขนชัดๆ"): far arm + near arm as bent capsules, then weapon, then hands */
 function stPal(c,o){const SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv);return J.sl||J.b}

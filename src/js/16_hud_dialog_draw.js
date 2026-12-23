@@ -61,28 +61,41 @@ function hRend(cv,S,o,fn){const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=cv.getCo
  if(bad){HLD.clear();EMQ.length=n0;throw bad}const I={a:1/S,b:0,c:0,d:1/S,e:HBX,f:HBY};return EMQ.splice(n0).map(a=>{const r=Object.assign({},a);r.M=mMul(I,a.M);return r})}
 /* v0.9.971 own character: standing (wings, refine glow), swings and winged walking are kept as finished pictures, so each is drawn only once.
    HTL = loop length / 2 pi while such a picture is made; hT() (13) fits the glow periods into the loop so it closes without a jump. The ring on the ground turns slower than the loop: it has its own small picture. */
-const HFS=new Map(),HST=60,HFMAX=36*1024*1024;let HFB=0,HAU=null,HFN=0;
-function hStore(c,o,t,S,atk,busy,wq){const fm=WFLY?+o.__flyM||0:0,fk=!WFLY?'':fm<.06?'f0':fm>.92?'f1':0;if(fk===0||window.__nostore||c==='ht'||o.sit||o.castP!=null||(busy&&!atk)||(o.chT&&t-o.chT<1100)||(o.huT&&t-o.huT<420)||(o.emo&&o.et&&t-o.et<3000)||(o.jyA&&t-o.jyA.t<1200))return null;
+/* v0.9.972: the same for casting, sitting, walking with refine glow, the hunter's falcon and other players. Others have their own shelf (HFO) and coarser steps;
+   with many of them on screen the steps get coarser still, and above HOMAX looks they are drawn the older way (hold layer, at most HLB pictures a frame).
+   Canvases that fall out are used again (HPL) instead of making new ones. */
+const HST=60,HFS=new Map(),HFO=new Map(),HFMAX=36*1024*1024,HOMEM=(+navigator.deviceMemory||4)<=3?16:28,HOMAX=16,HPL=[],HOS=new Map(),HAU={};let HFB=0,HOB=0,HFN=0,HOC=0,HOT=0;
+/* how many other players were drawn in the last second */
+function hCrowd(id,t){HOS.set(id,t);if(t-HOT>500||t<HOT){HOT=t;let n=0;for(const[k,u]of HOS){if(t-u>1000||u>t)HOS.delete(k);else n++}HOC=n;for(const k in HAU)if(t-HAU[k].t>4000)delete HAU[k]}return Math.max(HOC,1)}
+function hDrop(M,k,F){M.delete(k);F.gone=1;if(HPL.length<6)HPL.push(F.cv);else F.cv.width=0}
+function hStore(c,o,t,S,atk,busy,wq,mine,id){const fm=WFLY?+o.__flyM||0:0,fk=!WFLY?'':fm<.06?'f0':fm>.92?'f1':0;if(fk===0||window.__nostore||(o.sit&&(o.vd||o.castP!=null||atk))||(!mine&&(jyJob(c)||window.__nostoreo))||(o.chT&&t-o.chT<1100)||(o.huT&&t-o.huT<420)||(o.emo&&o.et&&t-o.et<3000)||(o.jyA&&t-o.jyA.t<1200))return null;
+ const cr=mine?0:hCrowd(id,t);if(cr>HOMAX)return null;const cast=o.castP!=null&&!atk;if(cast&&o.mv)return null;if(atk&&o.castP!=null)return null;
  const lv=chLv(o),L0=CLS[c]&&CLS[c].base||c,sg=!!(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'),h3=o.h3P,hd=h3&&atk?h3.t-o.atkA:0;let st,tb,tl,wk=0,at=-1e9,h2=null;
- if(sg&&(atk||o.mv))sigMark(o,t);
- if(atk){const near=h3&&Math.abs(hd)<60;if(h3&&!near&&t-h3.t<460)return null;const v=Math.floor(o.atkA/97)%2,n=lv>=10?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,i=Math.min(15,Math.floor((t-o.atkA)/30));if(o.mv)return null;
-  at=97*(32400+(n>1?2*Math.round((k*1080+540)/194):0)+v);tb=at+i*30+15;tl=0;if(near){h2=Object.assign({},h3,{t:at});for(const q in h3)if(q!=='t'&&typeof h3[q]!=='object')st=(st||'')+q+h3[q]+','}st='a'+i+'.'+v+k+(st||'')}
+ if(sg&&(atk||o.mv||o.sit))sigMark(o,t);
+ if(atk){const near=h3&&Math.abs(hd)<60;if(h3&&!near&&t-h3.t<460)return null;const v=wt0(c,o)==='katar'||jyJob(c)?Math.floor(o.atkA/97)%2:0,n=lv>=10&&mine?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,sp=mine?30:50,i=Math.min(mine?15:9,Math.floor((t-o.atkA)/sp));if(o.mv)return null;
+  at=97*(32400+(n>1?2*Math.round((k*1080+540)/194):0)+v);tb=at+(i+.5)*sp;tl=0;if(near){h2=Object.assign({},h3,{t:at});for(const q in h3)if(q!=='t'&&typeof h3[q]!=='object')st=(st||'')+q+h3[q]+','}st='a'+i+'.'+v+k+(st||'')}
  else if(h3&&t-h3.t<460)return null;
- else if(o.mv){if(lv>=7)return null;const q=Math.floor((((+o.wk||0)/6.2832%2)+2)%2*14)%28;wk=(q+.5)/14*6.2832;tb=4e6+q*34.5;tl=966/6.2832;st='w'+q}
- else{if(sg){const k=sigKey(o);if(SIGT.has(k)&&t-SIGT.get(k)<1000)return null}
-  tl=sg&&SIGLG[o.ws]?600:L0==='mg'?520:L0==='ac'?900:L0==='mc'?760:640;const P=tl*6.283185307,n=Math.round(P/HST),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='i'+i}
+ else if(cast){const P=(lv>=7?2:1)*160*6.283185307,n=Math.round(P/(mine?50:cr>3?125:84)),i=Math.min(n-1,Math.floor((t%P)/P*n));tl=P/6.283185307;tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='c'+i+'/'+n}
+ /* walking: nc whole step cycles of ns pictures; with refine glow the loop is long enough for the glow to come round */
+ else if(o.mv){const nc=lv>=7?(mine?8:cr>3?2:4):2,ns=lv>=7||!mine?8:14,n=nc*ns,q=Math.floor((((+o.wk||0)/6.283185307%nc)+nc)%nc*ns)%n,P=nc*483;wk=(q+.5)/ns*6.283185307;tl=P/6.283185307;tb=Math.round(4e6/P)*P+(q+.5)/n*P;st='w'+q+'/'+n}
+ else{if(sg&&!o.sit){const k=sigKey(o);if(SIGT.has(k)&&t-SIGT.get(k)<1000)return null}
+  tl=o.sit?640:sg&&SIGLG[o.ws]?600:L0==='mg'?520:L0==='ac'?900:L0==='mc'?760:640;const P=tl*6.283185307,n=Math.round(P/(mine?HST:cr>3?260:130)),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st=(o.sit?'s':'i')+i+'/'+n}
  const jy=jyJob(c)?(o.jyn|0)+'.'+(me.jyS|0)+'.'+(me.jmh|0):'',key=pcLook(c,o)+'|'+S.toFixed(3)+'|'+(o.__w?1:0)+NOSH+NOGLW+(LK>0?'k':'')+NORIM+jy+'|'+fk+st;
- let F=HFS.get(key);if(F){HFS.delete(key);HFS.set(key,F)}else{F={cv:document.createElement('canvas')};const sv=[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM],k=sigKey(o),s0=SIGT.get(k),h0=HTL;o.atkA=at;o.h3P=h2;o.wk=wk;o.huT=0;if(fk){o.__flyT=tb;o.__flyM=fk==='f1'?1:0}if(sg)SIGT.set(k,atk||o.mv?tb:tb-1e4);HTL=tl||1e-9;
+ const MP=mine?HFS:HFO;let F=MP.get(key);if(F){MP.delete(key);MP.set(key,F)}else{const pv=HLD.get(id);if(!mine){if(HLB<=0&&pv&&pv.F&&!pv.F.gone&&pv.S===S&&pv.look===c+(o.skn||'')&&t-pv.t<260&&t>=pv.t){HLN++;return hAu(pv.F,o,t,S,mine)}HLB--}
+  F={cv:HPL.pop()||document.createElement('canvas')};const sv=[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM],k=sigKey(o),s0=SIGT.get(k),h0=HTL;o.atkA=at;o.h3P=h2;o.wk=wk;o.huT=0;if(fk){o.__flyT=tb;o.__flyM=fk==='f1'?1:0}if(sg)SIGT.set(k,atk||o.mv?tb:tb-1e4);HTL=tl||1e-9;
   try{F.em=hRend(F.cv,S,o,()=>drawChar0(c,o,tb))}finally{HTL=h0;[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM]=sv;if(sg){if(s0===undefined)SIGT.delete(k);else SIGT.set(k,s0)}}
-  F.S=S;F.b=F.cv.width*F.cv.height*4;HFB+=F.b;HFN++;HFS.set(key,F);while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;HFS.delete(k0);f0.cv.width=0}}
- F.au=null;if(o.ar>=7&&!WFLY){const ak=o.ar+'|'+S.toFixed(3);if(!HAU||HAU.k!==ak||!(t-HAU.t<HST&&t>=HAU.t)){const cv=HAU?HAU.cv:document.createElement('canvas');HAU={cv,k:ak,t,em:hRend(cv,S,o,()=>groundAura(o.ar,t))}}F.au=HAU}
- return F}
+  F.S=S;F.b=F.cv.width*F.cv.height*4;HFN++;MP.set(key,F);if(mine){HFB+=F.b;while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;hDrop(HFS,k0,f0)}}else{HOB+=F.b;while(HOB>HOMEM*1048576&&HFO.size>1){const[k0,f0]=HFO.entries().next().value;HOB-=f0.b;hDrop(HFO,k0,f0)}}}
+ if(!mine){if(HLD.size>=40)for(const[k,v]of HLD)if(t-v.u>3000||HLD.size>=40){HLD.delete(k);if(HLD.size<30)break}}
+ if(!mine)HLD.set(id,{F,S,cv:F.cv,look:c+(o.skn||''),t,u:t,st:1});
+ return hAu(F,o,t,S,mine)}
+/* the ring on the ground, shared by everyone with the same refine level */
+function hAu(F,o,t,S,mine){F.au=null;if(o.ar>=7&&!WFLY){const ak=o.ar+'|'+S.toFixed(3)+(LK>0?'k':'');let A=HAU[ak];if(!A||!(t-A.t<(mine?HST:110)&&t>=A.t)){const cv=A?A.cv:document.createElement('canvas');A=HAU[ak]={cv,t,em:hRend(cv,S,o,()=>groundAura(o.ar,t))}}F.au=A} return F}
 function hPut(A,o,S,M0){const fl=(o.f||1)<0?-1:1;g.save();if(fl<0)g.scale(-1,1);g.drawImage(A.cv,HBX,HBY,A.cv.width/S,A.cv.height/S);if(LK>0){const M=g.getTransform();for(const a of A.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}g.restore()}
 function holdDraw(e,c,o,t){if(!(GFX>0)||g!==main||EMIN||o.dead||window.__nohold)return false;const id=o.name||o.n||o.id;if(!id||id===PCK)return false;
  const mine=!!me&&(id===me.n||id===me.name||id==='[GM] '+me.n),atk=o.atkA&&t-o.atkA<460&&t>=o.atkA,busy=atk||o.castP!=null||(o.chT&&t-o.chT<1050)||(o.emo&&o.et&&t-o.et<3000),wq=o.mv?Math.floor((((+o.wk||0)%6.2832)+6.2832)%6.2832/6.2832*(mine?14:8)):-1,M0=g.getTransform(),hs=Math.hypot(M0.a,M0.b)||1,P0=HLD.get(id),S=P0&&Math.abs(P0.S/hs-1)<(Math.abs(M0.a)===hs?.002:.05)?P0.S:hs,
   sig=pcLook(c,o)+'|'+S.toFixed(2)+'|'+wq+'|'+(atk?o.atkA:0)+'|'+(o.castP!=null?1:0)+(o.sit?1:0)+(o.__w?1:0)+NOSH+WFLY+NOGLW+'|'+(o.chT||0)+(LK>0?'k':'')+(o.emo||''),
   ttl=busy?(mine?30:50):o.mv?(mine?70:110):(mine?60:130);
- const F=mine?hStore(c,o,t,S,atk,busy,wq):null;let H=F||HLD.get(id);if(!F){const age=H?t-H.t:1e9,ok=H&&age>=0&&H.S===S;
+ const F=hStore(c,o,t,S,atk,busy,wq,mine,id);let H=F||HLD.get(id);if(!F&&H&&H.st)H=null;if(!F){const age=H?t-H.t:1e9,ok=H&&age>=0&&H.S===S;
  if(!(ok&&H.sig===sig&&age<ttl)){if(ok&&!mine&&HLB<=0&&age<260&&H.look===c+(o.skn||''))HLN++;else{if(!mine)HLB--;
    if(!H){if(HLD.size>=24)for(const[k,v]of HLD){if(t-v.u>3000||HLD.size>=24){HLD.delete(k);if(HLD.size<20)break}}H={cv:document.createElement('canvas')};HLD.set(id,H)}
    H.em=hRend(H.cv,S,o,()=>drawChar0(c,o,t));H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}}

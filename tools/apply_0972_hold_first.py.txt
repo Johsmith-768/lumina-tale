@@ -1,0 +1,48 @@
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+f=J+'16_hud_dialog_draw.js';s=open(f).read()
+s=R(s,"const HFS=new Map(),HST=60,HFMAX=36*1024*1024;let HFB=0,HAU=null,HFN=0;","""/* v0.9.972: the same for casting, sitting, walking with refine glow, the hunter's falcon and other players. Others have their own shelf (HFO) and coarser steps;
+   with many of them on screen the steps get coarser still, and above HOMAX looks they are drawn the older way (hold layer, at most HLB pictures a frame).
+   Canvases that fall out are used again (HPL) instead of making new ones. */
+const HST=60,HFS=new Map(),HFO=new Map(),HFMAX=36*1024*1024,HOMEM=(+navigator.deviceMemory||4)<=3?16:28,HOMAX=8,HPL=[],HOS=new Map(),HAU={};let HFB=0,HOB=0,HFN=0,HOC=0,HOT=0;
+/* how many other players were drawn in the last second */
+function hCrowd(id,t){HOS.set(id,t);if(t-HOT>500||t<HOT){HOT=t;let n=0;for(const[k,u]of HOS){if(t-u>1000||u>t)HOS.delete(k);else n++}HOC=n;for(const k in HAU)if(t-HAU[k].t>4000)delete HAU[k]}return Math.max(HOC,1)}
+function hDrop(M,k,F){M.delete(k);F.gone=1;if(HPL.length<6)HPL.push(F.cv);else F.cv.width=0}""")
+s=R(s,"function hStore(c,o,t,S,atk,busy,wq){","function hStore(c,o,t,S,atk,busy,wq,mine,id){")
+s=R(s,"window.__nostore||c==='ht'||o.sit||o.castP!=null||(busy&&!atk)||","window.__nostore||(o.sit&&(o.vd||o.castP!=null||atk))||(!mine&&(jyJob(c)||window.__nostoreo))||")
+s=R(s,"const lv=chLv(o),L0=","const cr=mine?0:hCrowd(id,t);if(cr>HOMAX)return null;const cast=o.castP!=null&&!atk;if(cast&&o.mv)return null;if(atk&&o.castP!=null)return null;\n const lv=chLv(o),L0=")
+s=R(s,"if(sg&&(atk||o.mv))sigMark(o,t);","if(sg&&(atk||o.mv||o.sit))sigMark(o,t);")
+s=R(s,"const v=Math.floor(o.atkA/97)%2,n=lv>=10?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,i=Math.min(15,Math.floor((t-o.atkA)/30));","const v=wt0(c,o)==='katar'||jyJob(c)?Math.floor(o.atkA/97)%2:0,n=lv>=10&&mine?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,sp=mine?30:50,i=Math.min(mine?15:9,Math.floor((t-o.atkA)/sp));")
+s=R(s,"tb=at+i*30+15;","tb=at+(i+.5)*sp;")
+s=R(s,"else if(o.mv){if(lv>=7)return null;const q=Math.floor((((+o.wk||0)/6.2832%2)+2)%2*14)%28;wk=(q+.5)/14*6.2832;tb=4e6+q*34.5;tl=966/6.2832;st='w'+q}","""else if(cast){const P=(lv>=7?2:1)*160*6.283185307,n=Math.round(P/(mine?50:cr>3?125:84)),i=Math.min(n-1,Math.floor((t%P)/P*n));tl=P/6.283185307;tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='c'+i+'/'+n}
+ /* walking: nc whole step cycles of ns pictures; with refine glow the loop is long enough for the glow to come round */
+ else if(o.mv){const nc=lv>=7?(mine?8:cr>3?2:4):2,ns=lv>=7||!mine?8:14,n=nc*ns,q=Math.floor((((+o.wk||0)/6.283185307%nc)+nc)%nc*ns)%n,P=nc*483;wk=(q+.5)/ns*6.283185307;tl=P/6.283185307;tb=Math.round(4e6/P)*P+(q+.5)/n*P;st='w'+q+'/'+n}""")
+s=R(s,"else{if(sg){const k=sigKey(o);","else{if(sg&&!o.sit){const k=sigKey(o);")
+s=R(s,"tl=sg&&SIGLG[o.ws]?600:","tl=o.sit?640:sg&&SIGLG[o.ws]?600:")
+s=R(s,"n=Math.round(P/HST),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='i'+i}","n=Math.round(P/(mine?HST:cr>3?260:130)),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st=(o.sit?'s':'i')+i+'/'+n}")
+s=R(s,"let F=HFS.get(key);if(F){HFS.delete(key);HFS.set(key,F)}else{F={cv:document.createElement('canvas')};","""const MP=mine?HFS:HFO;let F=MP.get(key);if(F){MP.delete(key);MP.set(key,F)}else{const pv=HLD.get(id);if(!mine){if(HLB<=0&&pv&&pv.F&&!pv.F.gone&&pv.S===S&&pv.look===c+(o.skn||'')&&t-pv.t<260&&t>=pv.t){HLN++;return hAu(pv.F,o,t,S,mine)}HLB--}
+  F={cv:HPL.pop()||document.createElement('canvas')};""")
+s=R(s,"HFB+=F.b;HFN++;HFS.set(key,F);while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;HFS.delete(k0);f0.cv.width=0}}","HFN++;MP.set(key,F);if(mine){HFB+=F.b;while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;hDrop(HFS,k0,f0)}}else{HOB+=F.b;while(HOB>HOMEM*1048576&&HFO.size>1){const[k0,f0]=HFO.entries().next().value;HOB-=f0.b;hDrop(HFO,k0,f0)}}}\n if(!mine)HLD.set(id,{F,S,cv:F.cv,look:c+(o.skn||''),t,u:t,st:1});")
+a=s.index(" F.au=null;if(o.ar>=7&&!WFLY){");b=s.index(" return F}\nfunction hPut")
+s=s[:a]+" return hAu(F,o,t,S,mine)}\n/* the ring on the ground, shared by everyone with the same refine level */\nfunction hAu(F,o,t,S,mine){F.au=null;if(o.ar>=7&&!WFLY){const ak=o.ar+'|'+S.toFixed(3);let A=HAU[ak];if(!A||!(t-A.t<(mine?HST:110)&&t>=A.t)){const cv=A?A.cv:document.createElement('canvas');A=HAU[ak]={cv,t,em:hRend(cv,S,o,()=>groundAura(o.ar,t))}}F.au=A}"+s[b:]
+s=R(s,"F=mine?hStore(c,o,t,S,atk,busy,wq):null;","F=hStore(c,o,t,S,atk,busy,wq,mine,id);")
+s=R(s,"let H=F||HLD.get(id);if(!F){","let H=F||HLD.get(id);if(!F&&H&&H.st)H=null;if(!F){")
+s=R(s,"P0=HLD.get(id),S=","P0=HLD.get(id),S=")
+open(f,'w').write(s)
+f=J+'17_outfits.js';s=open(f).read()
+s=R(s,"petFalcon(t,(o.x||0)*3);","petFalcon(HTL&&(o.mv||o.atkA>0||o.castP!=null)?4200:t,HTL?0:(o.x||0)*3);")
+open(f,'w').write(s)
+f=J+'13_draw_chars.js';s=open(f).read()
+i=s.index("function petFalcon(");j=s.index("\n",i)
+l=s[i:j];l=R(l,"((t+k)%5200)<900","((t+k)%hT(5200,1))<900");l=R(l,"Math.sin(t/1300+k)","Math.sin(t/hT(1300)+k)");l=R(l,"Math.sin(t/300)","Math.sin(t/hT(300))");s=s[:i]+l+s[j:]
+s=R(s,"P.dy=-2.5-1.2*Math.sin(t/160);","P.dy=-2.5-1.2*Math.sin(t/hT(160));");s=R(s,"P.arm=2.2+.1*Math.sin(t/200);P.cast=1","P.arm=2.2+.1*Math.sin(t/hT(200));P.cast=1")
+open(f,'w').write(s)
+f=J+'25g_stances.js';s=open(f).read();s=R(s,"P.wy=-12+Math.sin(t/200)*1;","P.wy=-12+Math.sin(t/hT(200))*1;");open(f,'w').write(s)
+import glob
+n=0
+for f in glob.glob(J+'*.js'):
+    s=open(f).read();o=s
+    s=s.replace("g.scale(1,.32);g.rotate(t/700);","g.scale(1,.32);g.rotate(t/(6*hT(700/6)));").replace("const p=(t/900+i/5)%1;g.globalAlpha=1-p;g.fillStyle=`rgb(${rgb})`","const p=(t/hT(900,1)+i/5)%1;g.globalAlpha=1-p;g.fillStyle=`rgb(${rgb})`")
+    if s!=o:n+=1;open(f,'w').write(s)
+print('cast files',n)
