@@ -151,7 +151,7 @@ for(const T of MT){T.hp=Math.round(T.hp*1.2/10)*10;T.atk=Math.round(T.atk*1.15)}
 let WBT=-1;const MINI={};{const mk=(map,d,n,card,cn,cd,rk)=>{const b=MT.find(T=>T.d===d&&!T.boss&&!T.minion);if(!b)return;const id=MT.length;
   MT.push(Object.assign({},b,{cr:10,n,lv:b.lv+5,hp:b.hp*8,atk:Math.round(b.atk*1.5),exp:b.exp*6,jx:b.jx*6,r:Math.round(b.r*1.35),h:Math.round((b.h||40)*1.35),sc:1.35,mini:1,as:1,dr:[[card,.05],['orange',1],...b.dr.filter(e=>IT[e[0]]&&IT[e[0]].k==='eq').map(e=>[e[0],Math.min(.3,e[1]*25)])]}));
   IT[card]={n:'การ์ด'+n,k:'card',for:'weapon',ic:'card',c:'#ffb454',['r_'+rk]:20,w:1,s:3000,d:`เสียบอาวุธ: ดาเมจกับมอนเผ่า${RCN[rk]} +20%`};MINI[map]={t:id}};
- mk('field','wolf','จ่าฝูงหมาป่าเพลิง','c_mwolf','',0,'insect');mk('forest','bear','ราชันย์หมีป่า','c_mbear','',0,'brute');mk('desert','worm','แม่หนอนทราย','c_mworm','',0,'undead');
+ mk('field','wolf','จ่าฝูงหมาป่าเพลิง','c_mwolf','',0,'insect');mk('forest','bear','ราชันย์หมีป่า','c_kbear','',0,'brute');IT.c_kbear={n:'การ์ดราชันย์หมีป่า',k:'card',for:'armor',ic:'card',c:'#6e9a48',str:2,hpP:4,w:1,s:3000,d:'เสียบเสื้อ: STR +2 · MaxHP +4%'};mk('desert','worm','แม่หนอนทราย','c_mworm','',0,'undead');
  mk('dungeon','skel','ขุนพลโครงกระดูก','c_mskel','',0,'formless');mk('icecastle','iwolf','จ่าฝูงหมาป่าน้ำแข็ง','c_miwolf','',0,'dragon');mk('volcano','salam','ซาลาแมนเดอร์ยักษ์','c_msalam','',0,'demon')}
 IT.c_shroom.r_plant=15;IT.c_shroom.d='เสียบอาวุธ: ATK +10 · ดาเมจกับเผ่าพืช +15%';IT.c_bear.r_brute=15;IT.c_bear.d='เสียบอาวุธ: ATK +20 · ดาเมจกับเผ่าสัตว์ +15%'; /* stats now carry job and round-number bonuses: monsters got 20% sturdier to match */
 Object.assign(IT,ITJ.ice_castle);
