@@ -28,7 +28,7 @@ function nSfox(t,ph,s){const run=ph*1.6,bob=Math.abs(Math.sin(run))*1.4;
  if(GFX>0){const q=((t/1800)%1);g.fillStyle=`rgba(255,236,170,${.7*(1-q)})`;el(-24+q*6,-4-q*10,1.4,1.4)}
  g.restore()}
 NMOB.sfox=nSfox;
-Object.assign(PETS,{mmoth:{c:12,pk:1,b:{matkP:7,int:3},flt:'hue-rotate(-60deg) saturate(1.3) brightness(1.35)'},sfox:{c:10,pk:1,b:{atkP:7,agi:3}}});
+Object.assign(PETS,{mmoth:{c:12,pk:1,b:{matkP:7,int:3},flt:'hue-rotate(-60deg) saturate(1.3) brightness(1.35)'},sfox:{c:10,pk:1,b:{atkP:7,agi:3}}});delete PETS.mmoth.flt;/* own silver-blue art since 0.9.961 */
 Object.assign(PSKD,{mmoth:'mana',sfox:'bite'});
 /* host: keep the secret pets around only while their condition holds */
 const RPST={};const spNight=()=>((Date.now()/6e4)%20)>=15;
