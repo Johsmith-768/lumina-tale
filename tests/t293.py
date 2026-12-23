@@ -22,7 +22,7 @@ async def m():
     d0=await E("dist(me.x,me.y,AH.m.x,AH.m.y)");await W(1500);d1=await E("dist(me.x,me.y,AH.m.x,AH.m.y)")
     chk(d1<d0,'hunter approaches %d -> %d'%(d0,d1))
     # pounce hit
-    await E("(me.hp=der(me).mhp,AH.m.x=me.x+120,AH.m.y=me.y,AH.m.cd2=0,AH.m.pz=0,0)");await W(1200)
+    await E("(me.hp=der(me).mhp,AH.m.x=me.x+120,AH.m.y=me.y,AH.rd=1,AH.m.ro=0,AH.m.cd2=0,AH.m.pz=0,0)");await W(1200)
     hp=await E("me.hp/der(me).mhp");chk(hp<0.95,'pounce bit %.2f'%hp)
     await A.screenshot(path='/tmp/t293_hunt.png')
     # dealt route
