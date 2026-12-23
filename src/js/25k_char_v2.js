@@ -80,10 +80,11 @@ drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return
  a.restore();if(bad)throw bad;
  /* edge: only the box the body can fill (the wide margins hold glows, which get no edge) */
  let bx=0,by=0,bw=w,bh=h;if(!o.dead&&!M.b&&!M.c){const X=[M.a*-60+M.e-x0,M.a*60+M.e-x0];bx=Math.max(0,Math.floor(Math.min(X[0],X[1])));bw=Math.min(w-bx,Math.ceil(120*S));by=Math.max(0,Math.floor(M.d*-104+M.f-y0));bh=Math.min(h-by,Math.ceil(120*S))}
- const r=Math.max(.9,S<4?1.1*S:4.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x,self=(x,y)=>b.drawImage(B.c,0,0,bw,bh,x,y,bw,bh);
- b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<3;i++)self(0,0);b.globalCompositeOperation='source-in';b.fillStyle='#2e1830';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
+ /* v0.9.971: same pixels as before, but no canvas is ever drawn onto itself (each of those made the browser copy the whole canvas) */
+ const r=Math.max(.9,S<4?1.1*S:4.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x;
+ b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<7;i++)b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='source-in';b.fillStyle='#2e1830';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
  a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';
- if(S<4){const q=Math.max(1,Math.round(r*.8));/* whole pixels: a fractional shift would sample stale rows outside the box */self(q,0);self(-q,0);self(0,q);self(0,-q);a.drawImage(B.c,0,0,bw,bh,bx,by,bw,bh)}
+ if(S<4){const q=Math.max(1,Math.round(r*.8));/* whole pixels: a fractional shift would sample stale rows outside the box */const D=cv2C(cp+'D',bw,bh),d=D.x;d.save();d.setTransform(1,0,0,1,0,0);d.beginPath();d.rect(0,0,bw,bh);d.clip();d.clearRect(0,0,bw,bh);for(const u of[0,0,q,-q])d.drawImage(B.c,0,0,bw,bh,u,0,bw,bh);d.restore();a.beginPath();a.rect(bx,by,bw,bh);a.clip();for(const u of[0,0,q,-q])a.drawImage(D.c,0,0,bw,bh,bx,by+u,bw,bh)}
  else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.round(Math.cos(q)*r),by+Math.round(Math.sin(q)*r),bw,bh)}}a.restore();b.restore();
  og.save();og.setTransform(1,0,0,1,0,0);og.shadowBlur=0;og.shadowColor='transparent';og.drawImage(A.c,0,0,w,h,x0,y0,w,h);og.restore();
  for(const[f,q,T]of fq){og.save();og.setTransform(T.a,T.b,T.c,T.d,T.e+x0,T.f+y0);try{f(...q)}finally{og.restore()}}};

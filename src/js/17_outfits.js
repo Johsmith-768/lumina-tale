@@ -210,17 +210,17 @@ Object.assign(T2,{
 
 function drawChar0(c,o,t){SKO=o;const HZK=!(o.skn&&SKN[o.skn])&&typeof o.hv==='string'&&HMZ[o.hv]||null,SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv),P=J,wt=o.wt||DEFW[c]||'none',t3=CLS[c]&&CLS[c].t3,PZ=poseOf(o,t,wt,c);CPZ=PZ;
  if(PZ&&PZ.cast&&GFX>0)castRing(c,t);if(PZ&&PZ.dust&&GFX>0){for(const k of[0,.5]){const q=(((+o.wk||0)/6.283+k)%1+1)%1;g.fillStyle=`rgba(200,184,154,${(1-q)*.4})`;g.beginPath();g.arc(o.f*(-6-q*12),-2-q*4,2+q*4,0,7);g.fill()}}
- if(!NOSH){g.fillStyle='rgba(0,0,0,.22)';el(0,0,14,5)}if(o.ar>=7&&!o.dead&&!WFLY)groundAura(o.ar,t);if(t3&&!o.dead&&!WFLY){g.save();g.globalAlpha=.22+.12*Math.sin(t/300);g.fillStyle=P.tr;el(0,0,22,8);g.restore()}g.save();
+ if(!NOSH){g.fillStyle='rgba(0,0,0,.22)';el(0,0,14,5)}if(o.ar>=7&&!o.dead&&!WFLY&&!HTL)groundAura(o.ar,t);if(t3&&!o.dead&&!WFLY){g.save();g.globalAlpha=.22+.12*Math.sin(t/300);g.fillStyle=P.tr;el(0,0,22,8);g.restore()}g.save();
  if(o.dead){const q=PZ?PZ.dq:1;g.translate(0,-4*q);g.rotate(-Math.PI/2*o.f*q)}
- g.scale(o.f,1);if(SK&&SK.under&&!o.dead&&GFX>0){g.save();SK.under(t);g.restore()}if(PZ&&!o.dead){g.translate(PZ.dx||0,PZ.dy||0);if(PZ.lean)g.rotate(PZ.lean);if(PZ.sx)g.scale(PZ.sx,PZ.sy)}const mv=o.mv,ph=+o.wk||0,fly=WFLY&&!o.sit&&!o.dead&&t-(o.__flyT||-1e9)<250,bob=fly?0:mv?-12*(1-Math.cos(.55*Math.abs(Math.sin(ph))))+.7*(1-Math.abs(Math.sin(ph))):Math.sin(t/420)*.8,sit=o.sit?7:0;
- if(fly){const fm=+o.__flyM||0;[[-4,0],[3,1.7]].forEach(([x,p],i)=>{g.save();g.translate(x,-12);g.rotate(.12+fm*.4+(.1+.03*fm)*Math.sin(t/520+p)+(i?.08:0));cP(-2.5,0,5,12,2);cF(J.lg,-2.5,0,2.5,12);g.translate(0,7);g.rotate(.22+fm*.16+.08*Math.sin(t/520+p-.7));cP(-2.9,0,5.8,5,1.6);cF(J.bt,-2.9,0,2.9,5);g.restore()})}
+ g.scale(o.f,1);if(SK&&SK.under&&!o.dead&&GFX>0){g.save();SK.under(t);g.restore()}if(PZ&&!o.dead){g.translate(PZ.dx||0,PZ.dy||0);if(PZ.lean)g.rotate(PZ.lean);if(PZ.sx)g.scale(PZ.sx,PZ.sy)}const mv=o.mv,ph=+o.wk||0,fly=WFLY&&!o.sit&&!o.dead&&t-(o.__flyT||-1e9)<250,bob=fly?0:mv?-12*(1-Math.cos(.55*Math.abs(Math.sin(ph))))+.7*(1-Math.abs(Math.sin(ph))):Math.sin(t/hT(420))*.8,sit=o.sit?7:0;
+ if(fly){const fm=+o.__flyM||0;[[-4,0],[3,1.7]].forEach(([x,p],i)=>{g.save();g.translate(x,-12);g.rotate(.12+fm*.4+(.1+.03*fm)*Math.sin(t/hT(520)+p)+(i?.08:0));cP(-2.5,0,5,12,2);cF(J.lg,-2.5,0,2.5,12);g.translate(0,7);g.rotate(.22+fm*.16+.08*Math.sin(t/hT(520)+p-.7));cP(-2.9,0,5.8,5,1.6);cF(J.bt,-2.9,0,2.9,5);g.restore()})}
  else if(o.sit){cP(-8,-6,16,6,2);cF(J.lg,-8,-6,8,0)}else legs2(J,o);
  g.translate(0,sit-bob);
  if(!SK&&o.hv&&!o.dead&&o.hrf>=10)hatHalo(o.hrf|0,t);
  if(SK)SK.back(t);else cBack(c,o,t);
  if(!(SK&&SK.full)&&!HZK)cHair(o,true);
  /* back arm (not drawn while a weapon stance draws both arms itself) */
- if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/600+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c])bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
+ if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/hT(600)+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c])bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
  if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}

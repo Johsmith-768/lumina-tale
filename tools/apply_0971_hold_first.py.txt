@@ -1,0 +1,60 @@
+import re
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+# 1. glow periods fit the picture loop
+f=J+'13_draw_chars.js';L=open(f).read().split('\n');cnt=0
+def fit(s):
+    global cnt
+    def sub(m):
+        global cnt
+        cnt+=1;n=m.group(1);rest=s[m.end():m.end()+22]
+        if re.match(r'\)?[^,;=]{0,14}\)%1\b',rest) or re.match(r'\)%1\b',rest):return 't/hT(%s,1)'%n
+        if re.match(r'\)?[^,;=]{0,14}\)%360',rest):return 't/hT(%s,360)'%n
+        return 't/hT(%s)'%n
+    return re.sub(r'(?<![\w.])t/(\d+)(?![\w.])',sub,s)
+for i,l in enumerate(L):
+    if 205<=i+1<=255 or l.startswith('function cScarf'):L[i]=fit(l)
+s='\n'.join(L)
+s=R(s,"const bob=Math.sin(t/600+idPh(o))*2.5","const bob=Math.sin(t/hT(600)+idPh(o))*2.5") if "const bob=Math.sin(t/600+idPh(o))*2.5" in s else R(s,"bob=Math.sin(t/600+idPh(o))*2.5","bob=Math.sin(t/hT(600)+idPh(o))*2.5")
+s=R(s,"Math.sin(t/900)*.06","Math.sin(t/hT(900))*.06");s=R(s,"base+Math.sin(t/600)*.04","base+Math.sin(t/hT(600))*.04")
+open(f,'w').write(s)
+f=J+'18_draw_gear.js';L=open(f).read().split('\n')
+for i in range(6,25):L[i]=fit(L[i])
+open(f,'w').write('\n'.join(L))
+f=J+'17_outfits.js';s=open(f).read()
+s=R(s,":Math.sin(t/420)*.8,sit",":Math.sin(t/hT(420))*.8,sit");s=R(s,"if(o.ar>=7&&!o.dead&&!WFLY)groundAura(o.ar,t)","if(o.ar>=7&&!o.dead&&!WFLY&&!HTL)groundAura(o.ar,t)");open(f,'w').write(s)
+# 2. the store
+f=J+'16_hud_dialog_draw.js';s=open(f).read()
+a=s.index("   const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=H.cv.getContext('2d');");b=s.index("H.S=S;H.sig=sig;H.look=")
+s=s[:a]+"   H.em=hRend(H.cv,S,o,()=>drawChar0(c,o,t));"+s[b:]
+s=R(s," let H=HLD.get(id);const age="," const F=mine?hStore(c,o,t,S,atk,busy,wq):null;let H=F||HLD.get(id);if(!F){const age=")
+s=R(s,"H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}\n H.u=t;","H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}}\n H.u=t;if(F&&F.au){hPut(F.au,o,S,M0)}\n ")
+s=R(s,"function holdDraw(e,c,o,t){","""/* draws fn into cv (box HBX.. at scale S, facing right); returns the glow parts it queued, relative to the body */
+function hRend(cv,S,o,fn){const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=cv.getContext('2d');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}else{q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h)}
+ q.setTransform(S,0,0,S,-HBX*S,-HBY*S);const og=g,oe=EMLG,ex=EMX,ey=EMY,n0=EMQ.length,f0=o.f;g=q;EMLG=q;EMX=0;EMY=0;o.f=1;let bad=null;try{q.save();fn()}catch(x){bad=x}finally{q.restore();o.f=f0;g=og;EMLG=oe;EMX=ex;EMY=ey}
+ if(bad){HLD.clear();EMQ.length=n0;throw bad}const I={a:1/S,b:0,c:0,d:1/S,e:HBX,f:HBY};return EMQ.splice(n0).map(a=>{const r=Object.assign({},a);r.M=mMul(I,a.M);return r})}
+/* v0.9.971 own character: standing (wings, refine glow), swings and winged walking are kept as finished pictures, so each is drawn only once.
+   HTL = loop length / 2 pi while such a picture is made; hT() (13) fits the glow periods into the loop so it closes without a jump. The ring on the ground turns slower than the loop: it has its own small picture. */
+const HFS=new Map(),HST=60,HFMAX=36*1024*1024;let HFB=0,HAU=null,HFN=0;
+function hStore(c,o,t,S,atk,busy,wq){if(window.__nostore||WFLY||c==='ht'||o.sit||o.castP!=null||(busy&&!atk)||(o.chT&&t-o.chT<1100)||(o.huT&&t-o.huT<420)||(o.emo&&o.et&&t-o.et<3000)||(o.jyA&&t-o.jyA.t<1200))return null;
+ const lv=chLv(o),L0=CLS[c]&&CLS[c].base||c,sg=!!(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'),h3=o.h3P,hd=h3&&atk?h3.t-o.atkA:0;let st,tb,tl,wk=0,at=-1e9,h2=null;
+ if(sg&&(atk||o.mv))sigMark(o,t);
+ if(atk){const near=h3&&Math.abs(hd)<60;if(h3&&!near&&t-h3.t<460)return null;const v=Math.floor(o.atkA/97)%2,n=lv>=10?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,i=Math.min(15,Math.floor((t-o.atkA)/30));if(o.mv)return null;
+  at=97*(41238+2*Math.round(k*1080/194)+v);tb=at+i*30+15;tl=0;if(near){h2=Object.assign({},h3,{t:at});for(const q in h3)if(q!=='t'&&typeof h3[q]!=='object')st=(st||'')+q+h3[q]+','}st='a'+i+'.'+v+k+(st||'')}
+ else if(h3&&t-h3.t<460)return null;
+ else if(o.mv){if(lv>=7)return null;const q=Math.floor((((+o.wk||0)/6.2832%2)+2)%2*14)%28;wk=(q+.5)/14*6.2832;tb=4e6+q*34.5;tl=966/6.2832;st='w'+q}
+ else{if(sg){const k=sigKey(o);if(SIGT.has(k)&&t-SIGT.get(k)<1000)return null}
+  tl=sg&&SIGLG[o.ws]?600:L0==='mg'?520:L0==='ac'?900:L0==='mc'?760:640;const P=tl*6.283185307,n=Math.round(P/HST),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='i'+i}
+ const jy=jyJob(c)?(o.jyn|0)+'.'+(me.jyS|0)+'.'+(me.jmh|0):'',key=pcLook(c,o)+'|'+S.toFixed(3)+'|'+(o.__w?1:0)+NOSH+NOGLW+(LK>0?'k':'')+NORIM+jy+'|'+st;
+ let F=HFS.get(key);if(F){HFS.delete(key);HFS.set(key,F)}else{F={cv:document.createElement('canvas')};const sv=[o.atkA,o.h3P,o.wk,o.huT],k=sigKey(o),s0=SIGT.get(k),h0=HTL;o.atkA=at;o.h3P=h2;o.wk=wk;o.huT=0;if(sg)SIGT.set(k,atk||o.mv?tb:tb-1e4);HTL=tl||1e-9;
+  try{F.em=hRend(F.cv,S,o,()=>drawChar0(c,o,tb))}finally{HTL=h0;[o.atkA,o.h3P,o.wk,o.huT]=sv;if(sg){if(s0===undefined)SIGT.delete(k);else SIGT.set(k,s0)}}
+  F.S=S;F.b=F.cv.width*F.cv.height*4;HFB+=F.b;HFN++;HFS.set(key,F);while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;HFS.delete(k0);f0.cv.width=0}}
+ F.au=null;if(o.ar>=7){const ak=o.ar+'|'+S.toFixed(3);if(!HAU||HAU.k!==ak||!(t-HAU.t<HST&&t>=HAU.t)){const cv=HAU?HAU.cv:document.createElement('canvas');HAU={cv,k:ak,t,em:hRend(cv,S,o,()=>groundAura(o.ar,t))}}F.au=HAU}
+ return F}
+function hPut(A,o,S,M0){const fl=(o.f||1)<0?-1:1;g.save();if(fl<0)g.scale(-1,1);g.drawImage(A.cv,HBX,HBY,A.cv.width/S,A.cv.height/S);if(LK>0){const M=g.getTransform();for(const a of A.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}g.restore()}
+function holdDraw(e,c,o,t){""")
+open(f,'w').write(s)
+f=J+'13_draw_chars.js';s=open(f).read()
+s=R(s,"/* ---------- drawing ---------- */","/* ---------- drawing ---------- */\nlet HTL=0;/* see hStore (16) */const hT=(p,c)=>{if(!(HTL>1))return p;c=c||6.283185307;const L=HTL*6.283185307,n=Math.round(L/(c*p));return n<1?p:L/n/c};",1)
+open(f,'w').write(s);print(cnt,'periods fitted')

@@ -55,18 +55,39 @@ function lfDraw(c,o,t){const M=o.lfk;if((M&&M.k||o.lfe&&o.lfe.k)==='strider')mfP
    relative to the body and queued again on every reuse. window.__nohold=1 draws every frame (tests only). */
 const HLD=new Map(),HBX=-75,HBY=-142,HBW=150,HBH=184;let HLB=2,HLN=0;
 const mMul=(A,B)=>({a:A.a*B.a+A.c*B.b,b:A.b*B.a+A.d*B.b,c:A.a*B.c+A.c*B.d,d:A.b*B.c+A.d*B.d,e:A.a*B.e+A.c*B.f+A.e,f:A.b*B.e+A.d*B.f+A.f});
+/* draws fn into cv (box HBX.. at scale S, facing right); returns the glow parts it queued, relative to the body */
+function hRend(cv,S,o,fn){const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=cv.getContext('2d');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}else{q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h)}
+ q.setTransform(S,0,0,S,-HBX*S,-HBY*S);const og=g,oe=EMLG,ex=EMX,ey=EMY,n0=EMQ.length,f0=o.f;g=q;EMLG=q;EMX=0;EMY=0;o.f=1;let bad=null;try{q.save();fn()}catch(x){bad=x}finally{q.restore();o.f=f0;g=og;EMLG=oe;EMX=ex;EMY=ey}
+ if(bad){HLD.clear();EMQ.length=n0;throw bad}const I={a:1/S,b:0,c:0,d:1/S,e:HBX,f:HBY};return EMQ.splice(n0).map(a=>{const r=Object.assign({},a);r.M=mMul(I,a.M);return r})}
+/* v0.9.971 own character: standing (wings, refine glow), swings and winged walking are kept as finished pictures, so each is drawn only once.
+   HTL = loop length / 2 pi while such a picture is made; hT() (13) fits the glow periods into the loop so it closes without a jump. The ring on the ground turns slower than the loop: it has its own small picture. */
+const HFS=new Map(),HST=60,HFMAX=36*1024*1024;let HFB=0,HAU=null,HFN=0;
+function hStore(c,o,t,S,atk,busy,wq){const fm=WFLY?+o.__flyM||0:0,fk=!WFLY?'':fm<.06?'f0':fm>.92?'f1':0;if(fk===0||window.__nostore||c==='ht'||o.sit||o.castP!=null||(busy&&!atk)||(o.chT&&t-o.chT<1100)||(o.huT&&t-o.huT<420)||(o.emo&&o.et&&t-o.et<3000)||(o.jyA&&t-o.jyA.t<1200))return null;
+ const lv=chLv(o),L0=CLS[c]&&CLS[c].base||c,sg=!!(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'),h3=o.h3P,hd=h3&&atk?h3.t-o.atkA:0;let st,tb,tl,wk=0,at=-1e9,h2=null;
+ if(sg&&(atk||o.mv))sigMark(o,t);
+ if(atk){const near=h3&&Math.abs(hd)<60;if(h3&&!near&&t-h3.t<460)return null;const v=Math.floor(o.atkA/97)%2,n=lv>=10?3:1,k=n>1?Math.floor((o.atkA%3240)/1080):0,i=Math.min(15,Math.floor((t-o.atkA)/30));if(o.mv)return null;
+  at=97*(32400+(n>1?2*Math.round((k*1080+540)/194):0)+v);tb=at+i*30+15;tl=0;if(near){h2=Object.assign({},h3,{t:at});for(const q in h3)if(q!=='t'&&typeof h3[q]!=='object')st=(st||'')+q+h3[q]+','}st='a'+i+'.'+v+k+(st||'')}
+ else if(h3&&t-h3.t<460)return null;
+ else if(o.mv){if(lv>=7)return null;const q=Math.floor((((+o.wk||0)/6.2832%2)+2)%2*14)%28;wk=(q+.5)/14*6.2832;tb=4e6+q*34.5;tl=966/6.2832;st='w'+q}
+ else{if(sg){const k=sigKey(o);if(SIGT.has(k)&&t-SIGT.get(k)<1000)return null}
+  tl=sg&&SIGLG[o.ws]?600:L0==='mg'?520:L0==='ac'?900:L0==='mc'?760:640;const P=tl*6.283185307,n=Math.round(P/HST),i=Math.min(n-1,Math.floor((t%P)/P*n));tb=Math.round(4e6/P)*P+(i+.5)/n*P;st='i'+i}
+ const jy=jyJob(c)?(o.jyn|0)+'.'+(me.jyS|0)+'.'+(me.jmh|0):'',key=pcLook(c,o)+'|'+S.toFixed(3)+'|'+(o.__w?1:0)+NOSH+NOGLW+(LK>0?'k':'')+NORIM+jy+'|'+fk+st;
+ let F=HFS.get(key);if(F){HFS.delete(key);HFS.set(key,F)}else{F={cv:document.createElement('canvas')};const sv=[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM],k=sigKey(o),s0=SIGT.get(k),h0=HTL;o.atkA=at;o.h3P=h2;o.wk=wk;o.huT=0;if(fk){o.__flyT=tb;o.__flyM=fk==='f1'?1:0}if(sg)SIGT.set(k,atk||o.mv?tb:tb-1e4);HTL=tl||1e-9;
+  try{F.em=hRend(F.cv,S,o,()=>drawChar0(c,o,tb))}finally{HTL=h0;[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM]=sv;if(sg){if(s0===undefined)SIGT.delete(k);else SIGT.set(k,s0)}}
+  F.S=S;F.b=F.cv.width*F.cv.height*4;HFB+=F.b;HFN++;HFS.set(key,F);while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;HFS.delete(k0);f0.cv.width=0}}
+ F.au=null;if(o.ar>=7&&!WFLY){const ak=o.ar+'|'+S.toFixed(3);if(!HAU||HAU.k!==ak||!(t-HAU.t<HST&&t>=HAU.t)){const cv=HAU?HAU.cv:document.createElement('canvas');HAU={cv,k:ak,t,em:hRend(cv,S,o,()=>groundAura(o.ar,t))}}F.au=HAU}
+ return F}
+function hPut(A,o,S,M0){const fl=(o.f||1)<0?-1:1;g.save();if(fl<0)g.scale(-1,1);g.drawImage(A.cv,HBX,HBY,A.cv.width/S,A.cv.height/S);if(LK>0){const M=g.getTransform();for(const a of A.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}g.restore()}
 function holdDraw(e,c,o,t){if(!(GFX>0)||g!==main||EMIN||o.dead||window.__nohold)return false;const id=o.name||o.n||o.id;if(!id||id===PCK)return false;
- const mine=!!me&&(id===me.n||id===me.name),atk=o.atkA&&t-o.atkA<460&&t>=o.atkA,busy=atk||o.castP!=null||(o.chT&&t-o.chT<1050)||(o.emo&&o.et&&t-o.et<3000),wq=o.mv?Math.floor((((+o.wk||0)%6.2832)+6.2832)%6.2832/6.2832*(mine?14:8)):-1,M0=g.getTransform(),hs=Math.hypot(M0.a,M0.b)||1,P0=HLD.get(id),S=P0&&Math.abs(P0.S/hs-1)<(Math.abs(M0.a)===hs?.002:.05)?P0.S:hs,
+ const mine=!!me&&(id===me.n||id===me.name||id==='[GM] '+me.n),atk=o.atkA&&t-o.atkA<460&&t>=o.atkA,busy=atk||o.castP!=null||(o.chT&&t-o.chT<1050)||(o.emo&&o.et&&t-o.et<3000),wq=o.mv?Math.floor((((+o.wk||0)%6.2832)+6.2832)%6.2832/6.2832*(mine?14:8)):-1,M0=g.getTransform(),hs=Math.hypot(M0.a,M0.b)||1,P0=HLD.get(id),S=P0&&Math.abs(P0.S/hs-1)<(Math.abs(M0.a)===hs?.002:.05)?P0.S:hs,
   sig=pcLook(c,o)+'|'+S.toFixed(2)+'|'+wq+'|'+(atk?o.atkA:0)+'|'+(o.castP!=null?1:0)+(o.sit?1:0)+(o.__w?1:0)+NOSH+WFLY+NOGLW+'|'+(o.chT||0)+(LK>0?'k':'')+(o.emo||''),
   ttl=busy?(mine?30:50):o.mv?(mine?70:110):(mine?60:130);
- let H=HLD.get(id);const age=H?t-H.t:1e9,ok=H&&age>=0&&H.S===S;
+ const F=mine?hStore(c,o,t,S,atk,busy,wq):null;let H=F||HLD.get(id);if(!F){const age=H?t-H.t:1e9,ok=H&&age>=0&&H.S===S;
  if(!(ok&&H.sig===sig&&age<ttl)){if(ok&&!mine&&HLB<=0&&age<260&&H.look===c+(o.skn||''))HLN++;else{if(!mine)HLB--;
    if(!H){if(HLD.size>=24)for(const[k,v]of HLD){if(t-v.u>3000||HLD.size>=24){HLD.delete(k);if(HLD.size<20)break}}H={cv:document.createElement('canvas')};HLD.set(id,H)}
-   const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=H.cv.getContext('2d');if(H.cv.width!==w||H.cv.height!==h){H.cv.width=w;H.cv.height=h}else{q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h)}
-   q.setTransform(S,0,0,S,-HBX*S,-HBY*S);const og=g,oe=EMLG,ex=EMX,ey=EMY,n0=EMQ.length,f0=o.f;g=q;EMLG=q;EMX=0;EMY=0;let bad=null;o.f=1;try{q.save();drawChar0(c,o,t)}catch(x){bad=x}finally{q.restore();o.f=f0;g=og;EMLG=oe;EMX=ex;EMY=ey}
-   if(bad){HLD.delete(id);EMQ.length=n0;throw bad}
-   const I={a:1/S,b:0,c:0,d:1/S,e:HBX,f:HBY};H.em=EMQ.splice(n0).map(a=>{const r=Object.assign({},a);r.M=mMul(I,a.M);return r});H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}
- H.u=t;g.save();const fl=(o.f||1)<0?-1:1;if(!o.mv&&!M0.b&&!M0.c&&Math.abs(M0.a)===S&&M0.d===S){const m=fl*Math.sign(M0.a);g.setTransform(m,0,0,1,Math.round(M0.e+m*HBX*S),Math.round(M0.f+HBY*S));g.drawImage(H.cv,0,0);g.setTransform(M0);if(fl<0)g.scale(-1,1)}else{if(fl<0)g.scale(-1,1);g.drawImage(H.cv,HBX,HBY,H.cv.width/S,H.cv.height/S)}
+   H.em=hRend(H.cv,S,o,()=>drawChar0(c,o,t));H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}}
+ H.u=t;if(F&&F.au){hPut(F.au,o,S,M0)}
+ g.save();const fl=(o.f||1)<0?-1:1;if(!o.mv&&!M0.b&&!M0.c&&Math.abs(M0.a)===S&&M0.d===S){const m=fl*Math.sign(M0.a);g.setTransform(m,0,0,1,Math.round(M0.e+m*HBX*S),Math.round(M0.f+HBY*S));g.drawImage(H.cv,0,0);g.setTransform(M0);if(fl<0)g.scale(-1,1)}else{if(fl<0)g.scale(-1,1);g.drawImage(H.cv,HBX,HBY,H.cv.width/S,H.cv.height/S)}
  if(LK>0){const M=g.getTransform();if(e.M)e.hd={cv:H.cv,M};for(const a of H.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}
  g.restore();return true}
 function drawChar(c,o,t){if(o&&(o.lfk||o.lfe)&&lfDraw(c,o,t))return;const e={k:'body',c,o};emiPush(e);const rp=RIMON,gm=GLM;if(g===main)GLM=1;RIMON=GFX>0&&!NORIM?1:0;try{if(pcDraw(c,o,t))return;if(holdDraw(e,c,o,t))return;if(e.M&&g===main&&!o.dead&&!(o.sit&&o.vd)&&chLv(o)>=7){const L=bodyLayer(e,c,o,t);if(L){e.ly=L;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(L.cv,0,0,L.w,L.h,L.x0,L.y0,L.w,L.h);g.restore();return}}drawChar0(c,o,t)}finally{RIMON=rp;GLM=gm}}
