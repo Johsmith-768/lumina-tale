@@ -96,5 +96,6 @@ js/38s_mob_kit.js
 js/38t_rest1.js
 js/38u_rest2.js
 js/38v_frames.js
+js/38w_scene_art.js
 js/39_start_news.js
 page/tail.html

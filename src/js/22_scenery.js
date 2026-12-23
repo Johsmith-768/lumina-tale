@@ -16,7 +16,7 @@ function decoSprite(k){pxScale();const key=k+(k==='rock'&&MAP&&MAP.theme==='sand
  ax.globalCompositeOperation='source-atop';const gr=ax.createLinearGradient(0,0,w*.5,h);gr.addColorStop(0,'rgba(255,255,255,.14)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(20,10,30,.22)');ax.fillStyle=gr;ax.fillRect(0,0,w,h);ax.globalCompositeOperation='source-over';
  for(let i=0;i<8;i++){const q=i*Math.PI/4;ox.drawImage(m,Math.cos(q)*o,Math.sin(q)*o)}ox.drawImage(a,0,0);
  const tc=trimCv(out);return DCACHE[key]={c:tc.c,x:tc.x/DRES-Wd,y:tc.y/DRES-Hu,w:tc.w/DRES,h:tc.h/DRES}}
-function drawDeco0(d){if(DANIM[d.k]){drawDecoRaw(d);return}const S=decoSprite(d.k);g.drawImage(S.c,d.x+S.x*d.s,d.y+S.y*d.s,S.w*d.s,S.h*d.s)}
+function drawDeco0(d){if(propHas(propKind(d.k))){propPut(d);return}if(DANIM[d.k]){drawDecoRaw(d);return}const S=decoSprite(d.k);g.drawImage(S.c,d.x+S.x*d.s,d.y+S.y*d.s,S.w*d.s,S.h*d.s)}
 /* new props for each map */
 function drawDecoExtra(d){const k=d.k,t=now();
  if(k==='fence'){g.fillStyle='rgba(0,0,0,.16)';el(0,0,26,5);g.fillStyle='#8a6038';for(const x of[-20,0,20]){rr(x-2.5,-24,5,24,1.5)}g.fillStyle='#a87a48';rr(-24,-19,48,4,1.5);rr(-24,-10,48,4,1.5)}

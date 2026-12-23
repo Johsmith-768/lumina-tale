@@ -154,12 +154,7 @@ function xmTree(x,y,t,dk){const S=Math.min(3,Math.max(1,DPR*Z*XTK));if(!XTC||XTC
 function xmTreeNight(t,dk){if(!TOWN||!XMA)return;const k=XTK,X=TOWN.x,Y=TOWN.y;XLP.forEach(([lx,ly],i)=>{const tw=.55+.45*Math.sin(t/260+i*1.9),r=(10+8*tw)*k;g.globalAlpha=.75*dk*tw;g.drawImage(xmGlow(XLC[i%5]),X+lx*k-r,Y+ly*k-r,r*2,r*2)});
  g.globalAlpha=.8*dk;g.drawImage(xmGlow('rgba(255,215,110,1)'),X-46,Y-172*k-46,92,92);g.globalAlpha=.35*dk;g.drawImage(xmGlow('rgba(255,190,120,1)'),X-110,Y-80*k-110,220,220);g.globalAlpha=1}
 /* snow on the ground of Lumina Field: one frost tint + patches batched into two paths */
-let PATX=null;function xmPatX(){if(PATX)return PATX;const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle=PAT.field;q.fillRect(0,0,256,256);q.fillStyle='rgba(236,244,255,.34)';q.fillRect(0,0,256,256);return PATX=q.createPattern(c,'repeat')}
-function xmGround(t){if(!xmSnowOn())return;const x0=cam.x-W/Z/2-80,y0=cam.y-H/Z/2-80,x1=cam.x+W/Z/2+80,y1=cam.y+H/Z/2+80;
- const C=110,P=[];
- for(let cx=Math.floor(x0/C);cx<=x1/C;cx++)for(let cy=Math.floor(y0/C);cy<=y1/C;cy++){const h=xmHash(cx,cy);if(h>.72)continue;P.push([cx*C+xmHash(cy,cx)*C,cy*C+xmHash(cx+7,cy)*C,.6+h*1.3])}
- g.fillStyle='rgba(250,252,255,.92)';g.beginPath();for(const[px,py,s]of P){g.moveTo(px+28*s,py);g.ellipse(px,py,28*s,9*s,0,0,7);g.moveTo(px+34*s,py+4*s);g.ellipse(px+16*s,py+4*s,18*s,6*s,0,0,7);g.moveTo(px,py+3*s);g.ellipse(px-14*s,py+3*s,14*s,5*s,0,0,7)}g.fill();
- g.fillStyle='rgba(165,195,230,.4)';g.beginPath();for(const[px,py,s]of P){g.moveTo(px+3+26*s,py+5*s);g.ellipse(px+3,py+5*s,26*s,4*s,0,0,Math.PI)}g.fill()}
+function xmGround(t){if(xmSnowOn())xmDrifts()}
 function xmDecoSnow(k){if(!xmSnowOn())return;g.fillStyle='#f6faff';if(k==='tree'){el(-9,-80,13,5);el(4,-81,8,4);el(12,-76,9,4);el(-22,-69,6,3.2);el(24,-66,5,2.8);g.fillStyle='rgba(170,200,230,.55)';el(-8,-77.5,10,1.4);el(12,-74,7,1.2)}else if(k==='bush'){g.beginPath();g.ellipse(0,-20,9,3.4,0,Math.PI,0);g.ellipse(-9,-15,6,2.6,-.3,Math.PI,0);g.fill()}}
 
 /* ---------- Santa NPC ---------- */

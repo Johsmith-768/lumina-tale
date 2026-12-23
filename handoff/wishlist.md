@@ -86,3 +86,9 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 24. จักรกลจันทรา redrawn (owner 23 ธ.ค. "ออกแบบหุ่นยนต์ให้เราใหม่ที,ขอภาพ", front views shown, not chosen yet): handoff/drafts/mech4/m.js MF {knight,strider,rig,valk}(ph), needs rest/lib.js. Side views (idle, walk, 3 skills, jointed) are in s.js SD[k]({ph,mv,wk,atk:{i,p}}) = same API as LFA; back view = MF[k](ph,1) (owner "ขอภาพท่า", pictures shown, not chosen yet; render pose.py). To build: front/back walk leg lift (LFRL), hit shake/flash, then replace RBF/LFA/LFS/RBB in 15_lunar_frames.js; cache as sprites (many gradients). Idea: the pilot in the strider's canopy = the player's own hair and face.
     - 24 is BUILT in v0.9.963 (front, back, side, skills, pilot = the player).
 25. DONE in v0.9.964: auto glow-off works again (GLM), +7 gear / wings / attacks use the hold layer (holdDraw), wing glow baked. Measure with tools/bench_char.py.
+
+## 26. ฉากแมพใหม่ — 5 แมพ BUILT ใน v0.9.965 (src/js/38w_scene_art.js) ที่เหลือรอเจ้าของสั่ง
+- แบบร่าง: handoff/drafts/scene (art.js ของในฉาก 25 ชนิด 2–3 ทรง, ground.js พื้นไร้รอยต่อ 5 ธีม, shot.py ถ่ายเทียบก่อน/หลัง). มี: ทุ่ง ป่า ทะเลทราย น้ำแข็ง ภูเขาไฟ + หิมะคริสต์มาส
+- ยังไม่มี: เห็ดยักษ์ป่าเห็ด, ใต้สมุทร, แมพหิน (ดาวตก วิหาร หอคอย ดันเจี้ยน โรงงาน), หุบผา, เมือง/ถนน, ต้นปาล์มโอเอซิส. ตอนใส่จริง: ไฟฟ้า/ปล่อง/เห็ดเรืองแสงต้องขยับ, วัดความลื่นและแรม
+- แก้ตามเจ้าของ (23 ธ.ค.): ใบไม้ไม่มีเส้นข้างใน มีแค่ขอบนอก (can() ใน art.js) ใช้กับต้นไม้และพุ่มทุกแบบ
+- แก้ตามเจ้าของ (23 ธ.ค.): หญ้า/มอสที่โคนต้นไม้เข้มกว่าใบบน (ป่า + ทุ่ง)

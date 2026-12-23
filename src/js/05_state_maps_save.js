@@ -62,7 +62,7 @@ MAPS.mfactory={id:'mfactory',n:'ซากโรงงานจักรกลโ
 MAPS.starfall.portals.push({x:2520,y:1300,to:'mfactory',ax:200,ay:1300,n:'⚙️ ซากโรงงานจักรกลโบราณ · Lv 115–135'});
 MAPS.field.portals.push({x:90,y:1600,to:'arena',ax:250,ay:1000,n:'⚔ ลานประลอง PvP · Lv 30+'});
 MAPS.etower=Object.assign({},MAPS.tower,{id:'etower',n:'หอคอยไร้ที่สิ้นสุด',seed:93,bg:'#120f1a',mm:'#3d3650',endless:1,portals:[{x:700,y:1320,to:'field',ax:1600,ay:1710,n:'กลับเมือง'}]});
-const PAT={};for(const k in MAPS)PAT[k]=mkPat(MAPS[k].theme,MAPS[k].tint);
+const PAT={};for(const k in MAPS)if(MAPS[k].theme==='stone'||MAPS[k].theme==='sea')PAT[k]=mkPat(MAPS[k].theme,MAPS[k].tint);
 const ctr=()=>TOWN||{x:WS/2,y:WS/2};
 const bandAt=()=>0;
 function livePos(){const a=[];if(me&&!me.dead)a.push([me.x,me.y]);for(const o of others.values())if(!o.p.dead)a.push([+o.p.x,+o.p.y]);return a}
