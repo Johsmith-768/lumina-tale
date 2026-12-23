@@ -99,3 +99,6 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 
 ## 28. ซุ้มวาร์ป 15 แบบ + ลานประลอง — BUILT ใน v0.9.968 (src/js/38y_gates_arena.js)
 - แบบร่าง handoff/drafts/scene3 (art3.js: gateDraw, arenaFloor, arenaKit crowd/abanner/rack/drum, pillar_a; shot3.py = จุดเสียบ). จุดเดินเข้าและระยะวาร์ปไม่เปลี่ยน. ตอนใส่จริง: propWarm ทำซุ้มล่วงหน้า, crowd ขยับเบา ๆ ได้, ขอบแมพนอกพื้นที่ยังเป็นสีเรียบ
+
+## 29. ขอบแมพ — BUILT ใน v0.9.969 (src/js/38z_edges.js)
+- แบบร่าง handoff/drafts/scene4 (edge.js: edgeBack/edgeRim/edgeFog/edgeGen, 3 แบบ woods/rim/wall; shot4.py = จุดเสียบ). เดินได้เท่าเดิม. ยอดเขาสายลมมีขอบของตัวเองอยู่แล้ว. ตอนใส่จริง: วัดความลื่น (deco เพิ่มนอกแมพ), VT/ST ล้างตอนเปลี่ยนแมพ, propWarm, หิมะคริสต์มาส, กลางคืน
