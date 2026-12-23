@@ -84,5 +84,6 @@ js/38g_magic_potion.js
 js/38h_npc_cards.js
 js/38i_mob_cards.js
 js/38j_ghosts.js
+js/38k_knights.js
 js/39_start_news.js
 page/tail.html
