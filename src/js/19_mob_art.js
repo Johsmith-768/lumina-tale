@@ -33,7 +33,7 @@ function bWarmTick(){if(!MAP||!me)return;if(BWM!==MAP.id){BWM=MAP.id;BWQ.length=
  while(BWQ.length&&n<2&&performance.now()-t0<4){const j=BWQ.shift();n++;try{if(j[0]==='m'){const T=MT[j[1]];if(T){SPB=1;mobSprite(T,j[1],j[2])}}else{const W=WNG[j[1]];if(W){SFCB=1;wingFrame(j[1],W,j[2]*WPER/WNF+1,!!j[3],sfcKs())}}}catch(e){}}}
 function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if(MSPR.size>320)MSPR.clear();msprMap=mk}const key=ti*16+q+kx*1e6;let S=MSPR.get(key);if(S)return S;
  if(SPB<=0)for(let k=1;k<MFR;k++){const f=MSPR.get(ti*16+(q+k)%MFR+kx*1e6);if(f)return f}SPB--;
- const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24+(mini&&GHK.has(T.dv)?18:0))*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
+ const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24+(T.bx||(mini&&GHK.has(T.dv)?18:0)))*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
  const RS=Math.min(pxScale(),560/(2*W),560/(H+B)),w=Math.ceil(2*W*RS),h=Math.ceil((H+B)*RS);
  const a=rcv(w,h);const ax=a.getContext('2d');ax.setTransform(RS,0,0,RS,W*RS,H*RS);const sg=g;g=ax;MOB_NOSH=true;
  ANCRG=kx;const shm0=SHM;SHM=2;const GH=!window.__oldln,DR=()=>drawMobRaw({t:ti,rx:0,ry:0,f:1,ph:q/MFR*6.2832,fl:-1e9,atkA:-1e9,hp:T.hp,st:0,id:-2},0,true);try{if(GH)fOut(DR,0,.9);else DR()}catch(e){}SHM=shm0;ANCRG=0;MOB_NOSH=false;g=sg;if(T.hue)hueRot(ax,w,h,T.hue);

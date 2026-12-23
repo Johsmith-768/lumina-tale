@@ -31,7 +31,7 @@ async def main():
     await A.wait_for_timeout(700);await A.screenshot(path='/tmp/merc/c2.png')
     await E("()=>{__g.me.hp=99999;__g.killMob(window.__b)}")
     await A.wait_for_timeout(500)
-    r=await E("()=>{const m=window.__b,S=__g.BST.get(m.id)||{};let pile=null;for(const o of __g.mobs.values())if(o.t===__g.BPILE)pile=o.id;return [__g.mobs.has(m.id),m.hp,S.rez>0,pile,__g.bHitMod(m,500),__g.bHudEl.textContent]}");print(r)
+    r=await E("()=>{const m=window.__b,S=__g.BST.get(m.id)||{};let pile=null;for(const o of __g.mobs.values())if(o.t===__g.BPILE)pile=o.id;return [__g.mobs.has(m.id),m.hp,S.rez>0,pile,__g.bHitMod(m,500),(__g.bHud(performance.now()),JSON.stringify(__g.BHI))]}");print(r)
     ck(r[0] and r[1]==1 and r[2] and r[3] and r[4]==1,'revive window: boss at 1 HP, bone pile, immune');ck('กองกระดูก' in r[5],'HUD revive tag')
     await A.screenshot(path='/tmp/merc/c3.png')
     await E("()=>{window.__b.rezU-=7900}")
