@@ -50,7 +50,26 @@ function lfDraw(c,o,t){const M=o.lfk;if((M&&M.k||o.lfe&&o.lfe.k)==='strider')mfP
  if(E.kind==='out'){const v=a/1100;if(v>=1)return false;g.save();g.globalAlpha*=v<.4?1:Math.max(0,1-(v-.4)/.6);g.translate(0,Math.min(v,.4)*20);lfSide(E.k,o,t,f);if(GFX>0){g.globalCompositeOperation='lighter';cGlow(f*8,-72,26,C,.7*(v<.4?v/.4:1));for(let i=0;i<10;i++){const L=(v*1.3+i*.1)%1;lfStar(Math.sin(i*7.3)*40,-20-L*90,1.5+i%3,`rgba(${C},${1-L})`)}}g.restore();
   if(v<.75){const jt=Math.min(1,Math.max(0,(v-.15)/.6));g.translate(f*12*(1-jt),-70*(1-jt)-26*Math.sin(jt*Math.PI))}return false}
  return false}
-function drawChar(c,o,t){if(o&&(o.lfk||o.lfe)&&lfDraw(c,o,t))return;const e={k:'body',c,o};emiPush(e);const rp=RIMON;RIMON=GFX>0&&!NORIM?1:0;try{if(e.M&&g===main&&!o.dead&&!(o.sit&&o.vd)&&chLv(o)>=7){const L=bodyLayer(e,c,o,t);if(L){e.ly=L;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(L.cv,0,0,L.w,L.h,L.x0,L.y0,L.w,L.h);g.restore();return}}if(pcDraw(c,o,t))return;drawChar0(c,o,t)}finally{RIMON=rp}}
+/* v0.9.964 hold layer: a character the frame cache (pcDraw) cannot serve is drawn into its own canvas and that picture is reused for HLT ms;
+   the place, lean and flip come from the live transform, so movement stays smooth. Glow parts queued for the dark pass (emiPush) are kept
+   relative to the body and queued again on every reuse. window.__nohold=1 draws every frame (tests only). */
+const HLD=new Map(),HBX=-75,HBY=-142,HBW=150,HBH=184;let HLB=2,HLN=0;
+const mMul=(A,B)=>({a:A.a*B.a+A.c*B.b,b:A.b*B.a+A.d*B.b,c:A.a*B.c+A.c*B.d,d:A.b*B.c+A.d*B.d,e:A.a*B.e+A.c*B.f+A.e,f:A.b*B.e+A.d*B.f+A.f});
+function holdDraw(e,c,o,t){if(!(GFX>0)||g!==main||EMIN||o.dead||window.__nohold)return false;const id=o.name||o.n||o.id;if(!id||id===PCK)return false;
+ const mine=!!me&&(id===me.n||id===me.name),atk=o.atkA&&t-o.atkA<460&&t>=o.atkA,busy=atk||o.castP!=null||(o.chT&&t-o.chT<1050)||(o.emo&&o.et&&t-o.et<3000),wq=o.mv?Math.floor((((+o.wk||0)%6.2832)+6.2832)%6.2832/6.2832*(mine?14:8)):-1,M0=g.getTransform(),hs=Math.hypot(M0.a,M0.b)||1,P0=HLD.get(id),S=P0&&Math.abs(P0.S/hs-1)<(Math.abs(M0.a)===hs?.002:.05)?P0.S:hs,
+  sig=pcLook(c,o)+'|'+S.toFixed(2)+'|'+wq+'|'+(atk?o.atkA:0)+'|'+(o.castP!=null?1:0)+(o.sit?1:0)+(o.__w?1:0)+NOSH+WFLY+NOGLW+'|'+(o.chT||0)+(LK>0?'k':'')+(o.emo||''),
+  ttl=busy?(mine?30:50):o.mv?(mine?70:110):(mine?60:130);
+ let H=HLD.get(id);const age=H?t-H.t:1e9,ok=H&&age>=0&&H.S===S;
+ if(!(ok&&H.sig===sig&&age<ttl)){if(ok&&!mine&&HLB<=0&&age<260&&H.look===c+(o.skn||''))HLN++;else{if(!mine)HLB--;
+   if(!H){if(HLD.size>=24)for(const[k,v]of HLD){if(t-v.u>3000||HLD.size>=24){HLD.delete(k);if(HLD.size<20)break}}H={cv:document.createElement('canvas')};HLD.set(id,H)}
+   const w=Math.ceil(HBW*S),h=Math.ceil(HBH*S),q=H.cv.getContext('2d');if(H.cv.width!==w||H.cv.height!==h){H.cv.width=w;H.cv.height=h}else{q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h)}
+   q.setTransform(S,0,0,S,-HBX*S,-HBY*S);const og=g,oe=EMLG,ex=EMX,ey=EMY,n0=EMQ.length,f0=o.f;g=q;EMLG=q;EMX=0;EMY=0;let bad=null;o.f=1;try{q.save();drawChar0(c,o,t)}catch(x){bad=x}finally{q.restore();o.f=f0;g=og;EMLG=oe;EMX=ex;EMY=ey}
+   if(bad){HLD.delete(id);EMQ.length=n0;throw bad}
+   const I={a:1/S,b:0,c:0,d:1/S,e:HBX,f:HBY};H.em=EMQ.splice(n0).map(a=>{const r=Object.assign({},a);r.M=mMul(I,a.M);return r});H.S=S;H.sig=sig;H.look=c+(o.skn||'');H.t=t}}
+ H.u=t;g.save();const fl=(o.f||1)<0?-1:1;if(!o.mv&&!M0.b&&!M0.c&&Math.abs(M0.a)===S&&M0.d===S){const m=fl*Math.sign(M0.a);g.setTransform(m,0,0,1,Math.round(M0.e+m*HBX*S),Math.round(M0.f+HBY*S));g.drawImage(H.cv,0,0);g.setTransform(M0);if(fl<0)g.scale(-1,1)}else{if(fl<0)g.scale(-1,1);g.drawImage(H.cv,HBX,HBY,H.cv.width/S,H.cv.height/S)}
+ if(LK>0){const M=g.getTransform();if(e.M)e.hd={cv:H.cv,M};for(const a of H.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}
+ g.restore();return true}
+function drawChar(c,o,t){if(o&&(o.lfk||o.lfe)&&lfDraw(c,o,t))return;const e={k:'body',c,o};emiPush(e);const rp=RIMON,gm=GLM;if(g===main)GLM=1;RIMON=GFX>0&&!NORIM?1:0;try{if(pcDraw(c,o,t))return;if(holdDraw(e,c,o,t))return;if(e.M&&g===main&&!o.dead&&!(o.sit&&o.vd)&&chLv(o)>=7){const L=bodyLayer(e,c,o,t);if(L){e.ly=L;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(L.cv,0,0,L.w,L.h,L.x0,L.y0,L.w,L.h);g.restore();return}}drawChar0(c,o,t)}finally{RIMON=rp;GLM=gm}}
 /* v0.9.20: costume skins (look only). SK.under=behind body at feet, back=behind torso, torso, head (full=hides face/hair/hat), fx=particles on top, wg=hides wing items */
 const SKN={
 sol:{full:1,n:'ราชันสุริยะ',p:{b:'#e8b830',b2:'#9a6a10',tr:'#fff1b0',lg:'#b8861c',bt:'#f0c848',sl:'#e0ae2c',robe:0},

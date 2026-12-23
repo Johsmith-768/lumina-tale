@@ -270,10 +270,10 @@ const WNF=6,WPER=1885;
 function wingFrame(k,W,t,far,ks){const fr=W.st?0:Math.floor((((t%WPER)+WPER)%WPER)/WPER*WNF),tf=fr*WPER/WNF;return sfcGet(`w${k}${far?1:0}${fr}`,ks,150,190,-34,-112,()=>W.draw(tf,far))}
 function drawWings(k,o,t,hi){const W=WNG[k];if(!W)return;if(hi&&DRS<.8)hi=false;emiPush({k:'wing',w:k,o:{mv:o.mv,f:o.f,fl:o.fl,bs:o.bs}});const fl=o.fl!=null?o.fl:W.fl(t,!!o.mv),f=o.f||1,M=g.getTransform(),ks=Math.min(4,Math.hypot(M.a,M.b)||1),pu=.5+.5*Math.sin(t/260),beat=1-.08*Math.max(0,o.bs!=null?o.bs:Math.sin(t/(o.mv?150:330)));
  for(const side of[-1,1]){const far=side!==f,sx=.98*(far?.92:1),sy=.98*(far?.95:1)*beat,rot=-fl-(far?.05:0);
-  if(GFX>0&&hi){const ci=side>0?1:0,c=WCV[ci]||(WCV[ci]=document.createElement('canvas')),X0=-34,Y0=-112,WW=150,HH=190,pw=Math.ceil(WW*ks),ph=Math.ceil(HH*ks);if(c.width<pw||c.height<ph){c.width=Math.max(c.width,pw);c.height=Math.max(c.height,ph)}
-   const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,pw+4,ph+4);q.save();q.beginPath();q.rect(0,0,pw,ph);q.clip();q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);q.rotate(rot);const sc=wingFrame(k,W,t,far,Math.min(2.5,ks));if(sc)q.drawImage(sc,-34,-112,150,190);else{const G=g;g=q;try{W.draw(t,far)}finally{g=G}}q.restore();
-   g.save();g.translate(side*3,-30);g.scale(side*sx,sy);g.shadowColor=`rgba(${W.au},${.75+.25*pu})`;g.shadowBlur=(5+4*pu)*ks;g.drawImage(c,0,0,pw,ph,X0,Y0,pw/ks,ph/ks);g.restore()}
-  else{g.save();g.translate(side*3,-30);g.scale(side*sx,sy);g.rotate(rot);const sc=wingFrame(k,W,t,far,sfcKs());if(sc)g.drawImage(sc,-34,-112,150,190);else W.draw(t,far);g.restore()}}}
+  const sc=wingFrame(k,W,t,far,sfcKs());g.save();g.translate(side*3,-30);g.scale(side*sx,sy);g.rotate(rot);
+  /* glow: one blurred low-resolution picture per wing frame (wG…), pulsed with alpha; no blur on the screen (v0.9.964) */
+  if(GFX>0&&hi&&!NOGLW&&sc){const fr=W.st?0:Math.floor((((t%WPER)+WPER)%WPER)/WPER*WNF),gl=sfcGet(`wG${k}${far?1:0}${fr}`,1.25,182,222,-50,-128,()=>{g.shadowColor=`rgb(${W.au})`;g.shadowBlur=9.5;g.drawImage(sc,-34,-112,150,190)});if(gl){const ga=g.globalAlpha;g.globalAlpha=ga*(.72+.28*pu);g.drawImage(gl,-50,-128,182,222);g.globalAlpha=ga}}
+  if(sc)g.drawImage(sc,-34,-112,150,190);else W.draw(t,far);g.restore()}}
 /* v0.8.33 emissive pass: refined gear and wings stay bright in the dark.
    LK = how dark it is (field dusk 0..1, dark maps 1). While characters draw, glowing parts queue themselves
    with their current transform; after the dusk/darkness overlays, emiPass() redraws them additively. */
@@ -296,7 +296,7 @@ function emiWing(e,b,L,t){const M=e.M,c=WGC[e.w]||hsl2((t/9)%360,1,.65);let x0=1
  const A=EWC[0],q=A.getContext('2d'),og=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.globalCompositeOperation='lighter';q.setTransform(M.a*RS,M.b*RS,M.c*RS,M.d*RS,(M.e-x0)*RS,(M.f-y0)*RS);
  g=q;try{q.globalAlpha=.22*L;q.drawImage(emiSpr(c),-72,-122,144,134);q.globalAlpha=.28*L;drawWings(e.w,e.o,t,false)}finally{g=og}
  if(b&&!(b.o&&b.o.dead)){const B=EWC[1],r=B.getContext('2d');r.setTransform(1,0,0,1,0,0);r.clearRect(0,0,w,h);r.globalCompositeOperation='source-over';r.globalAlpha=1;r.setTransform(b.M.a*RS,b.M.b*RS,b.M.c*RS,b.M.d*RS,(b.M.e-x0)*RS,(b.M.f-y0)*RS);
-  const ns=NOSH,wf=WFLY;g=r;NOSH=1;WFLY=1;try{drawChar(b.c,b.o,t)}catch(err){}finally{g=og;NOSH=ns;WFLY=wf}
+  if(b.hd){const m=b.hd.M;r.setTransform(m.a*RS,m.b*RS,m.c*RS,m.d*RS,(m.e-x0)*RS,(m.f-y0)*RS);r.drawImage(b.hd.cv,HBX,HBY,HBW,HBH)}else{const ns=NOSH,wf=WFLY;g=r;NOSH=1;WFLY=1;try{drawChar(b.c,b.o,t)}catch(err){}finally{g=og;NOSH=ns;WFLY=wf}}
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='destination-out';q.drawImage(B,0,0,w,h,0,0,w,h)}
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='lighter';g.drawImage(A,0,0,w,h,x0,y0,w/RS,h/RS);g.restore()}
 function emiPass(t){if(!EMQ.length)return;const L=LK;g.save();EMIN=1;try{
@@ -309,7 +309,7 @@ function emiPass(t){if(!EMQ.length)return;const L=LK;g.save();EMIN=1;try{
   else if(e.k==='aura'){g.globalAlpha=.6*L;groundAura(e.l,t)}
   else if(e.k==='body'){const o=e.o;if(o.dead||o.sit&&o.vd)continue;const lv=Math.max(o.wr|0,o.ar|0,o.hrf|0,+String(o.sd||'').slice(1)||0);if(lv<7)continue;const k=lv>=10?1:lv>=9?.8:.6,c=lv>=10?hsl2((t/8)%360,1,.75):rfRGB(lv,t);
    g.globalAlpha=.42*L*k;g.drawImage(emiSpr([255,244,225]),-62,-98,124,124);g.globalAlpha=.28*L*k;g.drawImage(emiSpr(c),-70,-110,140,140);
-   g.globalCompositeOperation='source-over';g.globalAlpha=.62*L*k;if(e.ly){const Y=e.ly;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Y.cv,0,0,Y.w,Y.h,Y.x0,Y.y0,Y.w,Y.h);g.restore()}else{const ns=NOSH,wf=WFLY;NOSH=1;WFLY=1;try{drawChar(e.c,o,t)}finally{NOSH=ns;WFLY=wf}}
+   g.globalCompositeOperation='source-over';g.globalAlpha=.62*L*k;if(e.hd){g.save();g.setTransform(e.hd.M);g.drawImage(e.hd.cv,HBX,HBY,HBW,HBH);g.restore()}else if(e.ly){const Y=e.ly;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Y.cv,0,0,Y.w,Y.h,Y.x0,Y.y0,Y.w,Y.h);g.restore()}else{const ns=NOSH,wf=WFLY;NOSH=1;WFLY=1;try{drawChar(e.c,o,t)}finally{NOSH=ns;WFLY=wf}}
    g.globalCompositeOperation='lighter';for(let i=0;i<(lv>=10?7:4);i++){const u=((t/900)+i/7)%1,x=Math.sin(i*2.3+t/700)*14,y=-14-i*7-u*10,s=(1-Math.abs(u-.5)*2)*2.4*k;g.globalAlpha=L;g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.fillRect(x-s,y-.4,s*2,.8);g.fillRect(x-.4,y-s,.8,s*2);g.fillStyle='#fff';g.fillRect(x-.5,y-.5,1,1)}}}
  }finally{EMIN=0;EMQ.length=0;g.restore()}}
 

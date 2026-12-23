@@ -244,8 +244,8 @@ function groundAura(l,t){if(!(l>=7))return;emiPush({k:'aura',l});const p=.78+.22
 function rfRGB(l,t,k){return l>=10?hsl2(((t/9)+(k||0))%360,1,.6):RFC(l)}
 function rbSparks(t,len,n){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const ph=i/n*6.283+t/600,q=(Math.sin(t/230+i*1.9)+1)/2,x=Math.cos(ph)*5,y=-len*(.15+.8*((i*.618)%1)),r=1.2+q*1.6;const [cr,cg2,cb]=hsl2((i*60+t/8)%360,1,.65);g.globalAlpha=.4+.6*q;g.fillStyle=`rgb(${cr},${cg2},${cb})`;g.beginPath();g.moveTo(x,y-r*1.5);g.lineTo(x+r*.35,y);g.lineTo(x,y+r*1.5);g.lineTo(x-r*.35,y);g.closePath();g.fill();g.beginPath();g.moveTo(x-r*1.5,y);g.lineTo(x,y+r*.35);g.lineTo(x+r*1.5,y);g.lineTo(x,y-r*.35);g.closePath();g.fill()}g.restore()}
 /* refine glow: plain shadow per drawn part; NOGLW (auto quality step 1) turns it off on the screen canvas */
-let NOGLW=0;
-function gbBegin(col,bl){if(NOGLW&&g===main)return;if(GFX){g.shadowColor=col;g.shadowBlur=bl;g.shadowOffsetX=0;g.shadowOffsetY=0}}
+let NOGLW=0,GLM=0;/* GLM=1 while a character for the screen is being drawn (its canvas is a layer, not main) */
+function gbBegin(col,bl){if(NOGLW&&(GLM||g===main))return;if(GFX){g.shadowColor=col;g.shadowBlur=bl;g.shadowOffsetX=0;g.shadowOffsetY=0}}
 function gbEnd(){g.shadowBlur=0;g.shadowColor='transparent'}
 function glowOn(l,t,bl){if(l>=7)emiPush({k:'rf',l,x:0,y:-8});const [r,g2,b]=rfRGB(l,t);const p=.72+.28*Math.sin(t/380);const T=g.getTransform(),k=Math.hypot(T.a,T.b)||1;gbBegin(`rgba(${r},${g2},${b},${l>=10?1:(l>=9?.95:.8)*p})`,(bl||10)*(l>=10?1.75:l>=9?1.3:1)*k/2.4)}
 function glowOff(){gbEnd()}
