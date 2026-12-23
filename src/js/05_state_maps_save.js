@@ -1,5 +1,5 @@
 /* ---------- state ---------- */
-let me=null;const mobs=new Map();let miniAt=0,nextId=1,bossAt=0,spawnT=[0,0,0];let filled=false;const kills=[],seenK=new Set();
+let me=null;const mobs=new Map();let miniAt=0,rarAt=0,nextId=1,bossAt=0,spawnT=[0,0,0];let filled=false;const kills=[],seenK=new Set();
 const fxs=[],nums=[],deadPos=new Map(),amb=[];let shake=0;const Q=(a,e,max)=>{a.push({e,t:now()});if(a.length>max)a.shift()},liveQ=(a,ms)=>{const t=now();return a.filter(x=>t-x.t<ms).map(x=>x.e)};let hits=[],sups=[],fxq=[],hs=0,ss=0,fs=0,myChat=null,cs=0;
 let rm=null,myPeer='solo',hostPeer='solo',online=false;const others=new Map();
 const my6=()=>myPeer.slice(0,6),isHost=()=>hostPeer===myPeer;
@@ -70,11 +70,11 @@ function pickSpawn(b,avoid){const B=BANDS[b]||BANDS[0],C=ctr();let x=0,y=0;
  for(let i=0;i<80;i++){const ang=R()*6.283,r=Math.sqrt(B.a*B.a+R()*(B.b*B.b-B.a*B.a));x=C.x+Math.cos(ang)*r;y=C.y+Math.sin(ang)*r;
   if(x<120||y<120||x>WS-120||y>WS-120)continue;if(BOSS&&dist(x,y,BOSS.x,BOSS.y)<260)continue;if(MAP.portals.some(p=>dist(x,y,p.x,p.y)<280))continue;if(i<60&&avoid&&avoid.some(p=>dist(x,y,p[0],p[1])<380))continue;break}
  const r=R();return{x:cl(x,120,WS-120),y:cl(y,120,WS-120),t:B.t.find(e=>r<e[1])[0]}}
-function adoptMob(m){const T=MT[m.t];if(T.minion||T.mini||MAP.tower||m.sm){m.b=-2;m.sx=m.x;m.sy=m.y;m.dx=m.x;m.dy=m.y;return}if(T.boss&&BOSS){m.b=-1;m.sx=BOSS.x;m.sy=BOSS.y;m.dx=m.sx;m.dy=m.sy;return}
+function adoptMob(m){const T=MT[m.t];if(T.minion||T.mini||T.rar||MAP.tower||m.sm){m.b=-2;m.sx=m.x;m.sy=m.y;m.dx=m.x;m.dy=m.y;return}if(T.boss&&BOSS){m.b=-1;m.sx=BOSS.x;m.sy=BOSS.y;m.dx=m.sx;m.dy=m.sy;return}
  const C=ctr(),d=dist(m.x,m.y,C.x,C.y),has=B=>B.t.some(e=>e[0]===m.t);let b=BANDS.findIndex(B=>has(B)&&d>=B.a&&d<=B.b);if(b<0)b=Math.max(0,BANDS.findIndex(has));m.b=b;const B=BANDS[b];
  if(d>=B.a&&d<=B.b){m.sx=m.x;m.sy=m.y}else{const a=Math.atan2(m.y-C.y,m.x-C.x),r=(B.a+B.b)/2;m.sx=cl(C.x+Math.cos(a)*r,120,WS-120);m.sy=cl(C.y+Math.sin(a)*r,120,WS-120)}m.dx=m.sx;m.dy=m.sy}
 function setMap(id){mapT0=now();if(TR){TR=null;if(dlgKind==='trade')closeDlg(true)}MAP=MAPS[id]||MAPS.field;AU.want=MAP.id;{const a=document.getElementById('atmo');if(a)a.className='at-'+MAP.theme}amb.length=0;zones.length=0;lev.length=0;bev.length=0;seenEv.clear();bReset();WS=MAP.ws;TOWN=MAP.town||null;BOSS=MAP.boss||null;BANDS=MAP.bands;NPCS=MAP.npc?NPC:MAP.arena?ARN:kOut(MAP).concat(MAP.id==='cathedral'?[CPQN]:[]).concat(MAP.id==='mfactory'?[FQN]:[]).concat(MAP.id==='mushwood'?[MWN]:[]);grass=PAT[MAP.id];genWorld(MAP);tpGen();cpGen();FOUNT=MAP.id==='field'?34:62;
- mobs.clear();kills.length=0;seenK.clear();gi.length=0;nextId=1;bossAt=0;XBA=0;spawnT=BANDS.map(()=>0);filled=false;hits=[];sups=[];fxq=[];fxs.length=0;GZ.length=0;nums.length=0;hostPeer=myPeer;synced=false;miniAt=0;TW={r:'',f:0,s:0,t:0};twEmpty=0;twLast='';if(me){me.map=MAP.id;if(['forest','desert','dungeon','mushwood','cathedral','icecastle','canyon','volcano','abyss','starfall','mfactory'].includes(MAP.id)){if(!Array.isArray(me.vis))me.vis=[];if(!me.vis.includes(MAP.id)){me.vis.push(MAP.id);toast('🏕️ ปลดล็อกวาร์ปลูมิ: '+MAP.n)}}}}
+ mobs.clear();kills.length=0;seenK.clear();gi.length=0;nextId=1;bossAt=0;XBA=0;spawnT=BANDS.map(()=>0);filled=false;hits=[];sups=[];fxq=[];fxs.length=0;GZ.length=0;nums.length=0;hostPeer=myPeer;synced=false;miniAt=0;rarAt=0;TW={r:'',f:0,s:0,t:0};twEmpty=0;twLast='';if(me){me.map=MAP.id;if(['forest','desert','dungeon','mushwood','cathedral','icecastle','canyon','volcano','abyss','starfall','mfactory'].includes(MAP.id)){if(!Array.isArray(me.vis))me.vis=[];if(!me.vis.includes(MAP.id)){me.vis.push(MAP.id);toast('🏕️ ปลดล็อกวาร์ปลูมิ: '+MAP.n)}}}}
 
 /* ---------- save: 12 character slots (2 pages of 6), this browser + the owner's cloud ---------- */
 const SK1='lumina-online-v1',SK2='lumina-online-v2';

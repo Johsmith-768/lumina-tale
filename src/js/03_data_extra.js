@@ -28,7 +28,7 @@ function iconAccX(id,col){const gS=lw=>{const g2=g.createLinearGradient(0,-40,0,
 /* card tiers: common / rare / boss / world boss / elite */
 const CTR={c:['ทั่วไป','#9aa3ad','#eef1f5'],r:['หายาก','#3d8bff','#e3efff'],b:['บอส','#a35bff','#f1e6ff'],w:['บอสโลก','#e9a91a','#fff4d6'],e:['สายพันธุ์พิเศษ','#e5484d','#ffe8e6']};
 function cardTier(id){const I=IT[id];if(!I||I.k!=='card')return'';if(I.prism)return'b';if(I.ec)return'e';if(!cardMob)iconCardMob();const ti=cardMob[id],T=ti!==undefined?MT[ti]:null;if(!T)return'c';return T.wb?'w':T.boss||T.mini?'b':T.lv>=60||I.acF||I.acC||I.acL||I.acM||I.acN?'r':'c'}
-function iconCardMob(){cardMob={};for(let i=0;i<MT.length;i++)for(const e of MT[i].dr||[])if(IT[e[0]]&&IT[e[0]].k==='card'&&(cardMob[e[0]]===undefined||MT[i].mini))cardMob[e[0]]=i;for(const id in IT){const I=IT[id];if(I.ec&&ECM[I.ec]){const i=MT.findIndex(m=>m.n===ECM[I.ec]);if(i>=0)cardMob[id]=i}}}
+function iconCardMob(){cardMob={};for(let i=0;i<MT.length;i++)for(const e of MT[i].dr||[])if(IT[e[0]]&&IT[e[0]].k==='card'&&(cardMob[e[0]]===undefined||MT[i].mini||MT[i].own===e[0]))cardMob[e[0]]=i;for(const id in IT){const I=IT[id];if(I.ec&&ECM[I.ec]){const i=MT.findIndex(m=>m.n===ECM[I.ec]);if(i>=0)cardMob[id]=i}}}
 const CART={};/* card pictures: 38i_mob_cards.js */
 const uid=()=>Math.random().toString(36).slice(2,10);
 const NPC=[{n:'ป้าพยาบาล',k:'heal',x:1430,y:1716,c:'ac',hair:'#6a3b2a'},{n:'ร้านยา',k:'shop',x:1452,y:1530,c:'ar',hair:'#d9822b'},{n:'ช่างตีบวก',k:'refine',x:1690,y:1752,c:'sw',hair:'#3a3a3a'},{n:'ครูฝึกอาชีพ',k:'job',x:1500,y:1744,c:'mg',hair:'#d9d9e8'},{n:'พ่อค้าอุปกรณ์',k:'eqshop',x:1752,y:1546,c:'sw',hair:'#8a5a2b'},{n:'กิลด์นักผจญภัย',k:'quest',x:1584,y:1514,c:'kn',hair:'#c86b2a'},{n:'ลูมิ (คลังของ)',k:'stor',x:1775,y:1724,c:'ac',hair:'#7a2e3a'},{n:'นายทะเบียนกิลด์',k:'guild',x:1462,y:1446,c:'kn',hair:'#2c3a6e'},{n:'ช่างทำผม',k:'hair',x:1556,y:1836,c:'nv',hair:'#e88ab0',hs:4},{n:'ผู้เฝ้าหอคอย',k:'tower',x:1646,y:1836,c:'wz',hair:'#d9d9e8'},{n:'ช่างประดิษฐ์',k:'craft',x:1442,y:1622,c:'mc',hair:'#b06a3a'}];
@@ -37,7 +37,7 @@ Object.assign(IT,ITJ.summon_branches);
 SHOPS.shop.push('dbranch');
 for(const T of MT){if(T.pvp||T.raid)continue;if(T.boss&&!T.minion&&!T.wb)(T.dr=T.dr||[]).push(['bbranch',.02]);else if(!T.boss&&!T.mini&&!T.minion&&T.lv>=20)(T.dr=T.dr||[]).push(['dbranch',.005])}
 let sms=0,smq=[];const SMN={n:0,b:1};
-const smnPool=(boss,cap)=>{const L=[];for(let i=0;i<MT.length;i++){const T=MT[i];if(!T.d||T.pvp||T.raid||T.wb)continue;if(boss?((T.boss&&!T.minion)||T.mini):(!T.boss&&!T.mini&&!T.minion&&T.lv<=cap))L.push(i)}return L};
+const smnPool=(boss,cap)=>{const L=[];for(let i=0;i<MT.length;i++){const T=MT[i];if(!T.d||T.pvp||T.raid||T.wb)continue;if(boss?((T.boss&&!T.minion)||T.mini):(!T.boss&&!T.mini&&!T.minion&&!T.rar&&T.lv<=cap))L.push(i)}return L};
 function smnWhy(boss){if(!MAP||MAP.arena)return'ใช้ในลานประลองไม่ได้';if(MAP.tower)return'ใช้ในหอคอยไม่ได้';if(inTown(me.x,me.y))return'ใช้ในเมืองไม่ได้ ออกไปข้างนอกก่อน';
  const t=now(),cd=boss?me.smB:me.smN;if(cd&&t<cd)return`รออีก ${Math.ceil((cd-t)/1000)} วินาที`;let n=0,bs=false;for(const m of mobs.values()){if(m.sm===my6())n++;const T=MT[m.t];if((m.sm&&(T.boss||T.mini))||(boss&&T.boss&&!T.minion))bs=true}
  if(n>=5)return'เรียกมอนไว้เต็มแล้ว (สูงสุด 5 ตัว)';if(boss&&bs)return'มีบอสอยู่ในแมพนี้แล้ว';return''}

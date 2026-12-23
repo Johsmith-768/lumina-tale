@@ -20,7 +20,8 @@ function drawMob(m,t,bodyOnly){const T=MT[m.t];if(!T)return;const tH=m.hsT&&t-m.
   if(!m._ent){m._ent=t;if(t-mapT0>2500){shake=Math.max(shake,14);addFx('ring',m.rx,m.ry,0,0,900,{r:T.r*sc*3,c:'#c34cff'});addFx('txt',m.rx,m.ry-(T.h||60)-30,0,0,2400,{s:T.wb?'บอสโลกบุก!':'บอสใหญ่ปรากฏตัว!',c:'#ff6ad5'});sfxAt('mvp',m.rx,m.ry,1)}}}
  if(!bodyOnly)drawMobRaw(m,t,false,true)}
 /* each monster type is rendered into MFR animation frames once (outline, shading, glow baked in), then just blitted */
-const MFR=10,MSPR=new Map();let msprMap='';
+const MFR=10,MSPR=new Map(),GHK=new Set();let msprMap='';/* GHK: art keys drawn with fOut's thin outer line (38j) */
+function solidCv(a,w,h){const c=rcv(w,h),x=c.getContext('2d');x.drawImage(a,0,0);const I=x.getImageData(0,0,w,h),d=I.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>200?255:0;x.putImageData(I,0,0);return c}
 function hueRot(c,w,h,deg){try{const im=c.getImageData(0,0,w,h),d=im.data,a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
  const m=[.213+co*.787-si*.213,.715-co*.715-si*.715,.072-co*.072+si*.928,.213-co*.213+si*.143,.715+co*.285+si*.140,.072-co*.072-si*.283,.213-co*.213-si*.787,.715-co*.715+si*.715,.072+co*.928+si*.072];
  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],g2=d[i+1],b=d[i+2];d[i]=r*m[0]+g2*m[1]+b*m[2];d[i+1]=r*m[3]+g2*m[4]+b*m[5];d[i+2]=r*m[6]+g2*m[7]+b*m[8]}c.putImageData(im,0,0)}catch(e){}}
@@ -35,13 +36,13 @@ function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if
  const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24)*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
  const RS=Math.min(pxScale(),560/(2*W),560/(H+B)),w=Math.ceil(2*W*RS),h=Math.ceil((H+B)*RS);
  const a=rcv(w,h);const ax=a.getContext('2d');ax.setTransform(RS,0,0,RS,W*RS,H*RS);const sg=g;g=ax;MOB_NOSH=true;
- ANCRG=kx;const shm0=SHM;SHM=2;try{drawMobRaw({t:ti,rx:0,ry:0,f:1,ph:q/MFR*6.2832,fl:-1e9,atkA:-1e9,hp:T.hp,st:0,id:-2},0,true)}catch(e){}SHM=shm0;ANCRG=0;MOB_NOSH=false;g=sg;if(T.hue)hueRot(ax,w,h,T.hue);
+ ANCRG=kx;const shm0=SHM;SHM=2;const GH=GHK.has(T.dv),DR=()=>drawMobRaw({t:ti,rx:0,ry:0,f:1,ph:q/MFR*6.2832,fl:-1e9,atkA:-1e9,hp:T.hp,st:0,id:-2},0,true);try{if(GH)fOut(DR,0,.9);else DR()}catch(e){}SHM=shm0;ANCRG=0;MOB_NOSH=false;g=sg;if(T.hue)hueRot(ax,w,h,T.hue);
  ax.setTransform(1,0,0,1,0,0);ax.globalCompositeOperation='source-atop';{const gr=ax.createLinearGradient(0,0,w*.4,h);gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(20,10,40,.28)');ax.fillStyle=gr;ax.fillRect(0,0,w,h)}ax.globalCompositeOperation='source-over';
- const sil=rcv(w,h);const sx=sil.getContext('2d');
+ const sil=rcv(w,h);const sx=sil.getContext('2d'),al=GH&&(boss||mini)?solidCv(a,w,h):a;
  const out=rcv(w,h);const ox=out.getContext('2d');
- const ring=(col,o)=>{sx.globalCompositeOperation='source-over';sx.clearRect(0,0,w,h);sx.drawImage(a,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=col;sx.fillRect(0,0,w,h);for(let i=0;i<8;i++){const r=i*Math.PI/4;ox.drawImage(sil,Math.cos(r)*o*RS,Math.sin(r)*o*RS)}};
+ const ring=(col,o)=>{sx.globalCompositeOperation='source-over';sx.clearRect(0,0,w,h);sx.drawImage(al,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=col;sx.fillRect(0,0,w,h);for(let i=0;i<8;i++){const r=i*Math.PI/4;ox.drawImage(sil,Math.cos(r)*o*RS,Math.sin(r)*o*RS)}};
  if(boss)ring('rgba(200,60,255,.7)',3.2);else if(mini){ring('rgba(255,170,40,.6)',4);ring('rgba(255,210,90,.9)',2.4)}
- ring('rgba(30,18,34,.95)',1.4);ox.drawImage(a,0,0);
+ if(!GH)ring('rgba(30,18,34,.95)',1.4);ox.drawImage(a,0,0);
  const tc=trimCv(out);S={c:tc.c,x:tc.x/RS-W,y:tc.y/RS-H,w:tc.w/RS,h:tc.h/RS};MSPR.set(key,S);return S}
 function eGlow(S,rgb){if(S.eg&&S.egc===rgb)return S.eg;const c=S.c,k=c.width/S.w,p=Math.ceil(8*k),sil=document.createElement('canvas');sil.width=c.width;sil.height=c.height;const sx=sil.getContext('2d');sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=`rgb(${rgb})`;sx.fillRect(0,0,c.width,c.height);
  const o=document.createElement('canvas');o.width=c.width+p*2;o.height=c.height+p*2;const ox=o.getContext('2d');for(const[r,a]of[[7,.09],[4.6,.15],[2.4,.28]])for(let i=0;i<12;i++){const q=i*Math.PI/6;ox.globalAlpha=a;ox.drawImage(sil,p+Math.cos(q)*r*k,p+Math.sin(q)*r*k)}S.eg=o;S.egc=rgb;S.egp=p/k;return o}
