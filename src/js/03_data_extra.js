@@ -108,21 +108,14 @@ function arenaWorld(M,sr){const A=M.arena,camp=[[250,1000],[1750,1000]];
   else{if(k<.05)deco.push({x,y,k:k<.025?'tree':'bush',s:.85+sr()*.3});else if(k<.4)flw.push({x,y,c:['#fff','#ffd84a','#ff8fb0','#b9a7ff'][i%4]})}}
  for(const[a,d]of[[30,300],[150,300],[210,300],[330,300]]){const r=a*Math.PI/180;deco.push({x:A.x+Math.cos(r)*d,y:A.y+Math.sin(r)*d*.72,k:'pillar',s:1.1})}
  for(const a of[0,90,180,270])for(const s of[-1,1]){const r=(a+s*13)*Math.PI/180;deco.push({x:A.x+Math.cos(r)*(A.rx+42),y:A.y+Math.sin(r)*(A.ry+34),k:'torch',s:1.15})}}
-function arenaTP(){const A=MAP.arena;for(let a=0;a<360;a+=7){if([0,90,180,270].some(q=>Math.abs(((a-q+540)%360)-180)<12))continue;const r=a*Math.PI/180;TP.push({k:'awall',x:A.x+Math.cos(r)*(A.rx+32),y:A.y+Math.sin(r)*(A.ry+32)})}
+function arenaTP(){const A=MAP.arena;for(let a=0;a<360;a+=7){if(a>220&&a<320)continue;if([0,90,180,270].some(q=>Math.abs(((a-q+540)%360)-180)<12))continue;const r=a*Math.PI/180;TP.push({k:'awall',x:A.x+Math.cos(r)*(A.rx+32),y:A.y+Math.sin(r)*(A.ry+32)})}
  for(const s of[0,1]){const m=x=>s?2000-x:x;TP.push({k:'tent',c:s?'#3a6ac8':'#c8463a',c2:'#e8e0d0',x:m(190),y:790},{k:'seat',a:s?-.2:.2,x:m(350),y:1010},{k:'lamp',x:m(380),y:900,lt:1},{k:'barrel',x:m(110),y:1200},{k:'barrel',x:m(130),y:1212},{k:'crates',x:m(380),y:1210},{k:'sign',t:'🛡️ เขตปลอดภัย',d:s?1:-1,x:m(300),y:1310})}
- TP.push({k:'sign',t:'⚔ ลานประลอง',d:1,x:A.x,y:A.y-A.ry-70});for(const p of TP)tpSprite(p)}
-function drawArenaGround(){const A=MAP.arena,P=110,W=2*(A.rx+P),H=2*(A.ry+P),S=.75;
- if(!AGC){const c=document.createElement('canvas');c.width=Math.ceil(W*S);c.height=Math.ceil(H*S);const x=c.getContext('2d');x.scale(S,S);x.translate(W/2,H/2);let z=97;const r=()=>(z=z*16807%2147483647)/2147483647;
-  const el2=(f)=>{x.beginPath();x.ellipse(0,0,A.rx,A.ry,0,0,7);f()};
-  x.save();x.filter='blur(14px)';x.fillStyle='rgba(150,115,70,.55)';x.beginPath();x.ellipse(0,0,A.rx+26,A.ry+22,0,0,7);x.fill();x.restore();
-  const gr=x.createRadialGradient(0,0,40,0,0,A.rx);gr.addColorStop(0,'#dcb97e');gr.addColorStop(1,'#b98e55');el2(()=>{x.fillStyle=gr;x.fill()});
-  x.save();el2(()=>x.clip());for(let i=0;i<520;i++){x.fillStyle=r()<.5?'rgba(90,60,30,.16)':'rgba(255,240,200,.14)';x.beginPath();x.ellipse((r()-.5)*2*A.rx,(r()-.5)*2*A.ry,4+r()*16,2+r()*6,r()*3,0,7);x.fill()}
-   for(let i=0;i<90;i++){x.fillStyle='rgba(110,90,70,.55)';x.beginPath();x.ellipse((r()-.5)*2*A.rx,(r()-.5)*2*A.ry,2+r()*4,1.5+r()*2.5,0,0,7);x.fill()}
-   x.strokeStyle='rgba(255,245,210,.45)';x.lineWidth=6;x.beginPath();x.arc(0,0,120,0,7);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,170,0,7);x.stroke();x.restore();
-  x.lineWidth=5;x.strokeStyle='rgba(90,60,30,.35)';el2(()=>x.stroke());
-  x.save();x.setLineDash([26,16]);x.lineWidth=5;x.strokeStyle='rgba(255,230,120,.95)';x.shadowColor='rgba(255,220,90,.9)';x.shadowBlur=12;el2(()=>x.stroke());x.restore();
-  x.font='700 56px sans-serif';x.fillStyle='rgba(120,80,40,.35)';x.textAlign='center';x.fillText('⚔',0,20);AGC=c}
- g.drawImage(AGC,A.x-W/2,A.y-H/2,W,H)}
+ TP.push({k:'sign',t:'⚔ ลานประลอง',d:1,x:A.x,y:A.y-A.ry-70});
+ /* stands, banners, drums, weapon racks */
+ const at=(k,o,d,dx,dy)=>{const r=d*Math.PI/180;TP.push(Object.assign({k,x:A.x+Math.cos(r)*(A.rx+dx),y:A.y+Math.sin(r)*(A.ry+dy)},o))};
+ for(let i=0;i<7;i++)if(i!==3)at('crowd',{v:i},-148+i*19.4,66,44);for(const d of[-158,-138.3,-118.9,-99.5,-80,-61,-41.6,-22])at('abanner',{c:d<-90?'r':'b'},d,44,40);
+ for(const s of[-1,1]){for(const u of[-66,66])TP.push({k:'abanner',c:s<0?'r':'b',x:A.x+s*(A.rx+8),y:A.y+u});TP.push({k:'rack',x:A.x+s*(A.rx+92),y:A.y-205},{k:'drum',x:A.x+s*70,y:A.y-A.ry-40})}for(const p of TP)tpSprite(p)}
+function drawArenaGround(){arenaFloor()}
 function arenaUI(n){const ok=me.lv>=PVLV,k=me.pvk|0,d=me.pvd|0;
  openDlg(n.n,`<p>"ลานประลองอยู่ทางตะวันตกของทุ่งลูมินา อยากลองฝีมือกับผู้เล่นคนอื่นไหม?"</p>
 <div class="kbank"><div><small>ชนะ</small><b>⚔ ${k}</b></div><div><small>แพ้</small><b>${d}</b></div></div>

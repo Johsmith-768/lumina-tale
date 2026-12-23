@@ -96,3 +96,6 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 ## 27. ฉากที่เหลือ — BUILT ใน v0.9.966 (src/js/38x_scene_art2.js)
 - แบบร่าง handoff/drafts/scene2: art2.js (ของในฉาก + ค่าย __tpNew ชื่อ/จุดยึดเดียวกับ tpKit + ถนน + BIG = เห็ดยักษ์ หน้าผา วิหาร โรงงาน), ground2.js (พื้น 8 แบบ), shot2.py (จุดที่ต้องเสียบทั้งหมด)
 - ตอนใส่จริง: ลบโค้ดวาดเก่า, แยก window.__new ออก, propWarm ครอบแมพใหม่+BIG, วัดความลื่น/แรม, เช็คกลางคืน/ความมืดสุสาน, ลานประลองใช้ awall/sign/torch ใหม่
+
+## 28. ซุ้มวาร์ป 15 แบบ + ลานประลอง — BUILT ใน v0.9.968 (src/js/38y_gates_arena.js)
+- แบบร่าง handoff/drafts/scene3 (art3.js: gateDraw, arenaFloor, arenaKit crowd/abanner/rack/drum, pillar_a; shot3.py = จุดเสียบ). จุดเดินเข้าและระยะวาร์ปไม่เปลี่ยน. ตอนใส่จริง: propWarm ทำซุ้มล่วงหน้า, crowd ขยับเบา ๆ ได้, ขอบแมพนอกพื้นที่ยังเป็นสีเรียบ
