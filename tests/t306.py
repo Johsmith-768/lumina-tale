@@ -12,7 +12,7 @@ async def m():
       nonlocal ok,n;n+=1;ok+=bool(c);print('OK ' if c else 'FAIL',msg)
     A=await page(ctx,errs,'A',sv('มะลิ','kn',90,'hx',[],100));B=await page(ctx,errs,'B',sv('บี','kn',90,'hx',[],100));EA=lambda s:A.evaluate("s=>__g['(('+s+'))']",s);EB=lambda s:B.evaluate("s=>__g['(('+s+'))']",s);W=A.wait_for_timeout;await W(1500)
     ids=['wg_ser','wg_cel','wg_ast','wg_obs','wg_jet','wg_aby']
-    chk(await EA("%s.every(k=>IT[k]&&IT[k].sl==='eye'&&IT[k].uq&&WNG[WEV[IT[k].ev]]&&EVS.includes(IT[k].ev))"%json.dumps(ids)),'six items with a look')
+    chk(await EA("%s.every(k=>IT[k]&&IT[k].sl==='wing'&&IT[k].uq&&WNG[WEV[IT[k].ev]]&&EVS.includes(IT[k].ev))"%json.dumps(ids)),'six items with a look')
     src=await A.evaluate("()=>document.documentElement.outerHTML");r=await EA("%s.filter(k=>MT.some(T=>[...(T.dr||[]),...(T.mvp||[])].some(e=>e[0]===k)))"%json.dumps(ids));chk(not r and all(src.count("'"+k+"'")==0 for k in ids),f'no drop, shop, recipe or event gives them {r}')
     await EA("(gUser=true,me.tut=9,window.__duskT=0,me.n='เอ',setInterval(()=>mobs.clear(),30),me.x=me.tx=TOWN.x+760,me.y=me.ty=TOWN.y+15,me.gm=true,gmUI&&0,0)") if False else await EA("(gUser=true,me.tut=9,window.__duskT=0,me.n='เอ',setInterval(()=>mobs.clear(),30),me.x=me.tx=TOWN.x+760,me.y=me.ty=TOWN.y+15,0)")
     await EB("(gUser=true,me.tut=9,window.__duskT=0,me.x=me.tx=TOWN.x+760,me.y=me.ty=TOWN.y+165,0)")

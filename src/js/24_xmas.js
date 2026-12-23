@@ -1,7 +1,7 @@
 /* ---------- eye / mouth accessories on the character ---------- */
 const EVS=['gl','pt','sg','ig','hg','ms','pg','ws','wd','wl','wa','wp','wr'],MVS=['rs','cd','mk','dm','mu','bg'];
 const lookSl=(p,sl,k)=>{const u=p&&p.eq&&p.eq[sl],x=u&&Array.isArray(p.inv)&&p.inv.find(y=>y&&y.u===u);return x&&IT[x.id]&&IT[x.id][k]||''};
-const lookEv=p=>lookSl(p,'eye','ev'),lookMv=p=>lookSl(p,'mouth','mv');
+const lookEv=p=>lookSl(p,'wing','ev')||lookSl(p,'eye','ev'),lookGy=p=>lookSl(p,'wing','ev')?lookSl(p,'eye','ev'):'',lookMv=p=>lookSl(p,'mouth','mv');
 
 function hS(col,x0,y0,x1,y1,lw){cF(col,x0,y0,x1,y1);g.lineWidth=lw||1.1;g.strokeStyle=OL;g.stroke()}
 function hGem(x,y,r,col){orb(x,y,r,col)}

@@ -23,7 +23,7 @@ async def main():
     r=await E("()=>[__g.idPh({name:'Flyer',x:1}),__g.idPh({name:'Flyer',x:999}),__g.idPh({name:'Other',x:1}),__g.idPh({x:42})]")
     ck(r[0]==r[1] and r[0]!=r[2] and r[3]==42 and 0<=r[0]<6.29,'idPh: same name same phase, other name differs, nameless falls back to x '+str(r))
     # live: wings on, fly diagonally, weapon region frame-to-frame jump stays small
-    await E("()=>{const me=__g.me;me.tut=0;me.god=1;const id=Object.keys(__g.IT).find(k=>__g.IT[k].ev==='ws');me.inv=me.inv||[];me.inv.push({id,u:'wtest'});me.eq=me.eq||{};me.eq.eye='wtest';const o=__g.poseOf;window.__pr=[];__g.poseOf=function(oo,t,wt,c){const P=o.apply(this,arguments);if(__g.WFLY&&oo.name==='Flyer'&&P)window.__pr.push([t,P.arm||0,P.dy||0,P.ww||0,P.wy||0]);return P}}")
+    await E("()=>{const me=__g.me;me.tut=0;me.god=1;const id=Object.keys(__g.IT).find(k=>__g.IT[k].ev==='ws');me.inv=me.inv||[];me.inv.push({id,u:'wtest'});me.eq=me.eq||{};me.eq.wing='wtest';const o=__g.poseOf;window.__pr=[];__g.poseOf=function(oo,t,wt,c){const P=o.apply(this,arguments);if(__g.WFLY&&oo.name==='Flyer'&&P)window.__pr.push([t,P.arm||0,P.dy||0,P.ww||0,P.wy||0]);return P}}")
     await E("()=>{const me=__g.me;me.x=me.tx=1200;me.y=me.ty=1200;me.tx=2400;me.ty=2400}")
     await A.wait_for_timeout(1500)
     r=await E("()=>{const a=window.__pr.slice(-40);let mx=0;for(let i=1;i<a.length;i++)for(let j=1;j<5;j++)mx=Math.max(mx,Math.abs(a[i][j]-a[i-1][j]));return [__g.me.mv,!!__g.WST['Flyer'],a.length,+mx.toFixed(3)]}")

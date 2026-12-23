@@ -33,7 +33,7 @@ function nyRwTxt(r){return r[0]==='z'?r[1].toLocaleString()+'z':IT[r[0]].n+(r[1]
 function nyClaim(){if(!nyCan())return;const S=nySt(),r=NYR[S.n],day=S.n+1;
  if(r[0]==='z')me.z+=r[1];else if(!addItem(r[0],r[1])){toast('กระเป๋าหนักเกินไป ลองเก็บของก่อนแล้วกดรับใหม่');return}
  S.n=day;S.d=nyToday();cnt('nyd');sfx('mvp');pushFx('nyfw',me.x,me.y,0,0,(Math.random()*1e6)|0);
- logAdd(`<span class="j">🎆 ปฏิทินปีใหม่ วันที่ ${day}: ได้ ${esc(nyRwTxt(r))}</span>`);if(day===5)toast('ปลดล็อกฉายา "ผู้ต้อนรับปี 2027"! ตั้งได้ที่ ☰ → ความสำเร็จ');if(day===14)toast('ได้ปีกพลุปีใหม่! ใส่ได้ที่ช่องตา 🎆');
+ logAdd(`<span class="j">🎆 ปฏิทินปีใหม่ วันที่ ${day}: ได้ ${esc(nyRwTxt(r))}</span>`);if(day===5)toast('ปลดล็อกฉายา "ผู้ต้อนรับปี 2027"! ตั้งได้ที่ ☰ → ความสำเร็จ');if(day===14)toast('ได้ปีกพลุปีใหม่! ใส่ได้ที่ช่องปีก 🎆');
  achCheck();save(true);renderBar();nyUI()}
 function nyUI(){if(!me)return;const on=nyOn(),S=nySt(),can=nyCan(),y=S.y;
  const cells=NYR.map((r,i)=>{const d=i+1,got=d<=S.n,today=can&&d===S.n+1,big=d===5||d===10,last=d===14;

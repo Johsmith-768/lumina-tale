@@ -39,7 +39,7 @@ async def act(pg,who,log):
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[];log=[]
-    ctx=await b.new_context(viewport={'width':390,'height':780});await ctx.add_init_script(path='/tmp/fake3.js')
+    ctx=await b.new_context(viewport={'width':390,'height':780});ctx.set_default_timeout(4000);await ctx.add_init_script(path='/tmp/fake3.js')
     pages=[]
     for i,(n,c) in enumerate([('บอทเอ','nv'),('บอทบี','sw')]):
         pg=await ctx.new_page();pg.on('pageerror',lambda e,n=n:errs.append(f'{n}: {e}'))
