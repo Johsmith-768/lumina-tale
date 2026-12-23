@@ -329,7 +329,7 @@ return{
   g.restore()}}})();
 /* v0.9.42: Lunar Frame direction + animation state */
 const LFC01=v=>v<0?0:v>1?1:v;
-function lfAtkA(M,t){if(M.act){const d=M.act.auto?420:700,p=(t-M.act.t0)/d;if(p>=0&&p<1)return{i:M.act.i,p}}if(M.aat){const p=(t-M.aat)/420;if(p>=0&&p<1)return{i:0,p}}return null}
+function lfAtkA(M,t){if(M.k==='valk'&&M.fly>t)return{i:2,p:.3+.5*((t%700)/700)};if(M.act){const d=M.act.auto?420:700,p=(t-M.act.t0)/d;if(p>=0&&p<1)return{i:M.act.i,p}}if(M.aat){const p=(t-M.aat)/420;if(p>=0&&p<1)return{i:0,p}}return null}
 function lfDirUpd(M,o,t){const x=o.x,y=o.__y;if(x==null||y==null)return;if(M._lx==null){M._lx=x;M._ly=y;M.dir=M.dir||'front';M.wk=0;M.vx=0;M.vy=0;return}
  const dx=x-M._lx,dy=y-M._ly;M._lx=x;M._ly=y;const d=Math.hypot(dx,dy);if(d>60)return;M.vx=M.vx*.7+dx*.3;M.vy=M.vy*.7+dy*.3;const sp=Math.hypot(M.vx,M.vy);M.mvg=sp>.3;if(M.mvg)M.wk=(M.wk||0)+d*.11;
  let nd=M.dir||'front';if(lfAtkA(M,t))nd='side';else if(M.mvg)nd=Math.abs(M.vy)>Math.abs(M.vx)*1.15?(M.vy>0?'front':'back'):'side';if(nd!==M.dir){M.dir=nd;M.dt0=t}}
@@ -382,22 +382,22 @@ function lfTgt(){let m=me.at?mobs.get(me.at):null;if(m&&(m.pv||dist(m.rx,m.ry,me
 function lfSk(i){const M=me&&me.lfk;if(!M||me.dead)return;const t=now();if(t<M.cd[i])return;const k=M.k,SK=LFD[k].sk[i],need=(k==='strider')||(k==='rig'&&i===0)||(k==='valk'&&i===0);const m=lfTgt();if(need&&!m){toast('ไม่มีมอนสเตอร์ใกล้ ๆ');return}
  M.cd[i]=t+SK.cd;M.act={i,t0:t};const x=me.x,y=me.y,f=me.f||1,mx=m?m.rx:x+f*80,my=m?m.ry-MT[m.t].r:y-40;
  switch(k+i){
-  case'knight0':VFX('slash',x+f*28,y-48,0,0,420,{pal:'gold',r:72,a0:-1.3,a1:1.2,rot:f<0?Math.PI:0,w:18});lfArea(x+f*55,y-10,100,450);sfx('crit',.6);break;
+  case'knight0':VFX('slash',x+f*22,y-54,0,0,420,{pal:'ice',r:72,a0:-1.3,a1:1.2,rot:f<0?Math.PI:0,w:18});lfArea(x+f*55,y-10,100,450);sfx('crit',.6);break;
   case'knight1':M.sh=t+6000;VFX('circle',x,y,0,0,900,{r:64,rgb:'140,230,255'});addFx('txt',x,y-130,0,0,1500,{s:'🛡️ โล่อีเธอร์',c:'#bff4ff'});break;
   case'knight2':M.hp=Math.min(M.mhp,M.hp+M.mhp*.25);party('heal',Math.min(9999,Math.round(der(me).mhp*.2)),0);VFX('ray',x,y,0,0,900,{pal:'ice',h:320,w:34});break;
-  case'strider0':for(let n=0;n<6;n++){VFX('trail',x+f*46,y-46,mx+(R()-.5)*10,my+(R()-.5)*10,160,{t0:t+n*90,pal:'gold',r:3,tl:.5});setTimeout(()=>{if(me&&me.lfk)lfHit(m,110)},n*90+140)}sfx('crit',.4);break;
-  case'strider1':for(let n=0;n<6;n++){const ax=mx+(R()-.5)*90,ay=my+20+(R()-.5)*50;VFX('trail',x-20,y-92,ax,ay,520,{t0:t+n*70,pal:'fire',r:6,arc:90});VFX('boom',ax,ay,0,0,420,{t0:t+n*70+520,pal:'fire',r:40,n:10,nosmoke:1})}setTimeout(()=>{if(me&&me.lfk)lfArea(mx,my+20,120,600)},640);SHK(mx,my,5,600);break;
-  case'strider2':VFX('trail',x+f*30,y-86,mx,my,260,{pal:'fire',r:10});VFX('boom',mx,my,0,0,560,{t0:t+260,pal:'fire',r:70,n:18});SHK(mx,my,7,260);setTimeout(()=>{if(me&&me.lfk)lfHit(m,900,2000)},280);break;
+  case'strider0':for(let n=0;n<6;n++){VFX('trail',x+f*52,y-52,mx+(R()-.5)*10,my+(R()-.5)*10,160,{t0:t+n*90,pal:'gold',r:3,tl:.5});setTimeout(()=>{if(me&&me.lfk)lfHit(m,110)},n*90+140)}sfx('crit',.4);break;
+  case'strider1':for(let n=0;n<6;n++){const ax=mx+(R()-.5)*90,ay=my+20+(R()-.5)*50;VFX('trail',x-f*14,y-100,ax,ay,520,{t0:t+n*70,pal:'fire',r:6,arc:90});VFX('boom',ax,ay,0,0,420,{t0:t+n*70+520,pal:'fire',r:40,n:10,nosmoke:1})}setTimeout(()=>{if(me&&me.lfk)lfArea(mx,my+20,120,600)},640);SHK(mx,my,5,600);break;
+  case'strider2':VFX('trail',x+f*46,y-97,mx,my,260,{pal:'fire',r:10});VFX('boom',mx,my,0,0,560,{t0:t+260,pal:'fire',r:70,n:18});SHK(mx,my,7,260);setTimeout(()=>{if(me&&me.lfk)lfHit(m,900,2000)},280);break;
   case'rig0':VFX('boom',mx,my,0,0,380,{pal:'gold',r:34,n:10,nosmoke:1});SHK(mx,my,5,0);lfHit(m,500,1500);break;
   case'rig1':party('heal',Math.min(9999,Math.round(der(me).mhp*.3)),0);M.hp=Math.min(M.mhp,M.hp+M.mhp*.15);if(me.sts)for(const q in me.sts)me.sts[q]=0;VFX('ray',x,y,0,0,900,{pal:'gold',h:300,w:40});addFx('txt',x,y-130,0,0,1500,{s:'💚 ล้างสถานะ',c:'#bfffd0'});break;
   case'rig2':VFX('boom',x,y,0,0,560,{pal:'gold',r:140,n:24});SHK(x,y,8,0);lfArea(x,y,150,350,1000);break;
-  case'valk0':VFX('trail',x+f*40,y-62,mx,my,180,{pal:'fire',r:4,tl:.7});VFX('flash',mx,my,0,0,160,{rgb:'255,80,90',a:.12});lfHit(m,650);break;
+  case'valk0':VFX('trail',x+f*64,y-62,mx,my,180,{pal:'fire',r:4,tl:.7});VFX('flash',mx,my,0,0,160,{rgb:'255,80,90',a:.12});lfHit(m,650);break;
   case'valk1':{const tx=cl(m?m.rx-f*44:x+f*170,40,WS-40),ty=m?m.ry:y;VFX('trail',x,y-40,tx,ty-40,240,{pal:'void',r:12,tl:.9});me.x=tx;me.y=ty;me.tx=tx;me.ty=ty;M.inv=Math.max(M.inv,t+1000);setTimeout(()=>{if(me&&me.lfk){VFX('boom',me.x,me.y-20,0,0,420,{pal:'void',r:60,n:14,nosmoke:1});lfArea(me.x,me.y,110,300)}},240);break}
   case'valk2':M.inv=Math.max(M.inv,t+3000);M.fly=t+3000;for(let n=0;n<4;n++)setTimeout(()=>{if(!me||!me.lfk)return;for(let j=0;j<5;j++){const a=R()*6.28,r=40+R()*150;VFX('trail',me.x,me.y-110,me.x+Math.cos(a)*r,me.y+Math.sin(a)*r*.5,220,{pal:'fire',r:3})}lfArea(me.x,me.y,210,200)},300+n*700);break}
  lfHud(1)}
 function lfHurt(d){const M=me.lfk,t=now();if(t<M.inv){num(me.x,me.y-100,'Miss','#cfe0ff',.8);return}if(t<M.sh)d=Math.max(1,Math.round(d*.5));M.hp-=d;M.hitT=t;num(me.x,me.y-100,'-'+d,'#ffb070',.9);if(M.hp<=0)lfEnd('boom')}
 function lfAuto(t){const M=me.lfk;if(t<M.aa||!me.at)return;const m=mobs.get(me.at);if(!m||m.pv||dist(m.rx,m.ry,me.x,me.y)>340)return;M.aa=t+800;M.aat=t;const f=me.f=m.rx<me.x?-1:1,my=m.ry-MT[m.t].r,k=M.k;
- if(k==='knight')VFX('slash',m.rx,my,0,0,300,{pal:'gold',r:34,a0:-1,a1:1,rot:f<0?Math.PI:0,w:10});else VFX('trail',me.x+f*40,me.y-(k==='valk'?62:k==='rig'?60:48),m.rx,my,150,{pal:k==='valk'?'fire':k==='rig'?'ice':'gold',r:3});lfHit(m,160)}
+ if(k==='knight')VFX('slash',m.rx,my,0,0,300,{pal:'ice',r:34,a0:-1,a1:1,rot:f<0?Math.PI:0,w:10});else VFX('trail',me.x+f*(k==='valk'?64:k==='rig'?52:52),me.y-(k==='valk'?62:k==='rig'?68:52),m.rx,my,150,{pal:k==='valk'?'fire':k==='rig'?'ice':'gold',r:3});lfHit(m,160)}
 function lfTick(t){if(!me)return;if(lfMapAt&&MAP&&MAP.id!==lfMapAt)lfMapAt='';const M=me.lfk;
  if(M){if(me.dead){me.lfk=null;lfHud(1);return}if(me.hp<M.php){M.hp-=M.php-me.hp;me.hp=M.php}else M.php=me.hp;
   if(M.hp<=0){lfEnd('boom');return}if(t>=M.end){lfEnd('time');return}if(!M.jam){const b=lfBossNear();if(b&&bPh(b)>=3)lfJam()}lfAuto(t)}
