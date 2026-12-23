@@ -9,7 +9,7 @@ const STE=q=>q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
 const stArm=(x,y)=>Math.atan2(-(x+8.4),y+31);
 let STOFF=0;
 function poseOf(o,t,wt,c){const P=poseOf0(o,t,wt,c);const k=stOf(o,wt);if(!P||!k||o.dead||o.sit||o.castP!=null&&k!=='stf'||P.fl||P.nh||P.cf!=null)return P;
- if(o.emo&&o.et&&t-o.et<1800&&o.emo===EMO['/hi'])return P;
+ if(o.emo&&o.et&&t-o.et<1800&&(o.emo===EMO['/hi']||o.emo===EMO['/win']))return P;
  const at=o.atkA?t-o.atkA:1e9,A=at>=0&&at<420,mv=!!o.mv,ph=+o.wk||0,br=Math.sin(t/640+idPh(o));P.st=k;return stPose(P,k,o,t,wt,at,A,mv,ph,br)};
 function stPose(P,k,o,t,wt,at,A,mv,ph,br){
  if(k==='kat'){const n=o.stN!=null?o.stN:o.h3P&&t-o.h3P.t<420?2:Math.floor((o.atkA||0)/97)%2,q=A?Math.sin(Math.PI*Math.min(1,at/260)):0,f=n===1?0:q,b=n===0?0:q;

@@ -100,7 +100,7 @@ function pvDie(peer,o){me.jyDs=null;me.jyS=0;me.hid=0;me.sit=false;me.melee=0;GZ
  const s=R()<.5?0:1,x=s?1750:250,y=1000+R()*80-40;me.hp=D.mhp;me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.cast=null;me.pend='';me.sts={};me._inA=false;cam.x=x;cam.y=y-26;
  pushFx('hbt',x,y,0,0,D.mhp);toast('แพ้แล้ว! กลับมาที่ค่ายพัก · ไม่เสีย EXP');save()}
 function pvFeed(h){const k=String(h[1]||'').slice(0,6),v=String(h[2]||'').slice(0,6);if(!k||!v)return;const kn=k===my6()?me.n:nameOf(k),vn=v===my6()?me.n:nameOf(v);
- if(k===my6()){me.pvk=(me.pvk|0)+1;cnt('pvk');chEv('pvp');toast(`⚔ คุณล้ม ${vn} ได้!`);sfx('jlvl');save()}sys(`⚔ ${kn} ล้ม ${vn}`)}
+ if(k===my6()){me.pvk=(me.pvk|0)+1;cnt('pvk');chEv('pvp');toast(`⚔ คุณล้ม ${vn} ได้!`);sfx('jlvl');save();ncWin()}sys(`⚔ ${kn} ล้ม ${vn}`)}
 function arenaWorld(M,sr){const A=M.arena,camp=[[250,1000],[1750,1000]];
  const clear=(x,y)=>{const dx=(x-A.x)/(A.rx+90),dy=(y-A.y)/(A.ry+90);if(dx*dx+dy*dy<1)return true;if(camp.some(([cx,cy])=>Math.abs(x-cx)<230&&Math.abs(y-cy)<330))return true;if(M.portals.some(p=>dist(x,y,p.x,p.y)<140))return true;return false};
  for(let i=0;i<1500;i++){const x=30+sr()*(M.ws-60),y=30+sr()*(M.ws-60),e=Math.min(x,y,M.ws-x,M.ws-y),k=sr();if(clear(x,y))continue;

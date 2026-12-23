@@ -27,7 +27,7 @@ function etWatch(){const key=TW.r+':'+TW.f+':'+TW.s;if(key===etLast)return;etLas
  else if(TW.s===3&&me.twr===TW.r&&!me.dead)etClear(TW.f);
  else if(TW.s===5)sys(`⏱️ หมดเวลา! รอบนี้จบที่ชั้น ${TW.f}`)}
 function etClear(f){me.cn=me.cn||{};if(f>(me.cn.etb|0)){me.cn.etb=f;if(f>1)toast(`♾️ สถิติใหม่: ชั้น ${f}!`)}chEv('tower',f);sys(`♾️ ผ่านชั้น ${f}!`);
- if(f%5===0){const tc=5+Math.floor(f/5),ps=3+Math.floor(f/10),got=[`เหรียญหอคอย x${tc}`,`เศษปริซึม x${ps}`,'ยาส้ม x5'];addItem('tcoin',tc);addItem('pshard',ps);addItem('orange',5);if(f%10===0){addItem('gbox',1);got.push(IT.gbox.n)}
+ if(f%5===0){const tc=Math.ceil((5+Math.floor(f/5))*(ncOn('tower')?1.1:1)),ps=3+Math.floor(f/10),got=[`เหรียญหอคอย x${tc}`,`เศษปริซึม x${ps}`,'ยาส้ม x5'];addItem('tcoin',tc);addItem('pshard',ps);addItem('orange',5);if(f%10===0){addItem('gbox',1);got.push(IT.gbox.n)}
   logAdd(`<span class="j">♾️ รางวัลชั้น ${f}: ${esc(got.join(' · '))}</span>`);sfx('lvl')}
  achCheck();save(true)}
 function etUI(n){n=n||NPC.find(x=>x.k==='tower');const b=etBest(me);let rb=b,rn=me.n;for(const o of others.values()){const p=o.p;if(p&&(+p.eb|0)>rb){rb=+p.eb|0;rn=clip(String(p.n||''),14)}}

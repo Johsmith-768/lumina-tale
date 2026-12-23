@@ -52,7 +52,7 @@ function questUI(n,msg){n=n||NPC.find(x=>x.k==='quest');if(qTab==='h'&&me.lv>=HB
  (all?`<p class="note">ทำครบ 3 เควสต์แล้ว พรุ่งนี้มาใหม่นะ</p>`:`<p class="note">ทำครบทั้ง 3 เควสต์รับ "กล่องของขวัญกิลด์" เพิ่ม · ส่งครบ 10 ครั้งได้ "หมวกนักผจญภัย"</p>`),n,'quest')}
 function questClaim(i){const q=questsToday()[i];if(!q||q.cl||!qDone(q))return;
  if(q.ty==='col'){let left=q.need;for(const x of[...me.inv])if(x.id===q.it&&left>0){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
- q.cl=1;me.qc=(me.qc|0)+1;me.z+=q.z;addItem(q.rw[0],q.rw[1]);gainExp(q.exp,q.jx);sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
+ q.cl=1;me.qc=(me.qc|0)+1;me.z+=q.z;addItem(q.rw[0],q.rw[1]);{const k=ncOn('quest')?1.1:1;gainExp(Math.floor(q.exp*k),Math.floor(q.jx*k))}sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
  let msg='ส่งเควสต์เรียบร้อย';if(me.qd.list.every(x=>x.cl)&&!me.qd.bonus){me.qd.bonus=1;addItem('gbox',1);msg='ครบ 3 เควสต์! ได้กล่องของขวัญกิลด์'}
  if(me.qc===10){addItem('qhat',1);msg='ส่งเควสต์ครบ 10 ครั้ง! ได้หมวกนักผจญภัย';toast(msg)}
  renderBar();save(true);questUI(dlgNpc,msg)}
@@ -93,7 +93,7 @@ function craftUI(n,msg){const cats=[['all','ทั้งหมด'],['can',`ท�
  `<p class="note" style="margin:4px 0 0">ใช้วัสดุจากกระเป๋าเท่านั้น ถ้าเก็บไว้ในคลังให้ถอนออกมาก่อน</p>`,n,'craft')}
 function craftDo(i){if(!dlgNpc||dlgNpc.k!=='craft')return;const r=CRR[i];if(!r||!crCan(r))return;const[id,q,mats,z]=r;
  for(const[m,n]of mats){let left=n;const eq=IT[m].k==='eq';for(const x of[...me.inv])if(x.id===m&&left>0&&(!eq||crPlain(x))){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
- me.z-=z;addItem(id,q);crLimUse(r);sfx('equip');sfx('buff');logAdd(`<span class="j">ประดิษฐ์ ${esc(IT[id].n)}${q>1?' x'+q:''} สำเร็จ</span>`);renderBar();save(true);craftUI(dlgNpc,`สร้าง ${IT[id].n}${q>1?' x'+q:''} สำเร็จ!`)}
+ me.z-=z;addItem(id,q);crLimUse(r);const bk=ncCraft(r);sfx('equip');sfx('buff');logAdd(`<span class="j">ประดิษฐ์ ${esc(IT[id].n)}${q>1?' x'+q:''} สำเร็จ</span>`);renderBar();save(true);craftUI(dlgNpc,`สร้าง ${IT[id].n}${q>1?' x'+q:''} สำเร็จ!`+bk)}
 function openGift(){const r=R();let got='';
  if(r<.35){addItem('orange',5);got='ยาส้ม x5'}else if(r<.55){addItem('blue',3);got='ยาฟ้า x3'}else if(r<.65){const z=2000+Math.floor(R()*4000);me.z+=z;got=z.toLocaleString()+' z'}
  else if(r<.88){const eqs=Object.keys(IT).filter(k=>IT[k].k==='eq'&&IT[k].s&&canJob(IT[k],me.c)&&(IT[k].lv||1)<=me.lv+5&&k!=='qhat');const k=eqs[Math.floor(R()*eqs.length)]||'adv';addItem(k,1);got=IT[k].n}

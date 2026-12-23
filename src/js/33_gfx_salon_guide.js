@@ -14,8 +14,8 @@ applyGfx();
 
 /* ---------- hair salon ---------- */
 let hairSel=null;
-function hairUI(n,msg){if(!hairSel)hairSel={hr:me.hr|0,hs:me.hs|0};const free=!me.hairFree,eo=hairEyeOnly(),cost=free||eo?0:3000;
- openDlg(n.n,`<p>"มาแปลงโฉมกันจ้า! ${free?'ครั้งแรกทำฟรี':'ครั้งละ 3,000 z'}"</p><div style="display:flex;justify-content:center"><canvas id="hairPv" width="240" height="250" style="width:120px;height:125px"></canvas></div>
+function hairUI(n,msg){if(!hairSel)hairSel={hr:me.hr|0,hs:me.hs|0};const free=!me.hairFree,eo=hairEyeOnly(),cost=free||eo||ncHair()?0:3000;
+ openDlg(n.n,`<p>"มาแปลงโฉมกันจ้า! ${free?'ครั้งแรกทำฟรี':ncHair()?'วันนี้ทำให้ฟรีหนึ่งครั้ง เพราะเราเป็นเพื่อนกัน':'ครั้งละ 3,000 z'}"</p><div style="display:flex;justify-content:center"><canvas id="hairPv" width="240" height="250" style="width:120px;height:125px"></canvas></div>
   <p class="note" style="margin:6px 0 4px">สีผม</p><div class="hairs">${HAIR.map((c,i)=>`<button data-hhr="${i}" class="${i===hairSel.hr?'on':''}" style="background:${c}" aria-label="สีผม ${i+1}"></button>`).join('')}</div>
   <p class="note" style="margin:8px 0 4px">ทรงผม</p><div class="sxStyles" style="display:flex;gap:6px">${['สั้น','ยาว','หางม้า','ชี้ฟู','มวย'].map((t,i)=>`<button data-hhs="${i}" class="${i===hairSel.hs%5?'on':''}" style="flex:1;min-height:32px;padding:0">${t}</button>`).join('')}</div>
   <p class="note" style="margin:8px 0 4px">ทรงตา · ฟรี</p><div class="sxStyles" style="display:flex;gap:6px">${EYN.map((t,i)=>`<button data-hes="${i}" class="${i===(hairSel.hs/5|0)?'on':''}" style="flex:1;min-height:32px;padding:0">${t}</button>`).join('')}</div>
@@ -30,8 +30,8 @@ function rnOk(){const i=$('#rnIn'),n=clip(String(i&&i.value||'').replace(/\s+/g,
  const old=me.n;me.z-=cost;me.n=n;me.rnFree=1;me.rnArm='';save(true);renderBar();sfx('jlvl');logAdd(`<span class="j">เปลี่ยนชื่อ ${esc(old)} → ${esc(n)} แล้ว</span>`);hairUI(dlgNpc,`เปลี่ยนชื่อเป็น ${n} แล้ว!`)}
 function hairDraw(){const c=document.getElementById('hairPv');if(!c)return;const q=c.getContext('2d'),sg=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,240,250);q.setTransform(2.6,0,0,2.6,120,225);g=q;try{drawChar(me.c,{f:1,wk:0,mv:false,hair:HAIR[hairSel.hr],hs:hairSel.hs,jh:me.jmh||hairSel.hr!==me.hr?1:0},1000)}catch(e){}g=sg}
 const hairEyeOnly=()=>hairSel.hr===me.hr&&hairSel.hs%5===(me.hs|0)%5&&hairSel.hs!==(me.hs|0);
-function hairOk(){const free=!me.hairFree,eo=hairEyeOnly(),cost=free||eo?0:3000;if(hairSel.hr===me.hr&&hairSel.hs===(me.hs|0)){hairUI(dlgNpc,'เลือกทรงใหม่ก่อนนะ');return}if(me.z<cost){hairUI(dlgNpc,'เงินไม่พอ');return}
- me.z-=cost;if(me.c==='jm'&&hairSel.hr!==me.hr)me.jmh=1;me.hr=hairSel.hr;me.hs=hairSel.hs;if(!eo)me.hairFree=1;sfx('buff');addFx('ring',me.x,me.y,0,0,600,{r:40,c:'#ff8ab0'});save(true);netTick(true);hairUI(dlgNpc,'สวยมาก! เปลี่ยนเรียบร้อย')}
+function hairOk(){const free=!me.hairFree,eo=hairEyeOnly(),nh=!free&&!eo&&ncHair(),cost=free||eo||nh?0:3000;if(hairSel.hr===me.hr&&hairSel.hs===(me.hs|0)){hairUI(dlgNpc,'เลือกทรงใหม่ก่อนนะ');return}if(me.z<cost){hairUI(dlgNpc,'เงินไม่พอ');return}
+ me.z-=cost;if(nh)me.nc.hd=dayKey();if(me.c==='jm'&&hairSel.hr!==me.hr)me.jmh=1;me.hr=hairSel.hr;me.hs=hairSel.hs;if(!eo)me.hairFree=1;sfx('buff');addFx('ring',me.x,me.y,0,0,600,{r:40,c:'#ff8ab0'});save(true);netTick(true);hairUI(dlgNpc,'สวยมาก! เปลี่ยนเรียบร้อย')}
 
 /* ---------- beginner guide: 5 steps for new characters ---------- */
 const TUT=[null,{t:'ตีมอนให้ตาย',n:3,ev:'kill',z:300,it:[['red',5]],h:'แตะมอนรอบเมืองเพื่อโจมตี'},{t:'เก็บของที่มอนดรอป',n:1,ev:'pick',z:200,it:[['fly',3]],h:'แตะของบนพื้น หรือกด ☰ → เก็บของ'},{t:'อัปสเตตัส',n:1,ev:'stat',z:200,it:[['blue',3]],h:'กด ☰ → สเตตัส แล้วกด + ที่ STR/AGI/INT…'},{t:'อัปสกิล ทักษะพื้นฐาน',n:1,ev:'skill',z:300,it:[['red',5]],h:'กด ☰ → สกิล แล้วกด + ที่ ทักษะพื้นฐาน'},{t:'เปลี่ยนอาชีพที่ครูฝึก (Job Lv 10)',n:1,ev:'job',z:1000,it:[['orange',10],['bfly',3]],h:'เก็บ Job Lv ให้ถึง 10 และ ทักษะพื้นฐาน Lv 9 แล้วไปหาครูฝึกอาชีพ (ลูกศรชี้ทาง)'}];
