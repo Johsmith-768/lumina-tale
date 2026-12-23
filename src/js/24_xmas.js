@@ -155,7 +155,6 @@ function xmTreeNight(t,dk){if(!TOWN||!XMA)return;const k=XTK,X=TOWN.x,Y=TOWN.y;X
  g.globalAlpha=.8*dk;g.drawImage(xmGlow('rgba(255,215,110,1)'),X-46,Y-172*k-46,92,92);g.globalAlpha=.35*dk;g.drawImage(xmGlow('rgba(255,190,120,1)'),X-110,Y-80*k-110,220,220);g.globalAlpha=1}
 /* snow on the ground of Lumina Field: one frost tint + patches batched into two paths */
 function xmGround(t){if(xmSnowOn())xmDrifts()}
-function xmDecoSnow(k){if(!xmSnowOn())return;g.fillStyle='#f6faff';if(k==='tree'){el(-9,-80,13,5);el(4,-81,8,4);el(12,-76,9,4);el(-22,-69,6,3.2);el(24,-66,5,2.8);g.fillStyle='rgba(170,200,230,.55)';el(-8,-77.5,10,1.4);el(12,-74,7,1.2)}else if(k==='bush'){g.beginPath();g.ellipse(0,-20,9,3.4,0,Math.PI,0);g.ellipse(-9,-15,6,2.6,-.3,Math.PI,0);g.fill()}}
 
 /* ---------- Santa NPC ---------- */
 CJ.santa={b:'#c8343a',b2:'#8a1a22',tr:'#f4f4f4',lg:'#8a1a22',bt:'#2a1a12',sl:'#c8343a'};

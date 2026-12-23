@@ -63,18 +63,11 @@ MAPS.icecastle.portals.push({x:2320,y:620,to:'canyon',ax:200,ay:1200,n:'หุ�
 MAPS.volcano.portals.push({x:80,y:620,to:'canyon',ax:2200,ay:1200,n:'หุบผาวายุ · Lv 56–70'});
 // map dressing: canyon walls, wind-chime totems, wind streaks, drifting pebbles (drawn on the ground layer)
 function cnProps(t){const vw=W/Z/2+200,vh=H/Z/2+200;g.save();
-g.strokeStyle='rgba(120,60,30,.28)';g.lineWidth=3;for(let i=0;i<40;i++){const x=(i*613+90)%WS,y=(i*1117+40)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.beginPath();g.moveTo(x-60,y);g.quadraticCurveTo(x-20,y-8,x+10,y-2);g.quadraticCurveTo(x+40,y+6,x+70,y-4);g.stroke()}
- for(let i=0;i<34;i++){const x=(i*811+260)%(WS-200)+100,y=(i*1291+180)%(WS-200)+100;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;
-  g.save();g.translate(x,y);const w=120+(i%3)*40,h=70+(i%4)*22;
-  g.fillStyle='rgba(0,0,0,.14)';el(0,4,w*.55,12);
-  g.beginPath();g.moveTo(-w/2,0);g.lineTo(-w/2+10,-h*.55);g.lineTo(-w/2+22,-h*.62);g.lineTo(-w/2+30,-h);g.lineTo(w/2-26,-h);g.lineTo(w/2-16,-h*.7);g.lineTo(w/2-6,-h*.6);g.lineTo(w/2,0);g.closePath();cF('#a86a44',-w/2,-h,w/2,0);
-  g.save();g.clip();g.fillStyle='#c98a5a';for(let k=0;k<4;k++)g.fillRect(-w/2,-h+k*h/4,w,h/9);g.fillStyle='rgba(255,230,190,.25)';g.fillRect(-w/2,-h,w,6);g.restore();
-  g.fillStyle='#6f9a48';el(-w/2+40,-h,10,3);el(w/2-36,-h,8,2.6);g.restore()}
+for(let i=0;i<34;i++){const x=(i*811+260)%(WS-200)+100,y=(i*1291+180)%(WS-200)+100;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;
+  BIGP.put(BIGP.mesa(i),x,y)}
  // wind-chime totems
  for(let i=0;i<14;i++){const x=(i*977+640)%(WS-300)+150,y=(i*1709+520)%(WS-300)+150;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;
-  g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.15)';el(0,2,10,3);cP(-3,-58,6,58,2);cF('#7a5030',-3,-58,3,0);g.beginPath();g.moveTo(-14,-56);g.lineTo(14,-56);g.lineTo(0,-64);g.closePath();cF('#5e3c22',-14,-64,14,-56);
-  for(let k=-2;k<=2;k++){const sw=Math.sin(t/300+k)*3;g.strokeStyle='#3a2a1e';g.lineWidth=.8;g.beginPath();g.moveTo(k*5,-56);g.lineTo(k*5+sw,-44+Math.abs(k)*2);g.stroke();cP(k*5+sw-1.4,-44+Math.abs(k)*2,2.8,7,1);cF(['#9fe3d2','#e9e1cf','#ffd27a'][(k+3)%3],k*5+sw-2,-44,k*5+sw+2,-36)}
-  g.restore()}
+  BIGP.put(BIGP.totem(),x,y)}
  // wind streaks
  g.strokeStyle='rgba(255,250,235,.55)';g.lineWidth=2;g.lineCap='round';for(let i=0;i<26;i++){const sp=.18,x=((i*397+t*sp)%(WS+400))-200,y=(i*733)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;const L=40+(i%4)*18;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+L*.5,y-6,x+L,y-2);g.stroke()}
  // drifting pebbles

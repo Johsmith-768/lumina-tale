@@ -65,19 +65,10 @@ function mwProps(t){const vw=W/Z/2+260,vh=H/Z/2+260;g.save();
  // glowing moss patches
  for(let i=0;i<60;i++){const x=(i*571+130)%WS,y=(i*977+60)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.fillStyle='rgba(90,220,190,.07)';el(x,y,40+(i%4)*12,12+(i%3)*4);g.fillStyle='rgba(160,255,220,.5)';for(let k=0;k<4;k++){g.beginPath();g.arc(x-20+k*13,y+((k*7)%9)-4,1.4,0,7);g.fill()}}
  // giant glowing mushrooms
- const C=['#4fa8e8','#b07ae8','#e84a7a','#4fd8b8'];
  for(let i=0;i<30;i++){const x=(i*811+260)%(WS-200)+100,y=(i*1291+180)%(WS-200)+100;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;
-  const c=C[i%4],h=70+(i%4)*26,r=34+(i%3)*12,pu=.5+.5*Math.sin(t/700+i);g.save();g.translate(x,y);
-  {const G=g.createRadialGradient(0,0,0,0,0,r*1.5);G.addColorStop(0,c+'55');G.addColorStop(1,c+'00');g.fillStyle=G;g.save();g.scale(1,.32);g.beginPath();g.arc(0,0,r*1.5,0,7);g.fill();g.restore()}
-  g.fillStyle='rgba(0,0,0,.2)';el(0,2,r*.5,8);
-  g.beginPath();g.moveTo(-8,0);g.quadraticCurveTo(-11,-h*.5,-6,-h);g.lineTo(6,-h);g.quadraticCurveTo(11,-h*.5,8,0);g.closePath();cF('#efe4cc',-11,-h,11,0);
-  g.beginPath();g.moveTo(-r,-h+4);g.quadraticCurveTo(-r,-h-r*.95,0,-h-r);g.quadraticCurveTo(r,-h-r*.95,r,-h+4);g.quadraticCurveTo(0,-h-4,-r,-h+4);g.closePath();cF(c,-r,-h-r,r,-h+4);
-  g.fillStyle='rgba(255,255,255,.75)';for(const[a,b,q]of[[-.45,.55,.16],[.1,.8,.12],[.5,.45,.14],[-.1,.3,.1]]){g.beginPath();g.arc(a*r,-h-b*r,q*r,0,7);g.fill()}
-  {const G=g.createRadialGradient(0,-h-r*.4,r*.3,0,-h-r*.4,r*1.7);G.addColorStop(0,c+Math.round(40+40*pu).toString(16));G.addColorStop(1,c+'00');g.fillStyle=G;g.beginPath();g.arc(0,-h-r*.4,r*1.7,0,7);g.fill()}g.restore()}
+  BIGP.put(BIGP.gm(i),x,y)}
  // bounce pads
- for(let i=0;i<10;i++){const x=(i*1013+500)%(WS-400)+200,y=(i*1543+700)%(WS-400)+200;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;const sq=1+.06*Math.sin(t/180+i);g.save();g.translate(x,y);g.scale(sq,1/sq);
-  g.beginPath();g.ellipse(0,-6,22,9,0,Math.PI,0);g.lineTo(22,-4);g.quadraticCurveTo(0,2,-22,-4);g.closePath();cF('#ff7ab0',-22,-15,22,0);
-  g.fillStyle='rgba(255,255,255,.7)';el(-8,-10,3,1.4);el(6,-11,2.4,1.2);g.restore()}
+ for(let i=0;i<10;i++){const x=(i*1013+500)%(WS-400)+200,y=(i*1543+700)%(WS-400)+200;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;const sq=1+.05*Math.sin(t/180+i);g.save();g.translate(x,y);g.scale(sq,1/sq);BIGP.put(BIGP.pad(),0,0);g.restore()}
  // drifting spores
  for(let i=0;i<70;i++){const x=(i*397+Math.sin(t/2000+i)*60)%WS,y=((i*733-t*.02)%WS+WS)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.globalAlpha=.4+.4*Math.sin(t/400+i);g.fillStyle=['#bff6ff','#e6c8ff','#fff3a8'][i%3];g.beginPath();g.arc(x,y,1.5+(i%3)*.6,0,7);g.fill()}
  g.globalAlpha=1;g.restore();mwBloomFx(t)}
