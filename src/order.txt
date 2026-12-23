@@ -87,5 +87,6 @@ js/38j_ghosts.js
 js/38k_knights.js
 js/38l_skeletons.js
 js/38m_bats_cores.js
+js/38n_imps_dragons.js
 js/39_start_news.js
 page/tail.html
