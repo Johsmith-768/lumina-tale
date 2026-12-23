@@ -94,5 +94,6 @@ js/38q_desert4.js
 js/38r_ice5.js
 js/38s_mob_kit.js
 js/38t_rest1.js
+js/38u_rest2.js
 js/39_start_news.js
 page/tail.html

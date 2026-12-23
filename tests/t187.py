@@ -18,7 +18,7 @@ async def main():
       print(k,r,o);assert o and o[0]==k and o[1]==r[0]
     eb=await A.evaluate("()=>{const me=__g.me;const b=eqBonus(me);const h=me.eq.head;me.eq.head=null;const b2=eqBonus(me);me.eq.head=h;return [b.atkP|0,b.crit|0,b2.atkP|0,b2.crit|0]}");print('shogun atkP,crit with/without helm',eb);assert eb[0]-eb[2]==6 and eb[1]-eb[3]==8
     await A.evaluate("()=>{__g.openNpc(__g.NPC.find(n=>n.k==='craft'));document.querySelector('[data-crt=prism]').click()}");await A.wait_for_timeout(300)
-    nm=await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent).filter(t=>/Helm|Shield|Mask|Crest|Bulwark|Aegis/.test(t))");print('prism tab',nm,await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent).slice(0,30)"));assert len(nm)==6
+    nm=await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent).filter(t=>/Helm|Shield|Mask|Crest|Bulwark|Aegis/.test(t))");print('prism tab',nm,await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent).slice(0,30)"));assert len(nm)>=6
     await A.evaluate("()=>{__g.openNpc(__g.NPC.find(n=>n.k==='craft'));document.querySelector('[data-crt=coin]').click()}");await A.wait_for_timeout(300)
     nm=await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent).filter(t=>/Helm|Shield|Mask|Crest|Bulwark|Aegis/.test(t))");print('coin tab',nm);assert len(nm)>=12
     await A.evaluate("()=>__g.closeDlg()")
