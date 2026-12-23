@@ -191,7 +191,7 @@ function bMyRef(){let r=0;try{for(const sl in me.eq){const x=me.eq[sl]&&me.inv.f
 function bDarkR(){const r=bMyRef();return 150+(r>=10?140:r>=9?100:r>=7?60:0)}
 function bOff(m,t){const T=MT[m.t];if(T.shd)return[.55,0];const S=BST.get(m.id);if(!S||!(S.hide>t))return null;const p=cl((S.hide-t)/400,0,1),q=cl((t-(S.hide-2900))/400,0,1),k=Math.min(p,q);return[1-.88*k,S.hk==='fly'?-160*k:30*k]}
 /* ---- drawing: on the boss itself (armor rocks, dizzy stars, enrage aura) ---- */
-function bDecor(m,T,t){const S=BST.get(m.id),sc=T.sc||1,h=(T.h||60)*sc,r=T.r*sc;if(T.core){const a=.35+.25*Math.sin(t/160);g.save();g.globalCompositeOperation='lighter';g.fillStyle=`rgba(255,190,90,${a})`;el(m.rx,m.ry-h*.45,r*1.3,r*1.3);g.restore();return}
+function bDecor(m,T,t){const S=BST.get(m.id),sc=T.sc||1,h=(T.h||60)*sc,r=T.r*sc;if(T.core){const a=.35+.25*Math.sin(t/160);g.save();g.globalCompositeOperation='lighter';if(GHK.has(T.dv))cGlow(m.rx,m.ry-h*.45,r*2.1,'255,190,90',a*.45);else{g.fillStyle=`rgba(255,190,90,${a})`;el(m.rx,m.ry-h*.45,r*1.3,r*1.3)}g.restore();return}
  if(T.bk&&bPh(m)>=3){const a=.35+.25*Math.sin(t/120);g.strokeStyle=`rgba(255,70,50,${a+.2})`;g.lineWidth=4;g.beginPath();g.ellipse(m.rx,m.ry,r*1.25,r*.45,0,0,7);g.stroke();
   if(GFX>0&&R()<.25)addFx('pt',m.rx+(R()-.5)*r*1.6,m.ry-h*R(),(R()-.5)*30,-60-R()*60,600,{c:'#ff8a6a'})}
  if(!S)return;
