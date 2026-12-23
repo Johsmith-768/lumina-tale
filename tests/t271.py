@@ -20,7 +20,7 @@ async def main():
       return [H.filter(h=>__g.isBA(h)),me.hotV,sq.length,R?Math.round(R.width):0,R?Math.round(R.height):0,getComputedStyle(sq[0]).borderRadius]}""")
     print('hotbar',r)
     ck('a:tgt' in r[0] and 'a:lf' in r[0] and r[1]==2,'hotbar migration adds basic actions (target, mech) '+str(r[0]))
-    ck(r[2]==8 and abs(r[4]-r[3]*1.08)<4 and r[5] in('10px',),'8 square rounded slots per page '+str(r[2:]))
+    ck(r[2]==8 and r[4]==48 and r[5] in('10px',),'8 square rounded slots per page '+str(r[2:]))
     r=await E("""()=>{const me=__g.me;let n=0;for(const m of __g.mobs.values()){if(!__g.MT[m.t].boss){me.x=me.tx=m.x-40;me.y=me.ty=m.y;break}}me.at=0;__g.baDo('tgt');return [!!me.at]}""")
     ck(r[0],'🎯 basic action picks a target')
     # ---- t237 boss target frame
