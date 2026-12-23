@@ -20,7 +20,7 @@ function drawMob(m,t,bodyOnly){const T=MT[m.t];if(!T)return;const tH=m.hsT&&t-m.
   if(!m._ent){m._ent=t;if(t-mapT0>2500){shake=Math.max(shake,14);addFx('ring',m.rx,m.ry,0,0,900,{r:T.r*sc*3,c:'#c34cff'});addFx('txt',m.rx,m.ry-(T.h||60)-30,0,0,2400,{s:T.wb?'บอสโลกบุก!':'บอสใหญ่ปรากฏตัว!',c:'#ff6ad5'});sfxAt('mvp',m.rx,m.ry,1)}}}
  if(!bodyOnly)drawMobRaw(m,t,false,true)}
 /* each monster type is rendered into MFR animation frames once (outline, shading, glow baked in), then just blitted */
-const MFR=10,MSPR=new Map(),GHK=new Set();let msprMap='';/* GHK: art keys drawn with fOut's thin outer line (38j) */
+const MFR=10,MSPR=new Map(),GHK=new Set();let msprMap='';/* GHK: art keys of the redrawn monsters (38j…38o): wider mini box, soft core glow. Since v0.9.956 every monster is drawn with fOut's thin outer line; window.__oldln=1 shows the old ring (tests only) */
 function solidCv(a,w,h){const c=rcv(w,h),x=c.getContext('2d');x.drawImage(a,0,0);const I=x.getImageData(0,0,w,h),d=I.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>200?255:0;x.putImageData(I,0,0);return c}
 function hueRot(c,w,h,deg){try{const im=c.getImageData(0,0,w,h),d=im.data,a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
  const m=[.213+co*.787-si*.213,.715-co*.715-si*.715,.072-co*.072+si*.928,.213-co*.213+si*.143,.715+co*.285+si*.140,.072-co*.072-si*.283,.213-co*.213-si*.787,.715-co*.715+si*.715,.072+co*.928+si*.072];
@@ -36,7 +36,7 @@ function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if
  const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24+(mini&&GHK.has(T.dv)?18:0))*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
  const RS=Math.min(pxScale(),560/(2*W),560/(H+B)),w=Math.ceil(2*W*RS),h=Math.ceil((H+B)*RS);
  const a=rcv(w,h);const ax=a.getContext('2d');ax.setTransform(RS,0,0,RS,W*RS,H*RS);const sg=g;g=ax;MOB_NOSH=true;
- ANCRG=kx;const shm0=SHM;SHM=2;const GH=GHK.has(T.dv),DR=()=>drawMobRaw({t:ti,rx:0,ry:0,f:1,ph:q/MFR*6.2832,fl:-1e9,atkA:-1e9,hp:T.hp,st:0,id:-2},0,true);try{if(GH)fOut(DR,0,.9);else DR()}catch(e){}SHM=shm0;ANCRG=0;MOB_NOSH=false;g=sg;if(T.hue)hueRot(ax,w,h,T.hue);
+ ANCRG=kx;const shm0=SHM;SHM=2;const GH=!window.__oldln,DR=()=>drawMobRaw({t:ti,rx:0,ry:0,f:1,ph:q/MFR*6.2832,fl:-1e9,atkA:-1e9,hp:T.hp,st:0,id:-2},0,true);try{if(GH)fOut(DR,0,.9);else DR()}catch(e){}SHM=shm0;ANCRG=0;MOB_NOSH=false;g=sg;if(T.hue)hueRot(ax,w,h,T.hue);
  ax.setTransform(1,0,0,1,0,0);ax.globalCompositeOperation='source-atop';{const gr=ax.createLinearGradient(0,0,w*.4,h);gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(20,10,40,.28)');ax.fillStyle=gr;ax.fillRect(0,0,w,h)}ax.globalCompositeOperation='source-over';
  const sil=rcv(w,h);const sx=sil.getContext('2d'),al=GH&&(boss||mini)?solidCv(a,w,h):a;
  const out=rcv(w,h);const ox=out.getContext('2d');
