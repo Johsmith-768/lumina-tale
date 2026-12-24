@@ -195,13 +195,13 @@ function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me
    if(me.pend){if(t>=me.acd){const id=me.pend;me.pend='';if(me.sp>=SV(SKL[id].sp,L(me,id))){if(skReq(id))begin(id,m)}else toast('SP ไม่พอ')}}
    else if(t>=me.na&&t>=me.acd&&!overW()){basic(m);me.na=t+D.delay}}}
  if(me.pick){const it=gi.find(q=>q.k===me.pick);if(!it){me.pick=0;if(me.sweep)sweepNext()}else if(dist(me.x,me.y,it.x,it.y)<28){me.pick=0;me.tx=me.x;me.ty=me.y;if(!pickUp(it))(me.lsk||(me.lsk=new Set())).add(it.k);if(me.sweep)sweepNext()}else{me.tx=it.x;me.ty=it.y}}else if(me.sweep)me.sweep=0;
- if(me.npc){const n=me.npc;if(dist(me.x,me.y,n.x,n.y)<70){me.tx=me.x;me.ty=me.y;me.npc=null;openNpc(n)}else{me.tx=n.x;me.ty=n.y+20}}
+ if(me.npc){const n=me.npc;if(n===TPST?stNear():dist(me.x,me.y,n.x,n.y)<70){me.tx=me.x;me.ty=me.y;me.npc=null;openNpc(n)}else{me.tx=n.x;me.ty=n.y+20}}
  if(me.cast&&t>=me.cast.end){const c=me.cast,s=SKL[c.id],mm=c.mid?mobs.get(c.mid):null;me.cast=null;if(c.gx!=null)execG(c.id,c.gx,c.gy,L(me,c.id));else if(s.tg!=='mob'||mm)exec(c.id,mm,L(me,c.id))}
  gzTick(t);
  if(typeof me.wk!=='number'||!isFinite(me.wk)){if(me.wk&&typeof me.wk==='object'&&!me.wkq)me.wkq=me.wk;me.wk=0}const dx=me.tx-me.x,dy=me.ty-me.y,dd=Math.hypot(dx,dy);me.mv=dd>2&&!me.cast;
  if(me.mv){const s=Math.min(dd,165*dt*(1+(((me._eb||{}).mvs||0)+(me.st&&me.st.agi>=99?5:0))/100)*(me.slowU>t?.55:1)*(me.ahSpd>t?1.4:1)*(me.ahShk>t?.8:1));me.x+=dx/dd*s;me.y+=dy/dd*s;if(Math.abs(dx)>1)me.f=dx<0?-1:1;me.sit=false;me.wk+=dt*13}else me.wk+=dt*3;
  me.x=cl(me.x,30,WS-30);me.y=cl(me.y,30,WS-30);
- if(TOWN&&dist(me.x,me.y,TOWN.x,TOWN.y)<FOUNT+12){const a=Math.atan2(me.y-TOWN.y,me.x-TOWN.x)||0;me.x=TOWN.x+Math.cos(a)*(FOUNT+12);me.y=TOWN.y+Math.sin(a)*(FOUNT+12)}
+ stBlock(dt);if(TOWN&&MAP.id!=='field'&&dist(me.x,me.y,TOWN.x,TOWN.y)<FOUNT+12){const a=Math.atan2(me.y-TOWN.y,me.x-TOWN.x)||0;me.x=TOWN.x+Math.cos(a)*(FOUNT+12);me.y=TOWN.y+Math.sin(a)*(FOUNT+12)}
  if(!warping){let near=99999,hit=null;for(const p of MAP.portals){const d=dist(me.x,me.y,p.x,p.y);if(d<near){near=d;hit=p}}if(me.plock){if(near>90)me.plock=0}else if(hit&&near<38){if(hit.to==='arena'&&me.lv<PVLV){me.plock=1;toast(`ลานประลองต้อง Base Lv ${PVLV} ขึ้นไป`)}else{warp(hit.to,hit.ax,hit.ay);return}}}
  if(!$('#dlg').hidden&&dlgNpc&&dist(me.x,me.y,dlgNpc.x,dlgNpc.y)>160)closeDlg();
  if(!inTown(me.x,me.y))for(const mm of mobs.values()){if(mm.tg!==my6()||mm.st===1||bNoAtk(mm))continue;const T=MT[mm.t];if(dist(mm.rx,mm.ry,me.x,me.y)>(T.mg?T.mg.r:T.r+44)){mm.cd=Math.min(mm.cd,700);continue}

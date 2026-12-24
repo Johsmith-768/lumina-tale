@@ -137,7 +137,7 @@ function trClick(d){
  if(d.trok){const o=others.get(TR.peer),pt=o&&o.p.tr;if(!pt)return true;TR.okH=JSON.stringify([pt.o||[],pt.z|0]);TR.s='ok';tradeUI();return true}
  if(d.trcancel){trCancel('ยกเลิกการแลกแล้ว');return true}
  return false}
-function openNpc(n){if(n.k==='cvan'){cvanUI(n);return}if((n.k==='stor'||n.k==='kout')&&oasKeyTalk(n))return;if(n.k==='fq'){fqUI(n);return}if(n.k==='mwq'){mwqUI(n);return}if(n.k==='mkt'){mktUI(n);return}if(n.k==='santa'){santaUI(n);return}if(n.k==='arena'){arenaUI(n);return}if(n.k==='heal'){const D=der(me);me.hp=D.mhp;me.sp=D.msp;pushFx('hbt',me.x,me.y,0,0,D.mhp);openDlg(n.n,'<p>"ขอให้เทพธิดาคุ้มครองเจ้า! พลังกลับมาเต็มแล้วนะ"</p><p class="note">รักษาฟรีไม่จำกัด กลับมาหาป้าได้ตลอด</p>',n)}
+function openNpc(n){if(n.k==='tpst'){stUI();return}if(n.k==='cvan'){cvanUI(n);return}if((n.k==='stor'||n.k==='kout')&&oasKeyTalk(n))return;if(n.k==='fq'){fqUI(n);return}if(n.k==='mwq'){mwqUI(n);return}if(n.k==='mkt'){mktUI(n);return}if(n.k==='santa'){santaUI(n);return}if(n.k==='arena'){arenaUI(n);return}if(n.k==='heal'){const D=der(me);me.hp=D.mhp;me.sp=D.msp;pushFx('hbt',me.x,me.y,0,0,D.mhp);openDlg(n.n,'<p>"ขอให้เทพธิดาคุ้มครองเจ้า! พลังกลับมาเต็มแล้วนะ"</p><p class="note">รักษาฟรีไม่จำกัด กลับมาหาป้าได้ตลอด</p>',n)}
  else if(n.k==='quest')questUI(n);else if(n.k==='shop'||n.k==='eqshop'){shopTab='buy';shCat='all';shSel='';shPick.clear();shopUI(n)}else if(n.k==='job'){jobUI(n);resetRow()}else if(n.k==='stor'||n.k==='kout'){kv='hub';kSel='';kQ='';kN=1;kPaid=null;kUseP=0;storCT=0;storUI(n);storOp(()=>'')}else if(n.k==='guild')guildUI(n);else if(n.k==='tower')towerUI(n);else if(n.k==='cpq')cpqUI(n);else if(n.k==='craft'){crTab='all';craftUI(n)}else if(n.k==='hair'){hairSel=null;me.rnArm='';hairUI(n)}else{refSel='';RF.ph='prep';RF.res=null;RF.hits=[];refineUI(n)}}
 let shopTab='buy',refSel='',invTab='use',invSel='',dropArm='';
 let shCat='all',shSel='',shN=1;const shPick=new Set();
@@ -524,7 +524,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.mst){const id=d.mst,s=SKL[id];if(me.skp>0&&skmOk(s,id,me.sk)&&skmN(id)<SKM_MAX){me.skm=me.skm||{};me.skm[id]=skmN(id)+1;me.skp--;sfx('buff',.6);toast(`★ ชำนาญ ${s.n} ${me.skm[id]}/${SKM_MAX}: ดาเมจ +${me.skm[id]*2}% · คูลดาวน์ −${me.skm[id]}%`);renderBar();save();skillUI()}}
  else if(d.main){me.ms=d.main;save();toast(`ตั้ง ${SKL[d.main].n} เป็นเวทหลักแล้ว: แตะมอนเพื่อร่าย`);skillUI();renderBar()}
  else if(d.hot){const id=d.hot;if(!hotToggle(id))toast('ช่องลัดเต็มทั้ง 2 หน้าแล้ว');renderBar();save();skillUI()}
- else if(d.wssave){wsSave(d.wssave);invUI()}else if(d.job)jobConfirm(d.job);else if(d.jback){const n=dlgNpc;if(n&&n.k==='tpst')tpStUI();else if(n)openNpc(n)}
+ else if(d.wssave){wsSave(d.wssave);invUI()}else if(d.job)jobConfirm(d.job);else if(d.jback){const n=dlgNpc;if(n)openNpc(n)}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('#doSlot');if(!b||!me||!dlgNpc)return;const x=invFind(refSel);if(!x)return;const I=IT[x.id];if(I.sl!=='weapon'||x.xs||(I.cs||0)>2)return;
  if(me.z<SLZ){refineUI(dlgNpc,'เงินไม่พอค่าเจาะ');return}const cr=me.inv.find(y=>y.id==='smithc');if(!cr){refineUI(dlgNpc,'ต้องมีผลึกช่างตี 1 ชิ้น');return}

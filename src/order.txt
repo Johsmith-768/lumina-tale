@@ -67,7 +67,6 @@ js/33_gfx_salon_guide.js
 js/34_story.js
 js/34b_murals.js
 js/35_templar.js
-js/35b_statue.js
 js/35c_lumina_set.js
 js/35d_jomyut.js
 js/35e_jm.js
@@ -107,5 +106,6 @@ js/38zc_windows2.js
 js/38zd_town.js
 js/38ze_town2.js
 js/38zf_tower.js
+js/38zg_statue.js
 js/39_start_news.js
 page/tail.html

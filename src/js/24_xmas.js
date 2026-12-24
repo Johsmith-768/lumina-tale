@@ -12,7 +12,7 @@ let XMA=0,XMANN=0;
 function xmDate(){const d=new Date(),m=d.getMonth(),day=d.getDate();return(m===11&&day>=11)||(m===0&&day<=7)}
 function xmCalc(){const o=GMS&&GMS.xm;return o==='on'?1:o==='off'?0:xmDate()?1:0}
 const XMON=()=>XMA===1,xmSnowOn=()=>XMA===1&&!!MAP&&MAP.id==='field';
-const XSANTA={n:'ซานต้าลูมินา',k:'santa',x:1700,y:1524,c:'santa',hair:'#f4f4f4',hv:'xsanta',mo:'sb'};
+const XSANTA={n:'ซานต้าลูมินา',k:'santa',x:1748,y:1532,c:'santa',hair:'#f4f4f4',hv:'xsanta',mo:'sb'};
 function xmApply(){let a=0;try{a=xmCalc()}catch(e){return}if(xmApply.done&&a===XMA)return;const was=XMA;xmApply.done=1;XMA=a;MSPR.clear();
  const i=NPC.findIndex(n=>n.k==='santa');if(a&&i<0)NPC.push(XSANTA);else if(!a&&i>=0)NPC.splice(i,1);
  if(MAP&&MAP.id==='field')try{tpGen()}catch(e){}
@@ -129,7 +129,7 @@ function xmIcon(k,t){t=t||0;g.save();g.lineJoin='round';g.lineCap='round';
  g.restore()}
 
 /* tree: static body cached per resolution, lights + star drawn live */
-let XTC=null;const XTK=.85;
+let XTC=null;const XTK=.697,XTP={x:1456,y:1590};
 function xmTreeBody(){const OLt='rgba(14,34,22,.95)';g.lineJoin='round';g.lineCap='round';
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,5,76,17,0,0,7);g.fill();
  g.fillStyle='#f2f7ff';g.beginPath();g.ellipse(0,1,68,14,0,0,7);g.fill();g.fillStyle='rgba(160,190,225,.55)';g.beginPath();g.ellipse(3,4,64,9,0,0,Math.PI);g.fill();
@@ -151,7 +151,7 @@ function xmTree(x,y,t,dk){const S=Math.min(3,Math.max(1,DPR*Z*XTK));if(!XTC||XTC
  const sy=-172;if(GFX>0){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.55+.35*dk+.1*Math.sin(t/300);g.drawImage(xmGlow('rgba(255,220,110,.9)'),-34,sy-34,68,68);g.translate(0,sy);g.rotate(t/2400);g.fillStyle='rgba(255,236,160,.35)';for(let i=0;i<8;i++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(-2,0);g.lineTo(0,-30-(i%2)*8);g.lineTo(2,0);g.fill()}g.restore()}
  xmStar(0,sy,13,5.6,5);const sg=g.createLinearGradient(-10,sy-12,10,sy+10);sg.addColorStop(0,'#fff8c8');sg.addColorStop(.5,'#ffd44a');sg.addColorStop(1,'#d08a10');g.fillStyle=sg;g.fill();g.lineWidth=1.6;g.strokeStyle='#7a4a08';g.stroke();g.fillStyle='rgba(255,255,255,.8)';el(-3,sy-4,2.4,1.4);g.restore()}
 /* dusk: bulbs + star shine through the night tint (inside tpOver's 'lighter' pass) */
-function xmTreeNight(t,dk){if(!TOWN||!XMA)return;const k=XTK,X=TOWN.x,Y=TOWN.y;XLP.forEach(([lx,ly],i)=>{const tw=.55+.45*Math.sin(t/260+i*1.9),r=(10+8*tw)*k;g.globalAlpha=.75*dk*tw;g.drawImage(xmGlow(XLC[i%5]),X+lx*k-r,Y+ly*k-r,r*2,r*2)});
+function xmTreeNight(t,dk){if(!TOWN||!XMA)return;const k=XTK,X=XTP.x,Y=XTP.y;XLP.forEach(([lx,ly],i)=>{const tw=.55+.45*Math.sin(t/260+i*1.9),r=(10+8*tw)*k;g.globalAlpha=.75*dk*tw;g.drawImage(xmGlow(XLC[i%5]),X+lx*k-r,Y+ly*k-r,r*2,r*2)});
  g.globalAlpha=.8*dk;g.drawImage(xmGlow('rgba(255,215,110,1)'),X-46,Y-172*k-46,92,92);g.globalAlpha=.35*dk;g.drawImage(xmGlow('rgba(255,190,120,1)'),X-110,Y-80*k-110,220,220);g.globalAlpha=1}
 /* snow on the ground of Lumina Field: one frost tint + patches batched into two paths */
 function xmGround(t){if(xmSnowOn())xmDrifts()}

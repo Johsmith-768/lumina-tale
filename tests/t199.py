@@ -13,7 +13,7 @@ async def main():
     print('default',st);assert st[0]==(1 if st[2] else 0) and st[1]==st[2]
     for P in(A,B):await P.evaluate("()=>__g.xmOn('on')")
     st=await A.evaluate("()=>[__g.XMA,__g.NPC.filter(n=>n.k==='santa').length,__g.TP.filter(p=>p.k==='seat').length]")
-    print('on',st);assert st==[1,1,1]
+    print('on',st);assert st==[1,1,0]
     await A.wait_for_timeout(600)
     # ---- every new item has an icon, looks registered
     r=await A.evaluate("()=>{const ids=['xsock','xbell','xcane','xglobe','xgift_r','xgift_b','xgift_g','xc_santa','xc_antler','xc_elf','xc_beard','xc_nose','xc_frost'].filter(k=>__g.IT[k]);return ids.map(id=>[id,(__ic(id)||'').length>200])}")
@@ -61,7 +61,7 @@ async def main():
     await A.evaluate("()=>{window.__duskT=undefined;localStorage.setItem('lumina-gfx','2')}")
     # ---- owner switch off: santa leaves, hats/tree off
     for P in(A,B):await P.evaluate("()=>__g.xmOn('off')")
-    st=await A.evaluate("()=>[__g.XMA,__g.NPC.some(n=>n.k==='santa'),__g.TP.filter(p=>p.k==='seat').length]");print('off',st);assert st==[0,False,3]
+    st=await A.evaluate("()=>[__g.XMA,__g.NPC.some(n=>n.k==='santa'),__g.TP.filter(p=>p.k==='seat').length]");print('off',st);assert st==[0,False,0]
     await A.wait_for_timeout(500)
     print('ERR',errs);assert not errs
     await b.close();print('PASS t199')
