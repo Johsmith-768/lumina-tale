@@ -39,7 +39,7 @@ let QPL=null;const qPool=()=>QPL||(QPL=(()=>{const S=new Set();return hbSpawn().
 function genQuests(){let z=[...(dayKey()+me.n)].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7)||7;const r=()=>(z=z*16807%2147483647)/2147483647;
  /* v0.9.977: only monsters that really stand on a map (hbSpawn: no mini bosses, rare ones, summons, the PvP dummy) */const pool=qPool();let near=pool.filter(o=>o.T.lv>=me.lv-10&&o.T.lv<=me.lv+4);
  if(near.length<3)near=pool.slice().sort((a,b)=>Math.abs(a.T.lv-me.lv)-Math.abs(b.T.lv-me.lv)).slice(0,4);
- const list=[];for(let i=0;i<3;i++){const o=near[Math.floor(r()*near.length)],T=o.T,col=i===2&&T.dr&&T.dr[0]&&IT[T.dr[0][0]]&&IT[T.dr[0][0]].k==='etc';
+ const list=[];for(let i=0;i<3;i++){const o=near[Math.floor(r()*near.length)],T=o.T;near=near.length>1?near.filter(x=>x!==o):near;const col=i===2&&T.dr&&T.dr[0]&&IT[T.dr[0][0]]&&IT[T.dr[0][0]].k==='etc';
   const need=col?5+Math.floor(r()*8):15+Math.floor(r()*16),f=col?1.6:.5,rw=[['orange',5],['blue',2],['fly',5],['red',15]][Math.floor(r()*4)];
   list.push({ty:col?'col':'kill',m:o.i,n:T.n,it:col?T.dr[0][0]:'',need,have:0,cl:0,exp:Math.floor(T.exp*need*f),jx:Math.floor(T.jx*need*f),z:T.lv*need*(col?12:8),rw})}
  me.qd={day:dayKey(),list,bonus:0,v:2};save()}
@@ -375,7 +375,7 @@ let skSel='',skF='all',skPg=0;
 const skTyp=s=>s.pas?'pas':s.tg==='mob'?'atk':'buf';
 const skAb=id=>{const w=SKL[id].n.replace(/[.'!]/g,'').split(/[\s-]+/).filter(Boolean);return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
 function meOpts(){const D=der(me);return{c:me.c,f:1,wk:0,mv:false,sit:false,dead:false,hair:HAIR[me.hr],hs:me.hs|0,wr:(wep(me)||{}).r|0,hrf:hrfOf(me),sd:shOf(me),wt:D.wt,hv:lookHv(me),ey:lookEv(me),gy:lookGy(me),mo:lookMv(me),we:weOf(D.el),ar:arOf(me),ws:wsOf(me),ax:axOf(me),skn:sknOf(me),atkA:0}}
-function mePor(){const cv=$('#mePor');if(!cv)return;const c=cv.getContext('2d'),og=g;g=c;c.save();c.translate(93,168);c.scale(4.3,4.3);try{const o=meOpts();drawChar(o.c,o,0)}catch(e){}c.restore();g=og}
+function mePor(){const cv=$('#mePor');if(!cv)return;const c=cv.getContext('2d'),og=g;g=c;c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(93,205);c.scale(3.6,3.6);try{const o=meOpts();drawChar(o.c,o,0)}catch(e){}c.restore();g=og}
 const meHead=(t,sub,right)=>`<div class="kh"><canvas id="mePor" width="186" height="186"></canvas><div class="kt"><div class="knm">${t}<small>${sub}</small></div><div class="kspb">${right}</div></div><button class="kx" data-kclose="1" aria-label="ปิด">✕</button></div>`;
 const skPips=(l,m)=>`<span class="pips">${Array.from({length:m},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span>`;
 function skillUI(){const tabs=me.c==='nv'?['nv']:isThird(me.c)?[me.c,CLS[me.c].prev,baseOf(me.c),'nv']:isSecond(me.c)?[me.c,baseOf(me.c),'nv']:[me.c,'nv'];

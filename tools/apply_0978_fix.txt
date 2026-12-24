@@ -1,0 +1,11 @@
+import json
+def R(t,a,b):
+    assert t.count(a)==1,(t.count(a),a[:90]);return t.replace(a,b)
+f='src/js/31_dialogs_quests_trade.js';s=open(f).read()
+s=R(s,"c.save();c.translate(93,168);c.scale(4.3,4.3);try{const o=meOpts()","c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(93,205);c.scale(3.6,3.6);try{const o=meOpts()")
+s=R(s,"const o=near[Math.floor(r()*near.length)],T=o.T,col","const o=near[Math.floor(r()*near.length)],T=o.T;near=near.length>1?near.filter(x=>x!==o):near;const col")
+open(f,'w').write(s)
+N='แก้รูปหัวตัวละครขาดในหน้าสกิลและสเตตัส · เควสต์รายวันไม่ให้มอนซ้ำกัน'
+f='src/js/39_start_news.js';s=open(f).read();s=R(s,"VER='0.9.977',NEWSD='24 ธ.ค.',NEWSN=137","VER='0.9.978',NEWSD='24 ธ.ค.',NEWSN=138");i=s.index('];',s.index('const NEWS=['));s=s[:i]+",'🖼️ "+N+"'"+s[i:];open(f,'w').write(s)
+d=json.load(open('i18n/en.json'));d[N]='Fixed the cut-off portrait in the skill and stats windows · daily quests no longer repeat a monster';json.dump(d,open('i18n/en.json','w'),indent=1,ensure_ascii=False)
+s=open('tests/t338.py').read();s=R(s,"if(Q.length!==3)thr++;","if(Q.length!==3||new Set(Q.map(q=>q.m)).size!==3)thr++;");open('tests/t338.py','w').write(s)
