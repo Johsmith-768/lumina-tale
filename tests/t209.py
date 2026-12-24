@@ -17,7 +17,7 @@ async def main():
     await E("()=>__g.nyBar()")
     r=await E("()=>[!!document.getElementById('nyI'),document.getElementById('nyI')&&document.getElementById('nyI').textContent,__g.nyCan()]");print(r)
     ck(r[0] and 'รับได้' in r[1] and r[2],'calendar chip shows claimable')
-    r=await E("()=>{const m=(__g.me.ml||[]).find(x=>x.id==='exp0915');return m?[m.it,m.t]:null}");print(r);ck(r and r[0][0][0]=='nyexp','EXP-change mail with tickets')
+    r=await E("()=>{const m=(__g.me.ml||[]).find(x=>x.id==='exp0915');return m?[m.it,m.t]:null}");print(r);ck(r is None,'old EXP-change mail is gone since v0.9.977')
     await E("()=>__g.nyUI()");await A.wait_for_timeout(300);await A.screenshot(path='/tmp/merc/n1.png')
     r=await E("()=>{const me=__g.me,c=id=>(me.inv.find(x=>x.id===id)||{q:0}).q,z0=me.z,r0=c('red');__g.nyClaim();const a=[c('red')-r0,__g.nyCan()];__g.nyClaim();return a.concat([c('red')-r0,__g.nySt().n])}");print(r)
     ck(r==[20,False,20,1],'day 1 claim, second claim same day blocked')

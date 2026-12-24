@@ -118,7 +118,7 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 
 32. **Menu tidy-up** (**BUILT v0.9.976: the owner picked plan 3**; plan 1 not built): mockups/menu_v1.png, handoff/drafts/menu_shot.py. Plan 1 (recommended): ไอเทม สกิล สเตตัส จดหมาย + 4 groups (ตัวละคร ผจญภัย สังคม ระบบ) that open a drawer below, 138 px high (262 with a group open; now 308-356). Plan 3: everything on one page under headings, 463 px, taller than now. Both: นั่ง and เก็บของ leave the menu (hotbar has them), red dots pass to the group, no keyboard letters on phones, toast not over the buttons, tap outside closes. First-steps ring (35f) must keep finding สกิล / สเตตัส.
 
-33. **Audit of systems not updated for long** (24 ธ.ค., v0.9.976, owner asked for a check only; nothing fixed yet). Picture mockups/old_windows.png.
+33. (Quests, old mail, help page, PvP texts, yellow hint: DONE in v0.9.977. Open: old windows, thin systems.) **Audit of systems not updated for long** (24 ธ.ค., v0.9.976, owner asked for a check only; nothing fixed yet). Picture mockups/old_windows.png.
    - BUG quests (genQuests, 31_dialogs): the pool takes every non-boss monster, so (a) mini bosses / rare ones are asked for 15-30 kills (share of players per day with one: Lv15 30%, Lv30 56%, Lv45 51%, Lv60 40%, Lv75 72%, Lv100 36%, Lv120 44%); (b) the PvP dummy "ผู้เล่น" is asked at low level, and when it is the 3rd quest T.dr[0][0] throws, so the guild window does not open that day (Lv5: 26%). Fix: use hbSpawn() like the weekly hunt.
    - BUG mail: exp0915 "ปรับสูตร EXP ใหม่ (v0.9.15)" with gifts is still sent to every character that passes Lv20.
    - BUG-ish: yellow menu hint (#mhint) covers dialogs in the first 9 s.

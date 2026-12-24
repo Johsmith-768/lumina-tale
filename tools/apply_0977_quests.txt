@@ -1,0 +1,27 @@
+import json,re
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+f=J+'31_dialogs_quests_trade.js';s=open(f).read()
+s=R(s,"const pool=MT.map((T,i)=>({T,i})).filter(o=>!o.T.boss&&!o.T.minion);let near=","/* v0.9.977: only monsters that really stand on a map (hbSpawn: no mini bosses, rare ones, summons, the PvP dummy) */const pool=qPool();let near=")
+s=R(s,"col=i===2&&T.dr&&IT[T.dr[0][0]]&&","col=i===2&&T.dr&&T.dr[0]&&IT[T.dr[0][0]]&&")
+s=R(s,"function genQuests(){","let QPL=null;const qPool=()=>QPL||(QPL=(()=>{const S=new Set();return hbSpawn().filter(o=>!S.has(o.i)&&S.add(o.i))})()),qMap=t=>{const o=qPool().find(o=>o.i===t);return o&&MAPS[o.map]?MAPS[o.map].n:''};\nfunction genQuests(){")
+s=R(s,"if(!me.qd||me.qd.day!==dayKey())genQuests();for(const q of me.qd.list)if(q.n","if(!me.qd||me.qd.day!==dayKey())genQuests();qFix();for(const q of me.qd.list)if(q.n")
+s=R(s,"function questsToday(){","/* quests made before v0.9.977 that nobody can finish are swapped for a fair one, once */\nfunction qFix(){const Q=me.qd;if(!Q||Q.v===2)return;const ok=new Set(qPool().map(o=>o.i));if(Q.list.some(q=>!q.cl&&q.ty==='kill'&&!ok.has(q.m))){const old=Q.list;genQuests();const N=me.qd.list;me.qd.bonus=Q.bonus|0;me.qd.list=old.map((q,i)=>q.cl||q.ty!=='kill'||ok.has(q.m)?q:N[i]||q)}me.qd.v=2}\nfunction questsToday(){")
+s=R(s,"me.qd={day:dayKey(),list,bonus:0};save()}","me.qd={day:dayKey(),list,bonus:0,v:2};save()}")
+s=R(s,"`ดรอปจาก ${esc(T.n)} Lv${T.lv}`:`Lv${T.lv} · ${esc(EL[T.el])}`}","`ดรอปจาก ${esc(T.n)} Lv${T.lv}`:`Lv${T.lv} · ${esc(EL[T.el])}`}${qMap(q.m)?` · 📍 ${esc(qMap(q.m))}`:''}")
+open(f,'w').write(s)
+f=J+'26_mail_newyear.js';s=open(f).read()
+s=R(s,"if(me.lv>20&&!me.gm&&!(me.cn&&me.cn.m915)){","/* the v0.9.15 EXP letter was for characters of that time; since v0.9.977 new ones do not get it */if(0){");open(f,'w').write(s)
+f=J+'37_lobby_friends.js';s=open(f).read()
+s=R(s,"ห้อง PvP เตรียมไว้สำหรับอัปเดตหน้า ตอนนี้ยังเล่นแบบปกติ (ยังตีกันไม่ได้)","ห้องแบบนี้ยังเล่นเหมือนห้องปกติ · อยากสู้กับผู้เล่นอื่น ไปที่ลานประลอง ทางตะวันตกของทุ่งลูมินา (Lv 30 ขึ้นไป)")
+s=R(s,"⚔️ ห้อง PvP — ระบบต่อสู้ระหว่างผู้เล่นจะมาในอัปเดตหน้า ตอนนี้เล่นแบบปกติไปก่อน","⚔️ อยากสู้กับผู้เล่นอื่น ไปที่ลานประลอง ทางตะวันตกของทุ่งลูมินา (Lv 30 ขึ้นไป) · นอกลานประลองยังตีกันไม่ได้")
+s=R(s,"ห้อง PvP: โหมดตีกันกำลังพัฒนา","สู้กันได้ที่ลานประลอง ในทุ่งลูมินา");open(f,'w').write(s)
+f='src/page/body.html';s=open(f).read()
+i=s.index('<div class="help"><b>เส้นทางแบบคลาสสิก');j=s.index('</span></div></div></div>',i)
+s=s[:i]+"""<div class="help"><b>เริ่มต้น</b> ทุกคนเริ่มเป็นมือใหม่ → เก็บ Job Lv 10 และอัปทักษะพื้นฐานให้ครบ Lv 9 → ไปหาครูฝึกอาชีพในเมือง เลือกได้ 6 อาชีพ: นักดาบ นักเวท นักธนู พระ โจร พ่อค้า แล้วเปลี่ยนขั้นต่อได้อีก 2 ครั้ง<br><br><b>การเล่น</b> แตะพื้นเพื่อเดิน (หรือแตะแล้วลาก) · แตะมอนเพื่อตี · แตะของบนพื้นเพื่อเก็บ · ปุ่มอื่นอยู่ในเมนู ☰ · การ์ดเอาไปเสียบอุปกรณ์ได้<br><br><b>แผนที่ตามเลเวล</b> เดินเข้าวงวาร์ปสีฟ้าเพื่อเปลี่ยนแมพ<br>1–13 ทุ่งลูมินา · 14–20 ป่านิลวัน · 19–25 ทะเลทรายสุริยา · 25–31 สุสานใต้ทราย · 34–41 ป่าเห็ดเรืองแสง · 34–66 มหาวิหารต้องสาป · 42–55 ปราสาทน้ำแข็ง · 56–68 หุบผาวายุ · 70–100 ภูเขาไฟอัคนี · 80–98 ซากเมืองใต้สมุทร · 104–112 วิหารดาราร้าง · 115 ขึ้นไป ซากโรงงานจักรกลโบราณ<br><br><b>ที่ท้าทาย</b> หอคอยบททดสอบ Lv 30 · ลานประลอง Lv 30 · หอคอยไร้ที่สิ้นสุด Lv 90<br><br><b>ได้ของเพิ่ม</b> เควสต์รายวันและหมายล่าที่กิลด์นักผจญภัย · ประดิษฐ์ของ · ตีบวกอาวุธ<br><br><b>เล่นกับเพื่อน</b> เข้าห้องเดียวกันจะเจอกัน · แตะตัวเพื่อนเพื่อแลกของ เพิ่มเพื่อน หรือชวนเข้ากิลด์<br><br><b>คีย์บอร์ด</b> WASD เดิน · 1–9 ช่องลัด · Z/C/V ยา · G เก็บของ · I ไอเทม · X นั่ง · K สกิล · Q สเตตัส · Enter แชท<br><br><span style="opacity:.75">มีได้ 12 ตัวละคร · ชวนเพื่อน: ส่งลิงก์ johsmith-768.github.io/lumina-tale แล้วเข้าห้องเดียวกัน"""+s[j:]
+open(f,'w').write(s)
+f='src/page/styles.html';s=open(f).read();s+="<style>body:has(#dlg:not([hidden])) #mhint{display:none}</style>\n";open(f,'w').write(s)
+N1='แก้เควสต์รายวันที่สั่งล่ามินิบอสหรือมอนที่ไม่มีในแมพ และหน้าเควสต์ที่บางคนเปิดไม่ได้ · บอกแมพให้ด้วย';N2='หน้าวิธีเล่นใหม่ มีแผนที่ตามเลเวลครบทุกแมพ'
+f=J+'39_start_news.js';s=open(f).read();s=R(s,"VER='0.9.976',NEWSD='24 ธ.ค.',NEWSN=135","VER='0.9.977',NEWSD='24 ธ.ค.',NEWSN=137");i=s.index('];',s.index('const NEWS=['));s=s[:i]+",'📖 "+N2+"','📜 "+N1+"'"+s[i:];open(f,'w').write(s)
+d=json.load(open('i18n/en.json'));d[N1]="Fixed daily quests that asked for mini bosses or monsters found on no map, and the quest window that would not open for some players · it now names the map";d[N2]="New how-to-play page with a map list by level";json.dump(d,open('i18n/en.json','w'),indent=1,ensure_ascii=False)
