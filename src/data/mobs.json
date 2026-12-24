@@ -27,7 +27,7 @@
   {"n":"เกล็ดน้ำแข็ง","lv":40,"hp":2500,"atk":120,"exp":500,"jx":400,"sp":85,"ag":1,"d":"shard","r":16,"h":52,"el":"w","sz":"s","minion":1,"dr":[["snowdust",0.3],["c_shard",0.02]]}
  ],
  "tower_guard":[
-  {"n":"อัศวินผู้คุมหอคอย","lv":60,"hp":60000,"atk":270,"exp":36000,"jx":29000,"sp":65,"ag":1,"d":"fknight","r":30,"h":80,"boss":1,"raid":1,"el":"w","sz":"l","dr":[["qtear",0.6],["blue",1],["fplate",0.15],["scape",0.2],["frostblade",0.1],["c_fknight",0.06]],"mvp":[["blue",1],["c_fknight",0.1],["qring",0.15],["ftiara",0.15],["astaff",0.1],["tsword",0.1]]}
+  {"n":"อัศวินผู้คุมหอคอย","lv":60,"hp":60000,"atk":270,"exp":36000,"jx":29000,"sp":65,"ag":1,"d":"fknight","r":30,"h":80,"boss":1,"raid":1,"el":"w","sz":"l","dr":[["qtear",0.6],["blue",1],["fplate",0.15],["scape",0.2],["frostblade",0.1],["c_twkeep",0.04]],"mvp":[["blue",1],["qring",0.15],["ftiara",0.15],["astaff",0.1],["tsword",0.1]]}
  ],
  "starfall":[
   {"n":"ภูตแสงดาว","lv":104,"hp":26000,"atk":480,"exp":39000,"jx":30000,"sp":95,"ag":1,"d":"ghost","dv":"ghstar","r":16,"h":54,"el":"h","sz":"s","mg":{"r":260,"c":"#ffe08a","n":"Star Bolt","m":1},"dr":[["stardust",0.5],["blue",0.12],["ststaff",0.004],["stglass",0.003],["stamulet",0.004]]},

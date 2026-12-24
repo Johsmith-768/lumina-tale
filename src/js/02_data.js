@@ -129,7 +129,7 @@ const VB=MT.length;MT.push(
  {n:'โกเลมลาวา',lv:88,hp:30000,atk:420,exp:19000,jx:15000,sp:45,ag:1,d:'lgolem',r:34,h:96,el:'f',sz:'l',dr:[['lavarock',.5],['orange',.3],['darmor',.008],['lmace',.004],['c_lgolem',.005]]},
  {n:'มังกรเพลิงน้อย',lv:100,hp:38000,atk:520,exp:28000,jx:22000,sp:85,ag:1,d:'drake',r:30,h:78,el:'f',sz:'l',dr:[['dfang',.5],['orange',.3],['dsword',.004],['dbow',.004],['dhelm',.005],['c_drake',.005]]},
  {n:'ราชามังกรอัคนี',lv:115,hp:1500000,atk:760,exp:320000,jx:250000,sp:70,ag:1,d:'fdragon',r:46,h:136,boss:1,raid:1,el:'f',sz:'l',mn:VB+5,dr:[['dheart',1],['blue',1],['dcrown',.15],['dring',.3],['darmor',.4],['dsword',.25],['istaff',.25],['dbow',.25],['lmace',.25],['c_fdragon',.1]],mvp:[['blue',1],['c_fdragon',.1],['dcrown',.3],['dring',.3],['dhelm',.3]]},
- {n:'วิญญาณเปลวเพลิง',lv:95,hp:6000,atk:380,exp:1500,jx:1200,sp:100,ag:1,d:'imp',r:16,h:62,el:'f',sz:'s',minion:1,dr:[['impwing',.3],['c_imp',.02]]});
+ {n:'วิญญาณเปลวเพลิง',lv:95,hp:6000,atk:380,exp:1500,jx:1200,sp:100,ag:1,d:'imp',r:16,h:62,el:'f',sz:'s',minion:1,dr:[['impwing',.3],['c_flame',.02]]});
 /* volcano rebalance: lava-zone regulars give 1.5x EXP and have 20% less HP so it out-earns the Ice Castle at 70+ */
 for(let i=VB;i<VB+4;i++){const T=MT[i];T.exp=Math.round(T.exp*1.5);T.jx=Math.round(T.jx*1.5);T.hp=Math.round(T.hp*.8)}
 {const mg=(d,o)=>{for(const T of MT)if(T.d===d)T.mg=o};mg('snowsp',{r:250,c:'#a8ecff',n:'Frost Bolt',m:1});mg('ghost',{r:240,c:'#c08cff',n:'Soul Strike',m:1});mg('imp',{r:260,c:'#ff7a2a',n:'บอลเพลิง',m:.95});mg('wisp',{r:240,c:'#e8f6ff',n:'Wind Blade',m:1})}
