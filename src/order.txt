@@ -110,5 +110,6 @@ js/38ze_town2.js
 js/38zf_tower.js
 js/38zg_statue.js
 js/38zh_start.js
+js/38zi_delacc.js
 js/39_start_news.js
 page/tail.html
