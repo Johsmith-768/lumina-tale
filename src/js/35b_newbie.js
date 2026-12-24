@@ -9,7 +9,7 @@ const MLKN={friend:'เพื่อน',ach:'ความสำเร็จ',ny:
 const mlkOpen=a=>a==='star'?!!me&&isThird(me.c):!(MLK[a]&&me&&me.lv<MLK[a]);
 let mlkKey='';
 function mlkApply(){if(!me)return;
- const nq=nqOn(),k=me.lv+'|'+(isThird(me.c)?1:0)+(nq?'q':'');if(k!==mlkKey){mlkKey=k;for(const b of document.querySelectorAll('#menupop [data-act]'))b.hidden=nq?!NQM.includes(b.dataset.act):!mlkOpen(b.dataset.act)}
+ const nq=nqOn(),k=me.lv+'|'+(isThird(me.c)?1:0)+(nq?'q':'');if(k!==mlkKey){mlkKey=k;for(const b of document.querySelectorAll('#menupop [data-act]'))b.hidden=nq?!NQM.includes(b.dataset.act):!mlkOpen(b.dataset.act);for(const g of document.querySelectorAll('#menupop .mng'))g.hidden=!g.querySelector('button:not([hidden])')}
  const mb=document.getElementById('iMenu');if(mb)mb.classList.toggle('mnew',!!me.__mlkNew);
  {const B=document.getElementById('bossI');if(B&&!B.hidden&&BOSS&&MAP&&!MAP.tower&&!MAP.arena&&!MAP.endless&&MAPS[MAP.id]&&MAPS[MAP.id].boss){const T=MT[MAPS[MAP.id].boss.t];if(T&&T.lv-me.lv>15)B.hidden=true}}
  {const w=document.getElementById('wbI');if(w)w.style.display=WBT>=0&&MT[WBT]&&me.lv<MT[WBT].lv-20?'none':''}

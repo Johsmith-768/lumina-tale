@@ -1,0 +1,43 @@
+import json,re
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+f=J+'29_side_chapter.js';s=open(f).read()
+i=s.index("`<div id=\"menupop\" hidden>");j=s.index("GM</button>':''}</div>`",i)+len("GM</button>':''}</div>`")
+s=s[:i]+"menuHTML()"+s[j:]
+s=R(s,"function renderBar(){","""/* v0.9.976 menu on one page under headings (owner picked plan 3, wishlist 32). นั่ง and เก็บของ are hotbar buttons only (keys X and G still work). [act, icon, label, key] */
+const MNG=()=>[['ใช้บ่อย',[['inv','🎒','ไอเทม','I'],['skill','⚔️','สกิล','K'],['stat','💪','สเตตัส','Q'],['mail','📬','จดหมาย']]],
+ ['🧍 ตัวละคร',[['pet','🐾','สัตว์เลี้ยง'],['star','⭐','ดาว'],['lf','🤖','จักรกล'],['album','🃏','สมุดการ์ด'],['ach','🏅','ความสำเร็จ'],lnS()&&['ln','🏮','ตะเกียง']]],
+ ['🗺️ ผจญภัย',[['sq','🌙','ตามหาลูมินา'],['jr','📖','บันทึก'],['ny','🎆','ปฏิทิน'],['view','🌿','ชมวิว']]],
+ ['👥 สังคม',[['chat','💬','แชท','Enter'],['friend','🤝','เพื่อน'],['guild','🏰','กิลด์'],['vend','🛒',me.vd?'ร้านของฉัน':'เปิดร้าน']]],
+ ['⚙️ ระบบ',[['sound','🔧','ตั้งค่า','M'],['bak','💾','สำรองเซฟ'],['fs','⛶',isFS()?'ออกเต็มจอ':'เต็มจอ'],['log','📜','ประวัติ','L'],['leave','🚪','ออกห้อง'],cloud.gm&&['mod','🛠️','เจ้าของเกม'],me.gm&&['gm','🧰','GM']]]];
+const MNB={skill:'<span class="badge" data-badge="skp" hidden></span>',stat:'<span class="badge" data-badge="free" hidden></span>',mail:'<b class="mlc badge" hidden></b>',ny:'<b class="badge" data-badge="ny" hidden>1</b>'};
+function menuHTML(){return`<div id="menupop" hidden>${MNG().map(([h,L])=>`<div class="mng"><h6>${h}</h6><div>${L.filter(Boolean).map(([a,ic,t,k])=>`<button data-act="${a}"><i>${ic}</i><span${a==='sound'?' data-snd':''}>${t}</span>${k?`<small>${k}</small>`:''}${MNB[a]||''}</button>`).join('')}</div></div>`).join('')}</div>`}
+function renderBar(){""")
+open(f,'w').write(s)
+f=J+'35b_newbie.js';s=open(f).read()
+s=R(s,"!mlkOpen(b.dataset.act)}","!mlkOpen(b.dataset.act);for(const g of document.querySelectorAll('#menupop .mng'))g.hidden=!g.querySelector('button:not([hidden])')}")
+open(f,'w').write(s)
+f=J+'30_hotkey_exp.js';s=open(f).read()
+s=R(s,"bs.textContent=me.skp}","bs.textContent=me.skp>99?'99+':me.skp}");s=R(s,"bf.textContent=me.free}","bf.textContent=me.free>99?'99+':me.free}{const e=document.querySelector('[data-badge=\"ny\"]');if(e)e.hidden=!(nyOn()&&!me.gm&&nyCan())}")
+open(f,'w').write(s)
+f='src/page/styles.html';s=open(f).read()
+s=R(s,"body.nq #menupop{grid-template-columns:repeat(3,minmax(0,1fr))}body.nq #menupop button{min-height:58px!important;font-size:15px}","")
+s+="""<style>/* v0.9.976 grouped menu */
+#menupop{display:block;max-height:calc(100vh - var(--ih,150px) - 16px);max-height:calc(100dvh - var(--ih,150px) - 16px);overflow:auto;overscroll-behavior:contain;z-index:12!important;padding:8px 9px 9px}#menupop[hidden],#menupop [hidden]{display:none!important}
+#menupop h6{margin:7px 2px 4px;color:#ffe38a;font:500 12px/1.2 Mitr,sans-serif}#menupop .mng:first-child h6{margin-top:0}
+#menupop .mng>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#menupop button{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px!important;font-size:12px;line-height:1.1;padding:0 3px!important;overflow-wrap:normal;hyphens:manual}#menupop button i{font-style:normal;font-size:15px;flex:none}#menupop button span:not(.badge){min-width:0}
+#menupop small{position:absolute;right:4px;bottom:1px;font-size:8.5px;opacity:.5}@media (pointer:coarse){#menupop small{display:none}}
+#menupop .badge{position:absolute;top:-5px;right:-3px;left:auto;min-width:18px;height:18px;border-radius:9px;background:#ff4a5a;color:#fff;font:600 11px/18px Mitr,sans-serif;padding:0 4px;box-sizing:border-box;text-align:center}
+@media (max-height:480px){#menupop{width:min(700px,calc(100vw - 16px))}#menupop .mng>div{grid-template-columns:repeat(7,minmax(0,1fr))}#menupop button{min-height:38px!important}#menupop h6{margin:4px 2px 3px}}
+@media (min-width:391px) and (min-height:481px){#menupop{width:382px}}
+body:has(#menupop:not([hidden])) #toast{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))}
+body.nq #menupop h6{display:none}body.nq #menupop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.nq #menupop .mng,body.nq #menupop .mng>div{display:contents}body.nq #menupop button{min-height:58px!important;font-size:15px}body.nq #menupop button i{font-size:19px}</style>
+"""
+open(f,'w').write(s)
+N='เมนูจัดเป็นหมวดพร้อมไอคอน หาปุ่มง่ายขึ้น · นั่งกับเก็บของ ใช้จากช่องลัด (ใส่ได้ที่ สกิล → ปุ่มพื้นฐาน)'
+f=J+'39_start_news.js';s=open(f).read();s=R(s,"VER='0.9.975',NEWSD='24 ธ.ค.',NEWSN=134","VER='0.9.976',NEWSD='24 ธ.ค.',NEWSN=135");i=s.index('];',s.index('const NEWS=['));s=s[:i]+",'☰ "+N+"'"+s[i:];open(f,'w').write(s)
+d=json.load(open('i18n/en.json'));d[N]="The menu is grouped under headings with icons, so buttons are easier to find · Sit and Pick up are hotbar buttons (add them in Skills → Basic buttons)"
+for a,b in {'ใช้บ่อย':'Most used','จักรกล':'Frame','บันทึก':'Journal','ปฏิทิน':'Calendar','ชมวิว':'View','ประวัติ':'History','ออกห้อง':'Leave','ตัวละคร':'Character','ผจญภัย':'Adventure','สังคม':'Social','ระบบ':'System','ตะเกียง':'Lantern','เจ้าของเกม':'Owner','ออกเต็มจอ':'Exit full','ร้านของฉัน':'My shop'}.items():d.setdefault(a,b)
+json.dump(d,open('i18n/en.json','w'),indent=1,ensure_ascii=False)
