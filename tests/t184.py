@@ -11,7 +11,7 @@ async def main():
     # NPC tab
     await A.evaluate("()=>__g.openNpc(__g.NPC.find(n=>n.k==='tower'))");await A.wait_for_timeout(200)
     await A.evaluate("()=>document.querySelector('[data-twm=e]').click()");await A.wait_for_timeout(200)
-    st=await A.evaluate("()=>[...document.querySelectorAll('[data-etgo]')].map(e=>+e.dataset.etgo)");print('start options',st);assert st==[21,11,1]
+    st=await A.evaluate("()=>[...document.querySelectorAll('[data-etgo]')].map(e=>+e.dataset.etgo)");print('start options',st);assert sorted(st)==[1,11,21]
     await A.screenshot(path='/tmp/vx/t184_npc.png')
     await A.evaluate("()=>document.querySelector('[data-etgo=\"21\"]').click()")
     await B.evaluate("()=>{__g.me.etSel=21;__g.warp('etower',720,1180)}")
@@ -41,7 +41,7 @@ async def main():
     # coin shop + monthly limit (open + click in one go: walking away from the NPC closes the dialog)
     await A.wait_for_timeout(1500)
     r=await A.evaluate("""()=>{__g.me.gm=0;__g.me.tx=__g.me.x;__g.me.ty=__g.me.y;__g.addItem('acoin',2000);__g.openNpc(__g.NPC.find(n=>n.k==='craft'));document.querySelector('[data-crt=coin]').click();
-      const btn=()=>[...document.querySelectorAll('.crR')].find(r=>/Morpho|มอร์โฟ/.test(r.textContent)).querySelector('[data-crm]');btn().click();const a=__g.invCount('wluna'),lab=btn().textContent;btn().click();return [a,__g.invCount('wluna'),lab]}""")
+      [...document.querySelectorAll('[data-wcs]')].find(r=>/Morpho|มอร์โฟ/.test(r.getAttribute('aria-label'))).click();const btn=()=>document.querySelector('[data-crm]');btn().click();const a=__g.invCount('wluna'),lab=btn().textContent;btn().click();return [a,__g.invCount('wluna'),lab]}""")
     print('wing',r);assert r[0]==1 and r[1]==1
     await A.screenshot(path='/tmp/vx/t184_shop.png')
     print('ERR',errs[:5]);assert not errs;await b.close()

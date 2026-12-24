@@ -36,9 +36,7 @@ const ACHM=Object.fromEntries(ACH.map(a=>[a[0],a]));
 function cnt(k,v){if(!me)return;me.cn=me.cn||{};me.cn[k]=(me.cn[k]|0)+(v||1)}
 function achCheck(){if(!me||me.gm)return;albSync();me.cn=me.cn||{};me.ach=me.ach||{};for(const[id,n,,f]of ACH){if(me.ach[id])continue;const[c,g2]=f(me);if(c>=g2){me.ach[id]=Date.now();sfx('mvp',.7);addFx('txt',me.x,me.y-120,0,0,2600,{s:'ความสำเร็จ: '+n,c:'#ffd54a'});toast(`ปลดล็อกฉายา "${n}"! ตั้งได้ที่ ☰ → ความสำเร็จ`);logAdd(`<span class="j">ความสำเร็จ: ${esc(n)}</span>`);save(true)}}}
 setInterval(achCheck,3000);
-function achUI(){me.cn=me.cn||{};me.ach=me.ach||{};const got=ACH.filter(a=>me.ach[a[0]]).length;
- openDlg('ความสำเร็จ · ฉายา',`<p style="margin:0 0 6px">ปลดล็อกแล้ว <b>${got}/${ACH.length}</b> · ฉายาตอนนี้: <b class="gold">${me.ttl&&ACHM[me.ttl]?esc(ACHM[me.ttl][1]):'ไม่มี'}</b></p>${me.ttl?'<button data-ttl="" style="width:100%;margin-bottom:6px">ไม่ใช้ฉายา</button>':''}
-  <div class="vlist">${ACH.map(([id,n,d,f])=>{const ok=!!me.ach[id],[c,g2]=f(me),p=cl(c/g2,0,1);return`<div class="vrow" style="opacity:${ok?1:.75}"><span style="font-size:20px">${ok?'🏅':'🔒'}</span><span class="vn"><b>${esc(n)}</b><br><small>${esc(d)} · ${Math.min(c,g2).toLocaleString()}/${g2.toLocaleString()}</small><span class="bar" style="display:block;height:5px;margin:3px 0 0"><i style="width:${p*100}%"></i></span></span>${ok?`<button data-ttl="${id}" ${me.ttl===id?'disabled':''}>${me.ttl===id?'ใช้อยู่':'ใช้ฉายา'}</button>`:''}</div>`}).join('')}</div>`,null,'ach')}
+
 
 /* ---------- world boss: every hour at :30 a dragon attacks south of town ---------- */
 const WBX=1600,WBY=2330;let wbHourDone=-1;

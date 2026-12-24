@@ -56,6 +56,3 @@ function twReward(){const t=Date.now();if(t<(me.twT||0)){toast(`พิชิต�
  const cards=Object.keys(IT).filter(id=>IT[id].k==='card');if(R()<.12){const id=cards[R()*cards.length|0];addItem(id,1);got.push(IT[id].n)}
  gainExp(Math.max(1,Math.floor(need(me.lv)*.08)),Math.max(1,Math.floor(jneed(me.c,me.jlv)*.08)));
  sfx('mvp');shake=6;addFx('txt',me.x,me.y-130,0,0,2600,{s:'พิชิตหอคอย!',c:'#ffd54a'});toast('พิชิตหอคอย! ได้หีบรางวัล');logAdd(`<span class="j">หีบรางวัลหอคอย: ${esc(got.join(', '))}</span>`);save(true)}
-function towerUI(n){n=n||NPC.find(x=>x.k==='tower');if(twMode==='e'&&me.lv>=90){etUI(n);return}const cd=Math.max(0,(me.twT||0)-Date.now()),a=me.lv>=30;
- openDlg(n.n,twTabs()+`<p>"หอคอยบททดสอบมี 5 ชั้น ล้างมอนให้หมดทุกชั้นแล้วล้มผู้คุมหอคอยที่ชั้นบนสุด"</p><div class="req"><div><span>Base Level 30 ขึ้นไป</span><span class="${a?'ok':'no'}">${a?'ผ่าน':`ตอนนี้ ${me.lv}`}</span></div><div><span>หีบรางวัล (ทุก 15 นาที)</span><span class="${cd?'no':'ok'}">${cd?`อีก ${Math.ceil(cd/60000)} นาที`:'พร้อมรับ'}</span></div></div><p class="note">• ทุกคนในหอคอยสู้รอบเดียวกัน ยิ่งคนเยอะมอนยิ่งเยอะ<br>• ต้องอยู่ในหอคอยตอนเริ่มชั้นใดชั้นหนึ่งและอยู่จนจบ ถึงจะได้หีบ<br>• หีบมีเงิน ยา กล่องของขวัญ ลุ้นอุปกรณ์น้ำแข็งและการ์ด</p><button class="big" data-twgo="1" ${a?'':'disabled'}>เข้าหอคอย</button>`,n,'tower')}
-

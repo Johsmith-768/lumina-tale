@@ -1,0 +1,58 @@
+import re,json
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+def cut(t,a,b):  # remove from the line starting with a up to the line starting with b
+    i=t.index('\n'+a)+1;assert t.count('\n'+a)==1,a;j=t.index('\n'+b,i)+1;return t[:i]+t[j:]
+J='src/js/'
+def F(n,fn):
+    s=open(J+n).read();s=fn(s);open(J+n,'w').write(s)
+def f31(s):
+    s=cut(s,'function questUI(','function questClaim(');s=cut(s,'function craftUI(','function craftDo(')
+    s=R(s,"classList.toggle('kafd',kind==='stor'||kind==='shop'||kind==='ref'||kind==='skill'||kind==='stat')","classList.toggle('kafd',html.startsWith('<div class=\"kaf'))")
+    s=R(s,"classList.toggle('fixh',kind==='shop'||kind==='stor'||kind==='skill')","classList.toggle('fixh',kind==='shop'||kind==='stor'||kind==='skill'||html.startsWith('<div class=\"kaf nw'))")
+    i=s.index('function craftDo(i){');j=s.index('\nfunction openGift',i)
+    s=s[:i]+"""function craftDo(i,n){if(!dlgNpc||dlgNpc.k!=='craft')return;const r=CRR[i];if(!r)return;n=Math.min(Math.max(1,n|0),crMax(r));if(!n)return;const[id,q,mats,z]=r;let k=0,bk='';
+ for(;k<n&&crCan(r);k++){for(const[m,c]of mats){let left=c;const eq=IT[m].k==='eq';for(const x of[...me.inv])if(x.id===m&&left>0&&(!eq||crPlain(x))){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
+  me.z-=z;addItem(id,q);crLimUse(r);bk=ncCraft(r)||bk}
+ if(!k)return;const N=q*k;wCn=1;sfx('equip');sfx('buff');logAdd(`<span class="j">ประดิษฐ์ ${esc(IT[id].n)}${N>1?' x'+N:''} สำเร็จ</span>`);renderBar();save(true);craftUI(dlgNpc,`สร้าง ${IT[id].n}${N>1?' x'+N:''} สำเร็จ!`+bk)}"""+s[j:]
+    s=R(s,"else if(d.crm){craftDo(+d.crm)}","else if(d.crm){craftDo(+d.crm,wCn)}");return s
+F('31_dialogs_quests_trade.js',f31)
+F('05_state_maps_save.js',lambda s:cut(s,'function guildUI(','function giTick('))
+def f11(s):
+    i=s.index('\nfunction towerUI(')+1;j=s.index("n,'tower')}",i)+len("n,'tower')}");return s[:i]+s[j:].lstrip('\n')
+F('11_host_tower.js',f11)
+def f21(s):
+    s=cut(s,'function etUI(','function twTabs(');s=cut(s,'function twTabs(','/* ---------- daily challenges');s=cut(s,'function qTabs(','function chUI(');s=cut(s,'function chUI(','/* monthly limits');return s
+F('21_tower_daily_gm.js',f21)
+def f21b(s):
+    s=R(s,"const h=qTabs()+`<p style=\"margin:0 0 8px;font-size:13px\">\"หมายใหม่ทุกวันจันทร์ · ปาร์ตี้ล่าด้วยกันนับให้ทุกคน\" · รีเซ็ตใน <b>${hbLeft()}</b>${H.rr?' · เปลี่ยนหมายแล้วสัปดาห์นี้':''}</p>${msg?`<p class=\"gold\">${esc(msg)}</p>`:''}","const h=qTabs()+`<p class=\"kft\">ปาร์ตี้ล่าด้วยกันนับให้ทุกคน${H.rr?' · เปลี่ยนหมายแล้วสัปดาห์นี้':''}</p>")
+    return R(s,"openDlg(n.n,h,n,'quest')}","winShow({n,s:`รีเซ็ตใน ${hbLeft()}`,b:'\"หมายใหม่ทุกวันจันทร์\"',m:msg,h},'quest','h')}")
+F('21b_hunt.js',f21b)
+def f32(s):
+    i=s.index('\nfunction petUI(')+1;j=s.index("\nfunction drawPet(",i)+1;s=s[:i]+s[j:]
+    i=s.index('\nfunction vendSetupUI(')+1;j=s.index("\nfunction vendStart(",i)+1;s=s[:i]+s[j:]
+    i=s.index('function vendStart(){');j=s.index("\n",i);s=s[:i]+"function vendStart(){const it=[];if(VS)for(const u in VS.s){const x=invFind(u);if(!x)continue;it.push({u,q:cl(Math.floor(+VS.s[u].q||1),1,x.q),pr:cl(Math.floor(+VS.s[u].pr||0),1,99999999)})}"+s[j:];return s
+F('32_input_pets_vending.js',f32)
+def fp(s):
+    i=s.index('function penHtml(){');j=s.index("B.insertAdjacentHTML('beforeend',h+penHtml())};",i)+len("B.insertAdjacentHTML('beforeend',h+penHtml())};");return s[:i]+s[j:].lstrip('\n')
+F('32b_petpen.js',fp)
+F('36_ach_album_worldboss.js',lambda s:cut(s,'function achUI(','\n') if 0 else (lambda i,j:s[:i]+s[j:])(s.index('\nfunction achUI(')+1,s.index("null,'ach')}",s.index('\nfunction achUI('))+len("null,'ach')}")))
+F('35_templar.js',lambda s:R(s,"function drawSqArrow(t){const q=sqS();if(!q.nv||!q.s||me.dead)return;const T=sqTarget();if(!T)return;","function drawSqArrow(t){const q=sqS(),QN=me.dead?null:qNavT();if(!QN&&(QNV||!q.nv||!q.s)||me.dead)return;const T=QN||sqTarget();if(!T)return;"))
+o=open('src/order.txt').read();o=R(o,'js/38za_asani_art.js\n','js/38za_asani_art.js\njs/38zb_windows.js\n');open('src/order.txt','w').write(o)
+css=open('/home/claude/mock/neww.css').read()
+css+="""
+.nw .nwc.off{opacity:.6}.nw .nwc.s{padding:7px 10px}.nwi img{max-width:50px;max-height:50px;object-fit:contain}.nwi img.ic{width:44px;height:44px}.nwi .e,.nwx .e,.nwbn .e{font-size:26px;line-height:1}.nwi.sm{width:40px;height:40px;font-size:21px}.nwr img{width:16px;height:16px;margin:-2px 0}
+.kaf .nwgo{line-height:1.25;font-size:12.5px;padding:4px 11px;min-width:58px}.kaf .nwgo.on{background:#8a1f3d;color:#fff;border-color:#8a1f3d}.kaf .nwgo[disabled]{opacity:.55}.kaf .kgo.nwgo[disabled]{background:#e3e8f4;border-color:#c9d3ea;color:#5f6b87;opacity:1;font-size:11.5px;padding:4px 6px}.nwok{flex:none;font-size:12px;font-weight:600;color:#1f7a30}
+.nwd i.on{background:#2fae4e;border-color:#2fae4e}.nwb i{background:linear-gradient(90deg,#e2557c,#f0b43a)}.kaf .kc.dim .ico{opacity:.45}
+.nwmt img{width:20px;height:20px}.nwmt .n{background:#fdeeee;color:#a8262c;border-color:#efb8ba}.nwck .n{color:#b3262c;font-weight:500}.nwn{font-size:12px;color:#5f6b87;text-align:center}.nwgo2{display:flex;gap:8px}.nwgo2 .kstp{flex:none}.nwgo2 .kstp b{min-width:26px;text-align:center;font-size:17px}.nwgo2 .kgo{flex:1;min-width:0}
+.nwe{background:#fff;border:1px dashed #cdd6ea;border-radius:14px;padding:16px;text-align:center;font-size:13px;line-height:1.55;color:#4a5674}.nwe b{display:block;font-size:15px;color:#1e2a48}.nwe .e{font-size:32px;display:block;line-height:1.3}
+.nwgp>i,.nwbn>i{background:var(--gc)!important;box-shadow:none!important;filter:drop-shadow(0 0 0 #fff)}.nwgp b{word-break:break-word}.nwg8 .sel{border:2px solid #d83a6a!important;box-shadow:0 0 0 3px rgba(216,58,106,.18)}
+.nwgp>i,.nwbn>i{position:relative;flex:none}.nwgp,.nwbn{background:linear-gradient(135deg,#4a5fae,#2c3a78)}canvas.nwav{border-radius:50%}
+.nwtw .pill.no{background:#7a6a40}.nwtw .rw img{width:32px;height:32px}.nwtw.et{gap:16px}.nwtw.et .nf{line-height:1.35}.nwtw .hg{display:block;font-size:24px;color:#ffd76a}.nwtw .nwl em{color:#dfe4ff;font-size:11px}.nwtw .nwb{background:rgba(255,255,255,.2)}
+.nwg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kaf .nwg4 button{min-width:0;min-height:40px;padding:0;font-size:13px;background:#fff;border:1px solid #d8dfef;border-radius:10px;color:#41507a}
+.nwpt .pp{flex:none;width:96px;height:96px;display:grid;place-items:center}.nwpt .pp img{max-width:96px;max-height:96px}.nwpt .pi{min-width:0}.tgx.g{background:#fff3cf;color:#7a5200}.tgx{font-style:normal;white-space:nowrap}
+.kaf .nwg6 .pc{min-width:0;min-height:0;padding:0;position:relative}.kaf .nwg6 .pc.sel{border:2px solid #d83a6a}.nwg6 .rr{position:absolute;right:1px;top:0;font-size:10px;font-style:normal}.kaf .nwrd{color:#b3262c}
+.nwt{display:block}.nw2.one{grid-template-columns:1fr}.nw2>div{min-width:0}.nw2 .kstp input{min-width:0;width:100%}.nw2 .kin{text-align:center;padding:5px}.kaf .kgo small{font-weight:400;font-size:12px}
+@media(max-width:340px){.nwi{width:44px;height:44px}.nwi img{max-width:40px;max-height:40px}}
+"""
+s=open('src/page/styles.html').read();s+="<style>"+css.replace('\n\n','\n').strip()+"</style>\n";open('src/page/styles.html','w').write(s)

@@ -33,7 +33,7 @@ async def main():
     # prism card recipe unlocked
     rc=await A.evaluate("()=>{const k=__g.me.uk[0];return [crOpen(['x',1,[],0,'prism','uk:'+k]),crOpen(['x',1,[],0,'prism','uk:999'])]}");print('prism recipe open',rc);assert rc==[True,False]
     await A.evaluate("()=>{__g.openNpc(__g.NPC.find(n=>n.k==='craft'))}");await A.wait_for_timeout(300);print('crt',await A.evaluate("()=>[...document.querySelectorAll('[data-crt]')].map(e=>e.dataset.crt+':'+e.offsetWidth)"));await A.evaluate("()=>document.querySelector('[data-crt=prism]').click()");await A.wait_for_timeout(300)
-    rows=await A.evaluate("()=>[...document.querySelectorAll('.crR .nm')].map(e=>e.textContent)");print('prism tab',rows);assert len(rows)>=7
+    rows=await A.evaluate("()=>[...document.querySelectorAll('[data-wcs]')].map(e=>e.getAttribute('aria-label'))");print('prism tab',rows);assert len(rows)>=7
     await A.screenshot(path='/tmp/vx/t183_craft.png');await A.evaluate("()=>__g.closeDlg()")
     # egg -> rainbow pet, B sees rb flag
     await A.evaluate("()=>window.__ui('uegg')");await A.wait_for_timeout(1500)

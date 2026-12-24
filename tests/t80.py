@@ -32,7 +32,7 @@ async def main():
     await A.evaluate("()=>{__g.me.inv.find(x=>x.id==='red').q=4}")
     await A.evaluate("()=>{document.querySelector('[data-act=menu]').click();document.querySelector('[data-act=vend]').click()}");await A.wait_for_timeout(300)
     u=await A.evaluate("__g.me.inv.find(x=>x.id==='red').u")
-    await A.check(f'[data-vsel="{u}"]');await A.fill(f'[data-vq="{u}"]','3');await A.fill(f'[data-vp="{u}"]','100');await A.click('[data-vstart]');await A.wait_for_timeout(2000)
+    await A.click(f'[data-wvs="{u}"]');await A.fill('#wVq','3');await A.fill('#wVp','100');await A.click('[data-vstart]');await A.wait_for_timeout(2000)
     await B.evaluate("k=>__g.playerUI(k)",await B.evaluate("[...__g.others.keys()][0]"));await B.wait_for_timeout(300)
     await B.click('[data-vbuy][data-vn="1"]');await B.click('[data-cfok]');await B.wait_for_timeout(3000)
     a,bb=await inv(A),await inv(B);print('after vend A',a,'B',bb)

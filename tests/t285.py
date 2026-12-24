@@ -23,7 +23,7 @@ async def main():
     a,bb=json.loads(r[0]),json.loads(r[1]);k=[x for x in a if a[x]];print(a,bb)
     chk('rare form bonus ×1.5',all(bb.get(x,0)>=round(a[x]*1.5)-1 and bb.get(x,0)>a[x] for x in k if x in('atk','agi','atkP')) and len(k)>0)
     await E("(pdexAdd('wolf','g'),petUI(),0)");await A.wait_for_timeout(200);h=await A.evaluate("document.querySelector('#dB').innerText")
-    chk('pet window shows rare form + book ✨',('ร่างสีหายาก' in h) and ('สีหายาก 1' in h) and ('✨' in h))
+    chk('pet window shows rare form + book ✨',('ทอง ×1.5' in h) and ('สีหายาก 1' in h) and ('✨' in h))
     await E("(closeDlg(),0)")
     chk('all forms draw',await E("(()=>{for(const rc of['g','s','l',0])for(const d of Object.keys(PETS))drawPet(200,200,d,1,'x',performance.now(),1,null,0,rc);return true})()"))
     await E("(me.pet.rc='l',save(true),0)");await A.wait_for_timeout(300)
