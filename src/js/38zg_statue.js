@@ -1,5 +1,5 @@
-/* ===== v0.9.985 the statue of Lumina in the middle of the town: a moon fountain on a tall base. Made by tools/mk_statue.py from the owner's picked design (3, tall base).
-   Still parts are baked (tsBake) in two layers with the water between them; only water, stars and candle flames are drawn live. The face stays blank until the story is over. ===== */
+/* ===== v0.9.985 the statue of Lumina in the middle of the town: a moon fountain on a tall base. First made by tools/mk_statue.py from the owner's picked design (3, tall base).
+   Still parts are baked (tsBake) in two layers with the water between them; only stars and candle flames are drawn live, the water is a baked loop. The face stays blank until the story is over. ===== */
 const LSTAT=(()=>{
 const {P:sP,L:sL,G:sG,E:sE,f:sf,S:sS,at:sAt,flame:sFl}=MK;
 const LN='rgba(98,104,150,.5)',sF=(p,c0,c1,x0,y0,x1,y1,cm,ln)=>{sP(p);const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,c0);if(cm)q.addColorStop(.5,cm);q.addColorStop(1,c1);g.fillStyle=q;g.fill();if(ln!==0){g.lineWidth=.8;g.lineJoin='round';g.strokeStyle=ln||LN;g.stroke()}},
@@ -37,9 +37,9 @@ function stFount(t,done,P){const cy=-88,Ro=73,Ri=60,lady=f=>sAt(0,-24,0,.92,.92,
  mb([[-11,-88],[-2,-77,8,-76],[16,-77,15,-70],[2,-64,-8,-72],[-14,-78,-14,-84]],-12,-88,14,-68);ln([[-11,-82],[-2,-72,12,-73]],.8);mb([[12,-77],[20,-70,19,-56],[25,-46,20,-40],[16,-46,14,-56],[12,-66,9,-71]],10,-76,22,-44);ln([[-25.6,-26],[-19,-18.6,-12,-24.4],[-5,-17.6,1,-23.4],[8,-17.6,14,-23.4],[21,-19.4,23,-27]],1.6,'#e2ae48');
  /* torso leans to the jar */sAt(0,-88,.07,1,1,()=>{mb([[-10,-28],[-13,-19,-9.4,-10],[-11,-4,-10.6,2],[0,8,10.6,2],[11,-4,9.4,-10],[13,-19,10,-28],[0,-32,-10,-28]],-10,-28,10,2);ln([[-9.6,-16],[-5,-9.6,0,-15],[5,-9.6,9.6,-16]],.9);gd([[-9.8,-9],[0,-4.4,9.8,-9],[10.6,-5],[0,.4,-10.6,-5]],-10,-9,10,-1);cresG(0,-4.6,2.8,-1.57);mb([[-4,-37],[4,-37],[5,-28.6],[0,-25],[-5,-28.6]],-4,-37,5,-27);gd([[-7,-29],[0,-23.4,7,-29],[7.4,-27],[0,-20.6,-7.4,-27]],-7,-29,7,-21);sE(0,-20.8,1.7,2.1);sf('#7ad0ff')});
  sGlow(35,-48,24,'150,230,255',.5)})}
- if(P&2){for(const[a,r]of[[3.6,2.6],[4.1,2],[5.5,2.4],[5.95,1.8],[2.9,1.8],[.3,2.2]]){const q=r*(1+.25*Math.sin(t/420+a*5));sS(Math.cos(a)*47,-88+Math.sin(a)*47,q*1.7,'#fffbe2')}
- g.save();g.beginPath();g.rect(26,-30,64,50);g.clip();for(let i=0;i<3;i++){const u=(t/2600+i/3)%1;g.globalAlpha=(1-u)*.8;sE(31,-7.2,5+u*22,1.4+u*6);sL(1,'#eaffff');g.globalAlpha=1}g.restore();
- /* water of light */lady(()=>{const wv=Math.sin(t/300);{const q=g.createLinearGradient(0,-74,0,-8);q.addColorStop(0,'#ffffff');q.addColorStop(.35,'#c6f6ff');q.addColorStop(1,'#6fd0f4');sP([[31,-81],[40,-77+wv*.6,39.6,-52],[40.4,-30,41,-6],[34,-3],[27,-6],[31,-30,31.6,-52],[31.8,-68,28.4,-73]]);g.fillStyle=q;g.fill()}for(const x of[33,35.4,37.6])ln([[x-1.4,-72],[x+1+wv*.8,-46,x-.6,-9]],1,'rgba(255,255,255,.85)');for(let i=0;i<6;i++){const u=(t/1500+i/6)%1;sS(34+Math.sin(i*2.7)*5,-70+u*62,2.3,'#fffbe0')}sE(34,-5.6,10,3);sf('rgba(255,255,255,.8)');
+ if(P&2){for(const[a,r]of[[3.6,2.6],[4.1,2],[5.5,2.4],[5.95,1.8],[2.9,1.8],[.3,2.2]]){const q=r*(1+.25*Math.sin(t/420+a*5));sS(Math.cos(a)*47,-88+Math.sin(a)*47,q*1.7,'#fffbe2')}}
+ if(P&16){g.save();g.beginPath();g.rect(26,-30,64,50);g.clip();for(let i=0;i<3;i++){const u=(t/2600+i/3)%1;g.globalAlpha=(1-u)*.8;sE(31,-7.2,5+u*22,1.4+u*6);sL(1,'#eaffff');g.globalAlpha=1}g.restore();
+ /* water of light */lady(()=>{const wv=Math.sin(t*.0048332);{const q=g.createLinearGradient(0,-74,0,-8);q.addColorStop(0,'#ffffff');q.addColorStop(.35,'#c6f6ff');q.addColorStop(1,'#6fd0f4');sP([[31,-81],[40,-77+wv*.6,39.6,-52],[40.4,-30,41,-6],[34,-3],[27,-6],[31,-30,31.6,-52],[31.8,-68,28.4,-73]]);g.fillStyle=q;g.fill()}for(const x of[33,35.4,37.6])ln([[x-1.4,-72],[x+1+wv*.8,-46,x-.6,-9]],1,'rgba(255,255,255,.85)');for(let i=0;i<6;i++){const u=(t/1300+i/6)%1;sS(34+Math.sin(i*2.7)*5,-70+u*62,2.3,'#fffbe0')}sE(34,-5.6,10,3);sf('rgba(255,255,255,.8)');
  })}
  if(P&4){lady(()=>{/* jar */sAt(24,-84,2.15,1,1,()=>{mb([[-5.6,-8],[-11,-3,-9.4,5],[-6,12.6,0,12.6],[6,12.6,9.4,5],[11,-3,5.6,-8]],-8,-8,9,12);gd([[-6.4,-11],[6.4,-11],[5.4,-7.6],[-5.4,-7.6]],-6,-11,6,-7);gd([[-9.8,1],[0,5.4,9.8,1],[9.4,4.6],[0,9,-9.4,4.6]],-9,1,9,8);hi([[-6.4,-4],[-8.4,1,-6.6,5]],1.4)});
  /* arms hold the jar */mb([[-9,-115],[-17,-111,-16,-100],[-14,-90,-3,-84],[8,-79,15,-79],[17.6,-81.6,14.6,-84],[4,-87,-4,-93],[-9.6,-98,-7.6,-107]],-16,-113,12,-80);gd([[-16.4,-102.6],[-12,-100,-8.6,-103],[-8.2,-99.6],[-11.6,-96.8,-15.8,-98.8]],-16,-102,-8,-97);hi([[-13.4,-108],[-14,-99,-9,-94]],1.2);
@@ -63,14 +63,19 @@ function stAll(t,done,P){const U=33;if(P&1){
  if(P&4)sPetals(26,92,.25,14)}
 
 /* thin dark line only around the outside: silhouette copies behind the picture */
-const rim=(t,done)=>{const m=g.getTransform(),G0=g,W0=g.canvas.width,H0=g.canvas.height,mk=()=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;return c},c=mk(),gf=GFX;g=c.getContext('2d');g.setTransform(m);GFX=0;try{stAll(t,done,15)}finally{GFX=gf;g=G0}
+const rim=(t,done)=>{const m=g.getTransform(),G0=g,W0=g.canvas.width,H0=g.canvas.height,mk=()=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;return c},c=mk(),gf=GFX;g=c.getContext('2d');g.setTransform(m);GFX=0;try{stAll(t,done,31)}finally{GFX=gf;g=G0}
  const s=mk(),y=s.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#2b2a4a';y.fillRect(0,0,W0,H0);const R=.8*Math.hypot(m.a,m.b);g.save();g.setTransform(1,0,0,1,0,0);for(let k=0;k<16;k++)g.drawImage(s,Math.cos(k*.3927)*R,Math.sin(k*.3927)*R);g.restore()};
 return{all:stAll,rim}})();
 const LSK=1.02;
-function drawStatue(t){const done=!!sqDone(),k=(done?1:0)+''+(GFX>0?1:0),bk=(n,P,r)=>tsBake('lst'+n+k,-108,-220,216,262,()=>{g.scale(LSK,LSK);if(r)LSTAT.rim(700,done);LSTAT.all(700,done,P)}),a=bk('a',1,1),b=bk('b',4,0),{x,y}=SQS;
+/* water: one loop of 2.6 s in 32 small baked pictures; drawn live only until they are ready */
+const LSW=32,LSWT=2600;let LSF=1,LSFT=0;
+function drawStatue(t){const done=!!sqDone(),k=(done?1:0)+''+(GFX>0?1:0),bk=(n,P,r,T)=>tsBake('lst'+n+k,-108,-220,216,262,()=>{g.scale(LSK,LSK);if(r)LSTAT.rim(700,done);LSTAT.all(T||700,done,P)}),a=bk('a',1,1),b=bk('b',4,0),{x,y}=SQS;
+ /* I am behind it: the statue turns see-through (one flat picture, so the layers do not show through each other) */
+ const bh=me&&!me.dead&&me.y<y&&me.y>y-215&&Math.abs(me.x-x)<(me.y>y-60?104:92),dt=Math.min(100,Math.max(0,t-LSFT));LSFT=t;LSF=cl(LSF+(bh?-dt:dt)/260,0,1);
  g.fillStyle='rgba(60,36,30,.24)';el(x+3,y+12,92,25);
- if(a)tsImg(a,x,y);const live=P=>{g.save();g.translate(x,y);g.scale(LSK,LSK);LSTAT.all(t,done,P);g.restore()};
- if(a&&b){live(2);tsImg(b,x,y);live(8)}
+ const f=bk('f',31,1);if(LSF<1&&f){g.globalAlpha=.38+.62*LSF;tsImg(f,x,y);g.globalAlpha=1}
+ else{if(a)tsImg(a,x,y);const live=P=>{g.save();g.translate(x,y);g.scale(LSK,LSK);LSTAT.all(t,done,P);g.restore()};
+  if(a&&b){live(2);const i=Math.floor(t/LSWT*LSW)%LSW,w=tsBake('lsw'+i+(GFX>0?1:0),8,-128,64,112,()=>{g.scale(LSK,LSK);LSTAT.all(i/LSW*LSWT,done,16)});if(w)tsImg(w,x,y);else live(16);tsImg(b,x,y);live(8)}}
  const S=sqSt();if(S&&S.k==='spot'&&S.map==='field'&&sqCh()===SQC[1])cGlow(x,y-120,70+8*Math.sin(t/250),'255,236,160',.45);
  if(tpReady())emote('!',x+34,y-196,1)}
 /* he stands on the base like on a wall: an oval, and walking on slides around it */
