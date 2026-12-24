@@ -68,6 +68,6 @@ rC:{ir:'#ffc83a',p:{b:'#125a50',b2:'#08302e',tr:'#7affc0',lg:'#0f3f3a',bt:'#c98a
  arm(){arm('#176a5c','#e8b070','#7affc0')},
  fx(t){for(let i=0;i<5;i++){const p=(t/2100+i*.2)%1,x=Math.sin(i*2.7)*17+Math.sin(t/420+i)*2,y=-4-p*50;g.globalAlpha=Math.sin(p*3.14)*.9;g.fillStyle='#aaffd8';el(x,y,.9,.9);cGlow(x,y,4.4,'90,255,180',.55)}g.globalAlpha=1}}};
 for(const k in D4){const d=D4[k],h=d.head;d.head=t=>{if(!jHat(t))h(t);d.arm()};SKN['k4_'+k]=d}
-/* worn as the job's own clothes, as it will be in the game: hats work, the crown steps aside */window.__k4own=k=>{CLK.kn=D4['k'+k];CLK.rk=D4['r'+k]};
+/* worn as the job's own clothes, as it will be in the game: hats work, the crown steps aside */window.__k4pl=(c,cls,x,y,s,t,o)=>{const og=g;g=c.getContext('2d');g.save();g.setTransform(s,0,0,s,x,y);g.fillRect=function(X,Y,w,h){if((w===38&&h===5)||(h===3&&w<=36))return;CanvasRenderingContext2D.prototype.fillRect.call(this,X,Y,w,h)};try{drawPlayer(Object.assign({x:0,y:0,f:1,wk:0,mv:false,atkA:-1e9,hair:HAIR[2],hs:1,name:'',c:cls,wt:'none',hp:1,mhp:1},o||{}),0,0,t,false)}finally{delete g.fillRect;g.restore();g=og}};window.__k4own=k=>{CLK.kn=D4['k'+k];CLK.rk=D4['r'+k]};
 /* one card: k look key or '' for the look in the game now */
 window.HAIRX=HAIR;window.__k4=(c,k,cls,x,y,s,t,o)=>{const og=g,X=c.getContext('2d');g=X;g.save();g.setTransform(s,0,0,s,x,y);try{drawChar(cls,Object.assign({f:1,wk:0,mv:false,atkA:-1e9,hair:HAIR[0],hs:0,wt:'sword'},k?{skn:'k4_'+k}:{},o||{}),t)}finally{g.restore();g=og}}}
