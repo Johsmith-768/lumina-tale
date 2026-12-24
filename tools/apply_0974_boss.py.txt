@@ -1,0 +1,45 @@
+import json
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+# --- target / boss panel
+f=J+'20_dragon_wings_rainbow.js';s=open(f).read()
+i=s.index("function tgFrame(){");j=s.index("\nconst MAPMOB={}",i)
+s=s[:i]+r"""/* v0.9.974 the panel is one slim line under the left column (never over the middle or the right side). Tap = open / close the details (remembered), "ซ่อน" = away until another target.
+   A boss that is only nearby shows it within 430 px and never while the player stands in town. */
+let TGX=0,TGHID=0;try{TGX=localStorage.getItem('lumina-tgx')==='1'?1:0}catch(e){}
+function tgPlace(f){let y=52;for(const s of['#info','#buffs','#mhint']){const e=document.querySelector(s);if(e&&!e.hidden){const r=e.getBoundingClientRect();if(r.height&&r.left<120&&r.bottom>y&&r.bottom<innerHeight*.6)y=r.bottom}}const v=Math.round(y+6)+'px';if(f.style.top!==v)f.style.top=v}
+function tgClick(e){const f=document.getElementById('tgF'),q=mobs.get(+f.dataset.mid)||(me&&me.at?mobs.get(me.at):null),a=e.target.closest('[data-tg]');e.stopPropagation();if(!q)return;
+ if(a&&a.dataset.tg==='i'){if(q.pv)playerUI(q.peer);else mobInfo(q.t)}else if(a){TGHID=q.id;f.hidden=true}else{TGX=TGX?0:1;try{localStorage.setItem('lumina-tgx',String(TGX))}catch(x){}tgFrame()}}
+function tgFrame(){let f=document.getElementById('tgF');const big=m=>MT[m.t].boss||MT[m.t].mini||m.ex||m.pv||MT[m.t].un;let m=me&&me.at?mobs.get(me.at):null;if((!m||!big(m))&&BHI&&mobs.has(BHI.id)&&!inTown(me.x,me.y)){const b=mobs.get(BHI.id);m=dist(me.x,me.y,b.rx,b.ry)<430?b:null}const T=m&&MT[m.t];
+ if(TGHID&&(!T||m.id!==TGHID)&&!mobs.has(TGHID))TGHID=0;if(!T||!big(m)||m.id===TGHID||me.dead||!$('#dlg').hidden){if(f)f.hidden=true;return}
+ if(!f){f=document.createElement('div');f.id='tgF';f.onclick=tgClick;document.body.appendChild(f)}f.hidden=false;f.dataset.mid=m.id;tgPlace(f);if(f.className!==(TGX?'ex':''))f.className=TGX?'ex':'';
+ const I=tgInfo(T),pc=cl(m.hp/mxh(m),0,1)*100,BI=BHI&&BHI.id===m.id?BHI:null,hc=m.pv?100:Math.round(hitCh(der(me),T));
+ setH(f,`<div class="th"><b>${T.mini?'★ ':''}${esc(eName(m))} <small>Lv${m.pv?m.lv:T.lv}</small></b>${hc<60?`<span style="background:#c23b30">🎯${hc}%</span>`:''}<span style="background:${kCol(I.k)}">${I.el?ELI[I.el]+' ':''}${kTxt(I.k)}</span></div><div class="hb${BI&&BI.ph>=3?' en':''}"><i style="width:${pc.toFixed(1)}%"></i>${T.boss&&T.bk?'<b class="pm" style="left:60%"></b><b class="pm" style="left:30%"></b>':''}</div>${BI&&BI.tags.length?`<div class="tgw">${esc(BI.tags.join('  '))}</div>`:''}${TGX?`<div class="tc"><span style="border-color:${ELC[T.el]}">${ELI[T.el]} ${esc(EL[T.el])}</span><span>${RCI[T.rc]||''} ${esc(RCN[T.rc]||'')}</span><span>${SZL[T.sz]} ${esc(SZ[T.sz])}</span></div>${hc<60?`<div class="tgw" style="color:#ffb0a0">🎯 HIT ไม่พอ · ตีปกติโดน ~${hc}% · สกิล ~${Math.round(skCh(der(me),T))}%</div>`:''}<div class="tb"><button data-tg="i">ข้อมูล</button><button data-tg="h">ซ่อน</button></div>`:''}`)}"""+s[j:]
+open(f,'w').write(s)
+f='src/page/styles.html';s=open(f).read()
+i=s.index(" #tgF{position:fixed;left:50%");j=s.index("\n",i)
+s=s[:i]+" #tgF{position:fixed;left:8px;top:110px;z-index:8;background:rgba(14,20,40,.8);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:4px 8px 5px;color:#fff;font:600 12px Mitr,system-ui,sans-serif;width:min(196px,54vw);box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}#tgF.ex{width:min(236px,66vw);background:rgba(14,20,40,.92)}#tgF .tb{display:flex;gap:6px;margin-top:6px}#tgF .tb button{flex:1;min-height:32px;padding:0;font:600 12px Mitr,sans-serif}"+s[j:]
+s=R(s,"#tgF .hb{height:5px;background:#333a55;border-radius:3px;margin:5px 0;overflow:hidden}","#tgF .hb{height:5px;background:#333a55;border-radius:3px;margin:3px 0 0;overflow:hidden}")
+s=R(s,"#tgF .tc{display:flex;gap:4px;","#tgF .tc{display:flex;flex-wrap:wrap;margin-top:6px;gap:4px;")
+s=R(s,"#tgF .th b{white-space:nowrap;","#tgF .th b{flex:1;min-width:0;white-space:nowrap;")
+open(f,'w').write(s)
+# --- banner: smaller for "a boss is here", none in town
+f=J+'25_boss_framework.js';s=open(f).read()
+s=R(s,"if(!bSeen.has(b.id)&&bd<700){bSeen.add(b.id);bBanner('⚠ '+T.n,'Lv '+T.lv+' · บอส',T.xm?'#bfe8ff':'#ffd27a');sfx('drum')}","if(!bSeen.has(b.id)&&bd<700&&!inTown(me.x,me.y)){bSeen.add(b.id);bBanner('⚠ '+T.n,'Lv '+T.lv+' · บอส',T.xm?'#bfe8ff':'#ffd27a',1);sfx('drum')}")
+s=R(s,"function bBanner(h,s,c){bCss();","function bBanner(h,s,c,sm){bCss();bBanEl.classList.toggle('sm',!!sm);")
+s=R(s,"bBanEl.classList.remove('on'),2400)","bBanEl.classList.remove('on'),sm?1600:2400)")
+s=R(s,"#bban .h{font-size:26px;","#bban.sm{top:24%}#bban.sm .h{font-size:18px}#bban.sm .s{font-size:12px;margin-top:2px}#bban.sm .ln{margin:3px auto;width:40%}#bban .h{font-size:26px;")
+open(f,'w').write(s)
+# --- bosses stay away from town and do not start on beginners
+f=J+'11_host_tower.js';s=open(f).read()
+s=R(s,"hid:me.hid>t,cast:!!me.cast}","hid:me.hid>t,cast:!!me.cast,lv:me.lv|0}")
+s=R(s,"hid:!!p.hid,cast:!!p.cast}","hid:!!p.hid,cast:!!p.cast,lv:+p.lv||0}")
+s=R(s,"for(const a of pl){if(!vis(a))continue;","for(const a of pl){if(!vis(a)||(T.boss&&TOWN&&a.lv&&a.lv<T.lv-40))continue;")
+s=R(s,"if(td<(TOWN?TOWN.r:0)+24){const k=(TOWN.r+24)/(td||1);","const tk=TOWN?TOWN.r+(T.boss?BTOWN:24):0;if(td<tk){const k=tk/(td||1);")
+s=R(s,"function hostTick(dt){","/* v0.9.974 bosses keep this far from the edge of town (their pictures are up to 130 px wide to each side), and in the town map they do not start on players 40+ levels below them (hitting one still makes it answer) */\nconst BTOWN=200;\nfunction hostTick(dt){")
+open(f,'w').write(s)
+f=J+'36_ach_album_worldboss.js';s=open(f).read();s=R(s,"WBX=1600,WBY=2180;","WBX=1600,WBY=2330;");open(f,'w').write(s)
+N1='แผงบอสเหลือแถบบางทางซ้าย ไม่บังจอแล้ว แตะเพื่อดูรายละเอียดหรือซ่อน';N2='บอสไม่เดินชิดเมืองแล้ว และบอสในทุ่งลูมินาไม่ไล่ตีผู้เล่นใหม่ก่อน'
+f=J+'39_start_news.js';s=open(f).read();s=R(s,"VER='0.9.973',NEWSD='24 ธ.ค.',NEWSN=129","VER='0.9.974',NEWSD='24 ธ.ค.',NEWSN=131");i=s.index('];',s.index('const NEWS=['));s=s[:i]+",'🐉 "+N2+"','📏 "+N1+"'"+s[i:];open(f,'w').write(s)
+d=json.load(open('i18n/en.json'));d[N1]="The boss panel is now a slim bar on the left and no longer covers the screen. Tap it for details or to hide it";d[N2]="Bosses no longer walk right up to town, and those in Lumina Field do not attack new players first";d.setdefault('ซ่อน','Hide');d.setdefault('ข้อมูล','Info');json.dump(d,open('i18n/en.json','w'),indent=1,ensure_ascii=False)

@@ -41,7 +41,7 @@ function achUI(){me.cn=me.cn||{};me.ach=me.ach||{};const got=ACH.filter(a=>me.ac
   <div class="vlist">${ACH.map(([id,n,d,f])=>{const ok=!!me.ach[id],[c,g2]=f(me),p=cl(c/g2,0,1);return`<div class="vrow" style="opacity:${ok?1:.75}"><span style="font-size:20px">${ok?'🏅':'🔒'}</span><span class="vn"><b>${esc(n)}</b><br><small>${esc(d)} · ${Math.min(c,g2).toLocaleString()}/${g2.toLocaleString()}</small><span class="bar" style="display:block;height:5px;margin:3px 0 0"><i style="width:${p*100}%"></i></span></span>${ok?`<button data-ttl="${id}" ${me.ttl===id?'disabled':''}>${me.ttl===id?'ใช้อยู่':'ใช้ฉายา'}</button>`:''}</div>`}).join('')}</div>`,null,'ach')}
 
 /* ---------- world boss: every hour at :30 a dragon attacks south of town ---------- */
-const WBX=1600,WBY=2180;let wbHourDone=-1;
+const WBX=1600,WBY=2330;let wbHourDone=-1;
 function wbPhase(){const ms=Date.now(),h=Math.floor(ms/3600000),m=(ms%3600000)/60000;return{h,active:m>=30&&m<45,next:m<30?(30-m)*60:m>=45?(90-m)*60:0,left:m>=30&&m<45?(45-m)*60:0}}
 function wbHost(){if(WBT<0||!MAP||MAP.id!=='field'||!isHost()||!peersSeen)return;const P=wbPhase();let alive=null;for(const m of mobs.values())if(m.t===WBT){alive=m;break}
  if(P.active&&!alive&&wbHourDone!==P.h){spawnMob(WBT,WBX,WBY,9);wbHourDone=P.h;sys(`🐉 ${MT[WBT].n} บุกทางใต้ของเมือง!`)}
