@@ -12,7 +12,7 @@ async def main():
     async def code():
       await P.evaluate("bakUI(false)");await P.wait_for_timeout(200);c=await P.eval_on_selector('#bkOut','e=>e.value');await P.evaluate("document.getElementById('bakUI').remove()");return c
     async def restore(c,twice=False):
-      await P.evaluate("bakUI(false)");await P.fill('#bkIn',c);await P.click('[data-bk=load]')
+      await P.evaluate("bakUI(false)");await P.click('#bakUI [data-t=in]');await P.fill('#bkIn',c);await P.click('[data-bk=load]')
       if twice:
         try: await P.click('[data-bk=load]',timeout=500)
         except Exception: pass
