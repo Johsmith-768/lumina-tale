@@ -52,6 +52,7 @@ js/25m_poses.js
 js/25n_jomyut_look.js
 js/25o_jm_look.js
 js/25p_knight_look.js
+js/25q_jobs5_look.js
 js/26_mail_newyear.js
 js/26b_wings6.js
 js/27_flight_frame.js
@@ -74,6 +75,7 @@ js/35c_lumina_set.js
 js/35d_jomyut.js
 js/35e_jm.js
 js/35g_knight_skins.js
+js/35h_job_skins.js
 js/35b_newbie.js
 js/35f_first_steps.js
 js/36_ach_album_worldboss.js

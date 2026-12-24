@@ -51,7 +51,7 @@ function questClaim(i){const q=questsToday()[i];if(!q||q.cl||!qDone(q))return;
  if(me.qc===10){addItem('qhat',1);msg='ส่งเควสต์ครบ 10 ครั้ง! ได้หมวกนักผจญภัย';toast(msg)}
  renderBar();save(true);questUI(dlgNpc,msg)}
 /* cathedral priest: daily purification + one-time priest chain */
-const CPQN={n:'บาทหลวงเฝ้าวิหาร',k:'cpq',x:1205,y:2480,c:'pr',hair:'#d9d9e8'},CQNEED=50;
+const CPQN={n:'บาทหลวงเฝ้าวิหาร',k:'cpq',x:1205,y:2480,c:'pr',skn:'job0',hair:'#d9d9e8'},CQNEED=50;
 const CQS=[{t:'ผ้าห่อศพของผู้แสวงบุญ',s:'"วิญญาณที่นี่ยังห่มผ้าห่อศพอยู่ นำมาให้ข้า 30 ผืน ข้าจะสวดส่งพวกเขาเอง"',need:[['shroud',30]],z:20000,exp:60000,jx:48000,it:[['blue',5],['hwater',5]]},
  {t:'น้ำมนต์และคำภาวนา',s:'"อ่างน้ำมนต์ยังไม่บริสุทธิ์พอ นำน้ำมนต์ 10 ขวดกับผ้าห่อศพ 20 ผืนมา แล้วรับผ้าคลุมของข้าไป"',need:[['hwater',10],['shroud',20]],z:40000,exp:150000,jx:120000,it:[['pmantle',1]]},
  {t:'ตราผนึกราชันย์ศพ',s:'"ราชันย์ศพยังครองแท่นบูชากลางวิหาร ปราบมันแล้วนำตราผนึกมาให้ข้า"',need:[['cseal',1],['shroud',30]],z:80000,exp:400000,jx:320000,it:[['hrosary',1]]}];

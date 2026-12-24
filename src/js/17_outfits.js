@@ -4,7 +4,7 @@ function lmMoon(x,y,r,c1,c2,t,gl){const k=r/10;g.save();g.translate(x,y);g.scale
  g.beginPath();g.arc(0,0,10,a1,a2+(a2<a1?Math.PI*2:0));g.arc(cx,cy,ri,Math.atan2(I2[1]-cy,I2[0]-cx),Math.atan2(I1[1]-cy,I1[0]-cx),true);g.closePath();
  const gr=g.createLinearGradient(-10,-10,10,10);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fill();g.lineWidth=1.4;g.strokeStyle='#2a1d1a';g.stroke();
  g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?1.7:5.8;g.lineTo(3.2+Math.cos(a)*L,-2.6+Math.sin(a)*L)}g.closePath();g.fillStyle='#fff8d8';g.fill();g.lineWidth=1;g.stroke();g.restore()}
-const CLK={};
+const JIR={wz:'#7a6af0',wl:'#a06aff',ht:'#2aa08a',rg:'#e0a020',pr:'#c0709a',ab:'#ffb03a'};const CLK={};const skOf=(o,c)=>o.skn&&SKN[o.skn]||(o.skn==='job0'?null:CLK[c])||null;
 function clkHat(t){const o=SKO;hatGlowOn(o.hrf|0,t);drawHead(o.hv,t);glowOff();hatSparks(o.hrf|0,t)}
 CLK.tp={get full(){return !(SKO&&SKO.hv)},n:'เทมพลาร์',p:{b:'#8a929e',b2:'#4a525e',tr:'#c8343a',lg:'#5a626e',bt:'#6a5040',sl:'#8a929e',robe:0},
  back(t){const w=Math.sin(t/450)*1.4;g.beginPath();g.moveTo(-7,-33);g.quadraticCurveTo(-17+w,-16,-19+w,0);g.lineTo(-4,-3);g.closePath();cF('#f2eee4',-19,-33,-4,0);g.strokeStyle='#b8ae98';g.lineWidth=1;g.stroke()},
@@ -208,7 +208,7 @@ Object.assign(T2,{
   cP(-9,-15.4,18,3.2,1);cF('#3a4450',-9,-15.4,9,-12.2);g.save();cP(-9,-15.4,18,3.2,1);g.clip();g.fillStyle='#ffb43a';for(let x=-10;x<10;x+=3.2){g.beginPath();g.moveTo(x,-12.2);g.lineTo(x+1.6,-12.2);g.lineTo(x+3.2,-15.4);g.lineTo(x+1.6,-15.4);g.fill()}g.restore();
   for(const s of[-1,1]){cPauld(s*8.6,-30.2,7,5,'#6a7a8a');rivs([[s*8.6,-32.4],[s*6,-31.4]],'#3a4450')}tShade('mt',o,t,J)}});
 
-function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&typeof o.hv==='string'&&HMZ[o.hv]||null,SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv),P=J,wt=o.wt||DEFW[c]||'none',t3=CLS[c]&&CLS[c].t3,PZ=poseOf(o,t,wt,c);CPZ=PZ;
+function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&typeof o.hv==='string'&&HMZ[o.hv]||null,SK=skOf(o,c),J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv),P=J,wt=o.wt||DEFW[c]||'none',t3=CLS[c]&&CLS[c].t3,PZ=poseOf(o,t,wt,c);CPZ=PZ;
  if(PZ&&PZ.cast&&GFX>0)castRing(c,t);if(PZ&&PZ.dust&&GFX>0){for(const k of[0,.5]){const q=(((+o.wk||0)/6.283+k)%1+1)%1;g.fillStyle=`rgba(200,184,154,${(1-q)*.4})`;g.beginPath();g.arc(o.f*(-6-q*12),-2-q*4,2+q*4,0,7);g.fill()}}
  if(!NOSH){g.fillStyle='rgba(0,0,0,.22)';el(0,0,14,5)}if(o.ar>=7&&!o.dead&&!WFLY&&!HTL)groundAura(o.ar,t);if(t3&&!o.dead&&!WFLY){g.save();g.globalAlpha=.22+.12*Math.sin(t/300);g.fillStyle=P.tr;el(0,0,22,8);g.restore()}g.save();
  if(o.dead){const q=PZ?PZ.dq:1;g.translate(0,-4*q);g.rotate(-Math.PI/2*o.f*q)}
@@ -220,7 +220,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&
  if(SK)SK.back(t);else cBack(c,o,t);
  if(!(SK&&SK.full)&&!HZK)cHair(o,true);
  /* back arm (not drawn while a weapon stance draws both arms itself) */
- if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/hT(600)+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c])bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
+ if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/hT(600)+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c]&&!SK)bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
  if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
@@ -233,7 +233,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&
  if(c==='ht'&&!o.dead&&!o.sit)petFalcon(HTL&&(o.mv||o.atkA>0||o.castP!=null)?4200:t,HTL?0:(o.x||0)*3);
  cWeapon(wt,o,t,c);
  if(o.sd&&SDRE.test(o.sd))cShield(o.sd,c,o,t);
- if(!o.dead&&!SK)cExtra(c,o,t);if(SK&&SK.fx&&!o.dead&&GFX>0){g.save();SK.fx(t);g.restore()}
+ if(!o.dead&&!SK)cExtra(c,o,t);if(SK&&SK.wolf&&!o.dead&&!o.sit)petWolf(t,o.mv,idPh(o)*3);if(SK&&SK.fx&&!o.dead&&GFX>0){g.save();SK.fx(t);g.restore()}
  if(PZ&&GFX>0)poseFx(PZ,o,t);
  g.restore();CPZ=null}
 function poseFx(P,o,t){

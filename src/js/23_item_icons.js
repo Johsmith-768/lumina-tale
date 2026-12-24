@@ -1,6 +1,6 @@
 /* ---------- item icons (drawn once, reused on the ground and in windows) ---------- */
 /* ---------- item icons v2: shaded, outlined, per-item shapes ---------- */
-const hx3=c=>{c=String(c||'#ccc').replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.substr(i,2),16)||0)};
+const hx3=c=>{c=String(c||'#ccc');if(c.startsWith('rgb')){const q=c.match(/[\d.]+/g)||[];return[0,1,2].map(i=>Math.round(+q[i])||0)}c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.substr(i,2),16)||0)};
 const shd=(c,k)=>{const a=hx3(c);return`rgb(${a.map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k))).join(',')})`};
 const OL='rgba(38,26,40,.92)';
 /* fill the current path with a lit-from-top-left gradient, then outline it */

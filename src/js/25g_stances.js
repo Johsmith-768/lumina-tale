@@ -26,7 +26,7 @@ function stPose(P,k,o,t,wt,at,A,mv,ph,br){
  if(k==='stf'){if(o.castP!=null){P.ww=0;P.wx=2;P.wy=-12+Math.sin(t/hT(200))*1;P.tipGlow=1}else if(A){const q=Math.sin(Math.PI*Math.min(1,at/420));P.ww=.15+.5*q;P.wx=3+3*q;P.wy=2-4*q}else{P.ww=-.02+(mv?Math.sin(ph)*.06:0);P.wx=5.5;P.wy=4+(mv?Math.sin(ph)*1.2:0)}return P}
  return P}
 /* arms drawn over the body for these stances (owner: "ให้เห็นแขนชัดๆ"): far arm + near arm as bent capsules, then weapon, then hands */
-function stPal(c,o){const SK=o.skn&&SKN[o.skn]||CLK[c]||null,J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv);return J.sl||J.b}
+function stPal(c,o){const SK=skOf(o,c),J=SK?Object.assign({},CJ[c]||CJ.nv,SK.p):(CJ[c]||CJ.nv);return J.sl||J.b}
 function stLimb(x0,y0,x1,y1,col,bend){const mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ex=mx-dy/L*bend,ey=my+dx/L*bend;g.lineCap='round';
  g.strokeStyle=OL;g.lineWidth=6.4;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(ex,ey,x1,y1);g.stroke();g.strokeStyle=col;g.lineWidth=4.2;g.stroke();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1.2;g.beginPath();g.moveTo(x0,y0-1);g.quadraticCurveTo(ex,ey-1,x1,y1-1);g.stroke()}
 
@@ -40,9 +40,9 @@ function stArm2(x0,y0,x1,y1,col,up,rel,out){let dx=x1-x0,dy=y1-y0,d=Math.hypot(d
 function stHand(x,y){poFist(x,y)}
 function cWeapon(wt,o,t,c){const P=CPZ;if(!P||!P.st){cWeapon0(wt,o,t,c);return}const col=stPal(c,o),fx=7+(P.wx||0),fy=-24+(P.wy||0);
  let bx=null,by=null;if(P.st==='bow'&&P.hand2){const c2=Math.cos(P.bw||0),s2=Math.sin(P.bw||0);bx=fx+P.pull*c2;by=fy+P.pull*s2}else if(P.st==='bow'){bx=-4;by=-17}else if(P.hx!=null){bx=P.hx;by=P.hy}else if(P.st==='kat'){bx=-1+(P.offX||0)*.8;by=-19}else if(P.st==='stf'){if(o.castP!=null){bx=fx-1.5;by=fy+9}else{const sw=o.mv?Math.sin(+o.wk||0)*3:0;bx=-8.5-sw;by=-16.5+Math.abs(sw)*.3}}
- const rel=P.st==='stf'&&o.castP==null;if(bx!=null)stArm2(-6.5,-30.5,bx,by,shd(col,-.18),0,rel);
+ const rel=P.st==='stf'&&o.castP==null;if(bx!=null){stArm2(-6.5,-30.5,bx,by,shd(col,-.18),0,rel);stSlv(o,c,-6.5,-30.5,bx,by)}
  if(P.st==='kat'){g.save();g.translate(bx,by);g.rotate(P.offR||1.45);const sv=CPZ;CPZ={ww:0,wx:-7,wy:24};try{cWeapon0('katar',Object.assign({},o,{atkA:0}),t,'as')}finally{CPZ=sv}g.restore();stHand(bx,by)}
- const stf=P.st==='stf'&&o.castP==null;if(stf){stArm2(7.6,-30,fx,fy,col,0,1,1);stHand(fx,fy)}else stArm2(6.5,-30.5,fx,fy,col,0,rel);
+ const stf=P.st==='stf'&&o.castP==null;if(stf){stArm2(7.6,-30,fx,fy,col,0,1,1);stSlv(o,c,7.6,-30,fx,fy);stHand(fx,fy)}else{stArm2(6.5,-30.5,fx,fy,col,0,rel);stSlv(o,c,6.5,-30.5,fx,fy)}
  cWeapon0(wt,o,t,c);
  if(stf){g.save();g.translate(fx,fy);g.strokeStyle=OL;g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(-1.6,-1.2);g.lineTo(2.2,-1.6);g.stroke();g.strokeStyle=CSK;g.lineWidth=1.8;g.stroke();g.restore()}
  if(P.st==='bow'&&P.arrow){g.save();g.translate(fx,fy);g.rotate(P.bw||0);const x0=P.pull;g.strokeStyle='#6b4a2a';g.lineWidth=1.6;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+26,0);g.stroke();g.beginPath();g.moveTo(x0+30,0);g.lineTo(x0+25,-2.4);g.lineTo(x0+25,2.4);g.closePath();g.fillStyle='#d8dde6';g.fill();g.strokeStyle=OL;g.lineWidth=.6;g.stroke();
