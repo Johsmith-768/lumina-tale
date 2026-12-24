@@ -117,3 +117,12 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - Plan shown: one step card with 5 steps, quiet HUD (calendar, mail, boss, party hidden until the tutorial is done), menu with 6 buttons, green ring on the button to tap, "drink a potion" ring at low HP, start button pinned, straight into the main room.
 
 32. **Menu tidy-up** (**BUILT v0.9.976: the owner picked plan 3**; plan 1 not built): mockups/menu_v1.png, handoff/drafts/menu_shot.py. Plan 1 (recommended): ไอเทม สกิล สเตตัส จดหมาย + 4 groups (ตัวละคร ผจญภัย สังคม ระบบ) that open a drawer below, 138 px high (262 with a group open; now 308-356). Plan 3: everything on one page under headings, 463 px, taller than now. Both: นั่ง and เก็บของ leave the menu (hotbar has them), red dots pass to the group, no keyboard letters on phones, toast not over the buttons, tap outside closes. First-steps ring (35f) must keep finding สกิล / สเตตัส.
+
+33. **Audit of systems not updated for long** (24 ธ.ค., v0.9.976, owner asked for a check only; nothing fixed yet). Picture mockups/old_windows.png.
+   - BUG quests (genQuests, 31_dialogs): the pool takes every non-boss monster, so (a) mini bosses / rare ones are asked for 15-30 kills (share of players per day with one: Lv15 30%, Lv30 56%, Lv45 51%, Lv60 40%, Lv75 72%, Lv100 36%, Lv120 44%); (b) the PvP dummy "ผู้เล่น" is asked at low level, and when it is the 3rd quest T.dr[0][0] throws, so the guild window does not open that day (Lv5: 26%). Fix: use hbSpawn() like the weekly hunt.
+   - BUG mail: exp0915 "ปรับสูตร EXP ใหม่ (v0.9.15)" with gifts is still sent to every character that passes Lv20.
+   - BUG-ish: yellow menu hint (#mhint) covers dialogs in the first 9 s.
+   - Outdated text: help page says 5 first jobs (merchant missing), 6 characters (now 12), old map list, no towers / arena / frames; room type PvP says "next update" although the arena exists.
+   - Old blue window style: quests, craft, guild, towers, job master, pets, achievements, friends, player shop, trade, arena, santa, settings (new style: shop, refine, storage, bag, skills, stats). Guild name box has no styling.
+   - Thin systems: guild = name, crest, chat, +10% EXP only; trial tower reward is the same for Lv30 and Lv120 (3000+80 z per level, 10 orange, 5 blue, box); story ends at chapter 8.
+   - Work fine (tested): trade with two players, player shop buy, guild create / join, trial tower clear + chest, endless tower, weekly hunt, stars, pets, backup, arena (t16 t174 t183 t184 t189 t191 t211 t214 t265 t305).
