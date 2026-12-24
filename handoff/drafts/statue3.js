@@ -69,7 +69,7 @@ function stWing(t,done){
  sPetals(30,68,.24,8)}
 
 /* 3. น้ำพุจันทรา: a round moon gate with roses; she pours starlight into the pool */
-function stFount(t,done){
+function stFount(t,done,hiB){
  /* pool */mb([[-66,-10],[-66,2],[-62,17,0,18],[62,17,66,2],[66,-10]],-60,-12,60,16);sE(0,-10,66,17);{const q=g.createLinearGradient(-60,0,60,0);q.addColorStop(0,'#ffffff');q.addColorStop(1,'#c4c9e8');g.fillStyle=q;g.fill();g.lineWidth=.8;g.strokeStyle=LN;g.stroke()}sE(0,-9.4,58,13.4);{const q=g.createRadialGradient(8,-10,4,0,-9,60);q.addColorStop(0,'#c8fbff');q.addColorStop(.45,'#5cc4ea');q.addColorStop(1,'#2a6cb8');g.fillStyle=q;g.fill()}
  for(let i=0;i<9;i++){const x=-56+i*14,y=2+13.6*Math.sqrt(Math.max(0,1-(x/66)**2));i%2?star5(x,y-1,3.4,'#fff6cc','#d79a34'):cresG(x,y-1,3.6,-.5)}
  for(let i=0;i<3;i++){const u=(t/2600+i/3)%1;g.globalAlpha=(1-u)*.8;sE(31,-7.2,5+u*22,1.4+u*6);sL(1,'#eaffff');g.globalAlpha=1}
@@ -77,6 +77,7 @@ function stFount(t,done){
  g.beginPath();g.arc(0,cy,Ri,0,7);{const q=g.createRadialGradient(0,cy-6,6,0,cy,Ri);q.addColorStop(0,'#8d8fd8');q.addColorStop(.45,'#4c4f9e');q.addColorStop(1,'#1d1f52');g.fillStyle=q;g.fill()}g.restore();
  for(let i=0;i<26;i++){const a=i*2.4,r=Math.sqrt((i+4)/31)*56;sE(Math.cos(a)*r,cy+Math.sin(a)*r,.5+i%3*.25,.5+i%3*.25);sf('rgba(255,255,255,.8)')}for(const[a,r]of[[3.6,2.6],[4.1,2],[5.5,2.4],[5.95,1.8],[2.9,1.8],[.3,2.2]]){const q=r*(1+.25*Math.sin(t/420+a*5));sS(Math.cos(a)*47,cy+Math.sin(a)*47,q*1.7,'#fffbe2')}
  cresG(0,cy-Ro-7,10.5,-1.5708);sGlow(0,cy-Ro-11,20,'255,232,150',.7);star5(0,cy-Ro-10.6,5.2);
+ if(hiB)for(const k of[-1,1]){const x=k*47;mb([[x-11,-14],[x-9.6,-36],[x+9.6,-36],[x+11,-14]],x-10,-36,x+10,-14);gd([[x-11.4,-36],[x+11.4,-36],[x+10.6,-40],[x-10.6,-40]],x-10,-40,x+10,-36);cresG(x-.6,-25,4.6,-.5)}
  /* rock she stands on */mb([[-30,-6],[-33,-18,-21,-22],[-13,-31,2,-28],[16,-30,19,-20],[27,-17,25,-6],[0,0,-30,-6]],-24,-28,22,-4);ln([[-18,-21],[-12,-14,-15,-6]],.8);ln([[6,-27],[5,-18,11,-12]],.8);
  sAt(0,-24,0,.92,.92,()=>{g.translate(0,24);
  /* hair in one long wave on the left */mb([[-6,-141],[-22,-134,-21,-114],[-28,-100,-24,-84],[-33,-68,-27,-52],[-37,-40,-29,-31],[-20,-31,-18,-44],[-9,-60,-10,-80],[-6,-96,6,-112],[12,-128,8,-140]],-28,-138,2,-40);for(const p of[[[-15,-128],[-19,-106,-17,-86],[-24,-64,-22,-40]],[[-9,-120],[-13,-98,-13,-80],[-17,-62,-20,-48]],[[-20,-112],[-24,-96,-21,-80]]])ln(p,.9);hi([[-18,-124],[-21,-108,-20,-92]],1.8);hi([[-25,-78],[-28,-62,-26,-48]],1.6);
@@ -91,8 +92,22 @@ function stFount(t,done){
  });
  /* roses on the gate */const RS=[[2.72,5],[2.55,4.2],[2.9,4.4],[3.06,3.6],[3.4,4.6],[3.55,5.2],[3.72,4],[3.24,3.4],[-.3,4.6],[-.12,5],[.05,3.8],[-.5,3.8],[.42,4.4],[.26,3.6],[-.66,3]].map(([a,r])=>[Math.cos(a)*70,cy+Math.sin(a)*70,r]);for(const[x,y,r]of RS)for(const a of[-1,.6,2.4])sLeaf(x+Math.cos(a)*r,y+Math.sin(a)*r,a+1.57,r*1.9);RS.forEach(([x,y,r],i)=>sRose(x,y,r,['#ff8fb0','#ffd0de','#ffffff','#f7668f'][i%4]));
  /* water lilies */for(const[x,y,q]of[[-38,-5,1],[-22,-.4,.8],[46,-10,.8]]){sE(x+3*q,y+1,8*q,2.8*q);sf('#4f9f6a');for(const a of[-.9,-.45,0,.45,.9])sAt(x,y,a,q,q,()=>{sP([[0,0],[2.6,-4,0,-8.4],[-2.6,-4,0,0]]);sf(Math.abs(a)>.6?'#ffb6d0':'#fff0f6')});sE(x,y-1.4,1.6*q,1.2*q);sf('#ffd86a')}
- sPetals(26,78,.24,12)}
-const STN=[['ธิดาบนจันทร์เสี้ยว',stMoon],['ปีกแห่งรุ่งอรุณ',stWing],['น้ำพุจันทรา',stFount]];
+ if(!hiB)sPetals(26,78,.24,12)}
+
+/* 3b. น้ำพุจันทรา on a taller base (owner: "ฐานสูงขึ้นหน่อยให้ดูมั่นคง"): two wide steps, a drum with pilasters, gate feet on heavy blocks */
+function stFountB(t,done){const U=33;
+ sTier(8,82,8,20.5,0);sTier(0,75,8,19,1);
+ /* drum */const w=61,y0=-8,h=19,ry=15.6,edge=x=>ry*Math.sqrt(Math.max(0,1-(x/w)**2));
+ mb([[-w,y0-h],[-w,y0],[-w*.96,y0+ry,0,y0+ry],[w*.96,y0+ry,w,y0],[w,y0-h]],-w,y0-h,w,y0+ry);
+ /* contact shade under the pool rim and at the foot */sP([[-w,y0-h],[w,y0-h],[w,y0-h+2.4],[w*.96,y0-h+2.4+ry,0,y0-h+2.4+ry],[-w*.96,y0-h+2.4+ry,-w,y0-h+2.4]]);sf('rgba(110,116,170,.28)');
+ for(const x of[-45,-16,16,45]){const e=edge(x),pw=x*x>1000?5:6.4;mb([[x-pw,y0-h+e-3],[x+pw,y0-h+e-3],[x+pw,y0+e+2],[x-pw,y0+e+2]],x-pw,y0-h,x+pw,y0+e);gd([[x-pw-1,y0-h+e-4],[x+pw+1,y0-h+e-4],[x+pw+1,y0-h+e+.4],[x-pw-1,y0-h+e+.4]],x-pw,0,x+pw,0);mb([[x-pw-1.4,y0+e-2],[x+pw+1.4,y0+e-2],[x+pw+1.4,y0+e+3],[x-pw-1.4,y0+e+3]],x-pw,y0+e-2,x+pw,y0+e+3)}
+ {const y=y0-h*.5+ry+1.5;cresG(0,y,6.4,-.5);star5(3.4,y-1,2.6);for(const x of[-30.5,30.5])star5(x,y0-h*.5+edge(x)+1.5,4.6,'#fff6cc','#d79a34')}
+ g.save();g.translate(0,-U);
+ /* heavy blocks under the feet of the gate, behind the pool */stFount(t,done,1);
+ g.restore();
+ /* candles and flower bowls on the lower step */for(const k of[-1,1]){const x=k*70,y=6;mb([[x-4,y],[x+4,y],[x+3,y-9],[x-3,y-9]],x-4,y-9,x+4,y);gd([[x-4.8,y-9],[x+4.8,y-9],[x+4,y-11.6],[x-4,y-11.6]],x-4,y-12,x+4,y-9);sGlow(x,y-16,15,'255,180,80',.45);const q=Math.sin(t/160+k)*.7;sF([[x-3,y-12],[x-3.5,y-17,x+q,y-23],[x+3.5,y-17,x+3,y-12],[x,y-9.6,x-3,y-12]],'#ffe08a','#ff8a2a',x,y-23,x,y-11,'#ffb84a','rgba(180,80,20,.5)');sP([[x-1.4,y-12],[x-1.8,y-15,x+q*.6,y-18.6],[x+1.8,y-15,x+1.4,y-12]]);sf('#fffbe0')}
+ sPetals(26,92,.25,14)}
+const STN=[['ธิดาบนจันทร์เสี้ยว',stMoon],['ปีกแห่งรุ่งอรุณ',stWing],['น้ำพุจันทรา',stFount],['น้ำพุจันทรา ฐานสูง',stFountB]];
 /* thin dark line only around the outside: silhouette copies behind the picture */
 function stRim(i,t,done,w){const m=g.getTransform(),G0=g,c=document.createElement('canvas');c.width=g.canvas.width;c.height=g.canvas.height;const x=c.getContext('2d');x.setTransform(m);const gf=GFX;g=x;GFX=0;try{STN[i][1](t,done)}finally{GFX=gf;g=G0}const s=document.createElement('canvas');s.width=c.width;s.height=c.height;const y=s.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#2b2a4a';y.fillRect(0,0,s.width,s.height);const R=(w||.8)*Math.hypot(m.a,m.b);g.save();g.setTransform(1,0,0,1,0,0);for(let k=0;k<20;k++)g.drawImage(s,Math.cos(k*.31416)*R,Math.sin(k*.31416)*R);g.restore();STN[i][1](t,done)}
 window.STM={n:STN.map(x=>x[0]),draw(cx,i,X,Y,S,t,done){const o=g;g=cx;cx.save();cx.setTransform(S,0,0,S,X,Y);try{if(i<0){cx.translate(-SQS.x,-SQS.y);const c0=me.sq;drawStatue(t)}else stRim(i,t,done)}catch(e){console.log('ERR '+e+e.stack);window.STE=''+e}finally{cx.restore();g=o}}};
