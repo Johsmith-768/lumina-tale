@@ -1,6 +1,7 @@
 page/head.html
 page/styles.html
 page/start_css.html
+page/loading.html
 page/body.html
 js/00_core.js
 js/01_world.js
