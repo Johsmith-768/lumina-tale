@@ -15,7 +15,7 @@ async def m():
       nonlocal ok,n;n+=1;ok+=bool(c);print('OK ' if c else 'FAIL',msg)
     E=lambda s:A.evaluate("s=>__g['(('+s+'))']",s)
     await A.wait_for_timeout(1500);await E("(window.__d=(x,k,o,t)=>{const s=g;g=x;try{drawChar0(k,o,t)}finally{g=s}},gUser=true,window.__wbp=null,0)")
-    chk(await E("(()=>{const L=NPC.filter(n=>n.k!=='arena'&&n.k!=='santa'&&n.skn);return L.length===11&&new Set(L.map(n=>n.skn)).size===11})()"),'every town NPC has a different look')
+    chk(await E("(()=>{const L=NPC.filter(n=>n.k!=='arena'&&n.k!=='santa'&&n.skn);return L.length===12&&new Set(L.map(n=>n.skn)).size===12})()"),'every town NPC has a different look')
     # nothing may be left behind outside the body box (thin line bug of v0.9.935)
     chk(await A.evaluate("""()=>{const c=document.createElement('canvas');c.width=c.height=700;const x=c.getContext('2d');const d=(S,k)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,700,700);x.setTransform(S,0,0,S,350,400);window.__d(x,k,{f:1,wk:0,mv:false,atkA:-1e9,x:0,y:0,hair:'#a04020',hs:1},640)};let bad=0;for(const S of[3.7,2.4,1.7,2.05]){d(3.9,'wz');d(S,'sw');const y0=Math.ceil(400+8*S),im=x.getImageData(0,y0,700,700-y0).data;for(let i=3;i<im.length;i+=4)if(im[i])bad++}return bad}""")==0,'no stray pixels under the feet')
     chk(await E("ARN.every(n=>SKN[n.skn])"),'arena NPCs too')

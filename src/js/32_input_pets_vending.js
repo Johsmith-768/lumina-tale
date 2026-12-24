@@ -62,7 +62,7 @@ function vWm(){const r=[];for(const[k,o]of others)if(o.s&&o.s.vq>0)r.push([k.sli
 function vdOut(){if(!me.vd)return null;return{n:me.vd.n,it:me.vd.it.map(e=>{const x=invFind(e.u);return x?[e.u,x.id,e.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,e.pr]:null}).filter(Boolean)}}
 function vendStart(){const it=[];if(VS)for(const u in VS.s){const x=invFind(u);if(!x)continue;it.push({u,q:cl(Math.floor(+VS.s[u].q||1),1,x.q),pr:cl(Math.floor(+VS.s[u].pr||0),1,99999999)})}
  if(!it.length){vendSetupUI('ยังไม่ได้เลือกของ');return}if(it.length>8){vendSetupUI('เลือกได้สูงสุด 8 อย่าง');return}
- me.vdT=clip(($('#vTitle').value||'').trim(),20)||me.n+' ขายของ';me.vd={n:me.vdT,it};me.vdInc=0;me.sit=true;me.at=0;me.tx=me.x;me.ty=me.y;closeDlg();sfx('buff');toast('เปิดร้านแล้ว! เพื่อนแตะตัวคุณเพื่อซื้อ · ปิดร้านที่เมนู ☰');renderBar();netTick(true)}
+ me.vdT=clip(($('#vTitle').value||'').trim(),20)||me.n+' ขายของ';const plm=vdPlace();me.vd={n:me.vdT,it};me.vdInc=0;me.sit=true;me.at=0;me.tx=me.x;me.ty=me.y;closeDlg();sfx('buff');toast((plm||'เปิดร้านแล้ว!')+' · เพื่อนแตะตัวคุณเพื่อซื้อ ปิดร้านที่เมนู ☰');renderBar();netTick(true)}
 function vendClose(why){if(!me.vd)return;me.vd=null;me.sit=false;if(why)toast(why);renderBar();if(dlgKind==='vendme')closeDlg()}
 
 

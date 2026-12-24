@@ -33,7 +33,9 @@ async def main():
     await E("()=>{__g.NOGLW=1;__g.FPSC=1;__g.gpuProbe()}");await A.wait_for_timeout(1500)
     r=await E("()=>[__g.GP.on,__g.NOGLW,__g.FPSC]")
     ck(r==[1,0,0],'probe pauses glow-off and 30 lock '+str(r))
-    await A.wait_for_timeout(52000)
+    for _ in range(130):
+      await A.wait_for_timeout(1000)
+      if not await E("()=>__g.GP.on"):break
     print(await E("()=>[__g.NOGLW,__g.FPSC]"))
     r=await E("()=>[__g.GP.on,__g.GP.res.length,__g.GP.base.length,__g.GP.res.map(x=>[x[0],Math.round(x[1]),Math.round(x[2]),Math.round(x[3])]),__g.NOGLW,__g.FPSC,document.getElementById('gpP').textContent]")
     for x in r[3]:print(x)

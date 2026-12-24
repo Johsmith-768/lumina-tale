@@ -16,12 +16,12 @@ function gpSet(c){const P=CanvasRenderingContext2D.prototype;
  atmo=c.na?()=>{}:GPO.atmo;darkness=c.na?()=>{}:GPO.darkness;emiPass=c.na?()=>{EMQ.length=0}:GPO.emiPass;{const a=document.getElementById('atmo');if(a)a.style.visibility=c.na?'hidden':''}
  GP.lr=GPLR=c.lr?1:0;resize()}
 const GPC=[['ไม่มีเงาเรือง',{ns:1}],['ไม่มีแสงบวก',{nl:1}],['ไม่มีบรรยากาศ',{na:1}],['ซ่อน HUD',{nh:1}],['ความละเอียด 1x',{lr:1}],['ปิดทั้งหมด',{ns:1,nl:1,na:1,nh:1,lr:1}]];
-function gpuProbe(){if(GP.on)return;GP.on=1;GP.ng=NOGLW;NOGLW=0;GP.fc=FPSC;FPSC=0;GP.res=[];GP.base=[];gpPanel('กำลังทดสอบ… อยู่นิ่งๆ ไม่ต้องแตะจอ (~50 วินาที)');
+function gpuProbe(){if(GP.on)return;GP.on=1;GP.ng=NOGLW;NOGLW=0;GP.fc=FPSC;FPSC=0;GP.res=[];GP.base=[];GP.lc=0;const CE=document.createElement;document.createElement=function(n){if(n==='canvas')GP.lc=performance.now();return CE.apply(this,arguments)};gpPanel('กำลังทดสอบ… อยู่นิ่งๆ ไม่ต้องแตะจอ (~1-2 นาที)');
  const seq=[];for(let i=0;i<GPC.length;i++){seq.push([-1,{}]);seq.push([i,GPC[i][1]])}
  let s=-1,t0=0,phase=0,cur=null;
- const fin=()=>{gpSet({});NOGLW=GP.ng||0;FPSC=GP.fc||0;GP.on=0;gpPanel();try{localStorage.setItem('lumina-gpuprobe',JSON.stringify({t:Date.now(),ua:navigator.userAgent,ver:VER,gfx:GFX,res:GP.res}))}catch(e){}};
+ const fin=()=>{document.createElement=CE;gpSet({});NOGLW=GP.ng||0;FPSC=GP.fc||0;GP.on=0;gpPanel();try{localStorage.setItem('lumina-gpuprobe',JSON.stringify({t:Date.now(),ua:navigator.userAgent,ver:VER,gfx:GFX,res:GP.res}))}catch(e){}};
  const tick=ts=>{if(!GP.on)return;FPSC=0;
-  if(s<0||ts-t0>(phase?3000:1000)){
+  if(s<0||(phase?ts-t0>3000:ts-t0>1000&&(ts-GP.lc>700||ts-t0>6000))){
    if(phase&&cur){const sec=(ts-t0)/1000,fps=GP.fr/sec,dr=GP.dn?GP.dr/GP.dn:0,ok=GP.fr?GP.ok*100/GP.fr:0;
     if(cur[0]<0)GP.base.push(fps);else{const b=GP.base[GP.base.length-1]||fps;GP.res.push([GPC[cur[0]][0],fps,b,fps-b,dr,ok,GP.lt/sec])}gpPanel()}
    if(phase||s<0){s++;phase=0;if(s>=seq.length){fin();return}cur=seq[s];GP.cfg=cur[1];gpSet(GP.cfg)}else phase=1;

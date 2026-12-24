@@ -11,6 +11,7 @@ function stgBake(){const S=2,w=200,h=136,cv=document.createElement('canvas');cv.
   for(let i=0;i<7;i++){const yy=40+i*9;g.fillStyle='#cfc8b4';g.beginPath();g.ellipse(Math.sin(i)*4,yy,8-i*.3,3.4,0,0,7);g.fill()}}
  }finally{g=g0}return cv}
 function stgProps(t){if(MAP.id!=='field'||Math.abs(cam.x-SQS.x)>W/Z/2+140||Math.abs(cam.y-SQS.y)>H/Z/2+140)return;if(!STG.cv)STG.cv=stgBake();g.drawImage(STG.cv,SQS.x-100,SQS.y-36,200,136)}
+let STB=0;
 function drawStatue(t){const done=sqDone(),S=sqSt(),hot=S&&S.k==='spot'&&S.map==='field'&&sqCh()===SQC[1];const{x,y}=SQS;const MB='#eef0f4',MS='#c9ced8',MD='#9aa1ae',OL='rgba(60,66,82,.75)',GD='#d9a93a',GL='#f6dc84';
  const P=(pts)=>{g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath()};
  const mar=(x0,y0,x1,y1)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,MB);gr.addColorStop(1,MS);return gr};
@@ -61,8 +62,8 @@ function drawStatue(t){const done=sqDone(),S=sqSt(),hot=S&&S.k==='spot'&&S.map==
   const gr=g.createRadialGradient(0,-60,4,0,-60,60);gr.addColorStop(0,'rgba(255,240,190,.32)');gr.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=gr;g.beginPath();g.arc(0,-60,60,0,7);g.fill()}
  g.restore();
  // offerings: candles + flower garland + bowls
- for(const[cx,cy,h]of[[-32,-2,10],[-24,1,7],[26,1,8],[34,-2,11]]){g.fillStyle='#fff8e6';g.fillRect(cx-1.8,cy-h,3.6,h);g.strokeStyle='rgba(120,100,70,.5)';g.lineWidth=.6;g.strokeRect(cx-1.8,cy-h,3.6,h);const f=1+.15*Math.sin(t/90+cx);g.save();g.shadowColor='#ffb84a';g.shadowBlur=8;g.fillStyle='#ffd86a';g.beginPath();g.ellipse(cx,cy-h-3*f,1.6,3*f,0,0,7);g.fill();g.fillStyle='#fff6d0';g.beginPath();g.ellipse(cx,cy-h-2.4*f,.7,1.6*f,0,0,7);g.fill();g.restore()}
+ for(const[cx,cy,h]of[[-32,-2,10],[-24,1,7],[26,1,8],[34,-2,11]]){g.fillStyle='#fff8e6';g.fillRect(cx-1.8,cy-h,3.6,h);g.strokeStyle='rgba(120,100,70,.5)';g.lineWidth=.6;g.strokeRect(cx-1.8,cy-h,3.6,h);if(STB)continue;const f=1+.15*Math.sin(t/90+cx);g.save();g.shadowColor='#ffb84a';g.shadowBlur=8;g.fillStyle='#ffd86a';g.beginPath();g.ellipse(cx,cy-h-3*f,1.6,3*f,0,0,7);g.fill();g.fillStyle='#fff6d0';g.beginPath();g.ellipse(cx,cy-h-2.4*f,.7,1.6*f,0,0,7);g.fill();g.restore()}
  const gc=['#ff8fb8','#ffd24a','#ffffff','#b48cff'];for(let k=0;k<13;k++){const u=k/12,xx=-22+u*44,yy=-15+Math.sin(u*Math.PI)*5;g.fillStyle=gc[k%4];g.beginPath();g.arc(xx,yy,2.3,0,7);g.fill();g.fillStyle='#4f9a44';g.beginPath();g.ellipse(xx+1.4,yy+1.6,1.6,.9,.6,0,7);g.fill()}
  for(const bx of[-12,12]){g.fillStyle='#c8962a';g.beginPath();g.ellipse(bx,3,5,1.8,0,0,7);g.fill();g.fillStyle='#e05a5a';g.beginPath();g.arc(bx-1.6,1.5,1.6,0,7);g.arc(bx+1.6,1.6,1.6,0,7);g.fill();g.fillStyle='#ffd24a';g.beginPath();g.arc(bx,.4,1.6,0,7);g.fill()}
  g.restore()
- if(hot){cGlow(SQS.x,SQS.y-80,46+6*Math.sin(t/250),'255,236,160',.5)}}
+ if(hot&&!STB){cGlow(SQS.x,SQS.y-80,46+6*Math.sin(t/250),'255,236,160',.5)}}
