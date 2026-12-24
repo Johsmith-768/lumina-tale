@@ -12,7 +12,7 @@ let XMA=0,XMANN=0;
 function xmDate(){const d=new Date(),m=d.getMonth(),day=d.getDate();return(m===11&&day>=11)||(m===0&&day<=7)}
 function xmCalc(){const o=GMS&&GMS.xm;return o==='on'?1:o==='off'?0:xmDate()?1:0}
 const XMON=()=>XMA===1,xmSnowOn=()=>XMA===1&&!!MAP&&MAP.id==='field';
-const XSANTA={n:'ซานต้าลูมินา',k:'santa',x:1702,y:1664,c:'santa',hair:'#f4f4f4',hv:'xsanta',mo:'sb'};
+const XSANTA={n:'ซานต้าลูมินา',k:'santa',x:1700,y:1524,c:'santa',hair:'#f4f4f4',hv:'xsanta',mo:'sb'};
 function xmApply(){let a=0;try{a=xmCalc()}catch(e){return}if(xmApply.done&&a===XMA)return;const was=XMA;xmApply.done=1;XMA=a;MSPR.clear();
  const i=NPC.findIndex(n=>n.k==='santa');if(a&&i<0)NPC.push(XSANTA);else if(!a&&i>=0)NPC.splice(i,1);
  if(MAP&&MAP.id==='field')try{tpGen()}catch(e){}

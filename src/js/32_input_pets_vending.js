@@ -18,6 +18,7 @@ cv.addEventListener('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.s
  if(dist(p.x,p.y,me.x,me.y-26)<20&&!me.at&&!me.cast){hold=false;toggleSit();return}
  {let bo=null,bd3=30;for(const[k,o]of others){const d=dist(p.x,p.y,o.rx,o.ry-26);if(d<bd3){bd3=d;bo=k}}if(bo){hold=false;playerUI(bo);return}}
  {let bi=null,bd2=24;for(const it of gi){const d=dist(p.x,p.y,it.x,it.y-10);if(d<bd2){bd2=d;bi=it}}if(bi){me.pick=bi.k;me.at=0;me.pend='';me.npc=null;hold=false;return}}
+ {const n=tsHit(p);if(n){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}}
  let best=null,bd=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,m.ry-T.r*(T.boss?2:1));if(d<T.r*(T.boss?2.2:1)+30&&d<bd){bd=d;best=m}}
  if(best){if(me.at!==best.id)me.pend='';me.at=best.id;me.lk=0;me.melee=0;me.npc=null;me.pick=0;hold=false;if(isCaster()){const ms=mainSpell();if(ms){if(!me.cast)useSk(ms)}else if(now()>(me.msWarn||0)){me.msWarn=now()+6000;toast('อัปเวทโจมตีก่อน แล้วตั้ง "เวทหลัก" ในหน้าสกิล')}}return}
  if(JS&&JS.on&&JS.id!==e.pointerId)return;if(me.cast){me.cast=null;toast('ยกเลิกการร่าย')}{const tn=now();if(me.at&&me.lk&&tn-(me.gt||0)<380){me.at=0;me.lk=0;toast('ปลดล็อกเป้าแล้ว')}else if(me.at)me.lk=1;me.gt=tn}me.pend='';me.npc=null;me.pick=0;me.mvCmd=0;me.melee=0;me.tx=p.x;me.ty=p.y;addFx('click',p.x,p.y,0,0,450)});

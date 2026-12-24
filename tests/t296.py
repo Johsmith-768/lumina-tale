@@ -25,7 +25,7 @@ async def m():
     await E("(GFX=2,0)")
     chk(await E("me.hs===0"),'old character keeps its style')
     # salon
-    await E("(me.hs=2,me.hairFree=1,me.z=50,hairSel=null,openNpc(NPC.find(n=>n.k==='hair')),0)");await A.wait_for_timeout(200)
+    await E("(me.hs=2,me.hairFree=1,me.z=50,hairSel=null,me.x=me.tx=NPC.find(n=>n.k==='hair').x,me.y=me.ty=NPC.find(n=>n.k==='hair').y+30,openNpc(NPC.find(n=>n.k==='hair')),0)");await A.wait_for_timeout(200)
     chk(await A.locator('#dB [data-hes]').count()==4 and await A.locator('#dB [data-hes="0"].on').count()==1,'4 eye shapes, round is the default')
     await A.click('#dB [data-hes="2"]');await A.wait_for_timeout(200);await A.screenshot(path='/tmp/t296_salon.png');await A.click('#dB [data-hok]')
     chk(await E("me.hs===12&&me.z===50"),'eyes change for free')
@@ -34,7 +34,7 @@ async def m():
     # sprites
     await E("(me.x=TOWN.x+110,me.y=TOWN.y+150,me.tx=me.x,me.ty=me.y,0)");await A.wait_for_timeout(2500);await A.screenshot(path='/tmp/t296_town.png')
     chk(await E("NPC.find(n=>n.k==='stor').skn==='lumi'&&NPCC.stor.key.includes('lumi')"),'Lumi sprite uses her outfit')
-    await E("(openNpc(NPC.find(n=>n.k==='stor')),0)");await A.wait_for_timeout(400);await A.screenshot(path='/tmp/t296_stor.png');await E("(closeDlg(),0)")
+    await E("(me.x=me.tx=NPC.find(n=>n.k==='stor').x,me.y=me.ty=NPC.find(n=>n.k==='stor').y+30,openNpc(NPC.find(n=>n.k==='stor')),0)");await A.wait_for_timeout(400);await A.screenshot(path='/tmp/t296_stor.png');await E("(closeDlg(),0)")
     await E("(save(true),0)");await A.wait_for_timeout(300);await A.reload();await A.wait_for_timeout(500);await A.click('#sxTitle');await A.wait_for_timeout(700);await A.screenshot(path='/tmp/t296_sel.png')
     await A.evaluate("()=>{__g['(sxShow(\"new\"),renderNew(),0)']}");await A.wait_for_timeout(300)
     chk(await A.locator('#sxEs button').count()==4,'creation screen has eyes')

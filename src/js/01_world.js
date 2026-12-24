@@ -1,5 +1,5 @@
 /* ---------- world ---------- */
-let WS=3200,TOWN={x:1600,y:1600,r:290},BOSS=null,BANDS=[],MAP=null,NPCS=[];let FOUNT=62;
+let WS=3200,TOWN={x:1600,y:1600,r:400},BOSS=null,BANDS=[],MAP=null,NPCS=[];let FOUNT=62;
 const inTown=(x,y)=>!!TOWN&&dist(x,y,TOWN.x,TOWN.y)<TOWN.r;
 const deco=[],flw=[];
 function genWorld(M){deco.length=0;flw.length=0;let sd=M.seed;const sr=()=>(sd=sd*16807%2147483647)/2147483647;if(M.arena){AGC=null;arenaWorld(M,sr);deco.sort((a,b)=>a.y-b.y);return}

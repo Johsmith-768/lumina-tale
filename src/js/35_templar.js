@@ -67,7 +67,7 @@ function msCraft(id){if(!me||!MSC[id]||!isTpl()||!sqDone())return;const[c,z]=MSC
  let left=c;for(const x of[...me.inv])if(x.id==='mshard'&&left>0){const q=Math.min(left,x.q);delItem(x,q);left-=q}me.z-=z;addItem(id,1);sfx('mvp');shake=4;addFx('txt',me.x,me.y-120,0,0,2400,{s:'🌙 '+IT[id].n,c:'#cfe0ff'});pushFx('b_msb',me.x,me.y,0,0,0);logAdd(`<span class="j">🌙 คราฟต์ ${esc(IT[id].n)} สำเร็จ!</span>`);renderBar();save(true);msUI(`คราฟต์ ${IT[id].n} สำเร็จ!`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-msc],[data-msg]');if(!b||!me)return;if(b.dataset.msc){msCraft(b.dataset.msc);return}if(!me.gm)return;if(b.dataset.msg==='sh'){addItem('mshard',200);toast('ได้เศษจันทรา x200');gmUI('ได้เศษจันทรา x200')}else if(b.dataset.msg==='ui')msUI()});
 /* ===== v0.9.34 Lumina banners: navy banner with the crescent-and-star, in the outpost and beside every rest-stop Lumi ===== */
-const LFO=[[-120,-205],[120,-205],[-255,45],[255,45]];
+const LFO=[[-62,-322],[62,-322],[-255,45],[250,6]];
 function lfPos(){const L=[];if(!MAP)return L;if(MAP.id==='field'&&TOWN){const{x,y}=TOWN;for(const[dx,dy]of LFO)L.push({x:x+dx,y:y+dy})}try{for(const n of kOut(MAP))L.push({x:n.x-46,y:n.y-4})}catch(e){}return L}
 function drawLFlag(x,y,t){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.22)';el(0,1,9,3.2);
  const pg=g.createLinearGradient(-2,0,2,0);pg.addColorStop(0,'#6a4424');pg.addColorStop(.5,'#b07a44');pg.addColorStop(1,'#5a3818');g.fillStyle=pg;g.fillRect(-1.6,-80,3.2,80);g.strokeStyle='rgba(40,24,10,.8)';g.lineWidth=.8;g.strokeRect(-1.6,-80,3.2,80);

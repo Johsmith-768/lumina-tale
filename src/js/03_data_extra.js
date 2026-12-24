@@ -31,7 +31,7 @@ function cardTier(id){const I=IT[id];if(!I||I.k!=='card')return'';if(I.prism)ret
 function iconCardMob(){cardMob={};for(let i=0;i<MT.length;i++)for(const e of MT[i].dr||[])if(IT[e[0]]&&IT[e[0]].k==='card'&&(cardMob[e[0]]===undefined||MT[i].mini||MT[i].own===e[0]))cardMob[e[0]]=i;for(const id in IT){const I=IT[id];if(I.ec&&ECM[I.ec]){const i=MT.findIndex(m=>m.n===ECM[I.ec]);if(i>=0)cardMob[id]=i}}}
 const CART={};/* card pictures: 38i_mob_cards.js */
 const uid=()=>Math.random().toString(36).slice(2,10);
-const NPC=[{n:'ป้าพยาบาล',k:'heal',x:1430,y:1716,c:'ac',hair:'#6a3b2a'},{n:'ร้านยา',k:'shop',x:1452,y:1530,c:'ar',hair:'#d9822b'},{n:'ช่างตีบวก',k:'refine',x:1690,y:1752,c:'sw',hair:'#3a3a3a'},{n:'ครูฝึกอาชีพ',k:'job',x:1500,y:1744,c:'mg',hair:'#d9d9e8'},{n:'พ่อค้าอุปกรณ์',k:'eqshop',x:1752,y:1546,c:'sw',hair:'#8a5a2b'},{n:'กิลด์นักผจญภัย',k:'quest',x:1584,y:1514,c:'kn',hair:'#c86b2a'},{n:'ลูมิ (คลังของ)',k:'stor',x:1775,y:1724,c:'ac',hair:'#7a2e3a'},{n:'นายทะเบียนกิลด์',k:'guild',x:1462,y:1446,c:'kn',hair:'#2c3a6e'},{n:'ช่างทำผม',k:'hair',x:1556,y:1836,c:'nv',hair:'#e88ab0',hs:4},{n:'ผู้เฝ้าหอคอย',k:'tower',x:1646,y:1836,c:'wz',hair:'#d9d9e8'},{n:'ช่างประดิษฐ์',k:'craft',x:1442,y:1622,c:'mc',hair:'#b06a3a'}];
+const NPC=[{n:'ป้าพยาบาล',k:'heal',x:1910,y:1522,c:'ac',hair:'#6a3b2a'},{n:'ร้านยา',k:'shop',x:1432,y:1424,c:'ar',hair:'#d9822b'},{n:'ช่างตีบวก',k:'refine',x:1318,y:1776,c:'sw',hair:'#3a3a3a'},{n:'ครูฝึกอาชีพ',k:'job',x:1436,y:1846,c:'mg',hair:'#d9d9e8'},{n:'พ่อค้าอุปกรณ์',k:'eqshop',x:1306,y:1500,c:'sw',hair:'#8a5a2b'},{n:'กิลด์นักผจญภัย',k:'quest',x:1706,y:1352,c:'kn',hair:'#c86b2a'},{n:'ลูมิ (คลังของ)',k:'stor',x:1823,y:1718,c:'ac',hair:'#7a2e3a'},{n:'นายทะเบียนกิลด์',k:'guild',x:1552,y:1318,c:'kn',hair:'#2c3a6e'},{n:'ช่างทำผม',k:'hair',x:1910,y:1676,c:'nv',hair:'#e88ab0',hs:4},{n:'ผู้เฝ้าหอคอย',k:'tower',x:1776,y:1400,c:'wz',hair:'#d9d9e8'},{n:'ช่างประดิษฐ์',k:'craft',x:1440,y:1704,c:'mc',hair:'#b06a3a'}];
 /* ---------- summon items: กิ่งไม้มรณะ (random monster) / กิ่งไม้โลหิต (random boss) ---------- */
 Object.assign(IT,ITJ.summon_branches);
 SHOPS.shop.push('dbranch');
@@ -73,7 +73,7 @@ const UQT={};let UREF=null;
   MT.push(Object.assign({},b,{n:b.n+'บริวารรุ้ง',lv:Math.max(b.lv,R0.lv-8),hp:Math.round(R0.hp*.1),atk:Math.round(R0.atk*.5),exp:Math.round(R0.exp*.08),jx:Math.round(R0.jx*.08),ag:0,as:0,cs:0,minion:1,umn:1,ub:i,dr:[['pshard',.3]]}));
   UQT[i]=[u,u+1]}}
 const ARN=[];{const L=[[{n:'ลูมิ (จุดพัก)',k:'kout',c:'ac',hair:'#7a2e3a'},300,880],[{n:'ร้านยา',k:'shop',c:'ar',hair:'#d9822b'},185,1090],[{n:'ป้าพยาบาล',k:'heal',c:'ac',hair:'#6a3b2a'},330,1150]];for(const s of[0,1])for(const[n,x,y]of L)ARN.push(Object.assign({},n,{x:s?2000-x:x,y}))}
-NPC.push({n:'ผู้คุมลานประลอง',k:'arena',x:1345,y:1520,c:'kn',hair:'#3a2a20'});
+NPC.push({n:'ผู้คุมลานประลอง',k:'arena',x:1238,y:1578,c:'kn',hair:'#3a2a20'});
 const PVID=new Map();let pvc=0,phs=0,kfs=0,phq=[],kfq=[],AGC=null;
 const inArena=(x,y)=>{const A=MAP&&MAP.arena;if(!A)return false;const dx=(x-A.x)/A.rx,dy=(y-A.y)/A.ry;return dx*dx+dy*dy<=1};
 const pvOn=()=>!!(me&&!me.dead&&inArena(me.x,me.y));

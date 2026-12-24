@@ -16,8 +16,8 @@ function eliteRoll(m){const T=m&&MT[m.t];if(!T||T.boss||T.mini||T.minion||T.wb||
 /* spawn zones: rings around town, each with its own quota so beginners always have targets */
 /* ---------- maps: each map is its own room; portals link them ---------- */
 const RESPAWN=3000,MAPS={
- field:{id:'field',n:'ทุ่งลูมินา',ws:3200,theme:'grass',seed:11,decoN:760,bg:'#24461f',mm:'#5f9e47',roads:1,town:{x:1600,y:1600,r:290},npc:1,arrive:{x:1600,y:1710},
-  bands:[{a:400,b:760,q:16,t:[[0,.7],[1,1]]},{a:760,b:1180,q:12,t:[[1,.5],[2,1]]},{a:1180,b:2050,q:10,t:[[2,.45],[3,1]]}],
+ field:{id:'field',n:'ทุ่งลูมินา',ws:3200,theme:'grass',seed:11,decoN:760,bg:'#24461f',mm:'#5f9e47',roads:1,town:{x:1600,y:1600,r:400},npc:1,arrive:{x:1600,y:1710},
+  bands:[{a:480,b:800,q:16,t:[[0,.7],[1,1]]},{a:800,b:1180,q:12,t:[[1,.5],[2,1]]},{a:1180,b:2050,q:10,t:[[2,.45],[3,1]]}],
   boss:{t:4,x:2760,y:500,first:60000,re:180000},
   portals:[{x:1600,y:90,to:'forest',ax:1200,ay:2240,n:'ป่านิลวัน · Lv 14–20'},{x:3110,y:1600,to:'desert',ax:180,ay:1200,n:'ทะเลทรายสุริยา · Lv 19–25'}]},
  forest:{id:'forest',n:'ป่านิลวัน',ws:2400,theme:'forest',seed:23,decoN:1000,bg:'#163013',mm:'#2f6a2a',arrive:{x:1200,y:2240},

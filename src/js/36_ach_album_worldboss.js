@@ -39,7 +39,7 @@ setInterval(achCheck,3000);
 
 
 /* ---------- world boss: every hour at :30 a dragon attacks south of town ---------- */
-const WBX=1600,WBY=2330;let wbHourDone=-1;
+const WBX=1600,WBY=2440;let wbHourDone=-1;
 function wbPhase(){const ms=Date.now(),h=Math.floor(ms/3600000),m=(ms%3600000)/60000;return{h,active:m>=30&&m<45,next:m<30?(30-m)*60:m>=45?(90-m)*60:0,left:m>=30&&m<45?(45-m)*60:0}}
 function wbHost(){if(WBT<0||!MAP||MAP.id!=='field'||!isHost()||!peersSeen)return;const P=wbPhase();let alive=null;for(const m of mobs.values())if(m.t===WBT){alive=m;break}
  if(P.active&&!alive&&wbHourDone!==P.h){spawnMob(WBT,WBX,WBY,9);wbHourDone=P.h;sys(`🐉 ${MT[WBT].n} บุกทางใต้ของเมือง!`)}

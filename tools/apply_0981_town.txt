@@ -1,0 +1,113 @@
+# v0.9.981 town r 400: stalls, open smithy, moon vault, healing pavilion. 1) builds src/js/38zd_town.js from the drafts 2) patches the parts that knew the old layout
+import re,json,sys
+sys.path.insert(0,'tools')
+M=open('mockups/market_npc.js').read();S=open('mockups/shop_stalls.js').read();V=open('mockups/vault_clinic.js').read()
+def cut(t,a,b,inc=False):
+    i=t.index(a);j=t.index(b,i);return t[i:j+(len(b) if inc else 0)]
+def one(t,a,b):
+    assert t.count(a)==1,(t.count(a),a[:70]);return t.replace(a,b)
+kit=cut(M,'const mkCoin=','function mkS1(p,t)')
+sh=cut(S,'const shPosts=','function shStall(k,p,t)')
+# moving parts leave the baked picture and are drawn live by TSL
+bub=cut(sh,"if(SHM!==1)for(let i=0;i<3;i++){const u=(t/1500+i/3)%1;","g.globalAlpha=1}",True);sh=one(sh,bub,'')
+gears=cut(sh,"nGear(-12,-15,7,","nGear(13,-14,6.4,'#d8784a',t/2000);",True);sh=one(sh,gears,'')
+fire=cut(sh,"if(SHM!==1){nF('#ff7a2a',-41,","g.globalAlpha=1}}",True);sh=one(sh,fire,'')
+sh=one(sh,"refine:[t=>{const f=.75+.25*Math.sin(t/130)+.08*Math.sin(t/57); /*","refine:[t=>{ /*")
+lip=cut(sh,"cP(-46,-8,34,4,1);cF('#5a4a4a'","-12,-4);",True)
+vk=cut(V,'const vcMoon=','const VCD={')
+va=cut(V,'vaultA:{','vaultB:{');cb=cut(V,'clinicB:{','function vcDraw')
+wheel=cut(va,"const r=Math.sin(t/1500)*.5;","2.7)}",True);va=one(va,wheel,'')
+vg="vcGlow(0,-31,30,'150,180,255',.22+.08*Math.sin(t/700));";va=one(va,vg,'')
+rip=cut(cb,"if(SHM!==1){g.strokeStyle='rgba(255,255,255,.7)'","g.globalAlpha=1}",True);cb=one(cb,rip,'')
+cg="vcGlow(0,-50,32,'140,255,220',.32+.1*Math.sin(t/600));";cb=one(cb,cg,'')
+hrt=cut(cb,"if(SHM!==1)for(let i=0;i<5;i++){const u=(t/2400","g.globalAlpha=1}",True);cb=one(cb,hrt,'')
+rip=one(rip,"0,0,7);g.stroke()","0,0,3.1416);g.stroke()")
+cb=cb.rstrip();assert cb.endswith('}}};'),cb[-20:]
+cb=cb[:-2]  # closes d:t=>{} and the entry; VCD itself is closed below
+js="""/* ===== v0.9.981 town r 400: a stall for every shop, an open smithy, Lumi's moon vault and the healing pavilion. Still parts are baked once (TSP), moving parts (TSL) are drawn live ===== */
+"""+kit+sh+vk+"const VCD={\n"+va.rstrip()+"\n"+cb+"};\n"+"""
+const TSL={ /* live layer of a building, key = NPC (shop/craft: over the front part) */
+shop:t=>{"""+bub+"""},
+craft:t=>{"""+gears+"""},
+refine:t=>{const f=.75+.25*Math.sin(t/130)+.08*Math.sin(t/57);"""+fire+lip+"""},
+stor:t=>{"""+wheel+vg+"""},
+heal:t=>{"""+rip+cg+hrt+"""}};
+/* building feet: [dx,dy] from the keeper, half width and height used for tapping, fading and lights */
+const TSB={shop:{d:[0,9],f:1},eqshop:{d:[0,9],f:1},craft:{d:[0,9],f:1},hair:{d:[0,9],f:1},refine:{d:[-4,-20]},stor:{d:[-33,-12],v:'vaultA'},heal:{d:[-38,-14],v:'clinicB'}},TSP=new Map(),TSF={};let TSN=0;
+const tsOn=n=>!!TSB[n.k]&&!!MAP&&MAP.id==='field';
+function tsSpr(k,p){const S=Math.min(3,Math.round(DPR*Z*10)/10),key=k+p,e=TSP.get(key);if(e&&e.S===S)return e;if(TSN<=0)return e||null;TSN--;const c=rcv(180*S,180*S),q=c.getContext('2d'),og=g,sm=SHM;g=q;q.setTransform(S,0,0,S,90*S,152*S);
+ try{if(p===0){q.fillStyle='rgba(30,20,40,.25)';el(0,TSB[k]&&TSB[k].v?3:2,TSB[k]&&TSB[k].v?64:58,TSB[k]&&TSB[k].v?10:9)}const f=k==='anvil'?0:TSB[k].v?VCD[TSB[k].v].d:SHD[k][p];if(k==='anvil')shAnvil(0);else for(SHM=1;SHM<3;SHM++)f(500)}catch(err){}SHM=sm;g=og;
+ const tc=trimCv(c),o={S,c:tc.c,x:tc.x/S-90,y:tc.y/S-152,w:tc.w/S,h:tc.h/S};TSP.set(key,o);return o}
+const tsPut=(k,p)=>{const e=tsSpr(k,p);if(e)g.drawImage(e.c,e.x,e.y,e.w,e.h)};
+function tsLive(k,t){if(!TSL[k])return;const sm=SHM;SHM=2;try{TSL[k](t)}catch(e){}SHM=sm;g.globalAlpha=1}
+/* a building fades while our own character stands behind it */
+function tsFade(n,x,y){const o=me&&me.y<y-3&&me.y>y-128&&Math.abs(me.x-x)<(TSB[n.k].v?66:58)?.42:1,a=TSF[n.k]==null?1:TSF[n.k];return TSF[n.k]=Math.abs(o-a)<.02?o:a+(o-a)*.16}
+function tsPush(Ls,n,t){const B=TSB[n.k],x=n.x+B.d[0],y=n.y+B.d[1],a=tsFade(n,x,y),D=(p,live)=>{g.save();g.translate(x,y);if(a<1){g.globalAlpha=a;tsPut(n.k,p)}else{tsPut(n.k,p);if(live)tsLive(n.k,t)}g.restore()};
+ Ls.push([B.f?n.y-1:y,()=>D(0,!B.f)]);
+ if(n.k==='refine')Ls.push([n.y-1,()=>{g.save();g.translate(n.x-36,n.y);g.scale(-1,1);tsPut('anvil',1);g.restore()}]);
+ if(B.f)Ls.push([n.y+9,()=>{D(1,1);const y0=n.y;n.y=y0+16;npcTag(n);n.y=y0-34;ncMark(n,t);drawNpcBub(n,t);n.y=y0}])}
+/* tap anywhere on a stall or building = talk to its keeper */
+function tsHit(p){if(!MAP||MAP.id!=='field')return null;for(const n of NPCS){const B=TSB[n.k];if(!B)continue;const x=n.x+B.d[0],y=n.y+B.d[1];if(Math.abs(p.x-x)<52&&p.y<y+4&&p.y>y-(B.v?100:104))return n}return null}
+function tsLights(L){for(const n of NPC){const B=TSB[n.k];if(!B)continue;const x=n.x+B.d[0],y=n.y+B.d[1];L.push(n.k==='refine'?[x-29,y-22,100]:[x,y-(B.v?46:60),88])}}
+/* big mini map inside the town: a plan of the town with one icon for each keeper */
+const TMI={heal:'💗',shop:'🧪',refine:'🔨',job:'🎓',eqshop:'🗡️',quest:'📜',stor:'📦',guild:'🛡️',hair:'💇',tower:'🗼',craft:'⚙️',arena:'⚔️',santa:'🎅'};
+function townMap(c,q){const w=c.width,R=TOWN.r+66,s=w/2/R,X=x=>(x-TOWN.x)*s+w/2,Y=y=>(y-TOWN.y)*s+w/2;q.fillStyle=MAP.mm;q.fillRect(0,0,w,w);q.fillStyle='#c9a46a';q.fillRect(0,Y(1560),w,80*s);q.fillRect(X(1560),0,80*s,w);q.fillStyle='#8a5f3a';q.beginPath();q.ellipse(w/2,w/2,(TOWN.r+20)*s,(TOWN.r+20)*s*.95,0,0,7);q.fill();q.fillStyle='#f0ddb4';q.beginPath();q.ellipse(w/2,w/2,(TOWN.r+4)*s,(TOWN.r+4)*s*.95,0,0,7);q.fill();
+ q.textAlign='center';q.textBaseline='middle';q.fillStyle='#fff';q.font='14px sans-serif';q.fillText(XMA?'🎄':'🔥',w/2,w/2);
+ for(const n of NPC){const i=TMI[n.k];if(!i)continue;const x=X(n.x),y=Y(n.y-24);q.fillStyle='#fffaf0';q.strokeStyle='#8a5f3a';q.lineWidth=1.2;q.beginPath();q.arc(x,y,10.5,0,7);q.fill();q.stroke();q.fillStyle='#000';q.font='13px sans-serif';q.fillText(i,x,y+1)}
+ q.fillStyle='#3d7bff';for(const o of others.values()){q.beginPath();q.arc(X(o.rx),Y(o.ry),3.6,0,7);q.fill()}
+ q.fillStyle='#fff';q.strokeStyle='#d8304a';q.lineWidth=2.6;q.beginPath();q.arc(X(me.x),Y(me.y),5,0,7);q.fill();q.stroke();q.textBaseline='alphabetic'}
+/* characters made before the move get one letter about it */
+function townMail(){if(!me||!MAP)return;me.cn=me.cn||{};if(me.cn.tw)return;me.cn.tw=1;if(me.lv<5)return;mailAdd({id:'town981',ic:'🏘️',t:'เมืองใหม่ใหญ่กว่าเดิม!',s:'ด่านพักลูมินาขยายแล้ว ร้านค้าและช่างอยู่ทางตะวันตก คลังกับที่พยาบาลอยู่ทางตะวันออก กิลด์และภารกิจอยู่ทางเหนือ ครูฝึกอาชีพอยู่ทางใต้ · แตะแผนที่ย่อในเมืองเพื่อดูว่าใครอยู่ตรงไหน',it:[['orange',5]]})}
+"""
+js=re.sub(r'/\* mock \(not in the game\).*?\*/\n?','',js)
+open('src/js/38zd_town.js','w').write(js)
+o=open('src/order.txt').read()
+if '38zd_town' not in o:open('src/order.txt','w').write(o.replace('js/39_start_news.js','js/38zd_town.js\njs/39_start_news.js'))
+from srcpatch import rep,done
+import srcpatch
+# --- NPC positions
+NP={'quest':[1706,1352],'guild':[1552,1318],'tower':[1776,1400],'shop':[1432,1424],'eqshop':[1306,1500],'craft':[1440,1704],'refine':[1318,1776],'job':[1436,1846],'heal':[1910,1522],'stor':[1823,1718],'hair':[1910,1676],'arena':[1238,1578]}
+f='js/03_data_extra.js';t=srcpatch.F[f]
+for k,(x,y) in NP.items():
+    t,n=re.subn(r"(k:'%s',x:)\d+,y:\d+(,c:'\w+',hair)"%k,r"\g<1>%d,y:%d\2"%(x,y),t);assert n==1,(k,n)
+srcpatch.F[f]=t;srcpatch.CH.add(f)
+rep("k:'santa',x:1702,y:1664","k:'santa',x:1700,y:1524")
+# --- town size, spawns
+rep("town:{x:1600,y:1600,r:290}","town:{x:1600,y:1600,r:400}");rep("bands:[{a:400,b:760,q:16,t:[[0,.7],[1,1]]},{a:760","bands:[{a:480,b:800,q:16,t:[[0,.7],[1,1]]},{a:800")
+rep("WBX=1600,WBY=2330","WBX=1600,WBY=2440")
+rep("let WS=3200,TOWN={x:1600,y:1600,r:290}","let WS=3200,TOWN={x:1600,y:1600,r:400}")
+# --- props
+T0=[{'k':'pole','x':1592,'y':1392,'fg':1},{'k':'dummy','x':1480,'y':1820},{'k':'dummy','x':1396,'y':1812},{'k':'crates','x':1944,'y':1770},{'k':'wagon','c':'#e9e2cc','x':1724,'y':1880},{'k':'wagon','c':'#e9c46a','x':1500,'y':1940},{'k':'barrel','x':1776,'y':1886},{'k':'barrel','x':1794,'y':1878},
+ *[{'k':'lamp','x':x,'y':y,'lt':1} for x,y in((1540,1470),(1660,1470),(1464,1560),(1740,1556),(1504,1716),(1716,1720),(1556,1975),(1644,1975),(330,1540),(330,1700),(700,1540),(1050,1540))],
+ {'k':'sign','t':'ป่านิลวัน ↑','d':-1,'x':1556,'y':1128},{'k':'sign','t':'⚔ ลานประลอง ←','d':-1,'x':1130,'y':1700},{'k':'sign','t':'ทะเลทราย →','d':1,'x':1985,'y':1556},{'k':'seat','a':-.3,'x':1554,'y':1586},{'k':'seat','a':.3,'x':1646,'y':1586},{'k':'seat','a':0,'x':1600,'y':1644}]
+s=srcpatch.F['js/22_scenery.js'];i=s.index("TP.push({k:'wagon',c:'#e9e2cc',x:1452");j=s.index("if(XMA)TP=TP.filter",i)
+rep(s[i:j],"TP.push("+','.join(re.sub(r'"(\w+)":',r'\1:',json.dumps(p,ensure_ascii=False,separators=(',',':'))).replace('"',"'") for p in T0)+");")
+rep("const cx=TOWN.x,cy=TOWN.y,R=306","const cx=TOWN.x,cy=TOWN.y,R=418");rep("for(let a=0;a<360;a+=4.6)","for(let a=0;a<360;a+=3.4)")
+rep("if([45,135,225,315].some(q=>Math.abs(a-q)<5))continue;","if([45,125,315].some(q=>Math.abs(a-q)<4)||Math.abs(a-207)<4||Math.abs(a-226)<9)continue;")
+rep("for(const a of[45,135,225,315]){const r=a*Math.PI/180;TP.push({k:'tower'","for(const a of[45,125,207,315]){const r=a*Math.PI/180;TP.push({k:'tower'")
+rep("if(p.k==='wagon')L.push([p.x,p.y-40,60])}return L}","if(p.k==='wagon')L.push([p.x,p.y-40,60])}tsLights(L);return L}")
+rep("LFO=[[-120,-205],[120,-205],[-255,45],[255,45]]","LFO=[[-62,-322],[62,-322],[-255,45],[250,6]]")
+# bunting now hangs between the two wagons on the south square
+rep(",Q=NPC.find(n=>n.k==='quest');\n if(GFX>0&&W1&&W2&&Q){const P=[[W1.x,W1.y-62*k],[Q.x+18,Q.y-14-150*k],[W2.x,W2.y-62*k]];const dk=duskK();for(let i=0;i<2;i++)",";\n if(GFX>0&&W1&&W2){const P=[[W1.x,W1.y-62*k],[W2.x,W2.y-62*k]];const dk=duskK();for(let i=0;i<1;i++)")
+rep("for(let j=1;j<6;j++){const s=j/6,px=","for(let j=1;j<10;j++){const s=j/10,px=")
+# --- ground
+rep("CAMPF=rcv(660*K,630*K)","CAMPF=rcv(900*K,860*K)");rep("g.setTransform(K,0,0,K,330*K,315*K)","g.setTransform(K,0,0,K,450*K,430*K)")
+rep("g.translate(-330,-315);dirt(g,660,630,15,120);g.translate(330,315);","g.translate(-450,-430);dirt(g,900,860,15,220);g.translate(450,430);")
+rep("for(let i=0;i<34;i++){const a=R()*6.28,d=120+R()*150;","for(let i=0;i<62;i++){const a=R()*6.28,d=120+R()*255;")
+rep("const Rr=rnd(9);for(let i=0;i<150;i++){const a=i/150*6.2832;","const Rr=rnd(9);for(let i=0;i<206;i++){const a=i/206*6.2832;")
+rep("g.drawImage(CAMPF,x-330,y-315,660,630);label('ด่านพักลูมินา · เขตปลอดภัย',x,y-r+72,'#fff8dc',14)","g.drawImage(CAMPF,x-450,y-430,900,860);label('ด่านพักลูมินา · เขตปลอดภัย',x,y-r-8,'#fff8dc',14)")
+rep("function sceneReset(){DCACHE={};","function sceneReset(){DCACHE={};if(!MAP.roads)TSP.clear();")
+# --- drawing, tapping, map
+rep("SPB=1;SFCB=2;PCB=2;logic();","SPB=1;SFCB=2;PCB=2;TSN=1;logic();")
+rep("for(const n of NPCS)if(vis(n.x,n.y)){if((n.k===","for(const n of NPCS)if(vis(n.x,n.y)){const ST=tsOn(n),SF=ST&&TSB[n.k].f;if(ST)tsPush(Ls,n,t);if((n.k===")
+rep("g.restore();npcTag(n);if(n.k==='quest'&&me&&","g.restore();if(!SF)npcTag(n);if(n.k==='quest'&&me&&")
+rep("ncMark(n,t);drawNpcBub(n,t)}])}","if(!SF){ncMark(n,t);drawNpcBub(n,t)}}])}")
+rep(" let best=null,bd=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,"," {const n=tsHit(p);if(n){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}}\n let best=null,bd=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,")
+rep("mmT=t+250;const c=$('#mm'),q=c.getContext('2d'),s=c.width/WS;","mmT=t+250;const c=$('#mm'),q=c.getContext('2d'),s=c.width/WS;if(me&&MAP.id==='field'&&c.classList.contains('big')&&inTown(me.x,me.y)){townMap(c,q);return}")
+rep("/* the v0.9.15 EXP letter was","townMail();\n /* the v0.9.15 EXP letter was")
+# --- texts
+rep("กลับไปหาลูมิที่เต็นท์คลังของในด่านพักลูมินา',map:'field',P:[[1738,1748]]","กลับไปหาลูมิที่คลังโดมจันทราในด่านพักลูมินา',map:'field',P:[[1792,1746]]")
+rep('"นายทะเบียนกิลด์" ทางขวาของเมือง','"นายทะเบียนกิลด์" ทางเหนือของเมือง')
+rep("const VER='0.9.980',NEWSD='24 ธ.ค.',NEWSN=142;","const VER='0.9.981',NEWSD='24 ธ.ค.',NEWSN=144;")
+rep("แลกของ ร้านผู้เล่น ลานประลอง ซานต้า และอื่น ๆ'];","แลกของ ร้านผู้เล่น ลานประลอง ซานต้า และอื่น ๆ','🏘️ เมืองใหม่ใหญ่กว่าเดิม: ทุกร้านมีแผงของตัวเอง โรงตีเหล็กมีเตาไฟกับทั่ง คลังโดมจันทรา และศาลาน้ำพุรักษา','🗺️ แตะแผนที่ย่อในเมือง เห็นไอคอนว่าใครอยู่ตรงไหน · แตะที่ตัวแผงหรืออาคารก็คุยได้'];")
+done()
