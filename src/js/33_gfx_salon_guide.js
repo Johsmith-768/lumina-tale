@@ -37,9 +37,9 @@ function hairOk(){const free=!me.hairFree,eo=hairEyeOnly(),nh=!free&&!eo&&ncHair
 const TUT=[null,{t:'ตีมอนให้ตาย',n:3,ev:'kill',z:300,it:[['red',5]],h:'แตะมอนรอบเมืองเพื่อโจมตี'},{t:'เก็บของที่มอนดรอป',n:1,ev:'pick',z:200,it:[['fly',3]],h:'แตะของบนพื้น หรือกด ☰ → เก็บของ'},{t:'อัปสเตตัส',n:1,ev:'stat',z:200,it:[['blue',3]],h:'กด ☰ → สเตตัส แล้วกด + ที่ STR/AGI/INT…'},{t:'อัปสกิล ทักษะพื้นฐาน',n:1,ev:'skill',z:300,it:[['red',5]],h:'กด ☰ → สกิล แล้วกด + ที่ ทักษะพื้นฐาน'},{t:'เปลี่ยนอาชีพที่ครูฝึก (Job Lv 10)',n:1,ev:'job',z:1000,it:[['orange',10],['bfly',3]],h:'เก็บ Job Lv ให้ถึง 10 และ ทักษะพื้นฐาน Lv 9 แล้วไปหาครูฝึกอาชีพ (ลูกศรชี้ทาง)'}];
 function tutEv(ev){if(!me||!me.tut||me.tut>5)return;const S=TUT[me.tut];if(S.ev!==ev)return;me.tutN=(me.tutN|0)+1;if(me.tutN<S.n)return;
  me.z+=S.z;for(const[id,q]of S.it)addItem(id,q);const st=me.tut;me.tut++;me.tutN=0;sfx('jlvl');addFx('txt',me.x,me.y-100,0,0,1800,{s:`ภารกิจสำเร็จ ${st}/5`,c:'#8dff6a'});
- logAdd(`<span class="j">ภารกิจมือใหม่ ${st}/5 สำเร็จ! ได้ ${S.z} z และ ${S.it.map(([id,q])=>IT[id].n+' x'+q).join(', ')}</span>`);toast(me.tut>5?'จบภารกิจมือใหม่แล้ว! ขอให้สนุกกับการผจญภัย':`ภารกิจต่อไป: ${TUT[me.tut].t}`);renderBar();save(true)}
+ logAdd(`<span class="j">ภารกิจมือใหม่ ${st}/5 สำเร็จ! ได้ ${S.z} z และ ${S.it.map(([id,q])=>IT[id].n+' x'+q).join(', ')}</span>`);if(!nqOn())toast(me.tut>5?'จบก้าวแรกแล้ว! เมนูอื่นเปิดให้แล้วที่ปุ่ม ☰':`ภารกิจต่อไป: ${TUT[me.tut].t}`);renderBar();save(true)}
 function tutTarget(){if(!me||!me.tut||me.tut>5)return null;const s=me.tut;
- if(s===1){let b=null,bd=1e9;for(const m of mobs.values()){const d=dist(me.x,me.y,m.rx,m.ry);if(d<bd&&!MT[m.t].boss){bd=d;b=m}}return b?{x:b.rx,y:b.ry}:null}
+ if(s===1||(s===5&&me.c==='nv'&&!gsReady())){const b=gsMob();return b?{x:b.rx,y:b.ry}:null}
  if(s===2){let b=null,bd=1e9;for(const it of gi){const d=dist(me.x,me.y,it.x,it.y);if(d<bd){bd=d;b=it}}return b?{x:b.x,y:b.y}:null}
  if(s===5&&MAP.id==='field'){const n=NPC.find(n=>n.k==='job');return n?{x:n.x,y:n.y}:null}return null}
 function drawTutArrow(t){const T=tutTarget();if(!T||me.dead)return;const d=dist(me.x,me.y,T.x,T.y);if(d<70)return;const a=Math.atan2(T.y-me.y,T.x-me.x),r=52+Math.sin(t/180)*4,x=me.x+Math.cos(a)*r,y=me.y-24+Math.sin(a)*r*.6;

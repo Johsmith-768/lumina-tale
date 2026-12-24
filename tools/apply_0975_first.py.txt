@@ -1,0 +1,52 @@
+import json
+def R(t,a,b,n=1):
+    assert t.count(a)==n,(t.count(a),a[:110]);return t.replace(a,b)
+J='src/js/'
+def ed(f,*rs):
+    s=open(f).read()
+    for r in rs:s=R(s,*r)
+    open(f,'w').write(s)
+import os
+o='src/order.txt';s=open(o).read()
+if '35f_first' not in s:s=R(s,'js/35b_newbie.js\n','js/35b_newbie.js\njs/35f_first_steps.js\n');open(o,'w').write(s)
+ed(J+'35_templar.js',("const S=TUT[me.tut];return`<span class=\"qt tut\">","if(nqOn())return gsCard();const S=TUT[me.tut];return`<span class=\"qt tut\">"))
+ed(J+'35b_newbie.js',
+ ("const k=me.lv+'|'+(isThird(me.c)?1:0);","const nq=nqOn(),k=me.lv+'|'+(isThird(me.c)?1:0)+(nq?'q':'');"),
+ ("b.hidden=!mlkOpen(b.dataset.act)}","b.hidden=nq?!NQM.includes(b.dataset.act):!mlkOpen(b.dataset.act)}"),
+ ("function mlkLv(lv){","function mlkLv(lv){if(nqOn())return;"))
+ed(J+'29_side_chapter.js',("\n hudT=0}\nfunction closeMenu()","\n hudT=0;mlkKey='';try{mlkApply()}catch(e){}}/* v0.9.975: this makes the menu anew, so the level locks have to be put back */\nfunction closeMenu()"))
+ed(J+'33_gfx_salon_guide.js',
+ ("if(s===1){let b=null,bd=1e9;for(const m of mobs.values()){const d=dist(me.x,me.y,m.rx,m.ry);if(d<bd&&!MT[m.t].boss){bd=d;b=m}}return b?{x:b.rx,y:b.ry}:null}","if(s===1||(s===5&&me.c==='nv'&&!gsReady())){const b=gsMob();return b?{x:b.rx,y:b.ry}:null}"),
+ ("'จบภารกิจมือใหม่แล้ว! ขอให้สนุกกับการผจญภัย'","'จบก้าวแรกแล้ว! เมนูอื่นเปิดให้แล้วที่ปุ่ม ☰'"))
+ed(J+'09_player_drops_fx.js',
+ ("$('#deadTxt').textContent='มือใหม่ไม่เสีย EXP เมื่อหมดสติ'","$('#deadTxt').textContent='มือใหม่ไม่เสีย EXP เมื่อหมดสติ · ครั้งหน้าเลือดเหลือน้อย แตะขวดยาที่แถวล่าง'"),
+ ("setTimeout(()=>{if(document.getElementById('mhint'))return;","setTimeout(()=>{if(document.getElementById('mhint')||nqOn())return;"))
+ed(J+'31_dialogs_quests_trade.js',("const b=`<div class=\"two\"><div class=\"cl\"><h6>ค่าสถานะ","const b=(me.lv<=30?`<p class=\"note stw0\">STR ตีแรง · AGI ตีไวและหลบ · VIT เลือดเยอะ · INT เวทแรง · DEX แม่นและยิงแรง · LUK คริ</p>`:'')+`<div class=\"two\"><div class=\"cl\"><h6>ค่าสถานะ"))
+ed(J+'39_start_news.js',
+ ("nb.dataset.k=1;nb.onclick=e=>{e.stopPropagation();newsAll()}","nb.dataset.k=1"),
+ ("if(A)A.onclick=e=>{e.preventDefault();newsAll()}","if(A)A.onclick=e=>{e.preventDefault();e.stopPropagation();newsAll()}"),
+ ("auInit();sfx('ui',.7);sxShow('sel');globJoin()});","auInit();sfx('ui',.7);if(sxFirst()&&cloud.ready){selSlot=0;sxShow('new')}else sxShow('sel');globJoin()});\n/* nobody has a character here yet: straight to making one, then straight into the common room */\nconst sxFirst=()=>!slots.some(valid)&&!cloud.gm;"),
+ ("if(k==='new'){$('#sxRoom2').textContent=codeOf();","if(k==='new'){$('#sxHave').hidden=!sxFirst();$('#sxRoom2').textContent=codeOf();"),
+ ("d.hs=hsel;pendChar=d;sxShow('lobby')}","d.hs=hsel;pendChar=d;const M=sxFirst()&&codeOf()==='main'&&roomList().find(r=>r.k==='main');sxShow('lobby');if(M&&!M.pw&&M.n<M.mx)lbEnter(M)}"))
+ed('src/page/body.html',('<span class="sxChip" id="sxRoom2" hidden></span>','<span class="sxChip" id="sxRoom2" hidden></span><button class="sxChip" id="sxHave" data-sx="back" hidden>มีตัวละครแล้ว? กู้เซฟ ›</button>'))
+f='src/page/styles.html';s=open(f).read()
+s+="""<style>/* v0.9.975 first steps */
+#sxNew #bGo{position:sticky;bottom:4px;z-index:3;box-shadow:0 5px 0 #a8681a,0 0 0 8px rgba(18,28,56,.55),0 12px 26px rgba(0,0,0,.6)}#sxNew .sxPanel{width:100%;box-sizing:border-box}
+@media (max-height:720px){#sxNew .sxPv{height:23vh}#sxNew .hairs{gap:6px}#sxNew .hairs button{width:33px;height:33px;min-height:33px}#sxNew .sxBig{height:52px;font-size:19px}}
+#sxTitle .sxNews{cursor:default}#sxTitle .sxAll{padding:8px 6px;margin:-6px -4px 0 6px}
+body.nq #nyI,body.nq #mlI,body.nq #bossI,body.nq #wbI,body.nq #pchip,body.nq #party,body.nq #xpI,body.nq #log,body.nq #slotrow .sq.emp,body.nq #slotrow [data-ba=tgt],body.nq #hotrow .pg,body.nq #ncTb{display:none!important}
+body.nq #menupop{grid-template-columns:repeat(3,minmax(0,1fr))}body.nq #menupop button{min-height:58px!important;font-size:15px}
+body.nq #buffs{width:calc(100vw - 108px);max-width:330px}body.nq #toast{top:34%}
+#buffs .qt.tut.gs{display:block;width:100%;box-sizing:border-box;position:relative;background:rgba(14,24,48,.9);border:2px solid #8dff6a;border-radius:14px;padding:8px 12px 9px;color:#fff;line-height:1.35;white-space:normal}
+.gs i,.gs em{display:block;font-style:normal;color:#bfe8b0;font-size:12.5px}.gs b{display:block;font-size:16px;font-weight:600;color:#fff}.gs s{display:flex;gap:5px;margin-top:6px;text-decoration:none}.gs q{flex:1;height:6px;border-radius:4px;quotes:none;background:linear-gradient(90deg,#8dff6a var(--p),#3a4668 var(--p))}.gs u{position:absolute;right:4px;top:0;padding:8px 8px 10px;color:#b9c6e6;font-size:12px;pointer-events:auto;cursor:pointer}
+#gsR,#gsT{position:fixed;z-index:24;pointer-events:none}#gsR[hidden],#gsT[hidden]{display:none}#gsR{box-sizing:border-box;border:4px solid #8dff6a;border-radius:18px;animation:gsP 1s ease-in-out infinite}#gsT{background:#8dff6a;color:#0d2a08;font:600 15px Mitr,sans-serif;border-radius:12px;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.35);max-width:calc(100vw - 16px);box-sizing:border-box}
+#gsR.hot{border-color:#ff5a4a;animation-name:gsH}#gsT.hot{background:#ff5a4a;color:#fff}@keyframes gsP{50%{box-shadow:0 0 0 6px rgba(141,255,106,.35),0 0 20px #8dff6a}}@keyframes gsH{50%{box-shadow:0 0 0 6px rgba(255,90,74,.35),0 0 20px #ff5a4a}}@media (prefers-reduced-motion:reduce){#gsR{animation:none}}
+.stw0{margin:0 0 6px!important;font-size:12px}</style>
+"""
+open(f,'w').write(s)
+N=['ผู้เล่นใหม่เริ่มง่ายขึ้น: ทำทีละก้าว มีวงเขียวชี้ปุ่มที่ต้องแตะ และเตือนให้กินยาตอนเลือดน้อย','สร้างตัวแรกแล้วเข้าเกมได้ทันที ปุ่มเริ่มผจญภัยเห็นตลอดบนจอเล็ก','แก้เมนูที่ควรเปิดตามเลเวล แต่โผล่มาครบทุกปุ่มตั้งแต่ Lv 1']
+ed(J+'39_start_news.js',("VER='0.9.974',NEWSD='24 ธ.ค.',NEWSN=131","VER='0.9.975',NEWSD='24 ธ.ค.',NEWSN=134"))
+f=J+'39_start_news.js';s=open(f).read();i=s.index('];',s.index('const NEWS=['));s=s[:i]+",'🔧 "+N[2]+"','✨ "+N[1]+"','🌱 "+N[0]+"'"+s[i:];open(f,'w').write(s)
+d=json.load(open('i18n/en.json'))
+for a,b in zip(N,["Easier start for new players: one step at a time, a green ring on the button to tap, and a reminder to drink a potion at low HP","After making your first character you go straight into the game, and the start button is always visible on small screens","Fixed: menus that should open with your level were all shown from Lv 1"]):d[a]=b
+json.dump(d,open('i18n/en.json','w'),indent=1,ensure_ascii=False)

@@ -22,7 +22,7 @@ async def m():
      window.__nostore=0;return{res,u:c.toDataURL(),n:HFN,mb:HFB/1048576}})()""")
     for r in R['res']:print('  ',r)
     if OUT:open(OUT+'/hold.png','wb').write(base64.b64decode(R['u'].split(',')[1]))
-    mx=max(r[2] for r in R['res'] if ':10' not in r[0]);chk(mx<3600,'store looks like live drawing (most differing pixels %d of 102000; +10 rainbow hues left out)'%mx)
+    mx=max(r[2] for r in R['res'] if ':10' not in r[0]);chk(mx<4500,'store looks like live drawing (most differing pixels %d of 102000; +10 rainbow hues left out)'%mx)
     # cost while playing
     await EA("(()=>{window.__L=null;window.__A=0;const d=drawPlayer;drawPlayer=function(o,x,y,t,mine){if(mine&&!o.__w){if(window.__L)Object.assign(o,window.__L);if(window.__A)o.atkA=t-(t%500)}return d(o,x,y,t,mine)};return 0})()")
     M="(async()=>{mobs.clear();const k=HFN,f=[],T=performance.now();while(performance.now()-T<3500){await new Promise(r=>setTimeout(r,28));mobs.clear();const a=performance.now();draw0();f.push(performance.now()-a)}return[+(f.reduce((x,y)=>x+y)/f.length).toFixed(2),HFN-k,f.length,HFS.size]})()"

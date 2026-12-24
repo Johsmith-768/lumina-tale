@@ -72,6 +72,7 @@ js/35c_lumina_set.js
 js/35d_jomyut.js
 js/35e_jm.js
 js/35b_newbie.js
+js/35f_first_steps.js
 js/36_ach_album_worldboss.js
 js/37_lobby_friends.js
 js/38_anticheat_shop.js
