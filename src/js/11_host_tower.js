@@ -35,14 +35,14 @@ function hostTick(dt){if(!MAP||!peersSeen||MAP.arena)return;smnTick(now());wbHos
   const td=TOWN?dist(m.x,m.y,TOWN.x,TOWN.y):1e9;const tk=TOWN?TOWN.r+(T.boss?BTOWN:24):0;if(td<tk){const k=tk/(td||1);m.x=TOWN.x+(m.x-TOWN.x)*k;m.y=TOWN.y+(m.y-TOWN.y)*k}bfgPush2(m);}}
 
 /* ---------- Trial Tower: 5 floors; the host runs the waves, everyone inside shares the run ---------- */
-const TWF=[{n:'ชั้น 1 · ทรายเดือด',w:[[8,4],[10,3],[9,2]]},{n:'ชั้น 2 · สุสานหลอน',w:[[11,4],[12,4],[13,2]]},{n:'ชั้น 3 · ฝูงวิญญาณ',w:[[13,4],[11,3],[9,2]]},{n:'ชั้น 4 · ลมหนาว',w:[[15,4],[17,3],[16,1]]},{n:'ชั้น 5 · ผู้คุมหอคอย',w:[[TWB,1],[18,2]]}];
+let TWF=[{n:'ชั้น 1 · ทรายเดือด',w:[[8,4],[10,3],[9,2]]},{n:'ชั้น 2 · สุสานหลอน',w:[[11,4],[12,4],[13,2]]},{n:'ชั้น 3 · ฝูงวิญญาณ',w:[[13,4],[11,3],[9,2]]},{n:'ชั้น 4 · ลมหนาว',w:[[15,4],[17,3],[16,1]]},{n:'ชั้น 5 · ผู้คุมหอคอย',w:[[TWB,1],[18,2]]}];
 const TWCD=15*60000;let TW={r:'',f:0,s:0,t:0},twEmpty=0,twLast='',twGot='';
 function twSpawn(f){const F=TWF[f-1];if(!F)return;const pl=Math.max(1,livePos().length),C={x:700,y:600};
  for(const[t0,c]of F.w){const B=MT[t0].boss,q=B?c:Math.ceil(c*(1+.35*(pl-1)));for(let i=0;i<q;i++){const a=R()*6.283,r=B?0:160+R()*300;spawnMob(t0,cl(C.x+Math.cos(a)*r,140,WS-140),cl(C.y+Math.sin(a)*r*.8,140,WS-140),-2)}}}
 function towerTick(t){if(!livePos().length){if(!twEmpty)twEmpty=t;if(t-twEmpty>20000&&TW.s){mobs.clear();TW={r:'',f:0,s:0,t:0}}return}twEmpty=0;
  if(TW.s===0)TW={r:uid(),f:0,s:1,t:t+12000};
  else if(TW.s===1){if(t>=TW.t){TW.f=1;TW.s=2;twSpawn(1)}}
- else if(TW.s===2){if(!mobs.size){if(TW.f>=TWF.length){TW.s=4;TW.t=t+30000}else{TW.s=3;TW.t=t+7000}}}
+ else if(TW.s===2){if(!mobs.size){if(TW.f>=TWF.length){TW.s=4;TW.t=t+30000}else{TW.s=3;TW.t=t+12000}}}
  else if(TW.s===3){if(t>=TW.t){TW.f++;TW.s=2;twSpawn(TW.f)}}
  else if(TW.s===4&&t>=TW.t)TW={r:'',f:0,s:0,t:0}}
 function twWatch(){if(!MAP||!MAP.tower||!me)return;if(MAP.endless){etWatch();return}const key=TW.r+':'+TW.f+':'+TW.s;if(key===twLast)return;twLast=key;const F=TWF[TW.f-1];

@@ -106,5 +106,6 @@ js/38zb_windows.js
 js/38zc_windows2.js
 js/38zd_town.js
 js/38ze_town2.js
+js/38zf_tower.js
 js/39_start_news.js
 page/tail.html

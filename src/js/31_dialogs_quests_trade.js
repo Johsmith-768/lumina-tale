@@ -476,7 +476,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.gma)gmAct(d.gma);
  else if(d.kreset){if(!dlgNpc||dlgNpc.k!=='job')return;const cost=skrCost(),kp=skSpent();if(!kp)return;if(me.z<cost){toast('เงินไม่พอค่าบริการรีเซ็ต');return}if(!skArm){skArm=1;b.textContent=`แตะอีกครั้งเพื่อยืนยัน (คืน ${kp} แต้มสกิล${cost?` · ${cost.toLocaleString()} z`:' · ฟรี'})`;return}skArm=0;me.z-=cost;me.skr=(me.skr|0)+1;me.skm={};for(const id of Object.keys(me.sk))if(SKL[id]&&!SKL[id].free&&id!=='basic')delete me.sk[id];me.skp+=kp;me.hot=hotNorm(me.hot).map(h=>SKL[h]&&!SKL[h].free&&!L(me,h)?'':h);me._eb=null;fixHp();renderBar();save(true);sfx('buff');toast(`รีเซ็ตสกิลแล้ว ได้แต้มสกิลคืน ${kp} แต้ม`);closeDlg();skillUI()}
  else if(d.sreset){if(!dlgNpc||dlgNpc.k!=='job')return;const cost=me.c==='nv'?0:rsCost(),sp=statSpent();if(!sp)return;if(me.z<cost){toast('เงินไม่พอค่าบริการรีเซ็ต');return}if(!rsArm){rsArm=1;b.textContent=`แตะอีกครั้งเพื่อยืนยัน (คืน ${sp} แต้ม${cost?` · ${cost.toLocaleString()} z`:''})`;return}rsArm=0;me.z-=cost;me.free+=sp;for(const k of['str','agi','vit','int','dex','luk'])me.st[k]=1;me._eb=null;fixHp();renderBar();save(true);sfx('buff');toast(`รีเซ็ตแล้ว ได้แต้มคืน ${sp} แต้ม`);statUI()}
- else if(d.twgo){if(me.lv<30)return;closeDlg();warp('tower',700+R()*60-30,1180)}
+ else if(d.twgo){const T=TWT[+d.twgo-1]||TWT[0];if(me.lv<T.lv)return;closeDlg();warp(T.id,700+R()*60-30,1180)}
  else if(d.twm){twMode=d.twm;towerUI(dlgNpc)}
  else if(d.etgo){if(me.lv<90)return;me.etSel=cl(+d.etgo|0,1,etMaxStart());closeDlg();warp('etower',700+R()*60-30,1180)}
  else if(trClick(d))return;
