@@ -16,14 +16,15 @@ function onGlob(ch){const live=new Set();for(const p of ch.peers){if(p.sameTab||
 function roomList(){const R=new Map([['main',Object.assign({},MAINRM,{n:0,pl:[]})]]);const add=(m,pl)=>{const M=lbMeta(m);if(!M)return;let r=R.get(M.k);if(!r){r=Object.assign(M,{n:0,pl:[]});R.set(M.k,r)}else if(r.k!=='main'&&!r.by&&M.by)Object.assign(r,M,{n:r.n,pl:r.pl});r.n++;r.pl.push(pl)};
  for(const p of globPeers.values())if(p.st===1&&p.rm)add(p.rm,p);if(me&&me.rmeta)add(me.rmeta,{n:me.n,c:me.c,lv:me.lv,mp:MAP?MAP.id:''});return[...R.values()]}
 function lbRender(){if($('#sxLob').hidden)return;const s=lbChar();const on=glob?globPeers.size+1:0;
- $('#lbOn').innerHTML=glob?`<span class="lbDot"></span> ออนไลน์ <b>${on}</b> คน`:roomOK===false?'🎮 โหมดเล่นคนเดียว':'<span class="lbDot"></span>กำลังเชื่อมต่อ…';{const o=$('#lbOff');if(o)o.hidden=roomOK!==false}
- $('#lbMe').innerHTML=s?`<canvas width="100" height="112" data-lbme="1"></canvas><div><div class="n">${esc(clip(s.n,14))}</div><div class="j">${(CLS[s.c]||CLS.nv).n} · Lv ${s.lv|0}</div></div>${s.ttl&&ACHM[s.ttl]?`<div class="tl">«${esc(ACHM[s.ttl][1])}»</div>`:''}`:'';
- const lv=s?s.lv|0:1,all=roomList().filter(r=>!r.h),f=all.filter(r=>lbTab==='all'||(lbTab==='lv'&&lv>=r.ml&&r.n<r.mx)||(lbTab==='open'&&!r.pw)||(lbTab==='pvp'&&r.pv));
- $('#lbTabs').innerHTML=[['all',`ทั้งหมด ${all.length}`],['lv','เข้าได้'],['open','ไม่ล็อก'],['pvp','PvP']].map(([k,n])=>`<button data-lbt="${k}" class="${lbTab===k?'on':''}">${n}</button>`).join('');
- f.sort((a,b)=>(b.k==='main')-(a.k==='main')||b.n-a.n);
- $('#lbList').innerHTML=f.map(r=>{const full=r.n>=r.mx,ok=lv>=r.ml&&!full,mp=(r.pl.find(p=>p.mp)||{}).mp,host=r.by||(r.pl[0]&&r.pl[0].n)||'';
-  return`<button class="lbRm${full?' full':''}${ok&&r.ml&&lv>=r.ml?' hl':''}" data-lbj="${esc(r.k)}"><div class="ic">${r.ic}</div><div style="min-width:0"><div class="n">${esc(r.t)}${r.pv?'<span class="bd pv">PvP</span>':''}${r.pw?'<span class="bd lk">🔒</span>':''}</div><div class="m">${r.k==='main'?'ห้องรวมสำหรับทุกคน':esc(host)}${mp&&MAPS[mp]?' · '+esc(MAPS[mp].n):''}</div></div><div class="r"><div class="p">${full?'เต็ม':`${r.n}/${r.mx}`}</div><div class="lv">${r.ml?`Lv ${r.ml}+`:'ทุกเลเวล'}</div><div class="bars">${Array.from({length:Math.min(r.mx,16)},(_,i)=>`<i class="${i<r.n?'on':''}"></i>`).join('')}</div></div></button>`}).join('')||'<div class="lbEmpty">ยังไม่มีห้องในหมวดนี้ ลองสร้างห้องใหม่</div>';
- $('#lbLog').innerHTML=lbLog.slice(-12).map(x=>`<div>${x}</div>`).join('')||'<div style="opacity:.6">ยังไม่มีใครคุย</div>';$('#lbLog').scrollTop=1e5}
+ $('#lbOn').innerHTML=glob?`<span class="lbDot"></span> ออนไลน์ ${on} คน`:roomOK===false?'🎮 โหมดเล่นคนเดียว':'<span class="lbDot"></span>กำลังเชื่อมต่อ…';$('#lbLast').hidden=roomOK===false;{const o=$('#lbOff');if(o)o.hidden=roomOK!==false}
+ const lv=s?s.lv|0:1,all=roomList().filter(r=>!r.h),M=all.find(r=>r.k==='main'),o2=all.filter(r=>r.k!=='main'),f=o2.filter(r=>lbTab==='all'||(lbTab==='lv'&&lv>=r.ml&&r.n<r.mx)||(lbTab==='open'&&!r.pw)||(lbTab==='pvp'&&r.pv));
+ $('#lbMain').innerHTML=`<div><b>${esc(M.t)}</b><small>ห้องรวม ทุกเลเวล · ${M.n}/${M.mx} คน</small></div><button class="xgo" data-lbj="main">${M.n>=M.mx?'เต็ม':'เข้าเลย'}</button>`;
+ $('#lbTabs').innerHTML=[['all',`ทั้งหมด ${o2.length}`],['lv','เข้าได้'],['open','ไม่ล็อก'],['pvp','PvP']].map(([k,n])=>`<button data-lbt="${k}" class="${lbTab===k?'on':''}">${n}</button>`).join('');
+ f.sort((a,b)=>b.n-a.n);
+ $('#lbList').innerHTML=f.map(r=>{const full=r.n>=r.mx,low=lv<r.ml,mp=(r.pl.find(p=>p.mp)||{}).mp,host=r.by||(r.pl[0]&&r.pl[0].n)||'';
+  return`<button class="lbRm${full?' full':''}" data-lbj="${esc(r.k)}"><div class="ic${r.pv?' pv':''}">${r.ic}</div><div class="tx"><div class="n">${esc(r.t)}</div><div class="m">${[r.pv?'PvP':'',r.ml?`Lv ${r.ml} ขึ้นไป`:'ทุกเลเวล',esc(host),mp&&MAPS[mp]?esc(MAPS[mp].n):''].filter(Boolean).join(' · ')}</div></div><div class="r">${r.n}/${r.mx}<small${full||low||r.pw?' class="no"':''}>${full?'เต็ม':low?'เลเวลไม่ถึง':r.pw?'🔒 ใส่รหัส':'เข้าได้'}</small></div></button>`}).join('')||`<div class="lbEmpty">${o2.length?'ยังไม่มีห้องในหมวดนี้':'ยังไม่มีห้องของผู้เล่น สร้างห้องชวนเพื่อนได้เลย'}</div>`;
+ $('#lbLast').innerHTML=lbLog.length?lbLog[lbLog.length-1]:'💬 ยังไม่มีใครคุย แตะเพื่อทักทาย';
+ $('#lbLog').innerHTML=lbLog.slice(-20).map(x=>`<div>${x}</div>`).join('')||'<div style="opacity:.75">ยังไม่มีใครคุย</div>';$('#lbLog').scrollTop=1e5}
 function lbModal(h){const m=$('#lbModal');if(!h){m.hidden=true;m.innerHTML='';return}m.innerHTML=`<div class="lbD">${h}</div>`;m.hidden=false}
 function lbNewUI(err){const F=lbForm||(lbForm={t:(lbChar()?clip(lbChar().n,10)+' ':'')+'ปาร์ตี้',mx:8,ml:0,ic:'⚔️',pw:'',pv:0});
  lbModal(`<div class="lbDh">สร้างห้องใหม่<button data-sx="lclose">ปิด</button></div><div class="lbDb"><div class="l">ชื่อห้อง</div><input id="lbT" maxlength="24" value="${esc(F.t)}">
@@ -49,6 +50,7 @@ $('#sxLob').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if(b.dataset.lbj){lbJoinUI(b.dataset.lbj);return}
  if(b.dataset.lbjoin){const r=roomList().find(r=>r.k===b.dataset.lbjoin);if(!r)return;if(r.pw&&lbHash(r.k+'|'+($('#lbPw').value||''))!==r.pw){lbJoinUI(r.k,'รหัสผ่านไม่ถูก');return}lbEnter(r);return}
  if(b.dataset.lbf){lbSyncForm();const f=b.dataset.lbf,v=b.dataset.v;lbForm[f]=f==='ic'?v:+v;lbNewUI();return}
+ if(k==='lchat'){const c=$('#lbChat');c.hidden=!c.hidden;$('#lbLog').scrollTop=1e5;return}
  if(k==='lback'){pendChar=null;sxShow('sel')}else if(k==='lnew'){lbForm=null;lbNewUI()}else if(k==='lclose')lbModal('');else if(k==='lhelp')lbModal(OFFH);else if(k==='lcode')lbCodeUI();
  else if(k==='lcodego'){const c=($('#lbCode').value||'').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,20);if(!c){lbCodeUI('ใส่รหัสเป็นภาษาอังกฤษหรือตัวเลข');return}const r=roomList().find(r=>r.k===c);if(r&&!r.h){lbJoinUI(c);return}lbEnter({k:c,t:'ห้องลับ '+c,ic:'🔑',mx:16,ml:0,pw:'',pv:0,h:1})}
  else if(k==='lmake'){lbSyncForm();const F=lbForm,t=clip((F.t||'').trim(),24);if(!t){lbNewUI('ตั้งชื่อห้องก่อน');return}const s=lbChar();if(s&&(s.lv|0)<F.ml){lbNewUI(`เลเวลคุณ (${s.lv|0}) ต่ำกว่าขั้นต่ำที่ตั้ง`);return}const code='r'+uid().slice(0,7);const pw=(F.pw||'').trim();lbEnter({k:code,t,ic:F.ic,mx:F.mx,ml:F.ml,pw:pw?lbHash(code+'|'+pw):'',pv:F.pv,h:0,by:s?s.n:''});if(glob){globCh=[++globCs,`★ สร้างห้อง "${t}"`];globPush()}}

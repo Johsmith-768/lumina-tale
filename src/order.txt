@@ -1,5 +1,6 @@
 page/head.html
 page/styles.html
+page/start_css.html
 page/body.html
 js/00_core.js
 js/01_world.js
@@ -107,5 +108,6 @@ js/38zd_town.js
 js/38ze_town2.js
 js/38zf_tower.js
 js/38zg_statue.js
+js/38zh_start.js
 js/39_start_news.js
 page/tail.html

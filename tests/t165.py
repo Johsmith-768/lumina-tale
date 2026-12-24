@@ -30,7 +30,7 @@ async def main():
     # delete then restore
     i=sl.index('Alice')
     await P.evaluate(f"selSlot={i}") if False else None
-    await P.click('#bDel');await P.click('#bDel');await P.wait_for_timeout(300)
+    await P.click('#sxMore');await P.click('#bDel');await P.click('#bDel');await P.wait_for_timeout(300)
     print('dead',await P.evaluate("localStorage.getItem('lumina-dead')"))
     print('3 restore deleted:',await restore(c,True))
     # other account code

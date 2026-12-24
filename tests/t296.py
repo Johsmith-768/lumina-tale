@@ -38,7 +38,7 @@ async def m():
     await E("(save(true),0)");await A.wait_for_timeout(300);await A.reload();await A.wait_for_timeout(500);await A.click('#sxTitle');await A.wait_for_timeout(700);await A.screenshot(path='/tmp/t296_sel.png')
     await A.evaluate("()=>{__g['(sxShow(\"new\"),renderNew(),0)']}");await A.wait_for_timeout(300)
     chk(await A.locator('#sxEs button').count()==4,'creation screen has eyes')
-    await A.click('#sxEs [data-es="3"]');await A.click('#sxHs [data-hs="1"]');await A.wait_for_timeout(400);chk(await E("hsel")==16,'creation packs style + eyes');await A.screenshot(path='/tmp/t296_new.png')
+    await A.click('[data-ntb=es]');await A.click('#sxEs [data-es="3"]');await A.click('[data-ntb=hs]');await A.click('#sxHs [data-hs="1"]');await A.wait_for_timeout(400);chk(await E("hsel")==16,'creation packs style + eyes');await A.screenshot(path='/tmp/t296_new.png')
     await A.evaluate("()=>{__g['(sxShow(\"sel\"),0)']}");await A.click('#bEnter');await A.click('[data-sx=lcode]');await A.fill('#lbCode','main');await A.click('[data-sx=lcodego]');await A.wait_for_timeout(1000);chk(await E("me.hs")==14,'saved')
     chk(len(errs)==0,'no page errors %s'%errs[:2]);print(f'{ok}/{n}');await b.close()
 asyncio.run(m())
