@@ -9,7 +9,7 @@ async def main():
       await ctx.add_init_script("window.__fpaT=1;try{localStorage.setItem('lumina-gfx','2');localStorage.removeItem('lumina-fps')}catch(e){}")
       A=await page2(ctx,errs,'T'+str(thr),sv('Alice','rk',99,'roomFA'+str(thr),[],1000,jlv=50))
       cdp=await ctx.new_cdp_session(A);await cdp.send('Emulation.setCPUThrottlingRate',{'rate':thr})
-      await A.wait_for_timeout(16000)
+      await A.wait_for_timeout(28000)
       r=await A.evaluate("()=>[__g.FPSC,__g.FPA.cap]");res[thr]=r;print('throttle',thr,'cap',r)
       if thr==6:
         # settings: force full → uncapped; then 30 → capped
