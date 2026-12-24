@@ -1,0 +1,4 @@
+/* ===== v0.9.9910 special outfits of the knights: กุหลาบเหล็ก (sk_knb) = beat 50 bosses as อัศวิน/จอมอัศวิน (me.knb) · เกล็ดมรกต (sk_knc) = take part in beating มังกรโบราณ (field world boss) as one ===== */
+const KNN=50,knJob=c=>c==='kn'||c==='rk';
+function knBoss(T){if(!me||me.gm||!knJob(me.c))return;const had=jyHas('sk_knb');me.knb=Math.min(9999,(me.knb|0)+1);if(!had){if(me.knb>=KNN)jySkin('sk_knb','ล้มบอสครบ 50 ตัวในฐานะอัศวิน');else if(me.knb%10===0)toast(`👘 ล้มบอสในฐานะอัศวิน ${me.knb}/${KNN}`)}if(T.bk==='adragon')jySkin('sk_knc','ล้มมังกรโบราณในฐานะอัศวิน')}
+const knRow=()=>`<div class="req"><div><span>👘 กุหลาบเหล็ก · ล้มบอสในฐานะอัศวิน</span><span class="${jyHas('sk_knb')?'ok':'no'}">${jyHas('sk_knb')?'ได้แล้ว':`${Math.min(KNN,me.knb|0)}/${KNN}`}</span></div><div><span>👘 เกล็ดมรกต · ล้มมังกรโบราณ บอสโลกในทุ่งลูมินา</span><span class="${jyHas('sk_knc')?'ok':'no'}">${jyHas('sk_knc')?'ได้แล้ว':'ยังไม่ได้'}</span></div></div>`;

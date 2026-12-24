@@ -1,0 +1,16 @@
+import sys
+sys.path.insert(0,'tools')
+from srcpatch import rep,done
+rep("const HZK=!(o.skn&&SKN[o.skn])&&typeof","const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&typeof")
+rep("HZK(t);if(o.hrf>=7)glowOff();","HZK(t);if(o.hrf>=7)glowOff();if(SK&&SK.arm)SK.arm(t);")
+rep("if(SKO&&SKO.hv&&!(SKO.skn&&SKN[SKO.skn])){clkHat(t);return true}return false};","if(SKO&&SKO.hv&&(!(SKO.skn&&SKN[SKO.skn])||SKN[SKO.skn].h)){clkHat(t);return true}return false};")
+rep("c==='rk'?'#3ae0ff':c==='ab'?'#ffd84a':FIRIS[L])||'#6a4a30'","c==='rk'?'#e0a030':c==='ab'?'#ffd84a':FIRIS[L])||'#6a4a30'")
+rep("const jySkn=(p,k)=>p.c==='jm'?","const jySkn=(p,k)=>p.c==='rk'?(k==='knB'?'rkB':k==='knC'?'rkC':k):p.c==='jm'?")
+rep("if(T.boss){cnt('b');jrBoss(T)}","if(T.boss){cnt('b');jrBoss(T);try{knBoss(T)}catch(e){}}")
+rep("jyu:me.jyu|0,","jyu:me.jyu|0,knb:me.knb|0,")
+rep("s.jyu=cl(s.jyu|0,0,9999);","s.jyu=cl(s.jyu|0,0,9999);s.knb=cl(s.knb|0,0,9999);")
+rep("${me.c==='jm'?jyRow()+jmRow():''}","${me.c==='jm'?jyRow()+jmRow():me.c==='rk'?knRow():''}")
+rep("${me.c==='jy'?jyRow():''}","${me.c==='jy'?jyRow():me.c==='kn'?knRow():''}")
+rep("VER='0.9.991',NEWSD='24 ธ.ค.',NEWSN=160;","VER='0.9.9910',NEWSD='24 ธ.ค.',NEWSN=163;")
+rep("และประวัติอัปเดต โฉมใหม่'];","และประวัติอัปเดต โฉมใหม่','🐉 ชุดพิเศษเกล็ดมรกต: ล้มมังกรโบราณ (บอสโลก) ในฐานะอัศวิน','🌹 ชุดพิเศษกุหลาบเหล็ก: ล้มบอสครบ 50 ตัวในฐานะอัศวิน · ดูความคืบหน้าที่ครูฝึกอาชีพ','☀️ อัศวินและจอมอัศวินได้ชุดใหม่ สุริยราชสีห์ เห็นทรงผมเต็มๆ และใส่หมวกได้ทุกใบ'];")
+done()
