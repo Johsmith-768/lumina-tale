@@ -25,6 +25,7 @@ The owner writes Thai → **always reply in Thai**.
 ## Session state (updated 22 ธ.ค. 2026) — start here in a new chat
 - Version numbering (owner 20 ธ.ค.): after v0.9.92 the next releases are v0.9.921, v0.9.922, v0.9.923 … (one step per "ทำเลย"). VER is display-only (string compare in tests still works: '0.9.921'>'0.9.92'). Script names tools/apply_09921.py etc.
 - Live: v0.9.991, artifact version `1798124721-a30f`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, tests/, HANDOFF.md, handoff/).
+- **Version numbers (owner, 24 ธ.ค.):** the version after 0.9.991 is **0.9.9910**, then 0.9.9911, 0.9.9912 … (+1 on the last number). Do not go to 0.9.992 or 1.0 unless the owner says so.
 - Source of truth = `src/` (page/*.html, js/*.js, data/*.json, order.txt). Patches: tools/apply_09XX.py via tools/srcpatch.py (`rep(old,new,n)`, `done()` rebuilds index.html). Never restore src from a snapshot after adding files.
 - Online build: copy i18n output to dist.html, then `cd online && python3 build.py` → online/index.html (includes fbshim.js) → GitHub. The artifact gets dist.html (publish_files), not online/index.html.
 - NOTE: HANDOFF was split into handoff/*.md on 22 ธ.ค. 2026 (nothing removed; only headings moved). Release lines now go to the end of handoff/history-0.9.83+.md (tools/ship.sh does it).
