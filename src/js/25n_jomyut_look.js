@@ -1,7 +1,7 @@
 /* ===== v0.9.938 จอมยุทธ (class jy): outfits, sword look, poses. Three looks: jA2 จันทร์คราม = the job's own clothes (CLK.jy), jB2 เพลิงชาด and jC2 ไผ่หยก = skins (sk_jyb, sk_jyc).
    j* = drawing helpers (jHem fades a colour in, jS strokes, jSleeve bell sleeve from shoulder to hand, jRib flat ribbon, jCoat open coat, jCross collar, jSash, jPend jade + tassel). The real weapon is drawn by cWeapon; a plain sword gets jyBlade.
    Poses: JYM[k] = [ms, keyframes]; o.jyA = {k,t} set by playFx (35d). Drafts: handoff/drafts/jomyut*.js ===== */
-const jT=t=>Math.sin(t/620),jSw=(t,a)=>{const o=SKO||{};return o.mv?-4*(a||1)+Math.sin(+o.wk||0)*1.4:jT(t)*(a||1)*.9};
+const jT=t=>Math.sin(t/640),jSw=(t,a)=>{const o=SKO||{};return o.mv?-4*(a||1)+Math.sin(+o.wk||0)*1.4:jT(t)*(a||1)*.9};
 /* fade a colour in over a shape */
 const jHem=(D,c,y0,y1,x0,x1)=>vClip(D,()=>{const q=g.createLinearGradient(x0||0,y0,x1||0,y1);q.addColorStop(0,`rgba(${c},0)`);q.addColorStop(1,`rgba(${c},1)`);g.fillStyle=q;g.fillRect(-40,-70,80,90)});
 const jS=(c,w,...P)=>{g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(P[0],P[1]);for(let i=2;i<P.length;i++){const s=P[i];if(s.length===2)g.lineTo(...s);else if(s.length===4)g.quadraticCurveTo(...s);else g.bezierCurveTo(...s)}g.stroke();g.restore()};

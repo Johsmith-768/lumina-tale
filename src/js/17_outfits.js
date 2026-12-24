@@ -4,7 +4,7 @@ function lmMoon(x,y,r,c1,c2,t,gl){const k=r/10;g.save();g.translate(x,y);g.scale
  g.beginPath();g.arc(0,0,10,a1,a2+(a2<a1?Math.PI*2:0));g.arc(cx,cy,ri,Math.atan2(I2[1]-cy,I2[0]-cx),Math.atan2(I1[1]-cy,I1[0]-cx),true);g.closePath();
  const gr=g.createLinearGradient(-10,-10,10,10);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fill();g.lineWidth=1.4;g.strokeStyle='#2a1d1a';g.stroke();
  g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?1.7:5.8;g.lineTo(3.2+Math.cos(a)*L,-2.6+Math.sin(a)*L)}g.closePath();g.fillStyle='#fff8d8';g.fill();g.lineWidth=1;g.stroke();g.restore()}
-const JIR={wz:'#7a6af0',wl:'#a06aff',ht:'#2aa08a',rg:'#e0a020',pr:'#c0709a',ab:'#ffb03a'};const CLK={};const skOf=(o,c)=>o.skn&&SKN[o.skn]||(o.skn==='job0'?null:CLK[c])||null;
+const JIR={wz:'#7a6af0',wl:'#a06aff',ht:'#2aa08a',rg:'#e0a020',pr:'#c0709a',ab:'#ffb03a',as:'#a04ae0',gx:'#c04aff',ro:'#c0306a',sc:'#e0407a',bs:'#d0702a',mt:'#ff8a2a'};const CLK={};const skOf=(o,c)=>o.skn&&SKN[o.skn]||(o.skn==='job0'?null:CLK[c])||null;
 function clkHat(t){const o=SKO;hatGlowOn(o.hrf|0,t);drawHead(o.hv,t);glowOff();hatSparks(o.hrf|0,t)}
 CLK.tp={get full(){return !(SKO&&SKO.hv)},n:'เทมพลาร์',p:{b:'#8a929e',b2:'#4a525e',tr:'#c8343a',lg:'#5a626e',bt:'#6a5040',sl:'#8a929e',robe:0},
  back(t){const w=Math.sin(t/450)*1.4;g.beginPath();g.moveTo(-7,-33);g.quadraticCurveTo(-17+w,-16,-19+w,0);g.lineTo(-4,-3);g.closePath();cF('#f2eee4',-19,-33,-4,0);g.strokeStyle='#b8ae98';g.lineWidth=1;g.stroke()},
@@ -223,7 +223,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&
  if(!(PZ&&PZ.st)){g.save();g.translate(-8.4,-31);g.rotate(PZ&&PZ.arm!=null?PZ.arm:fly?.3+.22*(+o.__flyM||0)+.14*Math.sin(t/hT(600)+.6):.12+(mv?Math.sin(ph)*.25:0));poArm(J.sl||J.b);if(LC[c]&&!SK)bracer(c);poHand(0,15,0);cAccH(o,t);g.restore()}
  if(SK)SK.torso(t,J);else if(T2[c])T2[c](t,J,o);else cTorso(c,o,t,J);if(!SK&&LC[c]){leafMantle(c,o,t);leafClasp(c,t)}
  g.beginPath();g.arc(0,-42,11,0,7);cF(CSK,-11,-53,11,-31);
- if(!(SK&&SK.full)&&!HZK&&c!=='as'&&c!=='gx'){cFace(c,o,t)}
+ if(!(SK&&SK.full)&&!HZK&&(SK||c!=='as'&&c!=='gx')){cFace(c,o,t)}
  cAccN(o,t);
  if(HZK){if(o.hrf>=7)glowOn(o.hrf|0,t,10);HZK(t);if(o.hrf>=7)glowOff();if(SK&&SK.arm)SK.arm(t);if(o.hrf>=10)hatSparks(o.hrf|0,t)}else if(SK){if(!SK.full)cHair(o,false);SK.head(t)}else{ const hood=c==='as'||c==='gx'||c==='rg',helm=c==='kn'||c==='rk'||c==='mt';
  if(!hood&&!helm)cHair(o,false);else if(c==='rg'&&!o.hv)cHair(o,false);

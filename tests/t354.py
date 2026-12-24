@@ -33,7 +33,7 @@ async def m():
     chk(await E("shd(shd('#ffffff',-.2),-.2)")=='rgb(163,163,163)','shade of a shade is not black')
     await E("(me.c='rg',equip(me.inv.find(x=>x.id==='sk_htb')),0)");await W(600);await A.screenshot(path='/tmp/t354_town.png')
     # save and load
-    await E("(save(true),0)");chk(await E("JSON.parse(localStorage.getItem('lumina-online-v2')).slots.find(Boolean).jkb.ht")>=51,'progress saved');chk(await E("migrate(Object.assign(JSON.parse(JSON.stringify(ser())),{jkb:{wz:'x',ht:-4,zz:9}})).jkb&&JSON.stringify(migrate(Object.assign(JSON.parse(JSON.stringify(ser())),{jkb:{wz:'x',ht:-4,zz:9}})).jkb)")=='{"wz":0,"ht":0,"pr":0}','a broken number is cleaned')
+    await E("(save(true),0)");chk(await E("JSON.parse(localStorage.getItem('lumina-online-v2')).slots.find(Boolean).jkb.ht")>=51,'progress saved');chk(await E("migrate(Object.assign(JSON.parse(JSON.stringify(ser())),{jkb:{wz:'x',ht:-4,zz:9}})).jkb&&JSON.stringify(migrate(Object.assign(JSON.parse(JSON.stringify(ser())),{jkb:{wz:'x',ht:-4,zz:9}})).jkb)")=='{"wz":0,"ht":0,"pr":0,"as":0,"ro":0,"bs":0}','a broken number is cleaned')
     # another player sees it
     B=await page(ctx,errs,'B',sv('เรด','sw',70,'main',[],10));await B.wait_for_timeout(2500);chk(await B.evaluate("()=>[...__g.others.values()].some(o=>o.p.skn==='rgB')"),'another player sees the outfit')
     # icons and the item page

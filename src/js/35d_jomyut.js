@@ -38,7 +38,7 @@ function jySkin(id,w){if(jyHas(id)||!addItem(id,1))return;sfx('mvp');shake=Math.
 function jyFull(){me.jyu=Math.min(9999,(me.jyu|0)+1);if(me.jyu>=JYN)jySkin('sk_jyc','ใช้กระบี่พันกลีบตอนจังหวะเต็มครบ 100 ครั้ง');else if(me.jyu%25===0)toast(`👘 ฝึกกระบี่พันกลีบ ${me.jyu}/${JYN}`)}
 function jyAsani(){if(me&&jyJob(me.c))jySkin('sk_jyb','ล้มอสนีกาฬด้วยตัวเองในฐานะจอมยุทธ')}
 /* the two skins grow with the job */
-const jySkn=(p,k)=>p.c==='wl'&&k==='wzB'?'wlB':p.c==='rg'&&k==='htB'?'rgB':p.c==='ab'&&k==='prB'?'abB':p.c==='rk'?(k==='knB'?'rkB':k==='knC'?'rkC':k):p.c==='jm'?(k==='jB2'?'jB3':k==='jC2'?'jC3':k):k;
+const jySkn=(p,k)=>p.c==='gx'&&k==='asB'?'gxB':p.c==='sc'&&k==='roB'?'scB':p.c==='mt'&&k==='bsB'?'mtB':p.c==='wl'&&k==='wzB'?'wlB':p.c==='rg'&&k==='htB'?'rgB':p.c==='ab'&&k==='prB'?'abB':p.c==='rk'?(k==='knB'?'rkB':k==='knC'?'rkC':k):p.c==='jm'?(k==='jB2'?'jB3':k==='jC2'?'jC3':k):k;
 const jyRow=()=>`<div class="req"><div><span>👘 เพลิงชาด · ล้มอสนีกาฬด้วยตัวเอง</span><span class="${jyHas('sk_jyb')?'ok':'no'}">${jyHas('sk_jyb')?'ได้แล้ว':'ยังไม่ได้'}</span></div><div><span>👘 ไผ่หยก · ใช้กระบี่พันกลีบตอนจังหวะเต็ม</span><span class="${jyHas('sk_jyc')?'ok':'no'}">${jyHas('sk_jyc')?'ได้แล้ว':`${Math.min(JYN,me.jyu|0)}/${JYN}`}</span></div></div>`;
 /* ---------- light swords ---------- */
 const JYP=[{o:'40,120,255',m:'95,195,255',g:['#3f93f4','#a8e4ff'],pt:['#c8f0ff','#ffffff','#ffc4dc']},{o:'255,80,40',m:'255,170,80',g:['#ee4a34','#ffc070'],pt:['#ffd27a','#fff2c0','#ff8a6a']},{o:'20,150,100',m:'90,225,170',g:['#2fae84','#b4f6d6'],pt:['#bff5d6','#ffffff','#8fe0b0']},{o:'110,50,235',m:'190,130,255',g:['#7a3cf0','#d2b0ff'],pt:['#ffe08a','#ffffff','#cfa8ff']}],JYGS={};

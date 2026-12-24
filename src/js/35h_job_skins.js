@@ -1,5 +1,5 @@
-/* ===== v0.9.9911 special outfits of the mage, archer and priest lines: beat 50 bosses as the second or third job (me.jkb = {wz,ht,pr}). Outfits: 25q ===== */
-const JKN=50,JKL={wz:['sk_wzb','ผลึกเหมันต์','จอมเวท'],ht:['sk_htb','จิ้งจอกสนธยา','นักธนู'],pr:['sk_prb','ไข่มุกสมุทร','พระ']},JK3={wl:'wz',rg:'ht',ab:'pr'},jkLine=c=>JK3[c]||(Object.hasOwn(JKL,c)?c:''),
+/* ===== v0.9.9911 special outfits of the mage, archer and priest lines (v0.9.9912: and assassin, rogue, smith): beat 50 bosses as the second or third job (me.jkb = {wz,ht,pr,as,ro,bs}). Outfits: 25q, 25r ===== */
+const JKN=50,JKL={wz:['sk_wzb','ผลึกเหมันต์','จอมเวท'],ht:['sk_htb','จิ้งจอกสนธยา','นักธนู'],pr:['sk_prb','ไข่มุกสมุทร','พระ'],as:['sk_asb','ใยจันทร์','นักฆ่า'],ro:['sk_rob','สลัดลมฟ้า','นักเลงเงา'],bs:['sk_bsb','ร้านขนมหวาน','ช่าง']},JK3={wl:'wz',rg:'ht',ab:'pr',gx:'as',sc:'ro',mt:'bs'},jkLine=c=>JK3[c]||(Object.hasOwn(JKL,c)?c:''),
  jkN=o=>{const r={};for(const k in JKL)r[k]=cl((o&&typeof o==='object'&&o[k])|0,0,9999);return r};
 function jkBoss(){if(!me||me.gm)return;const l=jkLine(me.c);if(!l)return;const[id,,w]=JKL[l],q=me.jkb=jkN(me.jkb);q[l]=Math.min(9999,q[l]+1);if(jyHas(id))return;if(q[l]>=JKN)jySkin(id,'ล้มบอสครบ 50 ตัวในสาย'+w);else if(q[l]%10===0)toast(`👘 ล้มบอสในสาย${w} ${q[l]}/${JKN}`)}
 const jkRow=()=>{const l=me&&jkLine(me.c);if(!l)return'';const[id,n,w]=JKL[l],h=jyHas(id);return`<div class="req"><div><span>👘 ${n} · ล้มบอสในสาย${w}</span><span class="${h?'ok':'no'}">${h?'ได้แล้ว':`${Math.min(JKN,jkN(me.jkb)[l])}/${JKN}`}</span></div></div>`};
