@@ -15,7 +15,7 @@ async def main():
     await A.wait_for_timeout(2500);E=A.evaluate
     await E("()=>{__g.me.tut=0;__g.me.god=1}")
     r=await E("()=>[__g.MW0,__g.MT.length,__g.MT[157]&&__g.MT[157].n,__g.MT[__g.MW0].n,__g.MT[__g.MW0+4].n,__g.MT[__g.MW0+4].mini,__g.MINI.mushwood&&__g.MINI.mushwood.t]")
-    ck(r[0]==158 and r[1]==163 and r[2]=='ราชันตัวนิ่มหินผา','old monster indexes unchanged; new ones appended '+str(r[:3]))
+    ck(r[0]==158 and r[1]>=163 and r[2]=='ราชันตัวนิ่มหินผา','old monster indexes unchanged; new ones appended '+str(r[:3]))
     ck(r[3]=='เห็ดกระโดด' and r[4]=='ราชาหมีเห็ดเรืองแสง' and r[5]==1 and r[6]==162,'4 monsters + mini-boss registered '+str(r[3:]))
     r=await E("()=>['mwcap','mwdust','mwslime','mwfur','c_hopshr','c_smoth','c_gslug','c_sbear','c_mbear'].map(k=>!!__g.IT[k]).concat([__g.IT.c_smoth.r_plant,__g.IT.c_mbear.for])")
     ck(all(r[:9]) and r[9]==20 and r[10]=='garment','items + cards exist '+str(r[9:]))

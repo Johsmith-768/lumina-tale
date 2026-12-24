@@ -37,9 +37,10 @@ function sover(t,ph){const b=Math.sin(ph)*2.2,s=Math.sin(ph),pu=.5+.5*Math.sin(p
  g.restore();dots(ph,8,42,0,110,'220,190,255')}
 Object.assign(NMOB,{twgate:(t,ph)=>at(0,0,0,.84,.84,()=>gate(t,ph)),twfurn:(t,ph)=>at(0,0,0,.84,.84,()=>furn(t,ph)),twstar:(t,ph)=>at(0,0,0,.86,.86,()=>sover(t,ph))});for(const k of['twgate','twfurn','twstar']){GHK.add(k);XHAT[k]=null}}
 const twK=(o)=>{MT.push(Object.assign({},MT[TWB],o));return MT.length-1};
-const TWB1=twK({n:'ผู้เฝ้าประตูหอคอย',lv:40,hp:20000,atk:145,exp:14000,jx:11000,el:'e',dv:'twgate',h:104,bx:22,rc:'formless',sa:null,dr:[['blue',1],['scape',.15],['fboots',.1],['smithc',.4],['c_fknight',.03]],mvp:[['blue',1],['frostblade',.08],['lbow',.08]]}),
- TWB3=twK({n:'แม่ทัพหอคอยเพลิง',lv:95,hp:240000,atk:560,exp:150000,jx:120000,el:'f',dv:'twfurn',h:112,bx:26,rc:'formless',dr:[['blue',1],['darmor',.08],['dboots',.08],['fcape',.1],['smithc',.7],['c_fknight',.08]],mvp:[['blue',1],['dring',.08],['dhelm',.08],['dsword',.06],['istaff',.06],['dbow',.06]]}),
- TWB4=twK({n:'จอมราชันหอคอยดารา',lv:125,hp:650000,atk:850,exp:420000,jx:330000,el:'h',dv:'twstar',h:130,bx:26,rc:'formless',dr:[['blue',1],['starmor',.06],['stcape',.07],['stboots',.07],['smithc',1],['c_fknight',.1]],mvp:[['blue',1],['stamulet',.07],['stsword',.05],['ststaff',.05],['stbow',.05],['stcrown',.03]]});
+const TWB1=twK({n:'ผู้เฝ้าประตูหอคอย',lv:40,hp:20000,atk:145,exp:14000,jx:11000,el:'e',dv:'twgate',h:104,bx:22,rc:'formless',sa:null,dr:[['blue',1],['scape',.15],['fboots',.1],['smithc',.4],['c_twgate',.04]],mvp:[['blue',1],['frostblade',.08],['lbow',.08]]}),
+ TWB3=twK({n:'แม่ทัพหอคอยเพลิง',lv:95,hp:240000,atk:560,exp:150000,jx:120000,el:'f',dv:'twfurn',h:112,bx:26,rc:'formless',dr:[['blue',1],['darmor',.08],['dboots',.08],['fcape',.1],['smithc',.7],['c_twfurn',.04]],mvp:[['blue',1],['dring',.08],['dhelm',.08],['dsword',.06],['istaff',.06],['dbow',.06]]}),
+ TWB4=twK({n:'จอมราชันหอคอยดารา',lv:125,hp:650000,atk:850,exp:420000,jx:330000,el:'h',dv:'twstar',h:130,bx:26,rc:'formless',dr:[['blue',1],['starmor',.06],['stcape',.07],['stboots',.07],['smithc',1],['c_twstar',.04]],mvp:[['blue',1],['stamulet',.07],['stsword',.05],['ststaff',.05],['stbow',.05],['stcrown',.03]]});
+ALBC=null;cardMob=null; /* the album and the card pictures look the new keepers up again */
 const TWT=[
 {id:'tower',lv:30,n:'ทรายและสุสาน',c:'#c8923a',b:TWB1,F:[['ทรายเดือด',[[8,3],[10,3]]],['สุสานหลอน',[[11,3],[12,4]]],['ฝูงวิญญาณ',[[13,4],[48,2]]],['สวนเห็ดราตรี',[[158,3],[159,2],[160,2]]],['ผู้เฝ้าประตู',[[TWB1,1],[13,2]]]],
  z:[3000,80],ex:8,it:[['orange',10],['blue',5],['gbox',1]],eq:['frostblade','lbow','astaff','hmace','fplate','scape','srobe','fboots','larmor','bring','bshield'],sh:'เกราะ อาวุธ Lv 30–48'},
