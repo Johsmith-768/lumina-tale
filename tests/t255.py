@@ -55,7 +55,7 @@ async def main():
     r=await E("()=>{const t0=performance.now();for(let i=0;i<200;i++){__g.scnClouds(__g.now()+i*16);__g.scnLeaves()}return (performance.now()-t0)/200}")
     ck(r<1.5,'clouds + leaves cost %.3f ms/frame'%r)
     # leaves toggle in settings
-    await E("()=>__g.soundUI()");await A.wait_for_timeout(400)
+    await E("()=>__g['(wS=\"gfx\",soundUI(),0)']");await A.wait_for_timeout(400)
     t1=await E("()=>{const b=document.querySelector('[data-scn=lf]');return b&&b.textContent}")
     await A.click('[data-scn=lf]');await A.wait_for_timeout(300)
     t2=await E("()=>{const b=document.querySelector('[data-scn=lf]');return [b&&b.textContent,localStorage.getItem('lumina-scn'),__g.SCN.lf]}")

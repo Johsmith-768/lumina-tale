@@ -63,10 +63,8 @@ function vendStart(){const it=[];if(VS)for(const u in VS.s){const x=invFind(u);i
  if(!it.length){vendSetupUI('ยังไม่ได้เลือกของ');return}if(it.length>8){vendSetupUI('เลือกได้สูงสุด 8 อย่าง');return}
  me.vdT=clip(($('#vTitle').value||'').trim(),20)||me.n+' ขายของ';me.vd={n:me.vdT,it};me.vdInc=0;me.sit=true;me.at=0;me.tx=me.x;me.ty=me.y;closeDlg();sfx('buff');toast('เปิดร้านแล้ว! เพื่อนแตะตัวคุณเพื่อซื้อ · ปิดร้านที่เมนู ☰');renderBar();netTick(true)}
 function vendClose(why){if(!me.vd)return;me.vd=null;me.sit=false;if(why)toast(why);renderBar();if(dlgKind==='vendme')closeDlg()}
-function vendMineUI(){if(!me.vd)return;openDlg('ร้านของฉัน',`<p style="margin:0 0 6px"><b>${esc(me.vd.n)}</b> · ขายได้แล้ว <b class="gold">${(me.vdInc||0).toLocaleString()} z</b></p>${me.vd.it.map(e=>{const x=invFind(e.u);return x?`<div class="vrow">${ico(x)}<span class="vn">${esc(inm(x))}</span><b>x${e.q}</b><small>${e.pr.toLocaleString()} z</small></div>`:''}).join('')}<button class="big warn" data-vclose="1" style="margin-top:8px">ปิดร้าน</button>`,null,'vendme')}
-function vendUI(k,msg){const o=others.get(k);if(!o||!o.p.vd){toast('ร้านนี้ปิดแล้ว');closeDlg();return}const V=o.p.vd;
- openDlg(clip(String(V.n||'ร้านค้า'),20),`<p class="note" style="margin:0 0 6px">ร้านของ ${esc(clip(o.p.n,14))} · เงินคุณ <b class="gold">${me.z.toLocaleString()} z</b></p>${(Array.isArray(V.it)?V.it:[]).map(a=>{if(!Array.isArray(a)||!IT[a[1]])return'';const x={id:a[1],q:a[2]|0,r:a[3]|0,c:Array.isArray(a[4])?a[4].filter(c=>IT[c]):[],xs:a[5]?1:0},pr=Math.max(1,a[6]|0);
-  return`<div class="vrow">${ico(x)}<span class="vn">${esc(inm(x))}${x.c.length?`<br><small>${x.c.map(c=>esc(IT[c].n)).join(', ')}</small>`:''}</span><small>x${x.q}<br>${pr.toLocaleString()} z</small><button data-vbuy="${esc(k)}" data-vu="${esc(String(a[0]))}" data-vn="1">ซื้อ</button>${x.q>1&&stackable(x.id)?`<button data-vbuy="${esc(k)}" data-vu="${esc(String(a[0]))}" data-vn="${x.q}">ทั้งหมด</button>`:''}</div>`}).join('')||'<p>ของหมดแล้ว</p>'}${msg?`<p style="font-weight:600;margin:6px 0 0">${esc(msg)}</p>`:''}`,null,'vendbuy');dlgVend=k}
+
+
 let dlgVend='';
 function vendBuy(k,u,n){if(me.gm){toast('ตัว GM ซื้อของผู้เล่นไม่ได้');return}const o=others.get(k);if(!o||!o.p.vd){toast('ร้านนี้ปิดแล้ว');return}if(susOf(o)){toast('ร้านนี้ถูกตรวจพบความผิดปกติ ซื้อไม่ได้');return}if(o.p.gm){toast('ร้านของ GM ซื้อไม่ได้');return}
  const a=(o.p.vd.it||[]).find(a=>Array.isArray(a)&&String(a[0])===u);if(!a||!IT[a[1]]){vendUI(k,'ของชิ้นนี้ขายไปแล้ว');return}const q=cl(n|0,1,a[2]|0),tot=q*Math.max(1,a[6]|0);

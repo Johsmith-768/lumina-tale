@@ -89,7 +89,7 @@ function friendHTML(msg){const L=frList(),my=frId(),inRoom=me&&me.rmeta;
   <p style="margin:10px 0 4px"><b>เพื่อน ${L.length}/50</b> · ออนไลน์ ${L.filter(f=>frPeerByFid(f.id)).length}</p>${rows||'<p class="note">ยังไม่มีเพื่อน แตะตัวผู้เล่นในเกมแล้วกด "เพิ่มเพื่อน" หรือใส่รหัสเพื่อนด้านล่าง</p>'}
   <div style="display:flex;gap:6px;margin-top:10px"><input id="frCode" maxlength="6" placeholder="รหัสเพื่อน 6 ตัว" style="flex:1;min-width:0;font:15px Mitr,sans-serif;padding:6px 10px;border-radius:9px;border:2px solid #c9d4ee;text-transform:uppercase"><button data-fradd="1">เพิ่ม</button></div>
   ${msg?`<p style="font-weight:600;margin:8px 0 0">${esc(msg)}</p>`:''}<p class="note" style="margin:8px 0 0">ต้องออนไลน์ทั้งคู่ถึงจะเพิ่มเพื่อน กระซิบ หรือชวนเข้าห้องได้ · คำชวนเข้าห้องข้ามรหัสผ่านให้</p>`}
-function friendUI(msg){frBadge();if(me)openDlg('เพื่อน',friendHTML(msg),null,'friend');else lbModal(`<div class="lbDh">เพื่อน<button data-sx="lclose">ปิด</button></div><div class="lbDb" style="max-height:70vh;overflow:auto">${friendHTML(msg)}</div>`)}
+
 function friendClick(b){const d=b.dataset;
  if(d.fradd){const v=(document.getElementById('frCode')||{}).value||'';friendUI(frRequest(v));return true}
  if(d.frok){const r=FRQ.find(r=>r.id===d.frok);if(r){frAdd(r.id,r);FRQ.splice(FRQ.indexOf(r),1);frSend(FA,[++frS,r.id,1]);toast(`เป็นเพื่อนกับ ${r.n} แล้ว`)}friendUI();return true}

@@ -103,5 +103,6 @@ js/38y_gates_arena.js
 js/38z_edges.js
 js/38za_asani_art.js
 js/38zb_windows.js
+js/38zc_windows2.js
 js/39_start_news.js
 page/tail.html

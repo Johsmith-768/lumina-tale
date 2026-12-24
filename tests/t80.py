@@ -19,8 +19,8 @@ async def main():
     # ---- 1. trade happy path
     k=await A.evaluate("[...__g.others.keys()][0]");await A.evaluate("k=>__g.playerUI(k)",k);await A.click('[data-trreq]')
     await B.wait_for_timeout(4000);await B.click('[data-tracc]');await A.wait_for_timeout(1500)
-    await A.click('[data-tradd="a1"][data-q="1"]');await A.wait_for_timeout(100);await A.click('[data-tradd="a2"]')
-    await B.fill('#trz','300');await B.click('[data-tradd="b1"][data-q="all"]')
+    await A.click('[data-wtp="a1"]');await A.click('[data-tradd="a1"][data-q="1"]');await A.wait_for_timeout(100);await A.click('[data-wtp="a2"]');await A.click('[data-tradd="a2"]')
+    await B.fill('#trz','300');await B.click('[data-wtp="b1"]');await B.click('[data-tradd="b1"][data-q="all"]')
     await A.click('[data-trlock]');await B.click('[data-trlock]');await A.wait_for_timeout(1500)
     await A.click('[data-trok]');await B.wait_for_timeout(800);await B.click('[data-trok]');await A.wait_for_timeout(3000)
     a,bb=await inv(A),await inv(B);print('after trade A',a,'B',bb)

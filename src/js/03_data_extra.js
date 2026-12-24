@@ -116,12 +116,7 @@ function arenaTP(){const A=MAP.arena;for(let a=0;a<360;a+=7){if(a>220&&a<320)con
  for(let i=0;i<7;i++)if(i!==3)at('crowd',{v:i},-148+i*19.4,66,44);for(const d of[-158,-138.3,-118.9,-99.5,-80,-61,-41.6,-22])at('abanner',{c:d<-90?'r':'b'},d,44,40);
  for(const s of[-1,1]){for(const u of[-66,66])TP.push({k:'abanner',c:s<0?'r':'b',x:A.x+s*(A.rx+8),y:A.y+u});TP.push({k:'rack',x:A.x+s*(A.rx+92),y:A.y-205},{k:'drum',x:A.x+s*70,y:A.y-A.ry-40})}for(const p of TP)tpSprite(p)}
 function drawArenaGround(){arenaFloor()}
-function arenaUI(n){const ok=me.lv>=PVLV,k=me.pvk|0,d=me.pvd|0;
- openDlg(n.n,`<p>"ลานประลองอยู่ทางตะวันตกของทุ่งลูมินา อยากลองฝีมือกับผู้เล่นคนอื่นไหม?"</p>
-<div class="kbank"><div><small>ชนะ</small><b>⚔ ${k}</b></div><div><small>แพ้</small><b>${d}</b></div></div>
-<p class="note" style="line-height:1.6">• พื้นดินกลางลาน = เขตต่อสู้ · พื้นหญ้ารอบนอก = เขตปลอดภัย<br>• ต้อง Base Lv ${PVLV} ขึ้นไป<br>• แพ้แล้วไม่เสีย EXP ไม่ดรอปของ กลับไปเกิดที่ค่ายพัก<br>• ดาเมจใส่ผู้เล่นเบากว่าตีมอน และโดนครั้งเดียวไม่เกิน 30% ของ HP<br>• ค่ายพักมีลูมิ ร้านยา และป้าพยาบาลทั้งสองฝั่ง</p>
-<div class="ia"><button data-arngo="1" class="pri" ${ok?'':'disabled'}>${ok?'⚔ เข้าลานประลอง':'ต้อง Base Lv '+PVLV}</button></div>`,n);
- const b=document.querySelector('#dB [data-arngo]');if(b)b.onclick=()=>{if(me.lv<PVLV)return;closeDlg();warp('arena',250,1000)}}
+
 const need0=lv=>Math.floor((18*lv**1.75+30)*(lv>=99?1+(lv-98)*.25:1));
 const NXP=[[20,3800],[30,11200],[40,27000],[50,75700],[60,162500],[70,255000],[80,630000],[90,1082800],[99,1897700],[105,3094000],[110,6540000],[115,9035700],[120,10350000]];
 const need=lv=>{let v=0;if(lv>20){v=NXP[NXP.length-1][1];for(let i=0;i<NXP.length-1;i++){const a=NXP[i],b=NXP[i+1];if(lv<=b[0]){const f=(lv-a[0])/(b[0]-a[0]);v=Math.exp(Math.log(a[1])*(1-f)+Math.log(b[1])*f);break}}}return Math.max(need0(lv),Math.floor(v))};

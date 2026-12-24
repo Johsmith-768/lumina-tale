@@ -166,11 +166,7 @@ Object.assign(IT,ITJ.xmas);
 const XCOS=['xc_santa','xc_antler','xc_elf','xc_beard','xc_nose'];
 const XMR=[['xcane',5,[['xsock',10]],0],['xgift_r',1,[['xsock',30]],0],['xgift_b',1,[['xsock',80]],0],['xc_santa',1,[['xsock',150]],0],['xc_antler',1,[['xsock',150]],0],['xc_elf',1,[['xsock',150]],0],['xc_beard',1,[['xsock',120]],0],['xc_nose',1,[['xsock',120]],0],['xgift_g',1,[['xsock',200],['xbell',2]],0],['xc_frost',1,[['xsock',600],['xbell',5]],0],['xglobe',1,[['xbell',1]],0]];
 for(const r of XMR){r[4]='xmas';r[5]='field'}
-function santaUI(n,msg){const sk=crHave('xsock'),bl=crHave('xbell');
- openDlg(n?n.n:'ซานต้าลูมินา',`<p style="margin:0 0 6px">"โฮ่ โฮ่ โฮ่! เก็บถุงเท้าจากมอนมาแลกของขวัญกับซานต้าสิ ส่วนกระดิ่งทองคำต้องไปเอาจากมนุษย์หิมะยักษ์นะ"</p>${msg?`<p class="gold">${esc(msg)}</p>`:''}
-<div class="kbank"><div><small>ถุงเท้าคริสต์มาส</small><b>🧦 ${sk}</b></div><div><small>กระดิ่งทองคำ</small><b>🔔 ${bl}</b></div></div>`+
- (XMA?XMR.map((r,i)=>{const[id,q,mats]=r,ok=crCan(r);return`<div class="crR"><img src="${iconURL(id)}" alt=""><div style="min-width:0"><div class="nm">${esc(IT[id].n)}${q>1?' x'+q:''}</div><div>${mats.map(([m,k])=>{const h=crHave(m);return`<span class="crM${h>=k?'':' no'}"><img src="${iconURL(m)}" alt="">${esc(IT[m].n)} <b>${Math.min(h,k)}/${k}</b></span>`}).join('')}</div><small>${esc(IT[id].d||'')}</small></div><button class="crB" data-xmr="${i}" ${ok?'':'disabled'}>${ok?'แลก':'ขาดของ'}</button></div>`}).join(''):'<p class="note">อีเวนต์จบแล้ว ไว้เจอกันปีหน้านะ!</p>')+
- `<p class="note" style="margin:4px 0 0">ถุงเท้าดรอปจากมอนทุกตัวช่วง 11 ธ.ค. – 7 ม.ค. · มนุษย์หิมะยักษ์โผล่ที่ทุ่งลูมินาเป็นระยะ ทุกคนที่ช่วยตีได้รางวัล</p>`,n,'craft')}
+
 function santaDo(i){if(!dlgNpc||dlgNpc.k!=='santa'||!XMA)return;const r=XMR[i];if(!r||!crCan(r))return;const[id,q,mats]=r;
  for(const[m,n]of mats){let left=n;for(const x of[...me.inv])if(x.id===m&&left>0){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
  addItem(id,q);sfx('buff');logAdd(`<span class="j">แลก ${esc(IT[id].n)}${q>1?' x'+q:''} กับซานต้าแล้ว</span>`);renderBar();save(true);santaUI(dlgNpc,`ได้ ${IT[id].n}${q>1?' x'+q:''} แล้ว!`)}

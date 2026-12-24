@@ -14,7 +14,7 @@ async def main():
       if thr==6:
         # settings: force full → uncapped; then 30 → capped
         await A.evaluate("()=>{document.querySelector('[data-act=menu]').click();const b=document.querySelector('[data-act=sound]')||document.querySelector('[data-act=set]');if(b)b.click()}");await A.wait_for_timeout(500)
-        btn=await A.evaluate("()=>[...document.querySelectorAll('[data-fpsc]')].map(e=>e.dataset.fpsc+(e.classList.contains('sel')?'*':''))");print('buttons',btn)
+        btn=await A.evaluate("()=>[...document.querySelectorAll('[data-fpsc]')].map(e=>e.dataset.fpsc+(e.classList.contains('on')?'*':''))");print('buttons',btn)
         await A.evaluate("()=>document.querySelector('[data-fpsc=\"60\"]').click()");await A.wait_for_timeout(300)
         r2=await A.evaluate("()=>[__g.FPSC,localStorage.getItem('lumina-fps')]");print('after full',r2)
         await A.evaluate("()=>document.querySelector('[data-fpsc=\"30\"]').click()");await A.wait_for_timeout(300)

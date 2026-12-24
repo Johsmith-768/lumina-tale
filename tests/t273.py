@@ -22,7 +22,7 @@ async def main():
     await P.close()
     A=await page2(ctx,errs,'A',sv('Cr','kn',40,'roomCR',[],1000,jlv=40))
     await A.wait_for_timeout(2500);E=A.evaluate
-    r=await E("()=>{__g.soundUI();const t=document.querySelector('#dlg,.dlg,body').innerText;__g.closeDlg&&__g.closeDlg(true);return [t.includes('เกี่ยวกับเกม'),t.includes('JohSmith1768')]}")
+    r=await E("()=>{__g['(wS=\"etc\",soundUI(),0)'];const t=document.querySelector('#dlg,.dlg,body').innerText;__g.closeDlg&&__g.closeDlg(true);return [t.includes('เกี่ยวกับเกม'),t.includes('JohSmith1768')]}")
     ck(r==[True,True],'Settings → About shows the maker')
     r=await E("()=>{__g.crCheck();const a=!!document.getElementById('crBan');const el=document.getElementById('sxCredit');const sv=el.textContent;el.textContent='x';__g.crCheck();const b=!!document.getElementById('crBan');el.textContent=sv;__g.crCheck();const c=!!document.getElementById('crBan');__g.CRH.length=0;__g.crCheck();const d=document.getElementById('crBan');return [a,b,c,!!d&&d.textContent]}")
     ck(r[0] is False and r[1] is True and r[2] is False and 'JohSmith1768' in r[3],'credit guard: banner when the credit is removed or on another host '+str(r))

@@ -23,7 +23,7 @@ async def main():
     await A.evaluate("()=>{window.__duskT=1}");await A.wait_for_timeout(1200);await A.screenshot(path='/tmp/t287b.png')
     msn=await E("(()=>{const t0=performance.now();for(let i=0;i<100;i++)ambOver(t0+i*16);return (performance.now()-t0)/100})()");print('night ms',msn);chk('night (fireflies) cost < 1.5 ms',msn<1.5)
     await A.evaluate("()=>{window.__duskT=0}")
-    await E("(soundUI(),0)");await A.wait_for_timeout(300)
+    await E("(wS='gfx',soundUI(),0)");await A.wait_for_timeout(300)
     await A.click('[data-amb="0"]');await A.wait_for_timeout(200);await A.click('[data-shk="0"]');await A.wait_for_timeout(200)
     st=await A.evaluate("localStorage.getItem('lumina-amb')");print(st)
     chk('settings save ambience off + shake off',await E("!AMB.on&&!AMB.shk") and '"on":false' in (st or ''))
