@@ -173,3 +173,5 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 52. PART 1 BUILT in v0.9.9914 (6 pieces: 25t_gear_art.js, hats, shields); PART 2 = own art for the 32 pieces left, pictures first. Armour on the smith's anvil (owner 25 Dec: "อุปกรณ์ต่างๆด้วยไหม เกราะ ผ้าคลุม รองเท้า หมวก"): drawn, NOT in the game. handoff/drafts/gear_draft.js + gear_shot.py. Hats (41, IT.hv through drawHead, on a wooden stand) and shields (17) are ready as they are. Armour 14, capes 13, boots 11 = 38 pieces share a few shapes in other colours: six new ones drawn as samples (GA: starmor stcape stboots darmor fcape dboots), 32 left; use the same art for the bag icons (drawIcon), redraw at size.
 
 53. BUILT in v0.9.9915. Owner gives lost items back (26c_gm_return.js, gift tab): parcel of 5, levels, filter ITLATE, search, players seen lately, own bag. Targeted gift = once per player (STOR.gc).
+
+54. Own art for the 32 pieces left (part 2 of 52): drawn 25 Dec, NOT in the game, waiting for the owner. handoff/drafts/gear2_draft.js (block, same GA[] form as 25t; append to 25t_gear_art.js), sheet gear2_shot.py.
