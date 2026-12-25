@@ -77,7 +77,7 @@ heal:t=>{if(SHM!==1){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.3;for(le
 /* building feet: [dx,dy] from the keeper, half width and height used for tapping, fading and lights */
 const TSB={shop:{d:[0,9],f:1},eqshop:{d:[0,9],f:1},craft:{d:[0,9],f:1},hair:{d:[0,9],f:1},refine:{d:[-4,-20]},stor:{d:[-33,-12],v:'vaultA'},heal:{d:[-38,-14],v:'clinicB'}},TSP=new Map(),TSF={};let TSN=0;
 const tsOn=n=>!!TSB[n.k]&&!!MAP&&MAP.id==='field';
-function tsSpr(k,p){const S=Math.min(3,Math.round(DPR*Z*10)/10),key=k+p,e=TSP.get(key);if(e&&e.S===S)return e;if(TSN<=0)return e||null;TSN--;const c=rcv(180*S,180*S),q=c.getContext('2d'),og=g,sm=SHM;g=q;q.setTransform(S,0,0,S,90*S,152*S);
+function tsSpr(k,p){const S=Math.min(3,Math.round(DPS*Z*10)/10),key=k+p,e=TSP.get(key);if(e&&e.S===S)return e;if(TSN<=0)return e||null;TSN--;const c=rcv(180*S,180*S),q=c.getContext('2d'),og=g,sm=SHM;g=q;q.setTransform(S,0,0,S,90*S,152*S);
  try{if(p===0){q.fillStyle='rgba(30,20,40,.25)';el(0,TSB[k]&&TSB[k].v?3:2,TSB[k]&&TSB[k].v?64:58,TSB[k]&&TSB[k].v?10:9)}const f=k==='anvil'?0:TSB[k].v?VCD[TSB[k].v].d:SHD[k][p];if(k==='anvil')shAnvil(0);else for(SHM=1;SHM<3;SHM++)f(500)}catch(err){}SHM=sm;g=og;
  const tc=trimCv(c),o={S,c:tc.c,x:tc.x/S-90,y:tc.y/S-152,w:tc.w/S,h:tc.h/S};TSP.set(key,o);return o}
 const tsPut=(k,p)=>{const e=tsSpr(k,p);if(e)g.drawImage(e.c,e.x,e.y,e.w,e.h)};

@@ -6,7 +6,7 @@ function trimCv(c){const w=c.width,h=c.height,A=new Uint32Array(c.getContext('2d
  while(y0<h&&!row(y0))y0++;if(y0>=h)return{c:document.createElement('canvas'),x:0,y:0,w:1,h:1};while(y1>y0&&!row(y1))y1--;
  for(let y=y0;y<=y1;y++){const r=y*w;for(let x=0;x<x0;x++)if(A[r+x]>=T){x0=x;break}for(let x=w-1;x>x1;x--)if(A[r+x]>=T){x1=x;break}}
  x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(w-1,x1+1);y1=Math.min(h-1,y1+1);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,-x0,-y0);return{c:o,x:x0,y:y0,w:o.width,h:o.height}}
-function pxScale(){const k=Math.round(Math.min(2,Math.max(1,DPR*Z))*10)/10;if(k!==dresK){dresK=k;DRES=k;DCACHE={};MSPR.clear()}return k}
+function pxScale(){const k=Math.round(Math.min(2,Math.max(1,DPS*Z))*10)/10;if(k!==dresK){dresK=k;DRES=k;DCACHE={};MSPR.clear()}return k}
 const drawDeco0=d=>{if(SCART[propKind(d.k)])propPut(d)};
 /* screen-wide atmosphere per map (gradients pre-rendered once at low resolution) */
 const ATV={};let cloudB=null;
@@ -82,7 +82,7 @@ function drawOutpost(){campDraw()}
 const NPCC={};
 /* NPCs: 6 idle frames (breathing / class stance, eyes open) + 1 blink frame, trimmed; drawn facing the player */
 const NPCF=6,NPCT=[200,870,1540,2210,2880,3550];
-function npcSprite(n){const S=DPR*Z,key=n.c+'|'+n.hair+'|'+(n.hs|0)+'|'+(n.skn||'')+'|'+(GFX>0)+'|'+S.toFixed(3);let e=NPCC[n.k];if(e&&e.key===key)return e;
+function npcSprite(n){const S=DPS*Z,key=n.c+'|'+n.hair+'|'+(n.hs|0)+'|'+(n.skn||'')+'|'+(GFX>0)+'|'+S.toFixed(3);let e=NPCC[n.k];if(e&&e.key===key)return e;
  return NPCC[n.k]={key,S,fr:[]}}
 function npcFrame(n,i){const E=npcSprite(n);let F=E.fr[i];if(F)return F;if(E.fr[0]&&SPB<=0)return E.fr[0];SPB--;if(!E.fr[0])i=0;const S=E.S,c=rcv(Math.ceil(112*S),Math.ceil(148*S)),q=c.getContext('2d'),og=g;g=q;q.setTransform(S,0,0,S,56*S,124*S);
  try{drawChar(n.c,{f:1,wk:0,mv:false,hair:n.hair,hs:n.hs|0,skn:n.skn,wt:n.wt,atkA:-1e9,x:0,hv:n.hv,mo:n.mo},i<NPCF?NPCT[i]:4220)}catch(err){}finally{g=og}const tc=trimCv(c);return E.fr[i]={c:tc.c,x:tc.x/S-56,y:tc.y/S-124,w:tc.w/S,h:tc.h/S}}
