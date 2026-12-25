@@ -1,6 +1,6 @@
 /* ---------- dialogs ---------- */
 let dlgNpc=null,dlgKind='',skTab='';
-function openDlg(title,html,n,kind){html=winWrap(title,html,n,kind);const keepY=!$('#dlg').hidden&&DLS&&DLS.ti===title&&DLS.k===(kind||'')?$('#dlg').scrollTop:0;dlgSess(title,kind);if(CF&&((kind||'')!==CF.dk||(n||null)!==CF.dn))cfClose();if(dlgKind==='trade'&&kind!=='trade'&&TR&&!TR.end&&TR.s!=='req'){if(kind!=='treq')toast('กำลังแลกของอยู่ ปิดหน้าต่างแลกก่อน');if(kind!=='treq')return;trCancel()}$('#dT').textContent=title;$('#dB').innerHTML=html;$('#dlg').classList.toggle('kafd',html.startsWith('<div class="kaf'));$('#dlg').classList.toggle('fixh',kind==='shop'||kind==='stor'||kind==='skill'||/^<div class="kaf nw(?! (old|fit))/.test(html));$('#dlg').classList.toggle('popd',/^<div class="kaf nw old pop/.test(html));$('#dlg').hidden=false;dlgNpc=n||null;dlgKind=kind||'';if(html.startsWith('<div class="kaf nw old')){if(n)winPor(n);else mePor();$('#dlg').scrollTop=keepY}dlgFit();ncTab();mcLazy()}
+function openDlg(title,html,n,kind){html=winWrap(title,html,n,kind);const keepY=!$('#dlg').hidden&&DLS&&DLS.ti===title&&DLS.k===(kind||'')?$('#dlg').scrollTop:0;dlgSess(title,kind);if(CF&&((kind||'')!==CF.dk||(n||null)!==CF.dn))cfClose();if(dlgKind==='trade'&&kind!=='trade'&&TR&&!TR.end&&TR.s!=='req'){if(kind!=='treq')toast('กำลังแลกของอยู่ ปิดหน้าต่างแลกก่อน');if(kind!=='treq')return;trCancel()}$('#dT').textContent=title;$('#dB').innerHTML=html;$('#dlg').classList.toggle('kafd',html.startsWith('<div class="kaf'));$('#dlg').classList.toggle('fixh',kind==='shop'||kind==='stor'||kind==='skill'||/^<div class="kaf nw(?! (old|fit))/.test(html));$('#dlg').classList.toggle('popd',/^<div class="kaf nw old pop/.test(html));$('#dlg').classList.toggle('rfxd',html.startsWith('<div class="kaf rfk rfx'));$('#dlg').hidden=false;dlgNpc=n||null;dlgKind=kind||'';if(html.startsWith('<div class="kaf nw old')){if(n)winPor(n);else mePor();$('#dlg').scrollTop=keepY}dlgFit();ncTab();mcLazy()}
 let DLS=null,DLRO=null;
 function dlgReset(){const d=$('#dlg');d.style.minHeight='';d.style.top='';d.style.transform='';d.style.maxHeight=''}
 function dlgSess(title,kind){const d=$('#dlg');if(!DLRO&&window.ResizeObserver){DLRO=new ResizeObserver(dlgFit);DLRO.observe(d)}const same=!d.hidden&&DLS&&DLS.ti===title&&DLS.k===(kind||'');if(same)return;DLS={ti:title,k:kind||'',h:0,pin:0};dlgReset()}
@@ -24,10 +24,6 @@ $('#dB').addEventListener('input',e=>{const t=e.target;if(t.id==='trz'&&TR&&TR.s
 $('#dB').addEventListener('change',e=>{if(e.target.id==='vs')sfx('hit')});
 $('#dX').onclick=closeDlg;
 const RATE=[100,100,100,100,85,65,45,30,20,12],SLZ=100000,SLR=40;
-function slotHTML(x){const I=IT[x.id];if(I.sl!=='weapon')return'';const base=I.cs||0;
- if(x.xs)return`<p class="note" style="margin:12px 0 0">อาวุธนี้เจาะช่องเพิ่มแล้ว (${csOf(x)} ช่อง)</p>`;
- if(base>2)return`<p class="note" style="margin:12px 0 0">อาวุธ ${base} ช่องแล้ว เจาะเพิ่มไม่ได้</p>`;
- return`<p style="margin:14px 0 6px"><b>เจาะช่องการ์ด</b></p><div class="dv"><div><span>ช่องการ์ด</span><b>${base} → ${base+1}</b></div><div><span>ค่าเจาะ</span><b>${SLZ.toLocaleString()} z</b></div><div><span>ผลึกช่างตี</span><b>${invCount('smithc')}/1</b></div><div><span>โอกาสสำเร็จ</span><b>${SLR}%</b></div></div><p class="note" style="margin:6px 0 0">พลาดแล้วเสียเงินกับผลึก แต่อาวุธ ขั้นตีบวก และการ์ดไม่หาย · เจาะได้ครั้งเดียวต่อชิ้น · ผลึกดรอปจากมินิบอสและบอส</p><button class="big" id="doSlot">เจาะช่อง</button>`}
 /* ---------- daily quests from the adventurers' guild ---------- */
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let QPL=null;const qPool=()=>QPL||(QPL=(()=>{const S=new Set();return hbSpawn().filter(o=>!S.has(o.i)&&S.add(o.i))})()),qMap=t=>{const o=qPool().find(o=>o.i===t);return o&&MAPS[o.map]?MAPS[o.map].n:''};
@@ -178,72 +174,26 @@ function shSellMany(){if(!dlgNpc)return;const xs=shSellable().filter(x=>shPick.h
   ok:()=>{let got=0;for(const x of xs){const y=invFind(x.u);if(!y||isEq(y))continue;const p=sellP(y.id)*y.q;bbPush(y,y.q,p);got+=p;delItem(y,y.q)}me.z+=got;shPick.clear();save();renderBar();sfx('pick',.7);shopUI(dlgNpc,`ขายได้ ${got.toLocaleString()} z`)},
   calc:()=>({rows:[['รวม',`<span class="gold">${tot.toLocaleString()} z</span>`],['เงินของคุณ',zTo(me.z,me.z+tot)]],okLabel:'ขายทั้งหมด'})})}
 let RF={ph:'prep',hits:[],res:null,prot:0,tm:0,t0:0,np:.5,last:null};
-const RFX=['acc','eye','mouth','wing'],RFT=[['+1 ~ +4','พลาดไม่เสียอะไร'],['+5 ~ +7','พลาด ลด 1 ขั้น'],['+8 ~ +10','พลาด แตกเป็น +0']];
+const RFX=['acc','eye','mouth','wing','skin'];
 function rfList(){const off=new Set([...(TR&&Array.isArray(TR.offer)?TR.offer.map(o=>o.u):[]),...(me.vd&&Array.isArray(me.vd.it)?me.vd.it.map(o=>o.u):[])]);return me.inv.filter(x=>{const I=IT[x.id];return I&&I.k==='eq'&&!RFX.includes(I.sl)&&!off.has(x.u)}).sort((a,b)=>(isEq(b)?1:0)-(isEq(a)?1:0)||(b.r|0)-(a.r|0))}
 const rfCost=x=>Math.round((IT[x.id].sl==='weapon'?250:200)*((x.r|0)+1)*(1-L(me,'brf')*.1)*(ncOn('refine')?.9:1)),rfBase=x=>Math.min(100,RATE[Math.min(9,x.r|0)]+L(me,'brf')*3),rfHeat=x=>cl(x.pf|0,0,4)*5,rfBonus=()=>RF.hits.reduce((a,h)=>a+h,0),rfRate=x=>Math.min(100,rfBase(x)+rfHeat(x)+rfBonus()),rfTier=t=>t<=4?0:t<=7?1:2;
 const RFH=[[.02,3,'เป๊ะ!'],[.08,2,'เข้าเป้า'],[.2,1,'ดี'],[1,0,'พลาด']];
 function rfHitTxt(v){return v===3?'เป๊ะ! +3%':v===2?'เข้าเป้า +2%':v===1?'ดี +1%':'พลาด +0%'}
-function rfHits(){return`<div class="rfhits">${[0,1,2].map(i=>{const h=RF.hits[i];return h==null?`<div><b>…</b>${i===RF.hits.length&&RF.ph==='hit'?'แตะเลย!':`ครั้งที่ ${i+1}`}</div>`:`<div class="${h===3?'pf':h?'gd':''}"><b>${rfHitTxt(h)}</b>ครั้งที่ ${i+1}</div>`}).join('')}</div>`}
-const rfDots=()=>`<div class="dots">${[0,1,2].map(i=>{const h=RF.hits[i];return`<i class="${h==null?'':h===3?'pf':h?'on':'mi'}"></i>`}).join('')}</div>`;
 const rfEmb=n=>Array.from({length:n},(_,i)=>`<i class="emb" style="left:${(i*37+11)%96}%;top:${(i*53+7)%70}%;opacity:${.35+(i%4)*.18}"></i>`).join('');
-function refineUI(n,msg){const list=rfList();
- if(!list.length){openDlg(n.n,'<p>"ยังไม่มีอุปกรณ์ที่ตีบวกได้เลย ไปหามาก่อนนะ"</p>',n);return}
- if(!refSel||!list.find(x=>x.u===refSel)){refSel=list[0].u;if(RF.ph!=='res')RF.ph='prep'}
- const x=invFind(refSel),I=IT[x.id],isW=I.sl==='weapon',st=isW?'ATK':'DEF',per=isW?7:1,R0=RF.res;let ph=RF.ph;if((ph==='rev'||ph==='res')&&!R0)ph=RF.ph='prep';
- const r=x.r|0,to=r+1,cost=rfCost(x),sc=invCount('smithc'),tier=rfTier(to),hp=x.pf|0,flow=ph!=='prep';if(!flow)RF.lockH=0;
- const lv=(a,b,c)=>`<div class="lv">${esc(I.n)}<br><b>+${a}</b><i>➜</i><b style="color:${c||'#ffd54a'}">+${b}</b></div>`;
- const ring=(p,t,sm)=>`<div class="rng" style="--p:${p}"><b>${t}</b><small>${sm}</small></div>`;
- const itm=`<div class="anv"></div><img class="itm" src="${iconURL(x.id)}" alt="">`;
- const heatBar=(v)=>`<div class="heat">🔥 ไฟเตา<div class="hb">${[0,1,2,3].map(i=>`<i class="${i<v?'on':''}"></i>`).join('')}</div><b>+${v*5}%</b></div>`;
- const gauge=dim=>`<div class="rfg${dim?' dim':''}" data-rftap="1"><span style="left:4%">พลาด</span><span style="left:33%">ดี</span><span style="left:43.5%">เข้าเป้า</span><span style="left:61%">ดี</span><span style="left:84%">พลาด</span><div class="nd" id="rfNd" style="left:${((RF.np||.5)*100).toFixed(1)}%"></div></div>`;
- const nextRow=(a)=>{const t=rfTier(a+1);return`<div class="rfnext"><span>ถ้าสำเร็จ <b class="g">${st} +${a*per} → +${(a+1)*per}</b></span><span>ถ้าพลาด <b class="${t?'d':''}">${t===0?'ไม่เสียอะไร':RF.prot&&sc?'ผลึกกันไว้':t===1?'ลด 1 ขั้น':'แตกเป็น +0'}</b></span></div>`};
- let bub,stage,pan='',bar='';
- if(ph==='hit'||ph==='hold'){bub='"แตะตอนเข็มเข้าโซนทอง!"';const rt=rfRate(x),lh=RF.hits.length?RF.hits[RF.hits.length-1]:null;
-  stage=`<div class="rfst" data-rftap="1">${rfEmb(18)}${lv(r,to)}${ring(rt,rt+'%',`${rfBase(x)+rfHeat(x)} + จังหวะ +${rfBonus()}`)}${itm}<div class="hm">🔨</div>${lh!=null?`<div class="rfpop ${lh===3?'pf':''}">${rfHitTxt(lh)}</div>`:''}${rfDots()}<div class="tag">ครั้งที่ ${Math.min(3,RF.hits.length+1)}/3</div></div>`;
-  pan=gauge(0)+rfHits()+nextRow(r)+`<p class="kft" style="margin:0">เป๊ะ +3% · เข้าเป้า +2% · ดี +1% · เข็มเร็วขึ้นทุกครั้ง</p>`;
-  bar=`<button class="kgo fire" data-rftap="1">👆 แตะเพื่อตี!</button>`}
- else if(ph==='rev'){bub='"…"';const a=R0.from;
-  stage=`<div class="rfst rev" data-rfskip="1">${rfEmb(26)}${lv(a,a+1)}${ring(R0.rate,R0.rate+'%','โอกาสรวม')}${itm}<div class="hint">. . .</div>${R0.fast?'':rfDots()}<div class="tag">แตะเพื่อข้าม</div></div>`;
-  pan=(R0.fast?'':gauge(1)+rfHits())+nextRow(a);
-  bar=`<button class="kgo ghost wide" data-rfskip="1">แตะเพื่อข้าม ▸</button>`}
- else if(ph==='res'){const ok=R0.ok,tn=R0.to;
-  if(ok){bub=tn>=7?'"สวยงาม! ทั้งเมืองต้องรู้!"':'"ติดแล้ว! เหล็กดีจริง ๆ"';
-   stage=`<div class="rfst win"><div class="rays"></div>${rfEmb(10)}${itm}<div class="rbig">+${tn}!</div>${R0.fast?'':rfDots()}<div class="tag" style="color:#5a2414">${tn>=7?'ประกาศทั้งห้อง':'สำเร็จ'}</div></div>`;
-   pan=`<div class="rfres"><div class="up"><span>${st} จากตีบวก</span><b>+${R0.from*per} → +${tn*per} ▲</b></div><div><span>ไฟเตา</span><b>${R0.h0?'รีเซ็ต 0%':'0%'}</b></div></div>`+(tn<10?`<div class="heat" style="background:#eef3ff;border-color:#cfd9f2;color:#41507a">ต่อไป +${tn+1} · โอกาส ${rfBase(x)+rfHeat(x)}%${rfTier(tn+1)?` · <b style="color:#d23c3c">${RFT[rfTier(tn+1)][1]}</b>`:''}</div>`:`<p class="kmsg" style="margin:0">+10 แล้ว สุดยอดที่สุดในเมือง!</p>`);
-   bar=tn<10?`<div class="rfrow"><button class="kgo fire" data-rfgo="1" style="flex:1">🔨 ลุ้นต่อ +${tn+1}</button><button class="kgo ghost" data-rfback="1">พอแล้ว</button></div>`:`<button class="kgo ghost wide" data-rfback="1">กลับ</button>`}
-  else{bub=R0.prot?'"เกือบไป! ผลึกช่วยไว้ทัน"':R0.to<R0.from?'"ชิ… แต่เตาร้อนขึ้นแล้วนะ!"':'"ไม่ติด… เตาร้อนขึ้นแล้ว!"';
-   stage=`<div class="rfst cold">${lv(R0.from,R0.to,R0.to<R0.from?'#ff8a8a':'#fff')}${ring(0,'ไม่ติด',R0.rate+'% ก็พลาดได้')}${itm}<svg class="crk" viewBox="0 0 60 60"><path d="M30 4 L26 22 L34 28 L24 42 L30 56" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><path d="M34 28 L46 34" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></svg><div class="rbig rfail">เคร้ง!</div>${R0.fast?'':rfDots()}</div>`;
-   pan=`<div class="rfres"><div class="${R0.to<R0.from?'dn':''}"><span>${esc(I.n)}</span><b>+${R0.from} → +${R0.to}${R0.to<R0.from?' ▼':''}</b></div><div class="up"><span>ไฟเตา (ครั้งหน้า)</span><b>+${R0.h0*5}% → +${R0.h1*5}%</b></div></div>`+(R0.prot?`<p class="kft" style="margin:0">ใช้ผลึกช่างไป 1 ก้อน ขั้นไม่ลด (เหลือ ${sc})</p>`:'')+heatBar(hp);
-   bar=`<div class="rfrow"><button class="kgo fire" data-rfgo="1" style="flex:1">🔨 แก้มือ +${to} (${rfBase(x)+rfHeat(x)}%)</button><button class="kgo ghost" data-rfback="1">พอแล้ว</button></div>`}}
- else{bub=r>=10?'"ชิ้นนี้ +10 แล้ว สุดยอด!"':'"เตาร้อนกำลังดี… ลุ้นขั้นไหน?"';
-  if(r>=10){stage=`<div class="rfst win"><div class="rays"></div>${itm}<div class="rbig">+10</div><div class="tag" style="color:#5a2414">${esc(I.n)}</div></div>`;pan=(msg?`<div class="kmsg" style="margin:0">${esc(msg)}</div>`:'')+slotHTML(x);bar=`<button class="kgo ghost wide" disabled>+10 แล้ว ตีเพิ่มไม่ได้</button>`}
-  else{const base=rfBase(x),heat=rfHeat(x),rt=Math.min(100,base+heat),risky=tier>0;
-   stage=`<div class="rfst">${rfEmb(14)}${lv(r,to)}${ring(rt,rt+'%',`ฐาน ${base}${heat?` · ไฟเตา +${heat}`:''}`)}${itm}<div class="tag">${st} +${per} ต่อขั้น</div></div>`;
-   pan=(msg?`<div class="kmsg" style="margin:0">${esc(msg)}</div>`:'')+heatBar(hp)+`<div class="risk">${RFT.map((t,i)=>`<div class="${i===tier?'cur':''}"><b>${t[0]}</b>${t[1]}</div>`).join('')}</div>`+
-   (risky?`<button class="rfopt${sc?'':' dis'}" data-rfprot="1" ${sc?'':'disabled'}><img src="${iconURL('smithc')}" alt=""><div style="flex:1;text-align:left"><b>ใช้ผลึกช่างกันลดขั้น</b><small>มี ${sc} · ใช้เฉพาะตอนพลาด ขั้นจะไม่ลด</small></div><span class="sw${RF.prot&&sc?'':' off'}"></span></button>`:'')+
-   (rt<100?`<p class="kft" style="margin:0">ตีบวก = ตีตามจังหวะ 3 ครั้งเพิ่มโอกาสได้ถึง +9% · ตีด่วน = ข้ามมินิเกม</p>`:'')+slotHTML(x);
-   bar=`<div class="ktot"><span>ค่าตี · มี ${me.z.toLocaleString()} z</span><b class="${me.z<cost?'neg':''}">${cost.toLocaleString()} z</b></div>`+(rt>=100?`<button class="kgo fire" data-rfq="1">🔨 ตีบวก +${to} (100%)</button>`:`<div class="rfrow"><button class="kgo fire" data-rfgo="1" style="flex:1">🔨 ตีบวก +${to}</button><button class="kgo ghost" data-rfq="1">⚡ ตีด่วน</button></div>`)}}
- const picks=`<div class="rfp${flow?' lock':''}">${list.map(y=>`<button class="kc${y.u===refSel?' sel':''}" data-rsel="${y.u}" ${flow?'tabindex="-1"':''}>${ico(ph==='rev'&&y.u===refSel&&R0?Object.assign({},y,{r:R0.from}):y)}${isEq(y)?'<i class="eqd">●</i>':''}</button>`).join('')}</div>`;
- const h=`<div class="kh"><canvas id="rfPor" width="186" height="186"></canvas><div class="kt"><div class="knm">${esc(n.n)}<small>ตีบวก · เจาะช่อง</small></div><div class="kbub">${bub}</div></div><button class="kx" data-kclose="1" aria-label="ปิด">✕</button></div>`;
- const sv=$('#dB').scrollTop;
- openDlg(n.n,`<div class="kaf rfk">${h}<div class="kb">${picks}${stage}<div class="rfpan">${pan}</div><div class="rfbar">${bar}</div></div></div>`,n,'ref');
- const cv=$('#rfPor');if(cv){const c=cv.getContext('2d'),og=g;g=c;c.save();c.translate(93,205);c.scale(3.6,3.6);try{drawChar(n.c,{f:1,wk:0,mv:false,sit:false,dead:false,hair:n.hair,hs:n.hs|0,skn:n.skn,wt:n.wt,wr:0,hv:'',we:'',atkA:0},900)}catch(e){}c.restore();g=og}
- if(flow){$('#dB').scrollTop=0;if(RF.lockH){const D=$('#dlg'),pn=$('#dB .rfpan'),ex=RF.lockH-D.getBoundingClientRect().height;if(pn&&ex>0)pn.style.minHeight=(pn.offsetHeight+ex)+'px'}}
- if(ph==='hit'){RF.t0=now();requestAnimationFrame(rfNeedle)}}
 function rfNeedle(){const e=$('#rfNd');if(!e||RF.ph!=='hit'||dlgKind!=='ref')return;const per=[1300,1000,780][RF.hits.length]||780,p=((now()-RF.t0)%per)/per,v=p<.5?p*2:2-p*2;RF.np=v;e.style.left=(v*100).toFixed(2)+'%';requestAnimationFrame(rfNeedle)}
-function rfStart(fast){const x=invFind(refSel);if(!x||!dlgNpc)return;if((x.r|0)>=10)return;const c=rfCost(x);if(me.z<c){RF.ph='prep';refineUI(dlgNpc,'เงินไม่พอ ไปล่ามอนก่อนนะ');return}
- if(!RF.lockH)RF.lockH=$('#dlg').getBoundingClientRect().height;RF.hits=[];RF.res=null;clearTimeout(RF.tm);if(fast||rfBase(x)+rfHeat(x)>=100){rfResolve(true);return}RF.ph='hit';refineUI(dlgNpc)}
-function rfTap(){if(RF.ph!=='hit'||RF.hits.length>=3||RF.busy)return;const d=Math.abs(RF.np-.5),h=RFH.find(z=>d<=z[0]);RF.hits.push(h[1]);sfx(h[1]===3?'rfPerf':'anvil');
+function rfStart(fast){const x=invFind(refSel);if(!x||!dlgNpc||now()<(RF.lk||0))return;if((x.r|0)>=10)return;const c=rfCost(x);RF.cf=RF.sl=null;if(me.z<c){RF.ph='prep';refineUI(dlgNpc);return}
+ RF.hits=[];RF.res=null;clearTimeout(RF.tm);if(fast||rfBase(x)+rfHeat(x)>=100){rfResolve(true);return}RF.ph='hit';refineUI(dlgNpc)}
+function rfTap(){if(RF.ph!=='hit'||RF.hits.length>=3||RF.busy)return;const d=Math.abs(RF.np-.5),h=RFH.find(z=>d<=z[0]);RF.hits.push(h[1]);RF.sk=now();sfx(h[1]===3?'rfPerf':'anvil');
  const sd=$('#dB .rfst');if(sd){sd.classList.remove('strk');void sd.offsetWidth;sd.classList.add('strk')}
  if(RF.hits.length>=3){RF.busy=1;RF.ph='hold';refineUI(dlgNpc);setTimeout(()=>{RF.busy=0;if(dlgKind==='ref')rfResolve(false)},380)}else{refineUI(dlgNpc);const s2=$('#dB .rfst');if(s2)s2.classList.add('strk')}}
-function rfResolve(fast){const x=invFind(refSel);if(!x||!dlgNpc){RF.ph='prep';return}const r=x.r|0;if(r>=10)return;const c=rfCost(x);if(me.z<c){RF.ph='prep';refineUI(dlgNpc,'เงินไม่พอ ไปล่ามอนก่อนนะ');return}
+function rfResolve(fast){const x=invFind(refSel);if(!x||!dlgNpc){RF.ph='prep';return}const r=x.r|0;if(r>=10)return;const c=rfCost(x);if(me.z<c){RF.ph='prep';refineUI(dlgNpc);return}
  const rate=rfRate(x),h0=x.pf|0;me.z-=c;const ok=R()*100<rate;let to=r,prot=false;
  if(ok){to=r+1;x.r=to;delete x.pf}
  else{const t=rfTier(r+1);if(t>0){const cr=RF.prot&&me.inv.find(y=>y.id==='smithc');if(cr){delItem(cr,1);prot=true}else to=t===1?r-1:0}x.r=to;x.pf=Math.min(4,h0+1)}
  RF.res={ok,from:r,to,rate,h0,h1:x.pf|0,prot,fast,id:x.id};me._eb=null;fixHp();save(true);renderBar();
  RF.ph='rev';refineUI(dlgNpc);const dur=fast?450:Math.min(2000,900+Math.max(0,r+1-4)*180);RF.tm=setTimeout(rfShow,dur);
  if(!fast){let k=0;const dr=()=>{if(RF.ph!=='rev'||k>14)return;sfx('drum');k++;setTimeout(dr,Math.max(70,150-k*7))};dr()}}
-function rfShow(){clearTimeout(RF.tm);const R0=RF.res;if(!R0||RF.ph==='res')return;RF.ph='res';const I=IT[R0.id];
+function rfShow(){clearTimeout(RF.tm);const R0=RF.res;if(!R0||RF.ph==='res')return;RF.ph='res';RF.lk=now()+500;RF.cf=null;RF.sk=now();const I=IT[R0.id];
  if(R0.ok){sfx('refOk');addFx('burst',me.x,me.y-30,0,0,600,{c:'#ffd54a'});if(R0.to>=7){chat(`ตีบวก ${I.n} +${R0.to} สำเร็จ!`);const a=document.createElement('div');a.className='rfann';a.textContent=`📢 ${me.n} ตีบวก ${I.n} +${R0.to} สำเร็จ!`;document.body.appendChild(a);setTimeout(()=>a.remove(),3400)}}
  else{sfx('refFail');addFx('burst',me.x,me.y-30,0,0,500,{c:'#888'})}
  if(dlgKind==='ref'&&dlgNpc)refineUI(dlgNpc)}
@@ -426,12 +376,13 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.bb!=null&&d.bb!==''){bbBuy(+d.bb)}
  else if(d.qbuy){QBUY=!QBUY;try{localStorage.setItem('lumina-qbuy',QBUY?'1':'0')}catch(e){}soundUI()}
  else if(d.autort){AUTORT=!AUTORT;try{localStorage.setItem('lumina-autort',AUTORT?'1':'0')}catch(e){}if(!AUTORT&&me&&me.rt){if(me.at===me.rt){me.at=0;me.melee=0;me.pend=''}me.rt=0}soundUI()}
- else if(d.rsel){refSel=d.rsel;RF.ph='prep';RF.res=null;refineUI(dlgNpc)}
+ else if(d.rsel){refSel=d.rsel;RF.ph='prep';RF.res=RF.cf=RF.sl=null;refineUI(dlgNpc)}
+ else if(d.rftab){RF.tab=d.rftab;RF.ph='prep';RF.res=RF.cf=RF.sl=null;refineUI(dlgNpc)}
+ else if(d.rfcf){if(now()<(RF.lk||0))return;RF.cf=refSel;RF.lk=now()+250;refineUI(dlgNpc)}
  else if(d.rfgo)rfStart(false);
  else if(d.rfq)rfStart(true);
- else if(d.rfprot){RF.prot=RF.prot?0:1;refineUI(dlgNpc)}
+ else if(d.rfprot){RF.prot=RF.prot?0:1;RF.cf=null;refineUI(dlgNpc)}
  else if(d.rfskip){if(RF.ph==='rev')rfShow()}
- else if(d.rfback){RF.ph='prep';RF.res=null;refineUI(dlgNpc)}
  else if(d.qdo!=null)questClaim(+d.qdo);
  else if(d.qtab){qTab=d.qtab;questUI(dlgNpc)}else if(d.hbdo!=null)hbClaim(+d.hbdo);else if(d.hbrr!=null)hbReroll(+d.hbrr);else if(d.hbchest)hbChest();else if(d.chdo!=null)chClaim(+d.chdo);else if(d.wkdo)wkClaim();
  else if(d.alt){albTab=d.alt;albSel='';albumUI()}else if(d.alc){albSel=albSel===d.alc?'':d.alc;albumUI()}
@@ -527,7 +478,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.wssave){wsSave(d.wssave);invUI()}else if(d.job)jobConfirm(d.job);else if(d.jback){const n=dlgNpc;if(n)openNpc(n)}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('#doSlot');if(!b||!me||!dlgNpc)return;const x=invFind(refSel);if(!x)return;const I=IT[x.id];if(I.sl!=='weapon'||x.xs||(I.cs||0)>2)return;
- if(me.z<SLZ){refineUI(dlgNpc,'เงินไม่พอค่าเจาะ');return}const cr=me.inv.find(y=>y.id==='smithc');if(!cr){refineUI(dlgNpc,'ต้องมีผลึกช่างตี 1 ชิ้น');return}
- me.z-=SLZ;delItem(cr,1);if(R()*100<SLR){x.xs=1;sfx('refOk');addFx('burst',me.x,me.y-30,0,0,600,{c:'#ffcf6a'});refineUI(dlgNpc,`สำเร็จ! ${I.n} มี ${csOf(x)} ช่องแล้ว`);chat(`เจาะช่อง ${I.n} สำเร็จ!`)}
- else{sfx('refFail');addFx('burst',me.x,me.y-30,0,0,500,{c:'#888'});refineUI(dlgNpc,'เจาะไม่ติด… เสียผลึกไป 1 ชิ้น')}save(true);renderBar()});
+ if(me.z<SLZ||now()<(RF.lk||0))return;const cr=me.inv.find(y=>y.id==='smithc');if(!cr)return;RF.ph='prep';RF.lk=now()+500;RF.sk=now();
+ me.z-=SLZ;delItem(cr,1);if(R()*100<SLR){x.xs=1;sfx('refOk');addFx('burst',me.x,me.y-30,0,0,600,{c:'#ffcf6a'});RF.sl=1;refineUI(dlgNpc);chat(`เจาะช่อง ${I.n} สำเร็จ!`)}
+ else{sfx('refFail');addFx('burst',me.x,me.y-30,0,0,500,{c:'#888'});RF.sl=0;refineUI(dlgNpc)}save(true);renderBar()});
 

@@ -55,6 +55,7 @@ js/25p_knight_look.js
 js/25q_jobs5_look.js
 js/25r_jobs6_look.js
 js/25s_first_jobs_look.js
+js/25t_gear_art.js
 js/26_mail_newyear.js
 js/26b_wings6.js
 js/27_flight_frame.js
@@ -64,6 +65,7 @@ js/29_side_chapter.js
 js/29b_mushwood_quest.js
 js/30_hotkey_exp.js
 js/31_dialogs_quests_trade.js
+js/31b_smith.js
 js/32_input_pets_vending.js
 js/32b_petpen.js
 js/32c_petol.js

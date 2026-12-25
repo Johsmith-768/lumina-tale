@@ -169,8 +169,9 @@ function iconCard(I,id,col){if(!cardMob)iconCardMob();
    if(x1>x0&&y1>y0){const bw=x1-x0+2,bh=y1-y0+2,k=Math.min(19/bw,19/bh,1.2);g.save();rrp(-10.5,-14.5,21,22,2);g.clip();g.drawImage(oc,x0,y0,bw,bh,-bw*k/2,-3.5-bh*k/2,bw*k,bh*k);g.restore();ok=true}}catch(e){}}
  if(!ok){orb(0,-4,6,col)}
  g.fillStyle=fr;g.fillRect(-9,10,18,1.6);g.fillRect(-7,13,14,1.2);if(tr!=='c'){spark(10,-14,3,'#fff6c8')}if(tr==='e'){g.fillStyle='#e5484d';g.font='700 8px sans-serif';g.textAlign='center';g.fillText('★',-8.4,-9.6)}}
-function drawIcon(I,id){const c=document.createElement('canvas');c.width=c.height=96;const old=g;g=c.getContext('2d');g.scale(2,2);g.translate(24,24);const col=I.c||'#ccc',V=ICV[id]||{};g.lineCap='round';g.lineJoin='round';
- try{if(isSig(id)&&!WSP[id]){iconSig(I,id);throw 0}switch(I.ic){
+const GA={};/* own art of armour pieces: 25t */
+function drawIcon(I,id,S){S=S||2;const c=document.createElement('canvas');c.width=c.height=48*S;const old=g;g=c.getContext('2d');g.scale(S,S);g.translate(24,24);const col=I.c||'#ccc',V=ICV[id]||{};g.lineCap='round';g.lineJoin='round';
+ try{if(isSig(id)&&!WSP[id]){iconSig(I,id);throw 0}if(GA[id]){g.scale(1.08,1.08);GA[id](0);throw 0}switch(I.ic){
  case'xm':{g.translate(-24,-24);xmIcon(I.xi,0);break}
  case'pot':{g.beginPath();g.moveTo(-4,-9);g.lineTo(-4,-4);g.bezierCurveTo(-14,-1,-14,14,0,14);g.bezierCurveTo(14,14,14,-1,4,-4);g.lineTo(4,-9);g.closePath();g.fillStyle='rgba(235,245,255,.55)';g.fill();g.lineWidth=1.3;g.strokeStyle=OL;g.stroke();g.save();g.clip();g.beginPath();g.rect(-14,0,28,16);shade(col,-10,0,10,14,0);g.restore();g.fillStyle='rgba(255,255,255,.6)';el(-5,4,2,4);el(-1,-6,1,2);rrp(-5.5,-14,11,6,2);shade('#a8743c',-5,-14,5,-8,1.1);break}
  case'wing':iconWing(I,V,col);break;
@@ -194,8 +195,8 @@ function drawIcon(I,id){const c=document.createElement('canvas');c.width=c.heigh
  case'pshard':case'uprism':case'ucloak':case'uglass':case'uegg':case'acoin':case'tcoin':g.save();g.translate(-24,-24);g.scale(.6,.6);UIC[I.ic](g);g.restore();break;
  case'card':iconCard(I,id,col);if(I.prism){g.save();g.setTransform(2,0,0,2,48,48);g.beginPath();g.roundRect?g.roundRect(-14,-18,28,36,4):g.rect(-14,-18,28,36);const gr=g.createLinearGradient(-14,-18,14,18);RBC.forEach((c,i)=>gr.addColorStop(i/5,c));g.strokeStyle=gr;g.lineWidth=2.6;g.stroke();g.restore()}break;
  case'branch':iconBranch(I,id);break;
- default:iconEtc(I,V,col)}}catch(e){if(e!==0){g.setTransform(2,0,0,2,48,48);g.fillStyle=col;el(0,0,10,10)}}
- g.setTransform(2,0,0,2,0,0);g.lineCap='round';
+ default:iconEtc(I,V,col)}}catch(e){if(e!==0){g.setTransform(S,0,0,S,24*S,24*S);g.fillStyle=col;el(0,0,10,10)}}
+ g.setTransform(S,0,0,S,0,0);g.lineCap='round';
  if(I.k==='eq'){const el2=I.el,EC={f:'255,120,40',w:'120,200,255',a:'230,240,255',e:'170,130,70',h:'255,240,160',u:'170,110,220'}[el2];if(EC){const gr=g.createRadialGradient(24,24,6,24,24,25);gr.addColorStop(0,`rgba(${EC},0)`);gr.addColorStop(.65,`rgba(${EC},0)`);gr.addColorStop(1,`rgba(${EC},.6)`);g.globalCompositeOperation='destination-over';g.fillStyle=gr;g.fillRect(0,0,48,48);g.globalCompositeOperation='source-over';
    if(el2==='f'){for(const[x,y,s]of[[7,40,1],[41,38,.8],[38,10,.7]]){g.fillStyle='rgba(255,140,40,.95)';g.beginPath();g.moveTo(x-2.4*s,y);g.quadraticCurveTo(x-2*s,y-6*s,x,y-8*s);g.quadraticCurveTo(x+2.6*s,y-4*s,x+2.4*s,y);g.fill();g.fillStyle='rgba(255,230,120,.95)';el(x,y-1.5*s,1.1*s,1.8*s)}}
    else if(el2==='w'){for(const[x,y,r]of[[7,39,3],[41,36,2.4],[40,9,2],[9,10,1.6]])spark(x,y,r,'#eaf7ff')}

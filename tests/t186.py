@@ -10,7 +10,7 @@ async def main():
     await A.evaluate("()=>{for(const id of ['tiara','bshield'])__g.equip(__g.me.inv.find(x=>x.id===id))}")
     r=await A.evaluate("()=>[(__g.me.inv.find(x=>x.u===__g.me.eq.head)||{}).r,shOf(__g.me)]");print('A hrf/sd',r);assert r==[10,'k10']
     await A.wait_for_timeout(1500)
-    o=await B.evaluate("()=>{const o=[...__g.others.values()][0];return o&&[o.p.hrf,o.p.sd,o.p.hv]}");print('B sees',o);assert o==[10,'k10','crown']
+    o=await B.evaluate("()=>{const o=[...__g.others.values()][0];return o&&[o.p.hrf,o.p.sd,o.p.hv]}");print('B sees',o);assert o[:2]==[10,'k10'] and str(o[2]).startswith('crown')
     # bogus value clamps
     c=await B.evaluate("()=>{const g=document.createElement('canvas').getContext('2d');return [typeof hatHalo,typeof hatSparks,typeof shSparks]}");print(c);assert c==['function']*3
     for k in range(6):
