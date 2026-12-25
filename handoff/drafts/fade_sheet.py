@@ -1,0 +1,20 @@
+import asyncio,sys,base64
+sys.path.insert(0,'/tmp')
+import h
+from h import page,sv
+from playwright.async_api import async_playwright
+h.U='http://localhost:8765/fade.html'
+im=lambda k:'data:image/png;base64,'+base64.b64encode(open('/tmp/o/fd_%s.png'%k,'rb').read()).decode()
+C=[('drop','หมึกลืมชื่อ','กลืนชื่อของใครสักคนไว้ ตายแล้วทิ้งแอ่งหมึกที่ทำให้เดินช้า'),('fox','จิ้งจอกกระดาษ','พับจากหน้าบันทึกเก่า พุ่งเร็ว แพ้ไฟ'),('sketch','ร่างไม่เสร็จ','นักรบที่ถูกวาดค้างไว้ ฟันครั้งแรกช้า ครั้งที่สองแรง'),('book','หนังสือกลืนคำ','มินิบอส งับแล้วใช้สกิลไม่ได้ชั่วครู่')]
+async def m():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':360,'height':760},device_scale_factor=3,locale='th-TH');await ctx.add_init_script("localStorage.setItem('lumina-lang','th');localStorage.setItem('lumina-gfx','2')");await ctx.add_init_script(path='/tmp/fake3.js')
+    A=await page(ctx,e,'A',sv('มะลิ','rk',110,'main',[],3000));await A.wait_for_timeout(1500);E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
+    await E("""(()=>{const n=NPC.find(n=>n.k==='stor');me.x=me.tx=n.x-10;me.y=me.ty=n.y+60;winShow({n,s:'บทที่ 9 · สีที่หายไป',b:'"เมื่อเช้ามีคนมาฝากของค่ะ… แต่เขาบอกชื่อตัวเองไม่ได้"',h:`<div class="nwck"><span>"แล้วดอกไม้ข้างคลัง… เธอเห็นไหมคะ มันไม่มีสีแล้ว"</span><span>"ที่ประชุมหาตัวลูมิไม่เจอ เลยส่ง <b>ผู้ลบนาม</b> มาแทน"</span><span>"เขาไม่ทำร้ายใครหรอกค่ะ… เขาแค่ทำให้ทุกคน<b>ลืม</b> จนที่นี่ไม่เคยมีอยู่"</span></div><span class="nwt">ขั้นตอนของบท</span>${[['✓','คุยกับลูมิ',1],['▶','ตามรอยสีที่หายไปในทุ่งลูมินา 0/3',2],['','เข้าสู่ทุ่งที่ถูกลืม',0],['','คืนสีให้ทุ่ง 8 จุด',0],['','หาชื่อ 5 ชื่อ คืนให้คนในเมือง',0],['','เผชิญหน้าผู้ลบนาม',0]].map(([i,t,k])=>`<div class="gdr" style="${k?'':'opacity:.55'}"><b style="width:20px;color:${k===1?'#1f7a45':'#b02050'}">${i||'·'}</b><div><b>${t}</b></div></div>`).join('')}`,f:'<button class="kgo">เริ่มบทที่ 9</button>'},'stor','ch9');return 0})()""")
+    await A.wait_for_timeout(700);await A.evaluate("()=>{for(const s of['#toast','#log'])for(const q of document.querySelectorAll(s))q.style.visibility='hidden'}");await A.screenshot(path='/tmp/o/fade_talk.png')
+    H="<div style='width:1240px;background:linear-gradient(160deg,#e9ebf6,#c9cbe6);padding:30px;box-sizing:border-box;font-family:Mitr;color:#1f1b46'><div style='background:linear-gradient(#ffffff,#dcdcf2);border-radius:28px;padding:10px 24px 26px;text-align:center'><img src='%s' style='height:900px;margin:0 auto;display:block'><div style='font:600 50px Mitr'>ผู้ลบนาม</div><div style='font:400 28px Mitr;color:#4b4780'>บอสของบทที่ 9 · ไม่มีหน้า ไม่มีเสียง เขียนทับชื่อทุกคนด้วยขนนกยักษ์</div></div><div style='display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px'>"%im('boss')+''.join(f"<div style='background:#fff;border-radius:24px;padding:16px 20px 20px;text-align:center'><img src='{im(k)}' style='height:290px;display:block;margin:0 auto'><div style='font:600 34px Mitr'>{n}</div><div style='font:400 25px Mitr;color:#4b4780'>{d}</div></div>" for k,n,d in C)+"</div></div>"
+    await A.evaluate("()=>Promise.all(['600 31px Mitr','400 23px Mitr'].map(f=>document.fonts.load(f,'ก')))");q=await ctx.new_page();css=await A.evaluate("()=>[...document.querySelectorAll('style')].map(s=>s.textContent).filter(t=>t.includes('@font-face')).join('')")
+    await q.set_viewport_size({'width':1240,'height':900});await q.set_content('<style>'+css+'body{margin:0}</style>'+H);await q.wait_for_timeout(700);await (await q.query_selector('body>div')).screenshot(path='/tmp/o/fade_sheet.png');print(e[:3]);await b.close()
+asyncio.run(m())
+from PIL import Image
+s=Image.open('/tmp/o/fade_sheet.png');s=s.resize((1240,int(s.height*1240/s.width)),Image.LANCZOS);s.save('/tmp/o/fade_sheet.png');t=Image.open('/tmp/o/fade_talk.png').convert('RGB');o=Image.new('RGB',(1240+20+1080*s.height//2280,s.height),'#fff');o.paste(s,(0,0));o.paste(t.resize((1080*s.height//2280,s.height)),(1260,0));o.resize((o.width//2,o.height//2)).save('/tmp/o/fade_prev.png')
