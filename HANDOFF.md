@@ -17,6 +17,13 @@ The owner writes Thai → **always reply in Thai**.
 - Replies are read on a phone: lead with the answer, short sections.
 
 ## Standing decisions
+- **ART RULE for everything drawn in the game (owner, 25 Dec 2026: "การออกแบบต่างๆในเกมส์ให้ยึดหลักการนี้"):** monsters, bosses, NPCs, players, gear, cards, icons, props and maps all follow one direction.
+  1. Outer edge: one thin black line, the same width for all (monsters: `fOut(fn,0,.9)`; map props may use a dark tone of their own colour, so creatures stay clearest).
+  2. Inside: no black lines between parts (arms, armour, fur, cloth). Light and shade separate them; at most a faint seam (30%, what fOut leaves).
+  3. Dark lines kept inside only when the line has a job: pupils, brows, mouth, writing.
+  4. Gold trims: brown line (#8a5418), not black.
+  5. Shade in 3 tones with light from the upper left, tilted poses, parts in front of and behind each other. New work must sit beside existing art and look like one set.
+  6. Drafts sent to the owner go through the same outline pass as the game, never the raw drawing.
 - Faces have no mouth. Lighting = rim light inside `shade()` (RIMON).
 - Online: the Claude artifact plays online only for the owner; the GitHub Pages build (online/index.html with fbshim.js → Firebase) plays online for everyone.
 - PvP damage (only in arena map): physical ×0.6 (crit ×1.3 ignores DEF; DEF as ×100/(100+DEF) − VIT/2),
