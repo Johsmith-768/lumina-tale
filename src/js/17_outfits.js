@@ -4,7 +4,7 @@ function lmMoon(x,y,r,c1,c2,t,gl){const k=r/10;g.save();g.translate(x,y);g.scale
  g.beginPath();g.arc(0,0,10,a1,a2+(a2<a1?Math.PI*2:0));g.arc(cx,cy,ri,Math.atan2(I2[1]-cy,I2[0]-cx),Math.atan2(I1[1]-cy,I1[0]-cx),true);g.closePath();
  const gr=g.createLinearGradient(-10,-10,10,10);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fill();g.lineWidth=1.4;g.strokeStyle='#2a1d1a';g.stroke();
  g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,L=i%2?1.7:5.8;g.lineTo(3.2+Math.cos(a)*L,-2.6+Math.sin(a)*L)}g.closePath();g.fillStyle='#fff8d8';g.fill();g.lineWidth=1;g.stroke();g.restore()}
-const JIR={wz:'#7a6af0',wl:'#a06aff',ht:'#2aa08a',rg:'#e0a020',pr:'#c0709a',ab:'#ffb03a',as:'#a04ae0',gx:'#c04aff',ro:'#c0306a',sc:'#e0407a',bs:'#d0702a',mt:'#ff8a2a'};const CLK={};const skOf=(o,c)=>o.skn&&SKN[o.skn]||(o.skn==='job0'?null:CLK[c])||null;
+const JIR={wz:'#7a6af0',wl:'#a06aff',ht:'#2aa08a',rg:'#e0a020',pr:'#c0709a',ab:'#ffb03a',as:'#a04ae0',gx:'#c04aff',ro:'#c0306a',sc:'#e0407a',bs:'#d0702a',mt:'#ff8a2a',nv:'#4a7ab0',sw:'#3a78d8',mg:'#8a5ae0',ar:'#3a9a5a',ac:'#d8902a',th:'#c04a7a',mc:'#a8682a'};const CLK={};const skOf=(o,c)=>o.skn&&SKN[o.skn]||(o.skn==='job0'?null:CLK[c])||null;
 function clkHat(t){const o=SKO;hatGlowOn(o.hrf|0,t);drawHead(o.hv,t);glowOff();hatSparks(o.hrf|0,t)}
 CLK.tp={get full(){return !(SKO&&SKO.hv)},n:'เทมพลาร์',p:{b:'#8a929e',b2:'#4a525e',tr:'#c8343a',lg:'#5a626e',bt:'#6a5040',sl:'#8a929e',robe:0},
  back(t){const w=Math.sin(t/450)*1.4;g.beginPath();g.moveTo(-7,-33);g.quadraticCurveTo(-17+w,-16,-19+w,0);g.lineTo(-4,-3);g.closePath();cF('#f2eee4',-19,-33,-4,0);g.strokeStyle='#b8ae98';g.lineWidth=1;g.stroke()},
@@ -233,7 +233,7 @@ function drawChar0(c,o,t){SKO=o;const HZK=(!(o.skn&&SKN[o.skn])||SKN[o.skn].h)&&
  if(c==='ht'&&!o.dead&&!o.sit)petFalcon(HTL&&(o.mv||o.atkA>0||o.castP!=null)?4200:t,HTL?0:(o.x||0)*3);
  cWeapon(wt,o,t,c);
  if(o.sd&&SDRE.test(o.sd))cShield(o.sd,c,o,t);
- if(!o.dead&&!SK)cExtra(c,o,t);if(SK&&SK.wolf&&!o.dead&&!o.sit)petWolf(t,o.mv,idPh(o)*3);if(SK&&SK.fx&&!o.dead&&GFX>0){g.save();SK.fx(t);g.restore()}
+ if(!o.dead&&(!SK||SK.ext))cExtra(c,o,t);if(SK&&SK.wolf&&!o.dead&&!o.sit)petWolf(t,o.mv,idPh(o)*3);if(SK&&SK.fx&&!o.dead&&GFX>0){g.save();SK.fx(t);g.restore()}
  if(PZ&&GFX>0)poseFx(PZ,o,t);
  g.restore();CPZ=null}
 function poseFx(P,o,t){

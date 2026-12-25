@@ -107,4 +107,4 @@ mtB:{ir:'#e0608a',p:{b:'#ffb0ca',b2:'#d8789c',tr:'#fff6e8',lg:'#fff0e4',bt:'#7a4
  arm(){jFront(0,SL(9.4,'#fff6e8','255,170,196','#ff8ab0'))},
  fx(t){for(let i=0;i<7;i++){const p=(t/4021.24+i*.143)%1,x=(i%2?1:-1)*(16+i*1.3)+Math.sin(p*6+i)*2,y=-60+p*58;g.save();g.globalAlpha=Math.sin(p*3.14);g.translate(x,y);g.rotate(t/640+i);jS(['#ff7aa8','#a8ecd8','#ffe48a','#fff'][i%4],1.3,-1.3,0,[1.3,0]);g.restore()}g.globalAlpha=1}}};
 for(const k in D6){const d=D6[k],h=d.head;d.h=1;d.head=t=>{if(!jHat(t))h(t);d.arm()};SKN[k]=d}
-for(const c of['as','gx','ro','sc','bs','mt'])CLK[c]=D6[c+'A']}
+for(const c of['as','gx','ro','sc','bs','mt'])CLK[c]=D6[c+'A'];OH.tilt=tilt}

@@ -122,4 +122,4 @@ abB:{ir:'#3ad0e0',p:{b:'#e8faf8',b2:'#7ab4c8',tr:'#8af0ea',lg:'#5aa8bc',bt:'#f8e
 for(const k in D5){const d=D5[k],h=d.head;d.h=1;d.head=t=>{if(!jHat(t))h(t);d.arm()};SKN[k]=d}
 D5.wzA.slv=SL(6.4,'#363d94','120,90,220','#cfd8ff');D5.wlA.slv=SL(8.2,'#23265f','130,90,240','#e8c878');D5.wzB.slv=SL(6.2,'#d6eef8','90,176,220','#ffffff');D5.wlB.slv=SL(7.8,'#c8e4f6','70,150,214','#ffffff');for(const k of['prA','prB','abA','abB'])D5[k].slv=SL(7,...(k.endsWith('A')?['#fffaf4','255,196,190','#f0c070']:['#e6f8f6','84,186,208','#ffffff']));
 for(const c of['wz','wl','ht','rg','pr','ab'])CLK[c]=D5[c+'A'];
-D5.rgA.wolf=1;Object.assign(OH,{hi,paul,cape,tab,belt,arm,st4,robe,panel,top,mant,fea,orb,SL,wing,baked})}
+D5.rgA.wolf=1;Object.assign(OH,{hi,paul,cape,tab,belt,arm,st4,robe,panel,top,mant,fea,orb,SL,wing,baked,sun,stF,quiver})}
