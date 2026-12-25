@@ -141,7 +141,7 @@ function mobInfo(ti){const T=MT[ti];if(!T)return;const D=der(me),wl=[];
   <h5>🎒 ของคุณตอนนี้</h5><table class="vt">${rows}</table>${dr?`<h5>🎁 ดรอป</h5><div class="vc">${dr}</div>`:''}</div>`);
  setTimeout(()=>{const c=document.getElementById('miC');if(!c)return;try{const S=mobSprite(T,ti,0),q=c.getContext('2d'),k=Math.min(120/S.w,120/S.h,4);q.drawImage(S.c,80-S.w*k/2,145-S.h*k,S.w*k,S.h*k)}catch(e){}},30)}
 const LBC=new Map();let LBCN=0;
-function npcTag(n){const bg=n.k==='job'?'rgba(150,80,210,.9)':'rgba(60,110,220,.85)',M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*2)/2||1);
+function npcTag(n){const bg=n.k==='job'?'rgba(150,80,210,.9)':'rgba(60,110,220,.85)',M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2||1);
  if(window.__lblOff||!(ks>0)){g.fillStyle=bg;g.font='500 12px Mitr';const w=g.measureText(n.n).width+12;rr(n.x-w/2,n.y+8,w,17,8);g.fillStyle='#fff';g.textAlign='center';g.fillText(n.n,n.x,n.y+21);return}
  const k=''+n.n+'|'+bg+'|'+ks;let e=LBC.get(k);
  if(!e){if(LBC.size>600){LBC.clear();LBCN=0}const q=document.createElement('canvas').getContext('2d');q.font='500 12px Mitr';const w=Math.ceil(q.measureText(n.n).width+12),h=17;q.canvas.width=Math.ceil((w+2)*ks);q.canvas.height=Math.ceil((h+2)*ks);q.setTransform(ks,0,0,ks,ks,ks);

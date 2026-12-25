@@ -131,5 +131,6 @@ js/38zp_mats.js
 js/38zq_tomb_wall.js
 js/38zr_blessing.js
 js/38zs_prologue.js
+js/38zt_light_objects.js
 js/39_start_news.js
 page/tail.html

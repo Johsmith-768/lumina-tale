@@ -37,7 +37,7 @@ function stFount(t,done,P){const cy=-88,Ro=73,Ri=60,lady=f=>sAt(0,-24,0,.92,.92,
  mb([[-11,-88],[-2,-77,8,-76],[16,-77,15,-70],[2,-64,-8,-72],[-14,-78,-14,-84]],-12,-88,14,-68);ln([[-11,-82],[-2,-72,12,-73]],.8);mb([[12,-77],[20,-70,19,-56],[25,-46,20,-40],[16,-46,14,-56],[12,-66,9,-71]],10,-76,22,-44);ln([[-25.6,-26],[-19,-18.6,-12,-24.4],[-5,-17.6,1,-23.4],[8,-17.6,14,-23.4],[21,-19.4,23,-27]],1.6,'#e2ae48');
  /* torso leans to the jar */sAt(0,-88,.07,1,1,()=>{mb([[-10,-28],[-13,-19,-9.4,-10],[-11,-4,-10.6,2],[0,8,10.6,2],[11,-4,9.4,-10],[13,-19,10,-28],[0,-32,-10,-28]],-10,-28,10,2);ln([[-9.6,-16],[-5,-9.6,0,-15],[5,-9.6,9.6,-16]],.9);gd([[-9.8,-9],[0,-4.4,9.8,-9],[10.6,-5],[0,.4,-10.6,-5]],-10,-9,10,-1);cresG(0,-4.6,2.8,-1.57);mb([[-4,-37],[4,-37],[5,-28.6],[0,-25],[-5,-28.6]],-4,-37,5,-27);gd([[-7,-29],[0,-23.4,7,-29],[7.4,-27],[0,-20.6,-7.4,-27]],-7,-29,7,-21);sE(0,-20.8,1.7,2.1);sf('#7ad0ff')});
  sGlow(35,-48,24,'150,230,255',.5)})}
- if(P&2){for(const[a,r]of[[3.6,2.6],[4.1,2],[5.5,2.4],[5.95,1.8],[2.9,1.8],[.3,2.2]]){const q=r*(1+.25*Math.sin(t/420+a*5));sS(Math.cos(a)*47,-88+Math.sin(a)*47,q*1.7,'#fffbe2')}}
+ if(P&2){for(const[a,r]of[[3.6,2.6],[4.1,2],[5.5,2.4],[5.95,1.8],[2.9,1.8],[.3,2.2]]){const q=r*(1+.25*Math.sin(t/420+a*5));stStar(Math.cos(a)*47,-88+Math.sin(a)*47,q*1.7)}}
  if(P&16){g.save();g.beginPath();g.rect(26,-30,64,50);g.clip();for(let i=0;i<3;i++){const u=(t/2600+i/3)%1;g.globalAlpha=(1-u)*.8;sE(31,-7.2,5+u*22,1.4+u*6);sL(1,'#eaffff');g.globalAlpha=1}g.restore();
  /* water of light */lady(()=>{const wv=Math.sin(t*.0048332);{const q=g.createLinearGradient(0,-74,0,-8);q.addColorStop(0,'#ffffff');q.addColorStop(.35,'#c6f6ff');q.addColorStop(1,'#6fd0f4');sP([[31,-81],[40,-77+wv*.6,39.6,-52],[40.4,-30,41,-6],[34,-3],[27,-6],[31,-30,31.6,-52],[31.8,-68,28.4,-73]]);g.fillStyle=q;g.fill()}for(const x of[33,35.4,37.6])ln([[x-1.4,-72],[x+1+wv*.8,-46,x-.6,-9]],1,'rgba(255,255,255,.85)');for(let i=0;i<6;i++){const u=(t/1300+i/6)%1;sS(34+Math.sin(i*2.7)*5,-70+u*62,2.3,'#fffbe0')}sE(34,-5.6,10,3);sf('rgba(255,255,255,.8)');
  })}
@@ -77,7 +77,7 @@ function drawStatue(t){const done=!!sqDone(),k=(done?1:0)+''+(GFX>0?1:0),bk=(n,P
  if(LSF>=1){g.fillStyle='rgba(60,36,30,.24)';el(x+3,y+12,92,25)}
  const f=bk('f',31,1);if(LSF<1&&f){if(LSF>0){g.globalAlpha=LSF;tsImg(f,x,y);g.globalAlpha=1}}
  else{if(a)tsImg(a,x,y);const live=P=>{g.save();g.translate(x,y);g.scale(LSK,LSK);LSTAT.all(t,done,P);g.restore()};
-  if(a&&b){live(2);const i=Math.floor(t/LSWT*LSW)%LSW,w=tsBake('lsw'+i+(GFX>0?1:0),8,-128,64,112,()=>{g.scale(LSK,LSK);LSTAT.all(i/LSW*LSWT,done,16)});if(w)tsImg(w,x,y);else live(16);tsImg(b,x,y);live(8)}}
+  if(a&&b){live(2);const i=Math.floor(t/LSWT*LSW)%LSW,w=tsBake('lsw'+i+(GFX>0?1:0),8,-128,64,112,()=>{g.scale(LSK,LSK);LSTAT.all(i/LSW*LSWT,done,16)});if(w)tsImg(w,x,y);else live(16);tsImg(b,x,y);stCandle(x,y,t,done,live)}}
  const S=sqSt();if(S&&S.k==='spot'&&S.map==='field'&&sqCh()===SQC[1])cGlow(x,y-120,70+8*Math.sin(t/250),'255,236,160',.45);
  if(tpReady())emote('!',x+34,y-196,1)}
 /* he stands on the base like on a wall: an oval, and walking on slides around it */
