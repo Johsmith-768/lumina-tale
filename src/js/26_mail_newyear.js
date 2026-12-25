@@ -60,7 +60,7 @@ function nyBurst(x,y,seed){const rnd=wSR((seed|0)%2147483646+1),P=['255,210,90',
 
 function mailAdd(m){if(!me)return false;me.ml=Array.isArray(me.ml)?me.ml:[];if(me.ml.some(x=>x.id===m.id))return false;me.ml.push({id:String(m.id),ic:m.ic||'✉️',t:clip(String(m.t||''),40),s:clip(String(m.s||''),300),it:(m.it||[]).filter(e=>IT[e[0]]).slice(0,5),z:m.z|0,at:m.at||gmNow(),exp:m.exp||0,got:0});me.ml=mlTrim(me.ml);save(true);mailBar(true);return true}
 function mailList(){if(!me)return[];const t=gmNow(),L=[];me.gc=Array.isArray(me.gc)?me.gc:[];
- if(typeof GMS!=='undefined'&&cloud.uid)for(const g of GMS.gifts){if(g.to!=='all'&&g.to!==cloud.uid)continue;const got=me.gc.includes(g.id);if(g.until&&t>g.until&&!got)continue;if(got&&t-(g.t||0)>ML_KEEP)continue;
+ if(typeof GMS!=='undefined'&&cloud.uid)for(const g of GMS.gifts){if(g.to!=='all'&&g.to!==cloud.uid)continue;const got=me.gc.includes(g.id)||g.to!=='all'&&(STOR.gc||[]).includes(g.id);if(g.until&&t>g.until&&!got)continue;if(got&&t-(g.t||0)>ML_KEEP)continue;
   L.push({id:'g:'+g.id,gid:g.id,ic:'🎁',from:'เจ้าของเกม',t:g.msg||'ของขวัญจากเจ้าของเกม',s:g.msg||'ของขวัญจากเจ้าของเกม ขอให้สนุกกับการผจญภัยนะ!',it:g.it,z:g.z|0,at:g.t||0,exp:g.until||0,got:got?1:0})}
  for(const m of Array.isArray(me.ml)?me.ml:[]){if(m.exp&&t>m.exp&&!m.got)continue;if(m.got&&!m.fv&&t-(m.at||0)>ML_KEEP)continue;L.push(Object.assign({from:'ระบบ'},m,{id:'m:'+m.id,mid:m.id}))}
  return L.sort((a,b)=>(b.at||0)-(a.at||0))}
@@ -69,13 +69,13 @@ const mlNew=()=>mailList().filter(m=>!m.got).length;
 function mailClaim(id,quiet){const m=mailList().find(x=>x.id===id);if(!m||m.got)return false;
  if(m.gid&&me.gm){if(!quiet)toast('ตัวละคร GM รับของขวัญไม่ได้ (ใช้ตัวละครปกติ)');return false}
  const add=(m.it||[]).reduce((a,[id2,q])=>a+(IT[id2]?IT[id2].w*q:0),0);if(add>0&&weight(me)+add>der(me).maxw){if(!quiet)toast('กระเป๋าหนักเกินไป ขายหรือฝากของก่อนแล้วค่อยรับ');return false}
- if(m.gid){me.gc.push(m.gid);me.gc=me.gc.slice(-200)}else{const x=me.ml.find(y=>y.id===m.mid);if(!x||x.got)return false;x.got=1}
- for(const[id2,q]of m.it||[])addItem(id2,q);if(m.z)me.z+=m.z;const L=(m.it||[]).map(([id2,q])=>`${IT[id2].n} x${q}`).concat(m.z?[`${m.z.toLocaleString()} z`]:[]);
+ if(m.gid){me.gc.push(m.gid);me.gc=me.gc.slice(-200);const G=GMS.gifts.find(y=>y.id===m.gid);if(G&&G.to!=='all'){STOR.gc=(STOR.gc||[]).concat([m.gid]).slice(-200);storSave()}}else{const x=me.ml.find(y=>y.id===m.mid);if(!x||x.got)return false;x.got=1}
+ gfGive(m.it||[]);if(m.z)me.z+=m.z;const L=(m.it||[]).map(gfN).concat(m.z?[`${m.z.toLocaleString()} z`]:[]);
  if(L.length)logAdd(`<span class="j">📬 รับของจากจดหมาย "${esc(m.t)}" — ${esc(L.join(' · '))}</span>`);if(!quiet){sfx('jlvl');toast(L.length?'ได้รับ '+L.join(' · '):'อ่านแล้ว')}renderBar();save(true);return true}
 function mailRow(m){return`<div class="mlR${m.got?' got':''}" data-mlo="${esc(m.id)}"><div class="mlI">${m.ic}${m.got?'':'<i></i>'}</div><div style="min-width:0;flex:1"><div class="mlT">${esc(m.t)}</div><small>${esc(m.from)} · ${mlTime(m.at)}${!m.got&&m.exp?' · <span class="no">'+mlExp(m.exp)+'</span>':''}</small>${mlHas(m)?`<div class="mlA">${(m.it||[]).map(([id,q])=>`<span><img src="${iconURL(id)}" alt="">${q>1?'x'+q:''}</span>`).join('')}${m.z?`<span>💰 ${m.z.toLocaleString()}</span>`:''}</div>`:''}</div>${m.got?`<span class="mlG">${mlHas(m)?'รับแล้ว':'อ่านแล้ว'}</span>`:`<button class="crB" data-mlc="${esc(m.id)}">${mlHas(m)?'รับ':'อ่าน'}</button>`}</div>`}
 function mailUI(msg){if(!me)return;const L=mailList(),n=L.filter(m=>!m.got).length;let h=MLCSS+(msg?`<p class="gold">${esc(msg)}</p>`:'');
  if(mlSel){const m=L.find(x=>x.id===mlSel);if(m){h+=`<p style="margin:0"><b style="font-size:18px">${m.ic} ${esc(m.t)}</b><br><small>จาก <b>${esc(m.from)}</b> · ${mlTime(m.at)}${!m.got&&m.exp?' · <span class="no">'+mlExp(m.exp)+'</span>':''}</small></p><div class="mlBox">${esc(m.s)}</div>`+
-   (mlHas(m)?`<p style="margin:10px 0 0"><b>ของที่แนบมา</b></p><div class="mlBig">${(m.it||[]).map(([id,q])=>`<div><img src="${iconURL(id)}" alt="">${esc(IT[id].n)}<br><b>x${q}</b></div>`).join('')}${m.z?`<div><span style="font-size:30px;line-height:44px">💰</span>เงิน<br><b>${m.z.toLocaleString()} z</b></div>`:''}</div>`:'')+
+   (mlHas(m)?`<p style="margin:10px 0 0"><b>ของที่แนบมา</b></p><div class="mlBig">${(m.it||[]).map(([id,q,r])=>`<div><img src="${iconURL(id)}" alt="">${esc(IT[id].n)}<br><b>${r?'+'+r+' · ':''}x${q}</b></div>`).join('')}${m.z?`<div><span style="font-size:30px;line-height:44px">💰</span>เงิน<br><b>${m.z.toLocaleString()} z</b></div>`:''}</div>`:'')+
    `<div class="ia" style="gap:6px">${m.got?'':`<button class="pri" style="flex:2" data-mlc="${esc(m.id)}">${mlHas(m)?'📥 รับของเข้ากระเป๋า':'✔ อ่านแล้ว'}</button>`}<button style="flex:1" data-mlb="1">← กลับ</button></div>`+
    (mlHas(m)&&!m.got?`<p class="note">น้ำหนักกระเป๋าตอนนี้ ${weight(me).toLocaleString()}/${der(me).maxw.toLocaleString()}${m.gid&&me.gm?' · ตัวละคร GM รับของขวัญไม่ได้':''}</p>`:'');openDlg('📬 อ่านจดหมาย',h,null,'mail');return}mlSel=''}
  const nc=L.filter(m=>!m.got&&mlHas(m)).length;
