@@ -170,8 +170,21 @@ function iconCard(I,id,col){if(!cardMob)iconCardMob();
  if(!ok){orb(0,-4,6,col)}
  g.fillStyle=fr;g.fillRect(-9,10,18,1.6);g.fillRect(-7,13,14,1.2);if(tr!=='c'){spark(10,-14,3,'#fff6c8')}if(tr==='e'){g.fillStyle='#e5484d';g.font='700 8px sans-serif';g.textAlign='center';g.fillText('★',-8.4,-9.6)}}
 const GA={};/* own art of armour pieces: 25t */
+/* outer line made from the solid parts of what is on the canvas (alpha^8, so glows get no line); goes under the picture. w = width in drawing units (v0.9.9922) */
+function edgeUnder(src,w,col){const m=g.getTransform(),r=Math.max(.9,w*Math.hypot(m.a,m.b)),n=Math.max(10,Math.ceil(r*5)),c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-in';for(let i=0;i<7;i++)x.drawImage(src,0,0);
+ const b=document.createElement('canvas');b.width=c.width;b.height=c.height;const y=b.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col||'#0a0c1a';y.fillRect(0,0,b.width,b.height);
+ /* see-through parts (glass, feathers) must not turn dark: the line is a ring, its inside is cut out, one pixel in from the edge */
+ const nc=()=>{const q=document.createElement('canvas');q.width=src.width;q.height=src.height;return q},R=nc(),z=R.getContext('2d'),H1=nc(),h1=H1.getContext('2d'),H2=nc(),h2=H2.getContext('2d');for(let i=0;i<n;i++){const a=i/n*6.2832;z.drawImage(b,Math.cos(a)*r,Math.sin(a)*r)}
+ h1.drawImage(src,0,0);h1.globalCompositeOperation='destination-in';h1.drawImage(src,0,0);for(let i=0;i<4;i++)h2.drawImage(H1,0,0);h1.globalCompositeOperation='copy';h1.drawImage(H2,0,0);h1.globalCompositeOperation='destination-in';for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]])h1.drawImage(H2,u,v);
+ z.globalCompositeOperation='destination-out';z.drawImage(H1,0,0);
+ return{solid:c,put(){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-over';g.drawImage(R,0,0);g.restore()}}}
+/* icons: solid parts first, then the drawing again with every dark outline at 30% (thin lone lines stay), then the outer line */
+function icOut(fn){const G=g,M=G.getTransform(),a=document.createElement('canvas');a.width=G.canvas.width;a.height=G.canvas.height;const x=a.getContext('2d');x.setTransform(M);x.lineCap=x.lineJoin='round';g=x;try{fn()}finally{g=G}
+ const E=edgeUnder(a,.8),Q=CanvasRenderingContext2D.prototype;G.save();G.setTransform(1,0,0,1,0,0);G.drawImage(E.solid,0,0);G.restore();let fl=0;G.beginPath=function(){fl=0;Q.beginPath.call(this)};G.fill=function(...q){fl=1;Q.fill.apply(this,q)};G.stroke=function(...q){if(!fDk(this.strokeStyle)||(!fl&&this.lineWidth<=2.2))return Q.stroke.apply(this,q);const o=this.globalAlpha,l=this.lineWidth;this.globalAlpha=o*.3;this.lineWidth=l*.7;Q.stroke.apply(this,q);this.globalAlpha=o;this.lineWidth=l};
+ G.save();try{fn()}finally{delete G.stroke;delete G.fill;delete G.beginPath;G.restore()}G.setTransform(M);E.put()}
+const ICRAW={card:1,skin:1};
 function drawIcon(I,id,S){S=S||2;const c=document.createElement('canvas');c.width=c.height=48*S;const old=g;g=c.getContext('2d');g.scale(S,S);g.translate(24,24);const col=I.c||'#ccc',V=ICV[id]||{};g.lineCap='round';g.lineJoin='round';
- try{if(isSig(id)&&!WSP[id]){iconSig(I,id);throw 0}if(GA[id]){g.scale(1.08,1.08);GA[id](0);throw 0}switch(I.ic){
+ const BD=()=>{g.save();const M0=g.getTransform();try{if(isSig(id)&&!WSP[id]){iconSig(I,id);throw 0}if(GA[id]){g.scale(1.08,1.08);GA[id](0);throw 0}switch(I.ic){
  case'xm':{g.translate(-24,-24);xmIcon(I.xi,0);break}
  case'pot':{g.beginPath();g.moveTo(-4,-9);g.lineTo(-4,-4);g.bezierCurveTo(-14,-1,-14,14,0,14);g.bezierCurveTo(14,14,14,-1,4,-4);g.lineTo(4,-9);g.closePath();g.fillStyle='rgba(235,245,255,.55)';g.fill();g.lineWidth=1.3;g.strokeStyle=OL;g.stroke();g.save();g.clip();g.beginPath();g.rect(-14,0,28,16);shade(col,-10,0,10,14,0);g.restore();g.fillStyle='rgba(255,255,255,.6)';el(-5,4,2,4);el(-1,-6,1,2);rrp(-5.5,-14,11,6,2);shade('#a8743c',-5,-14,5,-8,1.1);break}
  case'wing':iconWing(I,V,col);break;
@@ -195,7 +208,7 @@ function drawIcon(I,id,S){S=S||2;const c=document.createElement('canvas');c.widt
  case'pshard':case'uprism':case'ucloak':case'uglass':case'uegg':case'acoin':case'tcoin':g.save();g.translate(-24,-24);g.scale(.6,.6);UIC[I.ic](g);g.restore();break;
  case'card':iconCard(I,id,col);if(I.prism){g.save();g.setTransform(2,0,0,2,48,48);g.beginPath();g.roundRect?g.roundRect(-14,-18,28,36,4):g.rect(-14,-18,28,36);const gr=g.createLinearGradient(-14,-18,14,18);RBC.forEach((c,i)=>gr.addColorStop(i/5,c));g.strokeStyle=gr;g.lineWidth=2.6;g.stroke();g.restore()}break;
  case'branch':iconBranch(I,id);break;
- default:iconEtc(I,V,col)}}catch(e){if(e!==0){g.setTransform(S,0,0,S,24*S,24*S);g.fillStyle=col;el(0,0,10,10)}}
+ default:iconEtc(I,V,col)}}catch(e){if(e!==0){g.setTransform(S,0,0,S,24*S,24*S);g.fillStyle=col;el(0,0,10,10)}}g.setTransform(M0);g.restore()};if(ICRAW[I.ic])BD();else icOut(BD);
  g.setTransform(S,0,0,S,0,0);g.lineCap='round';
  if(I.k==='eq'){const el2=I.el,EC={f:'255,120,40',w:'120,200,255',a:'230,240,255',e:'170,130,70',h:'255,240,160',u:'170,110,220'}[el2];if(EC){const gr=g.createRadialGradient(24,24,6,24,24,25);gr.addColorStop(0,`rgba(${EC},0)`);gr.addColorStop(.65,`rgba(${EC},0)`);gr.addColorStop(1,`rgba(${EC},.6)`);g.globalCompositeOperation='destination-over';g.fillStyle=gr;g.fillRect(0,0,48,48);g.globalCompositeOperation='source-over';
    if(el2==='f'){for(const[x,y,s]of[[7,40,1],[41,38,.8],[38,10,.7]]){g.fillStyle='rgba(255,140,40,.95)';g.beginPath();g.moveTo(x-2.4*s,y);g.quadraticCurveTo(x-2*s,y-6*s,x,y-8*s);g.quadraticCurveTo(x+2.6*s,y-4*s,x+2.4*s,y);g.fill();g.fillStyle='rgba(255,230,120,.95)';el(x,y-1.5*s,1.1*s,1.8*s)}}

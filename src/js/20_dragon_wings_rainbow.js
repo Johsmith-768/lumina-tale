@@ -275,7 +275,9 @@ function sfcKs(){const M=g.getTransform();return Math.max(1,Math.min(2.5,Math.ce
 function sfcGet(key,ks,W,H,X0,Y0,draw){const k=key+'@'+ks;let c=SFC.get(k);if(c)return c;if(SFCB<=0)return null;SFCB--;c=document.createElement('canvas');c.width=Math.ceil(W*ks);c.height=Math.ceil(H*ks);const q=c.getContext('2d'),og=g;g=q;q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);try{draw()}catch(e){}finally{g=og}
  SFC.set(k,c);SFCPX+=c.width*c.height;while(SFCPX>6e6&&SFC.size>1){const[k0,c0]=SFC.entries().next().value;SFCPX-=c0.width*c0.height;SFC.delete(k0)}return c}
 const WNF=6,WPER=1885;
-function wingFrame(k,W,t,far,ks){const fr=W.st?0:Math.floor((((t%WPER)+WPER)%WPER)/WPER*WNF),tf=fr*WPER/WNF;return sfcGet(`w${k}${far?1:0}${fr}`,ks,150,190,-34,-112,()=>W.draw(tf,far))}
+const WNED={mxjet:1,mxsun:1,w6d:1,w6e:1,w6f:1};/* these have dark plates of their own */
+function wingEdge(k){if(!WNED[k])edgeUnder(g.canvas,.65).put()}
+function wingFrame(k,W,t,far,ks){const fr=W.st?0:Math.floor((((t%WPER)+WPER)%WPER)/WPER*WNF),tf=fr*WPER/WNF;return sfcGet(`w${k}${far?1:0}${fr}`,ks,150,190,-34,-112,()=>{W.draw(tf,far);wingEdge(k)})}
 function drawWings(k,o,t,hi){const W=WNG[k];if(!W)return;if(hi&&DRS<.8)hi=false;emiPush({k:'wing',w:k,o:{mv:o.mv,f:o.f,fl:o.fl,bs:o.bs}});const fl=o.fl!=null?o.fl:W.fl(t,!!o.mv),f=o.f||1,M=g.getTransform(),ks=Math.min(4,Math.hypot(M.a,M.b)||1),pu=.5+.5*Math.sin(t/260),beat=1-.08*Math.max(0,o.bs!=null?o.bs:Math.sin(t/(o.mv?150:330)));
  for(const side of[-1,1]){const far=side!==f,sx=.98*(far?.92:1),sy=.98*(far?.95:1)*beat,rot=-fl-(far?.05:0);
   const sc=wingFrame(k,W,t,far,sfcKs());g.save();g.translate(side*3,-30);g.scale(side*sx,sy);g.rotate(rot);

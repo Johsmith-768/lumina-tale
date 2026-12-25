@@ -6,7 +6,7 @@
 let V2=0,V2T=0;
 const vHx=c=>{if(c[0]==='#')return hx3(c);const m=String(c).match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[120,100,100]};
 const vMix=(a,b,k)=>{const A=vHx(a),B=vHx(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`};
-const vLine=c=>vMix(vMix(c,'#000000',.52),'#4a1f4e',.3);
+const vLine=c=>vMix(vMix(c,'#000000',.24),'#4a1f4e',.16);
 const shadeV1=shade;
 shade=function(col,x0,y0,x1,y1,lw){if(!V2||SHM)return shadeV1(col,x0,y0,x1,y1,lw);const gr=g.createLinearGradient(x0,y0,x1,y1);
  gr.addColorStop(0,vMix(col,'#fff4da',.42));gr.addColorStop(.42,col);const H=vHx(col),lum=H[0]*.3+H[1]*.59+H[2]*.11;gr.addColorStop(1,col===CSK?'#f0b198':lum>195?vMix(col,'#a698cc',.46):vMix(vMix(col,'#000',.2),'#4a2f86',.24));g.fillStyle=gr;g.fill();
@@ -66,7 +66,7 @@ const hatSparksV1=hatSparks;hatSparks=function(...a){if(V2&&CV2Q){CV2Q.push([hat
 /* the layer */
 const CV2={};
 function cv2C(k,w,h){let e=CV2[k];if(!e||e.c.width<w||e.c.height<h){const W=Math.max(w,e?e.c.width:0),H=Math.max(h,e?e.c.height:0),c=k[0]==='c'?rcv(W,H):document.createElement('canvas');if(k[0]!=='c'){c.width=W;c.height=H}
-  const x=c.getContext('2d');if(k[1]==='A')x.stroke=function(){const s=this.strokeStyle;if(s==='rgba(38, 26, 40, 0.92)'){const l=this.lineWidth;this.strokeStyle='rgba(74,42,66,.85)';this.lineWidth=l>2?l*.86:l*.72;CanvasRenderingContext2D.prototype.stroke.apply(this,arguments);this.strokeStyle=s;this.lineWidth=l}else CanvasRenderingContext2D.prototype.stroke.apply(this,arguments)};
+  const x=c.getContext('2d');if(k[1]==='A')x.stroke=function(){const s=this.strokeStyle;if(s==='rgba(38, 26, 40, 0.92)'){const l=this.lineWidth;this.strokeStyle='rgba(74,42,66,.34)';this.lineWidth=l>2?l*.86:l*.72;CanvasRenderingContext2D.prototype.stroke.apply(this,arguments);this.strokeStyle=s;this.lineWidth=l}else CanvasRenderingContext2D.prototype.stroke.apply(this,arguments)};
   e=CV2[k]={c,x}}return e}
 const cpuCx=new WeakMap(),isCpu=q=>{let v=cpuCx.get(q);if(v===undefined){v=0;try{v=q.getContextAttributes().willReadFrequently?1:0}catch(e){}cpuCx.set(q,v)}return v};
 const drawCharBase=drawChar0;
@@ -81,8 +81,8 @@ drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return
  /* edge: only the box the body can fill (the wide margins hold glows, which get no edge) */
  let bx=0,by=0,bw=w,bh=h;if(!o.dead&&!M.b&&!M.c){const X=[M.a*-60+M.e-x0,M.a*60+M.e-x0];bx=Math.max(0,Math.floor(Math.min(X[0],X[1])));bw=Math.min(w-bx,Math.ceil(120*S));by=Math.max(0,Math.floor(M.d*-104+M.f-y0));bh=Math.min(h-by,Math.ceil(120*S))}
  /* v0.9.971: same pixels as before, but no canvas is ever drawn onto itself (each of those made the browser copy the whole canvas) */
- const r=Math.max(.9,S<4?1.1*S:4.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x;
- b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<7;i++)b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='source-in';b.fillStyle='#2e1830';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
+ const r=Math.max(.9,S<4?.85*S:3.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x;
+ b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<7;i++)b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='source-in';b.fillStyle='#0a0c1a';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
  a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';
  if(S<4){const q=Math.max(1,Math.round(r*.8));/* whole pixels: a fractional shift would sample stale rows outside the box */const D=cv2C(cp+'D',bw,bh),d=D.x;d.save();d.setTransform(1,0,0,1,0,0);d.beginPath();d.rect(0,0,bw,bh);d.clip();d.clearRect(0,0,bw,bh);for(const u of[0,0,q,-q])d.drawImage(B.c,0,0,bw,bh,u,0,bw,bh);d.restore();a.beginPath();a.rect(bx,by,bw,bh);a.clip();for(const u of[0,0,q,-q])a.drawImage(D.c,0,0,bw,bh,bx,by+u,bw,bh)}
  else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.round(Math.cos(q)*r),by+Math.round(Math.sin(q)*r),bw,bh)}}a.restore();b.restore();
