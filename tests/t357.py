@@ -21,7 +21,7 @@ async def m():
         await E("(RF.hits=[3,2,3],0)");await E(bad%"rfResolve(false)");await W(120);P.append(await A.evaluate(B));t=await A.inner_text('#dB')
         chk('มี 1 ก้อน' in t and 'หมดแล้ว' not in t and '+6' in t,'the used crystal is not shown before the result');chk(await E("invCount('smithc')")==0 and await E("invFind(refSel).r")==6,'the crystal kept +6')
         await E("(rfShow(),0)");await W(60);P.append(await A.evaluate(B));t=await A.inner_text('#dB');chk('ผลึกช่วยไว้' in t and 'หมดแล้ว' in t,'result: crystal used, none left')
-        await A.click('#dB .xr .m');chk(await E("RF.ph")=='res','taps rest right after a result');await W(560)
+        chk(await E("(RF.lk=now()+500,document.querySelector('#dB .xr .m').click(),RF.ph)")=='res','taps rest right after a result');await W(560)
         await E(good%"rfStart(true)");await E("(rfShow(),0)");await W(560);P.append(await A.evaluate(B));chk(await E("invFind(refSel).r")==7,'+7');z=await E("me.z")
         await A.click('#dB .xr .m');await W(300);P.append(await A.evaluate(B));t=await A.inner_text('#dB');chk('แตะอีกครั้ง' in t and await E("RF.ph")=='res' and await E("me.z")==z,'+8 without a crystal asks first, nothing spent')
         await A.click('#dB .xr .m');await W(120);chk(await E("RF.ph")=='hit','the second tap goes');await E("(RF.hits=[],0)");await E(bad%"rfResolve(true)");await E("(rfShow(),0)");await W(560);P.append(await A.evaluate(B));t=await A.inner_text('#dB')

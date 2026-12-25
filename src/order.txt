@@ -56,6 +56,7 @@ js/25q_jobs5_look.js
 js/25r_jobs6_look.js
 js/25s_first_jobs_look.js
 js/25t_gear_art.js
+js/25u_gear_art2.js
 js/26_mail_newyear.js
 js/26b_wings6.js
 js/26c_gm_return.js
