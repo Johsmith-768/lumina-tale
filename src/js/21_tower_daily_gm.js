@@ -26,7 +26,7 @@ function etWatch(){const key=TW.r+':'+TW.f+':'+TW.s;if(key===etLast)return;etLas
  else if(TW.s===2){me.twr=TW.r;const mm=(TW.m||[]).map(k=>ETMN[k]).filter(Boolean).join(' · ');addFx('txt',me.x,me.y-130,0,0,2400,{s:`♾️ ชั้น ${TW.f}`,c:'#ffd54a'});if(mm)addFx('txt',me.x,me.y-108,0,0,2400,{s:mm,c:'#ffb0b0'});sys(`♾️ ชั้น ${TW.f}${mm?' · '+mm:''}${TW.f%10===0?' · 🌈 มอนยูนีก!':TW.f%5===0?' · ★ บอส!':''}`);sfx('buff')}
  else if(TW.s===3&&me.twr===TW.r&&!me.dead)etClear(TW.f);
  else if(TW.s===5)sys(`⏱️ หมดเวลา! รอบนี้จบที่ชั้น ${TW.f}`)}
-function etClear(f){me.cn=me.cn||{};if(f>(me.cn.etb|0)){me.cn.etb=f;if(f>1)toast(`♾️ สถิติใหม่: ชั้น ${f}!`)}chEv('tower',f);gpAdd(2);sys(`♾️ ผ่านชั้น ${f}!`);
+function etClear(f){me.cn=me.cn||{};if(f>(me.cn.etb|0)){me.cn.etb=f;if(f>1)toast(`♾️ สถิติใหม่: ชั้น ${f}!`)}chEv('tower',f);gpAdd(2);gwAdd('f');sys(`♾️ ผ่านชั้น ${f}!`);
  if(f%5===0){const tc=Math.ceil((5+Math.floor(f/5))*(ncOn('tower')?1.1:1)),ps=3+Math.floor(f/10),got=[`เหรียญหอคอย x${tc}`,`เศษปริซึม x${ps}`,'ยาส้ม x5'];addItem('tcoin',tc);addItem('pshard',ps);addItem('orange',5);if(f%10===0){addItem('gbox',1);got.push(IT.gbox.n)}
   logAdd(`<span class="j">♾️ รางวัลชั้น ${f}: ${esc(got.join(' · '))}</span>`);sfx('lvl')}
  achCheck();save(true)}

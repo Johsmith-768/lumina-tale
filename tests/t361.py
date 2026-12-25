@@ -8,7 +8,7 @@ def chk(c,t):
     global ok,n;n+=1;ok+=bool(c);print('OK ' if c else 'BAD',t,flush=True)
 BR=subprocess.Popen(['node','/home/claude/src/proj/tests/rules_bridge.js','/home/claude/src/proj/online/database.rules.json','/home/claude/rt/node_modules/targaryen'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 def rules(uid,t,o):
-    tr=json.loads(t) or {};tr={k:v for k,v in tr.items() if k in('guilds','glist','gname','guser','config','tlog','tday','grow','ban','uniq','uday','purse','mkt','mbuy','msold')}
+    tr=json.loads(t) or {};tr={k:v for k,v in tr.items() if k in('guilds','glist','gname','guser','config','tlog','tday','grow','ban','uniq','uday','purse','mkt','mbuy','msold','gst','gbank','glog','gtake','gwk')}
     BR.stdin.write(json.dumps({'u':uid,'t':tr,'o':json.loads(o)})+'\n');BR.stdin.flush();r=json.loads(BR.stdout.readline())
     if not r[0]:DEN.append((uid,o[:1500],r[1][:700]))
     return bool(r[0])

@@ -42,7 +42,7 @@ const qText=q=>q.ty==='col'?`เก็บ ${IT[q.it].n} ${Math.min(invCount(q.it
 function questKill(t){cqKill(t);if(!me||!me.qd||me.qd.day!==dayKey())return;for(const q of me.qd.list)if(q.ty==='kill'&&q.m===t&&!q.cl&&q.have<q.need){q.have++;if(q.have===q.need){toast(`เควสต์สำเร็จ! กลับไปส่งที่กิลด์นักผจญภัย`);sfx('buff')}else if(q.have%5===0)toast(qText(q))}}
 function questClaim(i){const q=questsToday()[i];if(!q||q.cl||!qDone(q))return;
  if(q.ty==='col'){let left=q.need;for(const x of[...me.inv])if(x.id===q.it&&left>0){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
- q.cl=1;me.qc=(me.qc|0)+1;gpAdd(10);me.z+=q.z;addItem(q.rw[0],q.rw[1]);{const k=ncOn('quest')?1.1:1;gainExp(Math.floor(q.exp*k),Math.floor(q.jx*k))}sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
+ q.cl=1;me.qc=(me.qc|0)+1;gpAdd(10);gwAdd('q');me.z+=q.z;addItem(q.rw[0],q.rw[1]);{const k=ncOn('quest')?1.1:1;gainExp(Math.floor(q.exp*k),Math.floor(q.jx*k))}sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
  let msg='ส่งเควสต์เรียบร้อย';if(me.qd.list.every(x=>x.cl)&&!me.qd.bonus){me.qd.bonus=1;addItem('gbox',1);msg='ครบ 3 เควสต์! ได้กล่องของขวัญกิลด์'}
  if(me.qc===10){addItem('qhat',1);msg='ส่งเควสต์ครบ 10 ครั้ง! ได้หมวกนักผจญภัย';toast(msg)}
  renderBar();save(true);questUI(dlgNpc,msg)}

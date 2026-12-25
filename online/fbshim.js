@@ -105,7 +105,7 @@
  const room={join};
 
  /* ---------- guild data (v0.9.9917): plain values, several places in one write; '@now' = server time. The rules decide what is allowed ---------- */
- const GOK=/^(guilds|glist|gname|guser|tlog|tday|grow|ban|uniq|uday|purse|mkt|mbuy|msold)(\/|$)/,gp=p=>{p=path(p);if(!GOK.test(p))throw{code:'invalid_argument'};return p},gv=v=>v==='@now'?TS:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,gv(x)])):v;
+ const GOK=/^(guilds|glist|gname|guser|tlog|tday|grow|ban|uniq|uday|purse|mkt|mbuy|msold|gwk|gst|gbank|glog|gtake)(\/|$)/,gp=p=>{p=path(p);if(!GOK.test(p))throw{code:'invalid_argument'};return p},gv=v=>v==='@now'?TS:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,gv(x)])):v;
  let skew=0;authReady.then(()=>{try{rtdb.ref('.info/serverTimeOffset').on('value',s=>{skew=+s.val()||0})}catch(e){}});
  const pick=async(p,c,n,f)=>{await authReady;const o={};(await f(rtdb.ref(gp(p)).orderByChild(c)).once('value')).forEach(ch=>{o[ch.key]=ch.val()});return o};
  const guild={now:()=>Date.now()+skew,last:(p,c,n)=>pick(p,c,n,q=>q.limitToLast(n)),first:(p,c,n,t)=>pick(p,c,n,q=>q.endAt(t).limitToFirst(n)),

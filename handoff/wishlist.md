@@ -178,7 +178,7 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 
 54. BUILT in v0.9.9916 (25u_gear_art2.js). Own art for the 32 pieces left (part 2 of 52): drawn 25 Dec, NOT in the game, waiting for the owner. handoff/drafts/gear2_draft.js (block, same GA[] form as 25t; append to 25t_gear_art.js), sheet gear2_shot.py.
 
-55. ROUND 1 BUILT in v0.9.9917 (38zj_guild_art.js, 38zk_guild.js); ROUND 2 open: weekly work together, guild level, storage with a log. Guild with ranks (owner 25 Dec: "ขอระบบกิลด์ก่อน ช่วยออกแบบให้ที มีระบบยศด้วย"): drawn, NOT in the game, waiting for the owner. handoff/drafts/guild_draft.js, guild_shot.py (windows built on winShow). Today a guild is only {id,n,e} in each save. Plan:
+55. ROUND 1 BUILT in v0.9.9917, ROUND 2 BUILT in v0.9.9920 (38zo_guild2.js: weekly work, level, storage with a log). Guild with ranks (owner 25 Dec: "ขอระบบกิลด์ก่อน ช่วยออกแบบให้ที มีระบบยศด้วย"): drawn, NOT in the game, waiting for the owner. handoff/drafts/guild_draft.js, guild_shot.py (windows built on winShow). Today a guild is only {id,n,e} in each save. Plan:
    - 5 ranks = phases of the moon: ประกายแสง (น้องใหม่) → ดวงดาว (สมาชิก, by itself after 3 days + 100 points) → จันทร์เสี้ยว (หัวหน้าหน่วย, 5 seats, 3 stars) → จันทร์ครึ่งดวง (รองหัวหน้า, 2 seats, 4 stars) → จันทร์เพ็ญ (หัวหน้ากิลด์, 1). Rights table in G.right(). Only ranks below your own can be changed or removed. Leader away 14 days: the deputy with the most points may take over (proposal).
    - Points of merit: stars at 100/500/1500/4000/10000; daily quest 10, map boss 15, tower floor 2, 1,000 z given = 1 (50 a day at most). Shown under the name: crest + rank badge.
    - Crest maker: 6 shapes x 6 patterns x 12 symbols x 10 colours. Guild level 1-10: members 15-40, storage 30-120.

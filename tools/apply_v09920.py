@@ -1,0 +1,37 @@
+import sys
+sys.path.insert(0,'tools')
+s=open('src/order.txt').read()
+if '38zo' not in s:open('src/order.txt','w').write(s.replace('js/38zn_market.js\n','js/38zn_market.js\njs/38zo_guild2.js\n'))
+from srcpatch import rep,done
+rep("mkp:me.mkp&&me.mkp.length?mkpSan(me.mkp):undefined,","mkp:me.mkp&&me.mkp.length?mkpSan(me.mkp):undefined,gsp:me.gsp&&me.gsp.length?gspSan(me.gsp):undefined,gwc:+me.gwc||undefined,")
+rep("me.qc=(me.qc|0)+1;gpAdd(10);","me.qc=(me.qc|0)+1;gpAdd(10);gwAdd('q');")
+rep("if(!T.minion)gpAdd(15);","if(!T.minion){gpAdd(15);gwAdd('b')}")
+rep("cnt('tw');gpAdd(20);","cnt('tw');gpAdd(20);gwAdd('f',5);")
+rep("chEv('tower',f);gpAdd(2);","chEv('tower',f);gpAdd(2);gwAdd('f');")
+# points raise the guild too; two members at the same moment: try again soon
+rep("try{await GU.api.upd({[p+'p']:(m.p|0)+n,[p+'pt']:guT,[p+'s']:guT});GPT.q-=n;gpSave()}catch(e){}","try{await GU.api.upd(Object.assign({[p+'p']:(m.p|0)+n,[p+'pt']:guT,[p+'s']:guT},g2On()?{['guilds/'+GU.g+'/x']:(GU.d.x|0)+n}:{}));GPT.q-=n;gpSave()}catch(e){gpT=now()+6000+R()*6000}")
+rep("op:d.info.op!==false,t:guT},o||{})","op:d.info.op!==false,t:guT},g2On()?{lv:gLvX(d.x)}:{},o||{})")
+rep("Object.keys(d.m).length>=GMAX","Object.keys(d.m).length>=(g2On()?gSeat(gLvX(d.x)):GMAX)")
+rep("(!L||L.c!==guN()||","(!L||L.c!==guN()||(g2On()&&L.lv!==gLv())||")
+rep("op:e.op!==false,t:+e.t||0}))","op:e.op!==false,t:+e.t||0,lv:cl(e.lv|0,1,10),mx:gSeat(cl(e.lv|0,1,10))}))")
+rep("(b.op&&b.c<GMAX)-(a.op&&a.c<GMAX)","(b.op&&b.c<b.mx)-(a.op&&a.c<a.mx)")
+rep("<small>หัวหน้า ${esc(e.ld)} · ${e.c}/${GMAX} คน</small>","<small>${G2.on===1?`Lv ${e.lv} · `:''}หัวหน้า ${esc(e.ld)} · ${e.c}/${e.mx} คน</small>")
+rep(":e.c>=GMAX?'<em>เต็ม</em>'",":e.c>=e.mx?'<em>เต็ม</em>'")
+rep("tabs=t=>guTabs([['o','ภาพรวม'],['m','สมาชิก'],['r','ยศ']],t)","tabs=t=>g2On()?guTabs([['o','ภาพรวม'],['w','งาน'],['s','คลัง'],['m','สมาชิก'],['r','ยศ']],t).replace('gd4','gd4 gd5'):guTabs([['o','ภาพรวม'],['m','สมาชิก'],['r','ยศ']],t)")
+rep("<b>${guN()}</b>/${GMAX}</span>`,m:msg};","<b>${guN()}</b>/${guCap()}</span>`,m:msg};\n if(GU.tab==='w'&&g2On())return Object.assign(base,gwWin(tabs));if(GU.tab==='s'&&g2On())return Object.assign(base,gsWin(tabs));")
+rep("['เขียนประกาศ','11100'],","['เขียนประกาศ','11100'],...(g2On()?[['ถอนของจากคลัง (ครั้งต่อวัน)','abc30'],['ถอนของล้ำค่า','11100'],['ถอนเงินกองกลาง','11000']]:[]),")
+rep("${[...v].map(c=>`<td class=\"${c==='1'?'y':'n'}\">${c==='1'?'✓':'–'}</td>`).join('')}","${[...v].map((c,i)=>v==='abc30'?`<td class=\"${i<4?'y':'n'}\">${[30,30,10,3,'–'][i]}</td>`:`<td class=\"${c==='1'?'y':'n'}\">${c==='1'?'✓':'–'}</td>`).join('')}")
+rep("${tabs('o')}${d.nt?","${g2On()?g2Lv():''}${tabs('o')}${d.nt?")
+rep("<span><b>สมาชิก ${guN()}/${GMAX}</b>","${g2On()?g2Next():''}<span><b>สมาชิก ${guN()}/${guCap()}</b>")
+rep("if(!['o','m','r'].includes(GU.tab))GU.tab='o';o=guMain(msg);k='my'+GU.tab+(GU.sel?1:0)+GU.ed}","if(!(g2On()?['o','w','s','m','r']:['o','m','r']).includes(GU.tab))GU.tab='o';o=guMain(msg);k='my'+GU.tab+(GU.sel?1:0)+GU.ed+(GU.tab==='s'?G2.sub+G2.put:'')}")
+rep("guR()>=2&&guN()<GMAX)","guR()>=2&&guN()<guCap())")
+rep("if(guR()===4){await GU.api.upd({['guilds/'+id]:null,['glist/'+id]:null,['gname/'+d.info.k]:null,['guser/'+U+'/g']:null});return true}","if(guR()===4){await g2Empty();await GU.api.upd(Object.assign({['guilds/'+id]:null,['glist/'+id]:null,['gname/'+d.info.k]:null,['guser/'+U+'/g']:null},g2End(id)));return true}")
+s=open('src/js/38zk_guild.js').read();a="await api.upd({['guilds/'+u.g]:null,['glist/'+u.g]:null,['gname/'+d.info.k]:null})";assert s.count(a)==2
+i=s.index("async function guWipe()");j=s.index("async function guRank",i);W=s[i:j]
+W2=W.replace(a,"await api.upd(Object.assign({['guilds/'+u.g]:null,['glist/'+u.g]:null,['gname/'+d.info.k]:null},g2End(u.g)))").replace("if(GU.off){GU.off();GU.off=null}","if(G2.on===null){if(GU.on===null)await guInit();if(TL.on===null)await tlInit();if(SN.on===null)await snInit();await g2Init()}if(GU.off){GU.off();GU.off=null}",1).replace(" await api.upd({['guser/'+U]:null});"," if(u.g&&G2.on===1){await api.upd({['gwk/'+u.g+'/'+U]:null}).catch(()=>{});await api.upd({['gtake/'+U]:null}).catch(()=>{})}\n await api.upd({['guser/'+U]:null});")
+rep(W,W2)
+rep("[p+'m/'+U]:null,['glist/'+u.g]:guList({info:d.info,m})","[p+'m/'+U]:null,['glist/'+u.g]:guList({info:d.info,m,x:d.x})") if 0 else None
+rep("const guErr=e=>e&&e.msg?","const guErr=e=>e&&e.msg?")
+rep("VER='0.9.9919',NEWSD='25 ธ.ค.',NEWSN=184;","VER='0.9.9920',NEWSD='25 ธ.ค.',NEWSN=187;")
+rep("มีราคาล่าสุดให้ดู (เปิดใช้เมื่อเจ้าของเกมเปิดระบบ)'];","มีราคาล่าสุดให้ดู (เปิดใช้เมื่อเจ้าของเกมเปิดระบบ)','🌙 กิลด์มีเลเวล 1–10 ผลงานของทุกคนช่วยให้เลเวลขึ้น ได้ที่นั่งสมาชิกและช่องคลังเพิ่ม','📜 งานกิลด์ประจำสัปดาห์ ช่วยกันส่งเควสต์ ล้มบอส ผ่านหอคอย ครบแล้วเปิดหีบได้ทุกคน','🎒 คลังกิลด์ ฝากและถอนของหรือเงินกองกลางร่วมกัน มีบันทึกทุกครั้งว่าใครทำอะไร'];")
+done()
