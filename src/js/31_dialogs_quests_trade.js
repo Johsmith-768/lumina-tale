@@ -89,7 +89,7 @@ function openGift(){const r=R();let got='';
 /* ---------- trading between players (same map, both lock then both confirm) ---------- */
 let TR=null;const trSeen=new Set();
 const trName=k=>{const o=others.get(k);return o?clip(o.p.n,14):'ผู้เล่น'};
-function trOffer(){return TR.offer.map(o=>{const x=invFind(o.u);return x?[x.id,o.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0]:null}).filter(Boolean)}
+function trOffer(){return TR.offer.map(o=>{const x=invFind(o.u);return x?[x.id,o.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,...snA(x)]:null}).filter(Boolean)}
 const trSame=o=>{const f=o&&o.p&&typeof o.p.fid==='string'?o.p.fid:'';return!!f&&f===frId()};
 function requestTrade(k){if(trSame(others.get(k))){toast('ตัวละครนี้เป็นตัวเดียวกับคุณ (โคลนจากโค้ดสำรอง) แลกของไม่ได้');return}if(susOf(others.get(k))){toast('ผู้เล่นนี้ถูกตรวจพบความผิดปกติ แลกของไม่ได้');return}{const w=tlWhy(0,0),o=others.get(k);if(w){toast(w);return}if(o&&!(o.p.lv>=TRLV)){toast(`อีกฝ่ายยังไม่ถึง Lv ${TRLV} แลกของไม่ได้`);return}if(o&&!tlSame(o.p)){toast(tlOldT);return}}if(TR&&TR.s!=='cancel'&&TR.s!=='no'&&TR.s!=='done'){toast('กำลังแลกของอยู่');return}TR={peer:k,k:'t'+Date.now().toString(36)+uid().slice(0,8),sd:'a',s:'req',offer:[],z:0,t0:now()};closeDlg();toast(`ส่งคำขอแลกของถึง ${trName(k)} แล้ว`)}
 function trCancel(msg){if(!TR||TR.s==='cm')return;TR.s='cancel';TR.end=now()+6000;if(dlgKind==='trade')closeDlg(true);if(msg)toast(msg)}
@@ -110,14 +110,14 @@ function trTick(t){giTick();
  if(TR.s==='ok'&&(pt.s==='ok'||pt.s==='cm'||pt.s==='done')&&ph===TR.okH){trCommit();return}
  const sig=ph+pt.s+TR.s;if(sig!==TR.sig){TR.sig=sig;if(dlgKind==='trade')tradeUI()}}
 function trCommit(){for(const o of TR.offer){const x=invFind(o.u);if(!x||x.q<o.q||isEq(x)){trCancel('ของในข้อเสนอเปลี่ยนไป ยกเลิกการแลก');return}}if(me.z<TR.z){trCancel('เงินไม่พอ');return}if(JSON.stringify(trOffer())!==JSON.stringify(TR.lockO||[])){trCancel('ของในข้อเสนอเปลี่ยนไป ยกเลิกการแลก');return}
- TR.esc=[];for(const o of TR.offer){const x=invFind(o.u);TR.esc.push({id:x.id,q:o.q,r:x.r|0,c:(x.c||[]).slice(),xs:x.xs?1:0});delItem(x,o.q)}me.z-=TR.z;tlOn()||tlCount(TR.z|0,(((others.get(TR.peer)||{p:{}}).p.tr||{}).z)|0);TR.s='cm';if(tlOn())tlTrade();TR.cmT=now();TR.gone=0;TR.miss=0;me._eb=null;renderBar();save(true);netTick(true);if(dlgKind==='trade')tradeUI()}
+ TR.esc=[];for(const o of TR.offer){const x=invFind(o.u);TR.esc.push({id:x.id,q:o.q,r:x.r|0,c:(x.c||[]).slice(),xs:x.xs?1:0,sn:x.sn});delItem(x,o.q)}me.z-=TR.z;tlOn()||tlCount(TR.z|0,(((others.get(TR.peer)||{p:{}}).p.tr||{}).z)|0);TR.s='cm';if(tlOn())tlTrade();TR.cmT=now();TR.gone=0;TR.miss=0;me._eb=null;renderBar();save(true);netTick(true);if(dlgKind==='trade')tradeUI()}
 function trCm(t){if(TR.P){const o=others.get(TR.peer),q=o&&o.p.tr;if(q&&q.k===TR.k&&q.s==='cancel'){TR.P.abort=1;TR.P.why='อีกฝ่ายยกเลิกก่อนส่งของ คืนของให้แล้ว'}return}const o=others.get(TR.peer),pt=o&&o.p.tr,ok=pt&&pt.w===my6()&&pt.k===TR.k;if(ok&&(pt.s==='cm'||pt.s==='done'))TR.pcm=1;
  if(ok&&(pt.s==='cm'||pt.s==='done')){if(JSON.stringify([pt.o||[],pt.z|0])===TR.okH)trRecv(pt);return}
  if(ok&&pt.s==='cancel'){trRefund('อีกฝ่ายยกเลิกก่อนส่งของ คืนของให้แล้ว');return}
  if(!o){TR.gone=TR.gone||t;if(t-TR.gone>60000)trLost();return}TR.gone=0;
  if(!ok){TR.miss=TR.miss||t;if(t-TR.miss>90000)trLost()}else TR.miss=0}
 function trLost(){if(!TR.pcm){trRefund('อีกฝ่ายหลุดก่อนส่งของ คืนของให้แล้ว');logAdd(`<span class="no">แลกของกับ ${esc(trName(TR.peer))} ไม่สำเร็จ (อีกฝ่ายหลุดก่อนยืนยัน) คืนของให้แล้ว</span>`);return}TR.s='lost';TR.end=now()+1500;if(dlgKind==='trade')closeDlg(true);toast('การแลกไม่สมบูรณ์ — อีกฝ่ายหลุดระหว่างส่งของ');logAdd(`<span class="no">แลกของกับ ${esc(trName(TR.peer))} ไม่สมบูรณ์ (อีกฝ่ายหลุด) ถ้าของหาย ให้อีกฝ่ายแลกคืน</span>`);save(true)}
-function trRefund(msg){for(const e of TR.esc||[]){if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r,c:e.c},e.xs?{xs:1}:{}))}me.z+=TR.z|0;TR.esc=[];TR.s='cancel';TR.end=now()+6000;if(dlgKind==='trade')closeDlg(true);toast(msg);renderBar();save(true)}
+function trRefund(msg){for(const e of TR.esc||[]){if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r,c:e.c},e.xs?{xs:1}:{},snX(e.sn)))}me.z+=TR.z|0;TR.esc=[];TR.s='cancel';TR.end=now()+6000;if(dlgKind==='trade')closeDlg(true);toast(msg);renderBar();save(true)}
 function trRecv(pt){tlGive(pt.o);
  me.z+=cl(pt.z|0,0,1e9);me._eb=null;TR.s='done';TR.end=now()+60000;TR.esc=[];if(dlgKind==='trade')closeDlg(true);toast('แลกของสำเร็จ!');sfx('refOk');logAdd(`<span class="j">แลกของกับ ${esc(trName(TR.peer))} สำเร็จ</span>`);renderBar();save(true);netTick(true)}
 
@@ -126,11 +126,11 @@ function trClick(d){
  if(d.tracc){const o=others.get(d.tracc),w=o?tlWhy(0,0)||(tlSame(o.p)?'':tlOldT):'';if(!o||w){if(w){toast(w);TR={peer:d.tracc,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500}}closeDlg();return true}TR={peer:d.tracc,k:d.trk,sd:'b',s:'open',offer:[],z:0,t0:now()};tradeUI();return true}
  if(d.trno){TR={peer:d.trno,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500};closeDlg();return true}
  if(!TR)return false;
- if(d.tradd&&TR.s==='open'){const zi=$('#trz');if(zi)TR.z=cl(+zi.value|0,0,me.z);const x=invFind(d.tradd);if(x&&!isEq(x)&&!IT[x.id].nt){TR.offer.push({u:x.u,q:d.q==='all'?x.q:1});tradeUI()}return true}
+ if(d.tradd&&TR.s==='open'){const zi=$('#trz');if(zi)TR.z=cl(+zi.value|0,0,me.z);const x=invFind(d.tradd);if(x&&snWhy(x)){toast(snWhy(x));return true}if(x&&!isEq(x)&&!IT[x.id].nt){TR.offer.push({u:x.u,q:d.q==='all'?x.q:1});tradeUI()}return true}
  if(d.trdel!=null&&TR.s==='open'){TR.offer.splice(+d.trdel,1);tradeUI();return true}
  if(d.trlock){const zi=$('#trz');TR.z=cl(zi?+zi.value|0:TR.z,0,me.z);TR.lockO=trOffer();TR.s='lock';tradeUI();return true}
  if(d.trunlock){TR.s='open';TR.lockO=null;tradeUI();return true}
- if(d.trok){const o=others.get(TR.peer),pt=o&&o.p.tr;if(!pt)return true;{const w=tlWhy(TR.z|0,pt.z|0);if(w){toast(w);return true}}TR.okH=JSON.stringify([pt.o||[],pt.z|0]);TR.s='ok';tradeUI();return true}
+ if(d.trok){const o=others.get(TR.peer),pt=o&&o.p.tr;if(!pt)return true;if(snOffer(pt.o,o.by,()=>tradeUI())!=='ok'){tradeUI();return true}{const w=tlWhy(TR.z|0,pt.z|0);if(w){toast(w);return true}}TR.okH=JSON.stringify([pt.o||[],pt.z|0]);TR.s='ok';tradeUI();return true}
  if(d.trcancel){trCancel('ยกเลิกการแลกแล้ว');return true}
  return false}
 function openNpc(n){if(n.k==='tpst'){stUI();return}if(n.k==='cvan'){cvanUI(n);return}if((n.k==='stor'||n.k==='kout')&&oasKeyTalk(n))return;if(n.k==='fq'){fqUI(n);return}if(n.k==='mwq'){mwqUI(n);return}if(n.k==='mkt'){mktUI(n);return}if(n.k==='santa'){santaUI(n);return}if(n.k==='arena'){arenaUI(n);return}if(n.k==='heal'){const D=der(me);me.hp=D.mhp;me.sp=D.msp;pushFx('hbt',me.x,me.y,0,0,D.mhp);openDlg(n.n,'<p>"ขอให้เทพธิดาคุ้มครองเจ้า! พลังกลับมาเต็มแล้วนะ"</p><p class="note">รักษาฟรีไม่จำกัด กลับมาหาป้าได้ตลอด</p>',n)}
@@ -206,7 +206,7 @@ STK2.push(['ls','ดูดเลือด %'],['kh','ฆ่ามอนได้
 STK2.push(['aef','ดาเมจธาตุไฟของเรา %'],['aew','ดาเมจธาตุน้ำของเรา %'],['mvs','เดินเร็วขึ้น %'],['cst','ร่ายเร็วขึ้น %'],['expP','EXP %'],['sdr','ดูด SP %']);
 STK2.push(['dr_brute','ลดดาเมจจากสัตว์ %'],['dr_dragon','ลดดาเมจจากมังกร %'],['dr_undead','ลดดาเมจจากอันเดด %'],['dr_demon','ลดดาเมจจากปีศาจ %'],['de_f','ลดดาเมจธาตุไฟ %'],['de_w','ลดดาเมจธาตุน้ำ %'],['de_u','ลดดาเมจธาตุอันเดด %'],['res_stun','ต้านมึน %'],['res_psn','ต้านพิษ %'],['res_frz','ต้านแช่แข็ง %'],['healP','ฮีลแรงขึ้น %']);
 function bonusOf(x){const I=IT[x.id],b={};const add=(o,m)=>{for(const[k]of STK2)if(o[k])b[k]=(b[k]||0)+(m&&m<1?Math.round(o[k]*m):o[k])};add(I);const cn={};for(const c of x.c||[])if(IT[c]){cn[c]=(cn[c]||0)+1;add(IT[c],CDIM[Math.min(3,cn[c]-1)])}if(x.r){if(I.sl==='weapon')b.atk=(b.atk||0)+x.r*7;else b.def=(b.def||0)+x.r}return b}
-function itemPanel(x,brief){const h=itemPanel0(x,brief);if(brief)return h;const e=vsInfo(x);return e&&h.endsWith('</div>')?h.slice(0,-6)+e+'</div>':h}
+function itemPanel(x,brief){let h=itemPanel0(x,brief);if(x.u){const s=snRow(x);if(s&&h.endsWith('</div>'))h=h.slice(0,-6)+s+'</div>'}if(brief)return h;const e=vsInfo(x);return e&&h.endsWith('</div>')?h.slice(0,-6)+e+'</div>':h}
 function itemPanel0(x,brief){const I=IT[x.id],r=rar(x.id),b=bonusOf(x);let cmp=null;if(I.k==='eq'&&!isEq(x)){const sl=I.sl==='acc'?'acc1':I.sl,cu=me.eq[sl]&&invFind(me.eq[sl]);cmp=cu?bonusOf(cu):{}}
  const keys=STK2.filter(([k])=>b[k]||(cmp&&cmp[k]));const rows=keys.map(([k,n])=>{const v=b[k]||0,d=cmp?v-(cmp[k]||0):0;return`<div class="sr2"><span>${n}</span><b>${v>0&&k!=='atk'&&k!=='def'&&k!=='mdef'?'+':''}${v}</b>${cmp&&d?`<i class="${d>0?'up':'dn'}">${d>0?'▲ +'+d:'▼ '+d}</i>`:''}</div>`}).join('');
  const req=[];if(I.k==='eq'){if(I.jobs)req.push([canJob(I,me.c),'อาชีพ: '+I.jobs.split(' ').map(j=>CLS[j].n).join(' / ')]);if(I.lv)req.push([me.lv>=I.lv,`Base Lv ${I.lv} ขึ้นไป`]);if(I.two)req.push([true,'อาวุธสองมือ (ถือโล่ไม่ได้)']);if(I.el)req.push([true,EL[I.el]]);if(I.wt&&WTN[I.wt])req.push([true,WTN[I.wt]])}

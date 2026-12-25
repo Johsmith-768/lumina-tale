@@ -59,9 +59,9 @@ const VQ=[],VA=[],VP={};let vqS=0,vaS=0;
 const vPush=(a,e)=>{a.push({e,t:now()});while(a.length>12)a.shift()};
 const vLive=(a,ms)=>a.filter(x=>now()-x.t<(ms||15000)).map(x=>x.e);
 function vWm(){const r=[];for(const[k,o]of others)if(o.s&&o.s.vq>0)r.push([k.slice(0,6),o.s.vq]);return r.slice(0,16)}
-function vdOut(){if(!me.vd)return null;return{n:me.vd.n,it:me.vd.it.map(e=>{const x=invFind(e.u);return x?[e.u,x.id,e.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,e.pr]:null}).filter(Boolean)}}
+function vdOut(){if(!me.vd)return null;return{n:me.vd.n,it:me.vd.it.map(e=>{const x=invFind(e.u);return x?[e.u,x.id,e.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,e.pr,...snA(x)]:null}).filter(Boolean)}}
 function vendStart(){const it=[];if(VS)for(const u in VS.s){const x=invFind(u);if(!x)continue;it.push({u,q:cl(Math.floor(+VS.s[u].q||1),1,x.q),pr:cl(Math.floor(+VS.s[u].pr||0),1,TRCAP)})}
- {const w=tlWhy(0,0);if(w){vendSetupUI(w);return}}
+ {const w=tlWhy(0,0)||it.map(e=>snWhy(invFind(e.u))).find(Boolean);if(w){vendSetupUI(w);return}}
  if(!it.length){vendSetupUI('ยังไม่ได้เลือกของ');return}if(it.length>8){vendSetupUI('เลือกได้สูงสุด 8 อย่าง');return}
  me.vdT=clip(($('#vTitle').value||'').trim(),20)||me.n+' ขายของ';const plm=vdPlace();me.vd={n:me.vdT,it};me.vdInc=0;me.sit=true;me.at=0;me.tx=me.x;me.ty=me.y;closeDlg();sfx('buff');toast((plm||'เปิดร้านแล้ว!')+' · เพื่อนแตะตัวคุณเพื่อซื้อ ปิดร้านที่เมนู ☰');renderBar();netTick(true)}
 function vendClose(why){if(!me.vd)return;me.vd=null;me.sit=false;if(why)toast(why);renderBar();if(dlgKind==='vendme')closeDlg()}
@@ -71,7 +71,7 @@ let dlgVend='';
 function vendBuy(k,u,n){if(me.gm){toast('ตัว GM ซื้อของผู้เล่นไม่ได้');return}const o=others.get(k);if(!o||!o.p.vd){toast('ร้านนี้ปิดแล้ว');return}if(!tlSame(o.p)){toast(tlOldT);return}if(susOf(o)){toast('ร้านนี้ถูกตรวจพบความผิดปกติ ซื้อไม่ได้');return}if(o.p.gm){toast('ร้านของ GM ซื้อไม่ได้');return}
  const a=(o.p.vd.it||[]).find(a=>Array.isArray(a)&&String(a[0])===u);if(!a||!IT[a[1]]){vendUI(k,'ของชิ้นนี้ขายไปแล้ว');return}const q=cl(n|0,1,a[2]|0),tot=q*Math.max(1,a[6]|0);
  if(me.z<tot){vendUI(k,'เงินไม่พอ');return}if(weight(me)+IT[a[1]].w*q>der(me).maxw){vendUI(k,'ของจะหนักเกินไป');return}
- {const w=tlWhy(tot,0);if(w){vendUI(k,w);return}}if(tlOn()){if(Object.keys(TL.vs).length>3){vendUI(k,'รอรายการก่อนหน้าให้เสร็จก่อน');return}tlBuy(k,o,a,q,tot);return}
+ {const w=tlWhy(tot,0);if(w){vendUI(k,w);return}}{const r=snPeer([a[1],q,a[3]|0,a[4],a[5]?1:0,a[7]],o.by,()=>vendBuy(k,u,n));if(r!=='ok'){vendUI(k,r==='bad'?'เลขประจำตัวของชิ้นนี้ไม่ตรงกับทะเบียน ซื้อไม่ได้':'กำลังตรวจเลขประจำตัว…');return}}if(tlOn()){if(Object.keys(TL.vs).length>3){vendUI(k,'รอรายการก่อนหน้าให้เสร็จก่อน');return}tlBuy(k,o,a,q,tot);return}
  me.z-=tot;const s=++vqS;VP[s]={k,p6:k.slice(0,6),u,q,tot,id:a[1],t0:now(),sig:JSON.stringify([a[1],q,a[3]|0,(Array.isArray(a[4])?a[4]:[]).slice(0,4),a[5]?1:0])};vPush(VQ,[s,k.slice(0,6),u,q,tot]);sfx('ui');vendUI(k,'กำลังซื้อ…');netTick(true)}
 function vendIngest(peer,o,pr){const s=o.s,p6=peer.slice(0,6),my=my6();
  /* seller side: a buyer asked for something */

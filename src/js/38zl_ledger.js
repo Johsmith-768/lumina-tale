@@ -11,28 +11,28 @@ const tlFin=(()=>{let L=[];try{const a=JSON.parse(localStorage.getItem(TRDK)||'[
 const tlLive=()=>TL.day.t>Date.now()-H24?TL.day:{t:0,o:0,i:0,n:0};
 const tlLeft=()=>{const d=tlLive();return{o:Math.max(0,TRCAP-d.o),i:Math.max(0,TRCAP-d.i)}};
 /* why this trade or sale may not happen; '' = fine (o = I pay, i = I get) */
-function tlWhy(o,i){if(!me)return'ทำไม่ได้';if((me.lv|0)<TRLV)return`แลกหรือซื้อขายกับผู้เล่นได้ตั้งแต่ Lv ${TRLV}`;const d=tlLive(),l=tlLeft();if(TL.on===null&&window.LuminaAuth)return'กำลังต่อสมุดซื้อขาย รอสักครู่แล้วลองใหม่';if(d.n>=TRNMAX)return'วันนี้แลกและซื้อขายครบจำนวนแล้ว';if(o>l.o)return`เกินเพดานจ่ายเงิน 24 ชั่วโมง เหลือจ่ายได้ ${tzf(l.o)} z`;if(i>l.i)return`เกินเพดานรับเงิน 24 ชั่วโมง เหลือรับได้ ${tzf(l.i)} z`;return''}
+function tlWhy(o,i){if(!me)return'ทำไม่ได้';if((me.lv|0)<TRLV)return`แลกหรือซื้อขายกับผู้เล่นได้ตั้งแต่ Lv ${TRLV}`;const d=tlLive(),l=tlLeft();if((TL.on===null||(tlOn()&&SN.on===null))&&window.LuminaAuth)return'กำลังต่อสมุดซื้อขาย รอสักครู่แล้วลองใหม่';if(d.n>=TRNMAX)return'วันนี้แลกและซื้อขายครบจำนวนแล้ว';if(o>l.o)return`เกินเพดานจ่ายเงิน 24 ชั่วโมง เหลือจ่ายได้ ${tzf(l.o)} z`;if(i>l.i)return`เกินเพดานรับเงิน 24 ชั่วโมง เหลือรับได้ ${tzf(l.i)} z`;return''}
 function tlCount(o,i){const d=tlLive();TL.day={t:d.t||Date.now(),o:d.o+o,i:d.i+i,n:d.n+1};try{localStorage.setItem(TRK,JSON.stringify(TL.day))}catch(e){}}
-const tlSame=p=>(p.lg|0)===(tlOn()?1:0),tlOldT='เกมของอีกฝ่ายยังเป็นเวอร์ชันเก่า ให้ทั้งสองคนโหลดหน้าเกมใหม่ก่อน';
+const tlSame=p=>(p.lg|0)===lgV(),tlOldT='เกมของอีกฝ่ายยังเป็นเวอร์ชันเก่า ให้ทั้งสองคนโหลดหน้าเกมใหม่ก่อน';
 const tlNote=()=>{const l=tlLeft();return`<p class="kft">${tlOn()?'📒 มีบันทึกที่เซิร์ฟเวอร์ทุกครั้ง · ':''}24 ชั่วโมงนี้จ่ายได้อีก ${tzf(l.o)} z · รับได้อีก ${tzf(l.i)} z</p>`};
 /* items travel as [id,q,refine,cards,extra slot]; the same clean-up for every way in */
-const tlArr=x=>[x.id,x.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0];
-function tlGive(L){let n=0;for(const a of Array.isArray(L)?L:[]){if(!Array.isArray(a)||!IT[a[0]]||IT[a[0]].nt)continue;const id=a[0],I=IT[id],q=cl(a[1]|0,1,9999);n++;if(stackable(id)){addItem(id,q);continue}const xs=a[4]===1&&I.sl==='weapon'&&(I.cs||0)<=2?1:0,c=(Array.isArray(a[3])?a[3]:[]).filter(c=>IT[c]&&IT[c].k==='card').slice(0,(I.cs||0)+xs);addItem(id,1,Object.assign({r:cl(a[2]|0,0,10),c},xs?{xs}:{}))}return n}
-const tlBack=L=>{for(const e of L||[]){if(!IT[e.id])continue;if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r|0,c:e.c||[]},e.xs?{xs:1}:{}))}};
-const tpnSan=a=>Array.isArray(a)?a.filter(p=>p&&typeof p.id==='string'&&(p.sd==='a'||p.sd==='b')&&Array.isArray(p.esc)).slice(0,12).map(p=>({id:p.id.slice(0,24),sd:p.sd,k:p.k==='v'?'v':'t',to:String(p.to||''),n:clip(String(p.n||'?'),16),o:String(p.o||'[]').slice(0,3000),w:String(p.w||'[]').slice(0,3000),z:cl(Math.floor(+p.z)||0,0,TRCAP),r:cl(Math.floor(+p.r)||0,0,TRCAP),esc:p.esc.filter(e=>e&&IT[e.id]).slice(0,10).map(e=>({id:e.id,q:cl(e.q|0,1,9999),r:cl(e.r|0,0,10),c:(Array.isArray(e.c)?e.c:[]).filter(c=>IT[c]).slice(0,4),xs:e.xs?1:0})),t:+p.t||0})):[];
+function tlGive(L){let n=0;for(const a of Array.isArray(L)?L:[]){if(!Array.isArray(a)||!IT[a[0]]||IT[a[0]].nt)continue;const id=a[0],I=IT[id],q=cl(a[1]|0,1,9999);n++;if(stackable(id)){addItem(id,q);continue}const xs=a[4]===1&&I.sl==='weapon'&&(I.cs||0)<=2?1:0,c=(Array.isArray(a[3])?a[3]:[]).filter(c=>IT[c]&&IT[c].k==='card').slice(0,(I.cs||0)+xs);addItem(id,1,Object.assign({r:cl(a[2]|0,0,10),c},xs?{xs}:{},snX(a[5])))}return n}
+const tlBack=L=>{for(const e of L||[]){if(!IT[e.id])continue;if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r|0,c:e.c||[]},e.xs?{xs:1}:{},snX(e.sn)))}};
+const tpnSan=a=>Array.isArray(a)?a.filter(p=>p&&typeof p.id==='string'&&(p.sd==='a'||p.sd==='b')&&Array.isArray(p.esc)).slice(0,12).map(p=>({id:p.id.slice(0,24),sd:p.sd,k:p.k==='v'?'v':'t',to:String(p.to||''),n:clip(String(p.n||'?'),16),o:String(p.o||'[]').slice(0,3000),w:String(p.w||'[]').slice(0,3000),z:cl(Math.floor(+p.z)||0,0,TRCAP),r:cl(Math.floor(+p.r)||0,0,TRCAP),esc:p.esc.filter(e=>e&&IT[e.id]).slice(0,10).map(e=>({id:e.id,q:cl(e.q|0,1,9999),r:cl(e.r|0,0,10),c:(Array.isArray(e.c)?e.c:[]).filter(c=>IT[c]).slice(0,4),xs:e.xs?1:0,...snX(e.sn)})),t:+p.t||0})):[];
 /* start: does the database keep records here? */
 async function tlInit(){if(TL.on!==null||TL.ini)return;TL.ini=1;const api=await guildP;if(!api||!api.last){TL.on=0;TL.ini=0;return}try{TL.uid=await api.id();const d=await api.get('tday/'+TL.uid);if(d)TL.day={t:+d.t||0,o:+d.o||0,i:+d.i||0,n:d.n|0};else TL.day={t:0,o:0,i:0,n:0};TL.api=api;TL.on=1}catch(e){if(/PERMISSION|denied|invalid_arg/i.test(String(e&&(e.code||e.message)||e))||(TL.tr=(TL.tr|0)+1)>8)TL.on=0}finally{TL.ini=0}}
 /* write my half and the day count in one go; true = it is in the book */
 async function tlHalf(P){const A=TL.api,U=TL.uid,mk=async()=>{const[v,d]=await Promise.all([A.get('tlog/'+P.id),A.get('tday/'+U)]);if(v&&(v[P.sd]||v.x))return null;const day=d||{t:0,o:0,i:0,n:0};return{v,day}};
  for(let k=0;k<3;k++){const c=await mk();if(!c)return;const old=!(c.day.t>A.now()-H24-(k===1?4000:k===2?-4000:0)),D=c.day,o=(old?0:D.o)+P.z,i=(old?0:D.i)+P.r,n=(old?0:D.n)+1;if(o>TRCAP||i>TRCAP||n>TRNMAX)return'cap';
   const u={['tlog/'+P.id+'/'+P.sd]:{u:U,to:P.to,n:clip(me.n,16)||'?',lv:cl(me.lv|0,1,300),o:P.o,w:P.w,z:P.z,r:P.r,t:'@now'},['tday/'+U]:{t:old?'@now':D.t,o,i,n,id:P.id,s:P.sd}};if(!c.v){u['tlog/'+P.id+'/t']='@now';u['tlog/'+P.id+'/k']=P.k}
-  try{await A.upd(u);TL.day={t:old?A.now():D.t,o,i,n};return}catch(e){if(!/PERMISSION|denied/i.test(String(e&&(e.code||e.message)||e)))throw e}}
+  if(snOn()){const h=u['tlog/'+P.id+'/'+P.sd],S=snL(P.o);h.os=S.join('');h.ws=snL(P.w).join('');if(S.length)h.sn=Object.fromEntries(S.map((s,i)=>[i,s]));for(const s of S){u['uniq/'+s+'/l']=P.id;u['uniq/'+s+'/m']=null}}
+  try{await A.upd(u);for(const s of snL(P.o))delete SN.st[s];TL.day={t:old?A.now():D.t,o,i,n};return}catch(e){if(!/PERMISSION|denied/i.test(String(e&&(e.code||e.message)||e)))throw e}}
  return'no'}
 /* one open business: look, write, wait, finish. wait = ms until I call it off */
 function tlOpen(P,wait,cb){me.tpn=tpnSan(me.tpn);me.tpn.push(P);save(true);return tlRun(P,wait,cb)}
 async function tlRun(P,wait,cb){if(TL.busy.has(P.id))return;TL.busy.add(P.id);const own=me,A=TL.api,t0=now(),gone=()=>me!==own||KICKED||!tlOn();let v=null,off=null,wake=null,why='';
  const nap=ms=>new Promise(r=>{const t=setTimeout(r,ms);wake=()=>{clearTimeout(t);r()}});
- const end=(ok,msg)=>{const i=(me.tpn||[]).findIndex(x=>x.id===P.id);if(i<0||tlFin.has(P.id))return;me.tpn.splice(i,1);tlFin.add(P.id);if(ok){let L=[];try{L=JSON.parse(v[P.sd==='a'?'b':'a'].o)}catch(e){}tlGive(L);me.z=Math.min(ZMAX,me.z+P.r)}else{tlBack(P.esc);me.z+=P.z}me._eb=null;renderBar();save(true);if(cb)cb(ok,msg);else{toast(ok?`การแลกกับ ${P.n} สำเร็จแล้ว ของเข้ากระเป๋าแล้ว`:`การแลกกับ ${P.n} ไม่สำเร็จ คืนของและเงินให้แล้ว`);logAdd(`<span class="${ok?'j':'no'}">${ok?'แลกหรือซื้อขายที่ค้างไว้สำเร็จ':'แลกหรือซื้อขายที่ค้างไว้ถูกยกเลิก คืนให้ครบแล้ว'} (${esc(P.n)})</span>`)}};
+ const end=(ok,msg)=>{const i=(me.tpn||[]).findIndex(x=>x.id===P.id);if(i<0||tlFin.has(P.id))return;me.tpn.splice(i,1);tlFin.add(P.id);SN.pr.clear();if(ok){let L=[];try{L=JSON.parse(v[P.sd==='a'?'b':'a'].o)}catch(e){}tlGive(L);me.z=Math.min(ZMAX,me.z+P.r)}else{tlBack(P.esc);me.z+=P.z}me._eb=null;renderBar();save(true);if(cb)cb(ok,msg);else{toast(ok?`การแลกกับ ${P.n} สำเร็จแล้ว ของเข้ากระเป๋าแล้ว`:`การแลกกับ ${P.n} ไม่สำเร็จ คืนของและเงินให้แล้ว`);logAdd(`<span class="${ok?'j':'no'}">${ok?'แลกหรือซื้อขายที่ค้างไว้สำเร็จ':'แลกหรือซื้อขายที่ค้างไว้ถูกยกเลิก คืนให้ครบแล้ว'} (${esc(P.n)})</span>`)}};
  try{for(let k=0;k<400&&!gone();k++){try{
    v=await A.get('tlog/'+P.id);if(gone())return;
    if(v&&v.a&&v.b){if(v[P.sd].u===TL.uid)end(true);else end(false,'บันทึกไม่ตรงกัน');return}
@@ -45,11 +45,11 @@ async function tlRun(P,wait,cb){if(TL.busy.has(P.id))return;TL.busy.add(P.id);co
 /* business left open by a closed page */
 function tlResume(){if(!me||me.gm||!tlOn()||KICKED)return;me.tpn=me.tpn&&me.tpn._s?me.tpn:Object.defineProperty(tpnSan(me.tpn),'_s',{value:1});for(const P of [...me.tpn]){if(tlFin.has(P.id)){me.tpn.splice(me.tpn.indexOf(P),1);continue}if(!TL.busy.has(P.id))tlRun(P,0)}}
 /* ---------- trade ---------- */
-function tlTrade(){const pt=(others.get(TR.peer)||{p:{}}).p.tr||{},by=(others.get(TR.peer)||{}).by,T=TR,g=(pt.o||[]).filter(Array.isArray).map(a=>[a[0],a[1]|0,a[2]|0,(Array.isArray(a[3])?a[3]:[]).slice(0,4),a[4]?1:0]);
+function tlTrade(){const pt=(others.get(TR.peer)||{p:{}}).p.tr||{},by=(others.get(TR.peer)||{}).by,T=TR,g=(pt.o||[]).filter(Array.isArray).map(a=>[a[0],a[1]|0,a[2]|0,(Array.isArray(a[3])?a[3]:[]).slice(0,4),a[4]?1:0,...(snOn()&&a[5]?[a[5]]:[])]);
  const P={id:TR.k,sd:TR.sd||'a',k:'t',to:by||'',n:trName(TR.peer),o:JSON.stringify(T.lockO||[]),w:JSON.stringify(g),z:T.z|0,r:pt.z|0,esc:T.esc,t:Date.now()};
  tlOpen(P,30000,(ok,msg)=>{T.esc=[];if(ok){T.s='done';T.end=now()+60000;if(TR===T&&dlgKind==='trade')closeDlg(true);toast('แลกของสำเร็จ!');sfx('refOk');logAdd(`<span class="j">แลกของกับ ${esc(P.n)} สำเร็จ</span>`)}else{T.s='cancel';T.end=now()+6000;if(TR===T&&dlgKind==='trade')closeDlg(true);toast(msg);logAdd(`<span class="no">แลกของกับ ${esc(P.n)} ไม่สำเร็จ คืนของให้แล้ว</span>`)}netTick(true)});T.P=P}
 /* ---------- player shops ---------- */
-function tlBuy(k,o,a,q,tot){const g=[a[1],q,a[3]|0,(Array.isArray(a[4])?a[4]:[]).slice(0,4),a[5]?1:0],P={id:'v'+Date.now().toString(36)+uid().slice(0,8),sd:'a',k:'v',to:o.by||'',n:clip(String(o.p.n||'?'),14),o:'[]',w:JSON.stringify([g]),z:tot,r:0,esc:[],t:Date.now()},s=++vqS,u=String(a[0]);
+function tlBuy(k,o,a,q,tot){const g=[a[1],q,a[3]|0,(Array.isArray(a[4])?a[4]:[]).slice(0,4),a[5]?1:0,...(snOn()&&a[7]?[a[7]]:[])],P={id:'v'+Date.now().toString(36)+uid().slice(0,8),sd:'a',k:'v',to:o.by||'',n:clip(String(o.p.n||'?'),14),o:'[]',w:JSON.stringify([g]),z:tot,r:0,esc:[],t:Date.now()},s=++vqS,u=String(a[0]);
  me.z-=tot;P.onHalf=()=>{vPush(VQ,[s,k.slice(0,6),u,q,tot,P.id]);netTick(true)};TL.vs[s]=P;P.p6=k.slice(0,6);sfx('ui');vendUI(k,'กำลังซื้อ…');
  tlOpen(P,20000,(ok,msg)=>{delete TL.vs[s];const nm=IT[g[0]].n;if(ok){sfx('pick');toast(`ซื้อ ${nm} x${q} แล้ว`);logAdd(`<span class="s">ซื้อ ${esc(nm)} x${q} จาก ${esc(P.n)} · ${tzf(tot)} z</span>`)}else toast('ซื้อไม่สำเร็จ คืนเงินแล้ว');if(dlgKind==='vendbuy'&&dlgVend===k)vendUI(k,ok?'ซื้อสำเร็จ!':msg==='อีกฝ่ายไม่ตอบ คืนให้ครบแล้ว'?'ร้านไม่ตอบ คืนเงินแล้ว':'ซื้อไม่สำเร็จ · คืนเงินแล้ว')})}
 const vaNo=(sq,p6)=>{vPush(VA,[sq,p6,0]);netTick(true)};
@@ -57,10 +57,10 @@ const vaNo=(sq,p6)=>{vPush(VA,[sq,p6,0]);netTick(true)};
 async function tlSell(p6,o,pr,r){const[sq,,u,q,tot,id]=r,own=me,A=TL.api;let v=null;if(typeof id!=='string'||!/^[a-z0-9]{8,24}$/i.test(id)||!tlOn()){vaNo(sq,p6);return}
  try{for(let i=0;i<4&&!v;i++){if(i)await new Promise(r=>setTimeout(r,600));try{v=await A.get('tlog/'+id)}catch(e){}}}catch(e){}
  if(me!==own||!me.vd){vaNo(sq,p6);return}
- const e=me.vd.it.find(e=>e.u===u),x=e&&invFind(u),h=v&&v.a,g=x&&[x.id,q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0],w=x&&JSON.stringify([g]),y=tlWhy(0,tot);
+ const e=me.vd.it.find(e=>e.u===u),x=e&&invFind(u),h=v&&v.a,g=x&&[x.id,q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,...snA(x)],w=x&&JSON.stringify([g]),y=tlWhy(0,tot);
  const ok=x&&h&&v.k==='v'&&!v.b&&!v.x&&h.u===o.by&&h.to===TL.uid&&h.z===tot&&h.r===0&&h.w===w&&h.o==='[]'&&!isEq(x)&&q>=1&&q<=e.q&&q<=x.q&&tot===q*e.pr&&(stackable(x.id)||q===1)&&!y;
  if(!ok){if(y)toast(y);vaNo(sq,p6);return}
- const nm=IT[x.id].n,bn=clip(String(pr.n||'?'),14),P={id,sd:'b',k:'v',to:o.by,n:bn,o:w,w:'[]',z:0,r:tot,esc:[{id:x.id,q,r:x.r|0,c:(x.c||[]).slice(),xs:x.xs?1:0}],t:Date.now()};
+ const nm=IT[x.id].n,bn=clip(String(pr.n||'?'),14),P={id,sd:'b',k:'v',to:o.by,n:bn,o:w,w:'[]',z:0,r:tot,esc:[{id:x.id,q,r:x.r|0,c:(x.c||[]).slice(),xs:x.xs?1:0,sn:x.sn}],t:Date.now()};
  delItem(x,q);e.q-=q;if(e.q<=0||!invFind(u))me.vd.it=me.vd.it.filter(z=>z!==e);
  tlOpen(P,15000,ok=>{if(ok){me.vdInc=(me.vdInc||0)+tot;cnt('vs');sfx('pick');toast(`ขาย ${nm} x${q} ได้ ${tzf(tot)} z`);logAdd(`<span class="s">ขาย ${esc(nm)} x${q} ให้ ${esc(bn)} ได้ ${tzf(tot)} z</span>`);save(true)}else{vaNo(sq,p6);toast('การขายไม่สำเร็จ ของกลับเข้ากระเป๋าแล้ว')}if(me.vd&&!me.vd.it.length)vendClose('ขายของหมดแล้ว ปิดร้านให้อัตโนมัติ');if(dlgKind==='vendme')vendMineUI()})}
 /* the buyer without records: what came must be what was on the stall */

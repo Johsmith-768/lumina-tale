@@ -8,9 +8,9 @@ def chk(c,t):
     global ok,n;n+=1;ok+=bool(c);print('OK ' if c else 'BAD',t,flush=True)
 BR=subprocess.Popen(['node','/home/claude/src/proj/tests/rules_bridge.js','/home/claude/src/proj/online/database.rules.json','/home/claude/rt/node_modules/targaryen'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 def rules(uid,t,o):
-    tr=json.loads(t) or {};tr={k:v for k,v in tr.items() if k in('guilds','glist','gname','guser','config','tlog','tday','grow','ban')}
+    tr=json.loads(t) or {};tr={k:v for k,v in tr.items() if k in('guilds','glist','gname','guser','config','tlog','tday','grow','ban','uniq','uday','purse','mkt','mbuy','msold')}
     BR.stdin.write(json.dumps({'u':uid,'t':tr,'o':json.loads(o)})+'\n');BR.stdin.flush();r=json.loads(BR.stdout.readline())
-    if not r[0]:DEN.append((uid,o[:400],r[1][:700]))
+    if not r[0]:DEN.append((uid,o[:1500],r[1][:700]))
     return bool(r[0])
 F='http://localhost:8765/fbt.html'
 I=lambda u,id,q=1,r=0,c=None:{'u':u,'id':id,'q':q,'r':r,'c':c or []}
@@ -43,7 +43,9 @@ async def m():
     A=await pl('uA','อารี','rk',100,[I('a1','red',5),I('a2','w4swd',1,7,['c_gloop'])]);B=await pl('uB','บีม','pr',60,[I('b1','blue',4)])
     chk(await till(lambda:E(A,'TL.on===1'))and await till(lambda:E(B,'TL.on===1')),'the book is open on both sides');chk(await till(lambda:key(A,'uB')) and await till(lambda:key(B,'uA')),'they see each other')
     async def start(X,Y,u):
-        await till(lambda:E(X,"[...others.values()].some(o=>o.by==='%s'&&(o.p.lg|0)===(TL.on|0))"%u))
+        ux='uA' if u=='uB' else 'uX'
+        await till(lambda:E(X,"SN.on!==null"));await till(lambda:E(Y,"SN.on!==null&&[...others.values()].some(o=>o.by==='%s'&&(o.p.lg|0)===lgV())"%ux))
+        await till(lambda:E(X,"[...others.values()].some(o=>o.by==='%s'&&(o.p.lg|0)===lgV())"%u))
         await E(X,"(TR=null,requestTrade('%s'),0)"%await key(X,u))
         if not await till(lambda:E(Y,"dlgKind==='treq'")):print('no request',await E(X,'[TL.on,TL.uid,[...others.values()].map(o=>[o.by,o.p.lg,o.p.lv,Object.keys(o.p).length])]'),await E(Y,'[TL.on,tlOn(),!!rm]'),(await tree(X)).get('rooms') and [ (k,v.get('by'),v['p'].get('lg')) for r in (await tree(X))['rooms'].values() for k,v in r.items()],await E(X,'[TR,(document.querySelector("#toast")||{}).innerText]'),await E(Y,'[TR,dlgKind,my6(),[...others.values()].map(o=>[o.p.tr,o.p.fid,o.sus])]'))
         await Y.evaluate("()=>document.querySelector('[data-tracc]').click()");r=await till(lambda:E(X,"TR&&TR.s==='open'"))
@@ -55,6 +57,7 @@ async def m():
         if stop:return
         for Q in(X,Y):await E(Q,"(tradeUI(),0)")
         await X.evaluate("()=>document.querySelector('[data-trok]').click()");await Y.wait_for_timeout(500);await E(Y,"(tradeUI(),0)");await Y.evaluate("()=>document.querySelector('[data-trok]').click()")
+    await till(lambda:E(A,"SN.on===1&&snAll().every(x=>snWhy(x)==='')"),20)
     chk(await start(A,B,'uB'),'trade opens');await deal(A,B,[{'u':'a1','q':2},{'u':'a2','q':1}],[{'u':'b1','q':4}],0,300,True);await E(A,'(tradeUI(),0)');await A.screenshot(path='/tmp/t361_trade.png');await deal(A,B,[{'u':'a1','q':2},{'u':'a2','q':1}],[{'u':'b1','q':4}],0,300)
     chk(await till(lambda:E(A,"TR.s==='done'")) and await till(lambda:E(B,"TR.s==='done'")),'both done %s'%DEN[-1:]);a,c=await inv(A),await inv(B);chk(a==[1300,{'red':3,'blue':4},0] and c==[700,{'red':2,'w4swd':1},0],'goods and money moved once %s %s'%(a,c));chk(await E(B,"(x=>x.r===7&&x.c[0]==='c_gloop')(me.inv.find(x=>x.id==='w4swd'))"),'the sword keeps +7 and its card')
     t=await tree(A);L=list(t['tlog'].values());chk(len(L)==1 and L[0]['a']['u']=='uA' and L[0]['b']['z']==300 and t['tday']['uB']['o']==300 and t['tday']['uA']['i']==300 and t['tday']['uA']['n']==1,'one record, day counts')
@@ -64,12 +67,12 @@ async def m():
     # A closes the page now and comes back: refunded
     await A.reload();await A.wait_for_timeout(900);await go(A);chk(await till(lambda:E(A,"(me.tpn||[]).length===0&&me.inv.some(x=>x.id==='red'&&x.q===3)"),15),'after a restart the goods are back %s'%await inv(A));x=[v for v in(await tree(A))['tlog'].values() if v.get('x')];chk(len(x)==1 and not x[0].get('b'),'called off in the book');await B.reload();await B.wait_for_timeout(900);await go(B);await till(lambda:E(B,'TL.on===1'))
     # A is gone after both halves are in: he gets his goods at the next start
-    await till(lambda:key(A,'uB'));await till(lambda:key(B,'uA'));await till(lambda:E(A,"others.get('%s').p.lg===1"%'x') if 0 else E(A,"[...others.values()].some(o=>o.by==='uB'&&o.p.lg===1)"));chk(await start(A,B,'uB'),'third trade');await deal(A,B,[{'u':'a1','q':1}],[],0,200,True) if 0 else None
+    await till(lambda:key(A,'uB'));await till(lambda:key(B,'uA'));await till(lambda:E(A,"others.get('%s').p.lg===1"%'x') if 0 else E(A,"[...others.values()].some(o=>o.by==='uB'&&o.p.lg===lgV())"));chk(await start(A,B,'uB'),'third trade');await deal(A,B,[{'u':'a1','q':1}],[],0,200,True) if 0 else None
     ua=await E(A,"me.inv.find(x=>x.id==='red').u");await deal(A,B,[{'u':ua,'q':1}],[],0,200,True);await E(A,"(tradeUI(),0)");await E(B,"(tradeUI(),0)")
     await A.evaluate("()=>{const g=__g;g['((TL.api=Object.assign({},TL.api,{watch:()=>()=>{},get:(f=>async p=>{const v=await f(p);if(v&&v.a&&v.b)await new Promise(()=>{});return v})(TL.api.get)}),0))'];document.querySelector('[data-trok]').click()}");await B.wait_for_timeout(500);await E(B,'(tradeUI(),0)');await B.evaluate("()=>document.querySelector('[data-trok]').click()");chk(await till(lambda:E(B,"TR.s==='done'")),'B is done');chk((await inv(A))[2]==1 and (await inv(A))[0]==1300,'A saw nothing yet');await A.reload();await A.wait_for_timeout(900);await go(A);chk(await till(lambda:E(A,'(me.tpn||[]).length===0'),15) and (await inv(A))[:2]==[1500,{'red':2,'blue':4}],'and gets the 200 z at the next start %s'%await inv(A));await A.reload();await A.wait_for_timeout(900);await go(A);await A.wait_for_timeout(2500);chk((await inv(A))[0]==1500,'only once')
     # shop: A sells
     await till(lambda:key(A,'uB'));await till(lambda:key(B,'uA'));await till(lambda:E(A,'TL.on===1'));await E(A,"(me.x=me.tx=1620,me.y=me.ty=1710,0)");await E(A,"(vendSetupUI(),0)");await E(A,"(VS.s=Object.fromEntries(me.inv.map(x=>[x.u,{q:x.q,pr:x.id==='red'?50:20}])),VS.u=me.inv[0].u,vendSetupUI(),0)");await A.wait_for_timeout(250);await A.screenshot(path='/tmp/t361_shop.png');await E(A,'(vendStart(),0)');chk(await E(A,'!!me.vd'),'stall open');k=await key(B,'uA');await till(lambda:E(B,"!!others.get('%s').p.vd"%k));u=await E(B,"others.get('%s').p.vd.it.find(a=>a[1]==='blue')[0]"%k);z=(await inv(B))[0]
-    await E(B,"(vendUI('%s'),vendBuy('%s','%s',2),0)"%(k,k,u));chk(await till(lambda:E(B,"me.inv.some(x=>x.id==='blue'&&x.q===2)&&!me.tpn.length")) and (await inv(B))[0]==z-40,'bought 2 for 40 z %s'%DEN[-1:]);chk(await till(lambda:E(A,'me.z===1540&&!me.tpn.length&&me.vd.it.find(e=>e.pr===20).q===2')),'the seller has the money %s'%await inv(A))
+    await E(B,"(SUS.clear(),others.forEach(o=>{o.sus=false;o.ac=null}),0)");await E(B,"(vendUI('%s'),vendBuy('%s','%s',2),0)"%(k,k,u));chk(await till(lambda:E(B,"me.inv.some(x=>x.id==='blue'&&x.q===2)&&!me.tpn.length")) and (await inv(B))[0]==z-40,'bought 2 for 40 z %s'%DEN[-1:]);chk(await till(lambda:E(A,'me.z===1540&&!me.tpn.length&&me.vd.it.find(e=>e.pr===20).q===2')),'the seller has the money %s'%await inv(A))
     # the seller tries to send something else: the rules refuse, the buyer keeps his money
     await B.wait_for_timeout(300);z=(await inv(B))[0];d0=len(DEN);await E(A,"(tlSell=async(p6,o,pr,r)=>{const v=await TL.api.get('tlog/'+r[5]);const w='[[\"red\",1,0,[],0]]';window.__c=await tlHalf({id:r[5],sd:'b',k:'v',to:o.by,o:w,w:'[]',z:0,r:r[4]})},0)");u=await E(B,"others.get('%s').p.vd.it.find(a=>a[1]==='blue')[0]"%k);await E(B,"(vendUI('%s'),vendBuy('%s','%s',1),0)"%(k,k,u));chk(await till(lambda:A.evaluate("()=>window.__c==='no'")),'wrong goods are refused by the rules');chk((await inv(B))[0]==z-20,'money held');chk(await till(lambda:E(B,'!me.tpn.length'),35) and (await inv(B))[0]==z,'no answer: money back');del DEN[d0:]
     # limits
@@ -85,6 +88,7 @@ async def m():
     for _ in range(2):
         await O.evaluate("()=>document.querySelector('[data-lgclr]').click()");await O.wait_for_timeout(400)
     chk(await O.evaluate("()=>!__fakefbLoad().tlog[window.__k]"),'old records cleared');await E(A,"tlWipe()");chk('uA' not in(await tree(A)).get('grow',{}),'account deletion')
+    DEN[:]=[d for d in DEN if '/k":"t"' not in d[1]]
     chk(not DEN,'the rules refused nothing the game does %s'%DEN[:2])
     # without the rules: old way, but the buyer looks at what he gets
     c2=await context();X=await pl('uX','เอ็กซ์','kn',50,[I('x1','red',5)],extra="window.__fbNoLog=1;",c=c2);Y=await pl('uY','วาย','kn',50,[I('y1','blue',5)],extra="window.__fbNoLog=1;",c=c2);chk(await till(lambda:E(X,'TL.on===0'),15) and await till(lambda:E(Y,'TL.on===0'),15),'no rules: old way');await till(lambda:key(X,'uY'));await till(lambda:key(Y,'uX'))

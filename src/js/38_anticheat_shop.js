@@ -57,7 +57,7 @@ function doBuy(id,q,eqNow){const I=IT[id];if(!I||!dlgNpc)return;q=cl(q|0,1,999);
 function cfBuy(id,q0,eqNow){const I=IT[id];if(!I)return;const p=Math.max(1,buyP(id)),stk=I.k!=='eq',room=Math.floor((der(me).maxw-weight(me))/Math.max(1,I.w)),mx=stk?Math.max(1,Math.min(999,Math.floor(me.z/p),room)):1;
  cfOpen({title:'ยืนยันการซื้อ',verb:'ซื้อ',q:q0,max:mx,head:cfItem({id,q:1},esc(itemDesc({id,q:1}))),ok:q=>doBuy(id,q,eqNow),
   calc:q=>{const c=p*q,w0=weight(me),w1=w0+I.w*q,mw=der(me).maxw;return{rows:[['ราคาต่อชิ้น',`${p.toLocaleString()} z`],['ราคารวม',`<span class="gold">${c.toLocaleString()} z</span>`],['เงินของคุณ',zTo(me.z,me.z-c)],['น้ำหนัก',`${w0.toLocaleString()} → <span class="${w1>mw?'neg':''}">${w1.toLocaleString()}</span> / ${mw.toLocaleString()}`]],err:me.z<c?'เงินไม่พอ':w1>mw?'ของจะหนักเกินไป':'',okLabel:stk?`ซื้อ x${q}`:'ซื้อ'}}})}
-function bbPush(x,q,p){BB.unshift({id:x.id,q,r:x.r|0,c:Array.isArray(x.c)?x.c.slice():[],xs:x.xs?1:0,p,t:now()});if(BB.length>10)BB.length=10}
+function bbPush(x,q,p){BB.unshift({id:x.id,q,r:x.r|0,c:Array.isArray(x.c)?x.c.slice():[],xs:x.xs?1:0,sn:x.sn,p,t:now()});if(BB.length>10)BB.length=10}
 function doSell(u,q){const x=invFind(u);if(!x||isEq(x)||!dlgNpc||IT[x.id].nt)return;q=cl(q|0,1,x.q);const p=sellP(x.id)*q;bbPush(x,q,p);me.z+=p;delItem(x,q);save();renderBar();sfx('pick',.7);shopUI(dlgNpc,`ขายได้ ${p.toLocaleString()} z`)}
 function cfSell(u,all){const x=invFind(u);if(!x||isEq(x))return;if(IT[x.id]&&IT[x.id].nt){toast('ไอเทมผูกกับตัวละคร ขายไม่ได้');return}const p=sellP(x.id),val=isValuable(x),nc=Array.isArray(x.c)?x.c.length:0;
  const why=[(x.r|0)>0?`ตีบวก +${x.r}`:'',nc?`มีการ์ด ${nc} ใบเสียบอยู่`:'',x.xs?'เจาะช่องเพิ่มแล้ว':'',!(x.r|0)&&!nc&&!x.xs?'เป็นของหายาก':''].filter(Boolean).join(' · ');
@@ -69,7 +69,7 @@ function cfSellAll(){if(!dlgNpc)return;const xs=me.inv.filter(x=>IT[x.id]&&IT[x.
   calc:()=>({rows:[['รวม',`<span class="gold">${tot.toLocaleString()} z</span>`],['เงินของคุณ',zTo(me.z,me.z+tot)]],okLabel:'ขายทั้งหมด'}),
   ok:()=>{if(!dlgNpc)return;let p=0;for(const x of xs){const y=invFind(x.u);if(!y||isEq(y))continue;const v=sellP(y.id)*y.q;bbPush(y,y.q,v);p+=v;delItem(y,y.q)}me.z+=p;save();renderBar();sfx('pick',.7);shopUI(dlgNpc,p?`ขายได้ ${p.toLocaleString()} z`:'ไม่มีของหมวดอื่น ๆ ให้ขาย')}})}
 function bbBuy(i){const e=BB[i|0];if(!e||!dlgNpc)return;if(me.z<e.p){shopUI(dlgNpc,'เงินไม่พอจ้า');return}if(weight(me)+(IT[e.id]?IT[e.id].w:0)*e.q>der(me).maxw){shopUI(dlgNpc,'ของจะหนักเกินไป');return}
- me.z-=e.p;if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r,c:e.c},e.xs?{xs:1}:{}));BB.splice(i|0,1);save();renderBar();sfx('pick',.7);shopUI(dlgNpc,`ซื้อคืน ${IT[e.id].n} แล้ว`)}
+ me.z-=e.p;if(stackable(e.id))addItem(e.id,e.q);else addItem(e.id,1,Object.assign({r:e.r,c:e.c},e.xs?{xs:1}:{},snX(e.sn)));BB.splice(i|0,1);save();renderBar();sfx('pick',.7);shopUI(dlgNpc,`ซื้อคืน ${IT[e.id].n} แล้ว`)}
 function cfVend(k,u,n0){const o=others.get(k);if(!o||!o.p.vd){toast('ร้านนี้ปิดแล้ว');return}const a=(o.p.vd.it||[]).find(a=>Array.isArray(a)&&String(a[0])===u);if(!a||!IT[a[1]]){vendUI(k,'ของชิ้นนี้ขายไปแล้ว');return}
  const id=a[1],pr=Math.max(1,a[6]|0),st=Math.max(1,a[2]|0),x={id,q:1,r:a[3]|0,c:Array.isArray(a[4])?a[4].filter(c=>IT[c]):[],xs:a[5]?1:0},stk=stackable(id);
  const npc=Object.values(SHOPS).some(L=>L.includes(id))?buyP(id):0,ratio=npc?pr/npc:0;

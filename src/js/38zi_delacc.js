@@ -5,7 +5,7 @@ function wipeLocal(){try{for(const k of Object.keys(localStorage))if(k.startsWit
 async function wipeCloud(){const late=(ms,m)=>new Promise((_,r)=>setTimeout(()=>r(new Error(m)),ms));
  const pair=await Promise.race([Promise.all([dbP,userP]),late(12000,'net')]),db=pair[0],user=pair[1];
  if(!db||!user){if(window.LuminaAuth)throw new Error('net');return 0}
- await Promise.race([guWipe(),late(20000,'net')]);await Promise.race([tlWipe(),late(15000,'net')]);const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id){if(window.LuminaAuth)throw new Error('net');return 0}
+ await Promise.race([guWipe(),late(20000,'net')]);await Promise.race([tlWipe(),late(15000,'net')]);await Promise.race([mkWipe(),late(20000,'net')]);const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id){if(window.LuminaAuth)throw new Error('net');return 0}
  const col=()=>Promise.race([db.collection('data/users/'+id).get(),late(12000,'net')]);let n=0;
  for(const d of(await col()).docs){await Promise.race([db.doc(`data/users/${id}/${d.id}`).delete(),late(12000,'net')]);n++}
  if((await col()).docs.length)throw new Error('left');return n}

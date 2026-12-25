@@ -78,6 +78,6 @@ $('#dB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  else if(d.wgc){closeDlg();toggleChat(true);const c=$('#chatIn');c.value='/g '}
  else if(d.wpp!=null){wP=wP===+d.wpp?-1:+d.wpp;petUI()}else if(d.wpd){wPd=wPd===d.wpd?'':d.wpd;petUI()}
  else if(d.waf){wA=d.waf;achUI()}
- else if(d.wvs&&VS){const u=d.wvs,x=invFind(u);if(!x)return;if(!VS.s[u]){if(Object.keys(VS.s).length>=8){vendSetupUI('เลือกได้สูงสุด 8 อย่าง');return}VS.s[u]={q:x.q,pr:vsD(x)}}VS.u=u;sfx('ui',.5);vendSetupUI()}
+ else if(d.wvs&&VS){const u=d.wvs,x=invFind(u);if(!x)return;if(snWhy(x)){vendSetupUI(snWhy(x));return}if(!VS.s[u]){if(Object.keys(VS.s).length>=8){vendSetupUI('เลือกได้สูงสุด 8 อย่าง');return}VS.s[u]={q:x.q,pr:vsD(x)}}VS.u=u;sfx('ui',.5);vendSetupUI()}
  else if(d.wvx&&VS){delete VS.s[d.wvx];VS.u='';vendSetupUI()}
  else if(d.wvn&&VS){const E=VS.s[VS.u],x=E&&invFind(VS.u);if(!x)return;E.q=cl(E.q+(+d.wvn),1,x.q);vendSetupUI()}});

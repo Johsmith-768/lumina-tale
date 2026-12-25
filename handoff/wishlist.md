@@ -194,3 +194,4 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - Order: 55 round 1 → round 2 → castle + army → land taking → king. All of it needs the database rules.
 57. Anti-cheat order picked by the owner 25 Dec ("123"): (a) trade book, limits, server bans, growth list = DONE v0.9.9918; (b) serial numbers for valuable items, one owner each at the server; (c) consignment market 38 with a market purse (deposit before buying, server moves zeny buyer -> seller), Lv 20+, 10 listings each, 3 days, 5 % tax only on a sale, recent prices, no bound/GM items, owner can take a listing down.
     - Windows drawn 25 Dec (handoff/drafts/market2_draft.js, market2_shot.py): buy list, look before buying (serial number, last prices), consign, mine + market purse. Waiting for the owner. NOT in the game.
+    - (b) and (c) DONE in v0.9.9919 (whole lots only, tax 5 %, 10 places, 3 days, prices up to 50,000,000 z). Also fixed: 26 shifted English lines around the market square.

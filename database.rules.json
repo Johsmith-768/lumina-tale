@@ -257,7 +257,7 @@
         },
         "a": {
           ".write": "auth!=null&&!data.exists()&&newData.exists()&&newData.child('u').val()===auth.uid&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&!data.parent().child('x').exists()&&!newData.parent().child('x').exists()",
-          ".validate": "newData.hasChildren(['u','to','n','lv','o','w','z','r','t'])&&(data.exists()||(newData.child('to').val()!==auth.uid&&(!newData.parent().child('b').exists()||(newData.parent().child('b').child('to').val()===auth.uid&&newData.parent().child('b').child('u').val()===newData.child('to').val()&&newData.parent().child('b').child('o').val()===newData.child('w').val()&&newData.parent().child('b').child('w').val()===newData.child('o').val()&&newData.parent().child('b').child('z').val()===newData.child('r').val()&&newData.parent().child('b').child('r').val()===newData.child('z').val()))&&newData.parent().parent().parent().child('tday').child(auth.uid).child('id').val()===$id&&newData.parent().parent().parent().child('tday').child(auth.uid).child('s').val()==='a'&&newData.parent().parent().parent().child('tday').child(auth.uid).child('t').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('t').val():now)&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('o').val():0)+newData.child('z').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('i').val():0)+newData.child('r').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('n').val():0)+1&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()<=300))",
+          ".validate": "newData.hasChildren(['u','to','n','lv','o','w','z','r','t'])&&(data.exists()||(newData.child('to').val()!==auth.uid&&(!newData.parent().child('b').exists()||(newData.parent().child('b').child('to').val()===auth.uid&&newData.parent().child('b').child('u').val()===newData.child('to').val()&&newData.parent().child('b').child('o').val()===newData.child('w').val()&&newData.parent().child('b').child('w').val()===newData.child('o').val()&&newData.parent().child('b').child('z').val()===newData.child('r').val()&&newData.parent().child('b').child('r').val()===newData.child('z').val()&&newData.parent().child('b').child('os').val()===newData.child('ws').val()&&newData.parent().child('b').child('ws').val()===newData.child('os').val()))&&newData.parent().parent().parent().child('tday').child(auth.uid).child('id').val()===$id&&newData.parent().parent().parent().child('tday').child(auth.uid).child('s').val()==='a'&&newData.parent().parent().parent().child('tday').child(auth.uid).child('t').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('t').val():now)&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('o').val():0)+newData.child('z').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('i').val():0)+newData.child('r').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('n').val():0)+1&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()<=300))&&(newData.child('os').exists()?newData.child('os').val()===(newData.child('sn').child('0').exists()?newData.child('sn').child('0').val():'')+(newData.child('sn').child('1').exists()?newData.child('sn').child('1').val():'')+(newData.child('sn').child('2').exists()?newData.child('sn').child('2').val():'')+(newData.child('sn').child('3').exists()?newData.child('sn').child('3').val():'')+(newData.child('sn').child('4').exists()?newData.child('sn').child('4').val():'')+(newData.child('sn').child('5').exists()?newData.child('sn').child('5').val():'')+(newData.child('sn').child('6').exists()?newData.child('sn').child('6').val():'')+(newData.child('sn').child('7').exists()?newData.child('sn').child('7').val():'')+(newData.child('sn').child('8').exists()?newData.child('sn').child('8').val():'')+(newData.child('sn').child('9').exists()?newData.child('sn').child('9').val():''):!newData.child('sn').exists())",
           "u": {
             ".validate": "newData.isString()&&newData.val().length<=128"
           },
@@ -287,11 +287,22 @@
           },
           "$other": {
             ".validate": false
+          },
+          "os": {
+            ".validate": "newData.isString()&&newData.val().length<=80"
+          },
+          "ws": {
+            ".validate": "newData.isString()&&newData.val().length<=80"
+          },
+          "sn": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]$/)&&newData.isString()&&newData.val().matches(/^LT[A-Z0-9]{6}$/)&&(data.exists()?data.val()===newData.val():(root.child('uniq').child(newData.val()).child('u').val()===auth.uid&&newData.parent().parent().parent().parent().parent().child('uniq').child(newData.val()).child('u').val()===auth.uid&&newData.parent().parent().parent().parent().parent().child('uniq').child(newData.val()).child('l').val()===$id))"
+            }
           }
         },
         "b": {
           ".write": "auth!=null&&!data.exists()&&newData.exists()&&newData.child('u').val()===auth.uid&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&!data.parent().child('x').exists()&&!newData.parent().child('x').exists()",
-          ".validate": "newData.hasChildren(['u','to','n','lv','o','w','z','r','t'])&&(data.exists()||(newData.child('to').val()!==auth.uid&&(!newData.parent().child('a').exists()||(newData.parent().child('a').child('to').val()===auth.uid&&newData.parent().child('a').child('u').val()===newData.child('to').val()&&newData.parent().child('a').child('o').val()===newData.child('w').val()&&newData.parent().child('a').child('w').val()===newData.child('o').val()&&newData.parent().child('a').child('z').val()===newData.child('r').val()&&newData.parent().child('a').child('r').val()===newData.child('z').val()))&&newData.parent().parent().parent().child('tday').child(auth.uid).child('id').val()===$id&&newData.parent().parent().parent().child('tday').child(auth.uid).child('s').val()==='b'&&newData.parent().parent().parent().child('tday').child(auth.uid).child('t').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('t').val():now)&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('o').val():0)+newData.child('z').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('i').val():0)+newData.child('r').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('n').val():0)+1&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()<=300))",
+          ".validate": "newData.hasChildren(['u','to','n','lv','o','w','z','r','t'])&&(data.exists()||(newData.child('to').val()!==auth.uid&&(!newData.parent().child('a').exists()||(newData.parent().child('a').child('to').val()===auth.uid&&newData.parent().child('a').child('u').val()===newData.child('to').val()&&newData.parent().child('a').child('o').val()===newData.child('w').val()&&newData.parent().child('a').child('w').val()===newData.child('o').val()&&newData.parent().child('a').child('z').val()===newData.child('r').val()&&newData.parent().child('a').child('r').val()===newData.child('z').val()&&newData.parent().child('a').child('os').val()===newData.child('ws').val()&&newData.parent().child('a').child('ws').val()===newData.child('os').val()))&&newData.parent().parent().parent().child('tday').child(auth.uid).child('id').val()===$id&&newData.parent().parent().parent().child('tday').child(auth.uid).child('s').val()==='b'&&newData.parent().parent().parent().child('tday').child(auth.uid).child('t').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('t').val():now)&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('o').val():0)+newData.child('z').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('i').val():0)+newData.child('r').val()&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()===((root.child('tday').child(auth.uid).child('t').exists()&&root.child('tday').child(auth.uid).child('t').val()>now-86400000)?root.child('tday').child(auth.uid).child('n').val():0)+1&&newData.parent().parent().parent().child('tday').child(auth.uid).child('o').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('i').val()<=5000000&&newData.parent().parent().parent().child('tday').child(auth.uid).child('n').val()<=300))&&(newData.child('os').exists()?newData.child('os').val()===(newData.child('sn').child('0').exists()?newData.child('sn').child('0').val():'')+(newData.child('sn').child('1').exists()?newData.child('sn').child('1').val():'')+(newData.child('sn').child('2').exists()?newData.child('sn').child('2').val():'')+(newData.child('sn').child('3').exists()?newData.child('sn').child('3').val():'')+(newData.child('sn').child('4').exists()?newData.child('sn').child('4').val():'')+(newData.child('sn').child('5').exists()?newData.child('sn').child('5').val():'')+(newData.child('sn').child('6').exists()?newData.child('sn').child('6').val():'')+(newData.child('sn').child('7').exists()?newData.child('sn').child('7').val():'')+(newData.child('sn').child('8').exists()?newData.child('sn').child('8').val():'')+(newData.child('sn').child('9').exists()?newData.child('sn').child('9').val():''):!newData.child('sn').exists())",
           "u": {
             ".validate": "newData.isString()&&newData.val().length<=128"
           },
@@ -321,6 +332,17 @@
           },
           "$other": {
             ".validate": false
+          },
+          "os": {
+            ".validate": "newData.isString()&&newData.val().length<=80"
+          },
+          "ws": {
+            ".validate": "newData.isString()&&newData.val().length<=80"
+          },
+          "sn": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]$/)&&newData.isString()&&newData.val().matches(/^LT[A-Z0-9]{6}$/)&&(data.exists()?data.val()===newData.val():(root.child('uniq').child(newData.val()).child('u').val()===auth.uid&&newData.parent().parent().parent().parent().parent().child('uniq').child(newData.val()).child('u').val()===auth.uid&&newData.parent().parent().parent().parent().parent().child('uniq').child(newData.val()).child('l').val()===$id))"
+            }
           }
         },
         "x": {
@@ -412,6 +434,215 @@
           },
           "gz": {
             ".validate": "newData.isNumber()&&newData.val()>=newData.parent().child('z').val()-newData.parent().child('z0').val()&&(!data.exists()||newData.val()>=data.val())"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "uniq": {
+      "$s": {
+        ".read": "auth!=null",
+        ".write": "auth!=null&&((!data.exists()&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&newData.child('u').val()===auth.uid&&newData.child('fu').val()===auth.uid&&newData.child('n').val()===0&&newData.child('f').val()===now&&!newData.child('l').exists()&&!newData.child('m').exists()&&newData.parent().parent().child('uday').child(auth.uid).child('s').val()===$s&&newData.parent().parent().child('uday').child(auth.uid).child('t').val()===((root.child('uday').child(auth.uid).child('t').exists()&&root.child('uday').child(auth.uid).child('t').val()>now-86400000)?root.child('uday').child(auth.uid).child('t').val():now)&&newData.parent().parent().child('uday').child(auth.uid).child('n').val()===((root.child('uday').child(auth.uid).child('t').exists()&&root.child('uday').child(auth.uid).child('t').val()>now-86400000)?root.child('uday').child(auth.uid).child('n').val():0)+1&&newData.parent().parent().child('uday').child(auth.uid).child('n').val()<=100)||(data.exists()&&newData.exists()&&newData.child('i').val()===data.child('i').val()&&newData.child('f').val()===data.child('f').val()&&newData.child('fu').val()===data.child('fu').val()&&((data.child('u').val()===auth.uid&&newData.child('u').val()===auth.uid&&newData.child('n').val()===data.child('n').val()&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&(!data.child('l').exists()||root.child('tlog').child(data.child('l').val()).child('x').exists())&&(!data.child('m').exists()||root.child('mkt').child(data.child('m').val()).child('sn').val()!==$s)&&newData.child('l').exists()&&!newData.child('m').exists()&&((newData.parent().parent().child('tlog').child(newData.child('l').val()).child('a').child('u').val()===auth.uid&&newData.parent().parent().child('tlog').child(newData.child('l').val()).child('a').child('os').val().contains($s)&&!root.child('tlog').child(newData.child('l').val()).child('a').exists())||(newData.parent().parent().child('tlog').child(newData.child('l').val()).child('b').child('u').val()===auth.uid&&newData.parent().parent().child('tlog').child(newData.child('l').val()).child('b').child('os').val().contains($s)&&!root.child('tlog').child(newData.child('l').val()).child('b').exists())))||(data.child('u').val()===auth.uid&&newData.child('u').val()===auth.uid&&newData.child('n').val()===data.child('n').val()&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&(!data.child('l').exists()||root.child('tlog').child(data.child('l').val()).child('x').exists())&&(!data.child('m').exists()||root.child('mkt').child(data.child('m').val()).child('sn').val()!==$s)&&newData.child('m').exists()&&!newData.child('l').exists()&&newData.parent().parent().child('mkt').child(newData.child('m').val()).child('u').val()===auth.uid&&newData.parent().parent().child('mkt').child(newData.child('m').val()).child('sn').val()===$s&&!root.child('mkt').child(newData.child('m').val()).exists())||(newData.child('u').val()===auth.uid&&data.child('u').val()!==auth.uid&&newData.child('n').val()===data.child('n').val()+1&&!newData.child('l').exists()&&!newData.child('m').exists()&&data.child('l').exists()&&root.child('tlog').child(data.child('l').val()).child('a').exists()&&root.child('tlog').child(data.child('l').val()).child('b').exists()&&((root.child('tlog').child(data.child('l').val()).child('a').child('u').val()===data.child('u').val()&&root.child('tlog').child(data.child('l').val()).child('a').child('to').val()===auth.uid)||(root.child('tlog').child(data.child('l').val()).child('b').child('u').val()===data.child('u').val()&&root.child('tlog').child(data.child('l').val()).child('b').child('to').val()===auth.uid)))||(newData.child('u').val()===auth.uid&&data.child('u').val()!==auth.uid&&newData.child('n').val()===data.child('n').val()+1&&!newData.child('l').exists()&&!newData.child('m').exists()&&data.child('m').exists()&&root.child('mkt').child(data.child('m').val()).child('sn').val()===$s&&!root.child('mkt').child(data.child('m').val()).child('b').exists()&&newData.parent().parent().child('mkt').child(data.child('m').val()).child('b').child('u').val()===auth.uid))))",
+        ".validate": "$s.matches(/^LT[A-Z0-9]{6}$/)&&newData.hasChildren(['u','i','r','n','f','fu'])",
+        "u": {
+          ".validate": "newData.isString()&&newData.val().length<=128&&newData.val().length>=1"
+        },
+        "i": {
+          ".validate": "newData.isString()&&newData.val().length<=24&&newData.val().length>=1"
+        },
+        "r": {
+          ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=10"
+        },
+        "n": {
+          ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=1000000"
+        },
+        "f": {
+          ".validate": "newData.isNumber()"
+        },
+        "fu": {
+          ".validate": "newData.isString()&&newData.val().length<=128&&newData.val().length>=1"
+        },
+        "l": {
+          ".validate": "newData.isString()&&newData.val().length<=24&&newData.val().length>=8"
+        },
+        "m": {
+          ".validate": "newData.isString()&&newData.val().length<=140&&newData.val().length>=3"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "uday": {
+      "$u": {
+        ".read": "auth!=null&&auth.uid===$u",
+        ".write": "auth!=null&&auth.uid===$u&&(newData.exists()||data.child('t').val()<now-86400000)",
+        ".validate": "newData.hasChildren(['t','n','s'])",
+        "t": {
+          ".validate": "(data.exists()&&data.val()>now-86400000)?newData.val()===data.val():newData.val()===now"
+        },
+        "n": {
+          ".validate": "newData.isNumber()&&newData.val()>=((data.parent().child('t').exists()&&data.parent().child('t').val()>now-86400000)?data.val():0)&&newData.val()<=100"
+        },
+        "s": {
+          ".validate": "newData.isString()&&newData.val().length<=8&&newData.val().length>=8"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "purse": {
+      "$u": {
+        ".read": "auth!=null&&auth.uid===$u",
+        ".write": "auth!=null&&auth.uid===$u&&(newData.exists()?(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now):(!data.child('dt').exists()||data.child('dt').val()<now-86400000))",
+        ".validate": "newData.hasChildren(['z','k'])",
+        "z": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))&&newData.isNumber()&&newData.val()>=0&&newData.val()<=2000000000"
+        },
+        "d": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))"
+        },
+        "dt": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))"
+        },
+        "lo": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))&&newData.val().length<=24"
+        },
+        "k": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))"
+        },
+        "a": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))&&newData.isNumber()"
+        },
+        "f": {
+          ".validate": "((newData.parent().child('k').val()==='d'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+newData.parent().child('a').val()&&newData.parent().child('dt').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('dt').val():now)&&newData.parent().child('d').val()===((data.parent().child('dt').exists()&&data.parent().child('dt').val()>now-86400000)?data.parent().child('d').val():0)+newData.parent().child('a').val()&&newData.parent().child('d').val()<=5000000)||(newData.parent().child('k').val()==='w'&&newData.parent().child('a').isNumber()&&newData.parent().child('a').val()>=1&&newData.parent().child('a').val()%1===0&&newData.parent().child('lo').isString()&&newData.parent().child('lo').val()!==data.parent().child('lo').val()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-newData.parent().child('a').val()&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val())||(newData.parent().child('k').val()==='b'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).exists()&&!root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).child('b').child('u').val()===auth.uid&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)-root.child('mkt').child(newData.parent().child('f').val()).child('p').val())||(newData.parent().child('k').val()==='s'&&newData.parent().child('d').val()===data.parent().child('d').val()&&newData.parent().child('dt').val()===data.parent().child('dt').val()&&newData.parent().child('lo').val()===data.parent().child('lo').val()&&root.child('mkt').child(newData.parent().child('f').val()).child('b').exists()&&root.child('mkt').child(newData.parent().child('f').val()).child('u').val()===auth.uid&&!newData.parent().parent().parent().child('mkt').child(newData.parent().child('f').val()).exists()&&newData.parent().child('z').val()===(data.parent().child('z').exists()?data.parent().child('z').val():0)+root.child('mkt').child(newData.parent().child('f').val()).child('g').val()))&&newData.isString()&&newData.val().length<=140"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "mkt": {
+      ".read": "auth!=null",
+      ".indexOn": [
+        "t",
+        "u"
+      ],
+      "$k": {
+        ".write": "auth!=null&&((!data.exists()&&newData.child('u').val()===auth.uid&&$k.beginsWith(auth.uid+'_')&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now))||(data.exists()&&!newData.exists()&&data.child('u').val()===auth.uid&&(!data.child('b').exists()||(newData.parent().parent().child('purse').child(auth.uid).child('k').val()==='s'&&newData.parent().parent().child('purse').child(auth.uid).child('f').val()===$k&&newData.parent().parent().child('purse').child(auth.uid).child('z').val()===(root.child('purse').child(auth.uid).child('z').exists()?root.child('purse').child(auth.uid).child('z').val():0)+data.child('g').val()))))",
+        ".validate": "$k.matches(/^[^_]+_[0-9]$/)&&newData.hasChildren(['u','n','lv','l','o','it','r','q','p','g','t'])",
+        "u": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.val()===auth.uid)"
+        },
+        "n": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isString()&&newData.val().length>=1&&newData.val().length<=16)"
+        },
+        "lv": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isNumber()&&newData.val()>=20&&newData.val()<=300)"
+        },
+        "l": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isString()&&newData.val().length>=8&&newData.val().length<=20)"
+        },
+        "o": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isString()&&newData.val().length>=4&&newData.val().length<=400)"
+        },
+        "it": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isString()&&newData.val().length>=1&&newData.val().length<=24)"
+        },
+        "r": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isNumber()&&newData.val()>=0&&newData.val()<=10)"
+        },
+        "q": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isNumber()&&newData.val()>=1&&newData.val()<=9999&&newData.val()%1===0)"
+        },
+        "p": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isNumber()&&newData.val()>=1&&newData.val()<=50000000&&newData.val()%1===0)"
+        },
+        "g": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isNumber()&&newData.val()>=0&&newData.val()%1===0&&newData.val()*100<=newData.parent().child('p').val()*95&&newData.val()*100>newData.parent().child('p').val()*95-100)"
+        },
+        "t": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.val()===now)"
+        },
+        "sn": {
+          ".validate": "data.exists()?newData.val()===data.val():(newData.isString()&&newData.val().matches(/^LT[A-Z0-9]{6}$/)&&newData.parent().parent().parent().child('uniq').child(newData.val()).child('m').val()===$k&&newData.parent().parent().parent().child('uniq').child(newData.val()).child('u').val()===auth.uid)"
+        },
+        "x": {
+          ".write": "auth!=null&&auth.uid===root.child('config/owner').val()&&!data.exists()&&newData.exists()&&data.parent().child('u').exists()&&!data.parent().child('b').exists()",
+          ".validate": "newData.isNumber()"
+        },
+        "b": {
+          ".write": "auth!=null&&!data.exists()&&newData.exists()&&newData.child('u').val()===auth.uid&&(!root.child('ban').child(auth.uid).exists()||root.child('ban').child(auth.uid).val()<now)&&data.parent().child('u').exists()&&data.parent().child('u').val()!==auth.uid&&!data.parent().child('x').exists()&&data.parent().child('t').val()>now-259200000",
+          ".validate": "newData.hasChildren(['u','n','t'])&&(data.exists()||(newData.parent().parent().parent().child('purse').child(auth.uid).child('k').val()==='b'&&newData.parent().parent().parent().child('purse').child(auth.uid).child('f').val()===$k&&newData.parent().parent().parent().child('purse').child(auth.uid).child('z').val()===(root.child('purse').child(auth.uid).child('z').exists()?root.child('purse').child(auth.uid).child('z').val():0)-data.parent().child('p').val()&&newData.parent().parent().parent().child('mbuy').child(auth.uid).child(data.parent().child('l').val()).child('o').val()===data.parent().child('o').val()&&(!data.parent().child('sn').exists()||newData.parent().parent().parent().child('uniq').child(data.parent().child('sn').val()).child('u').val()===auth.uid)))",
+          "u": {
+            ".validate": "newData.isString()&&newData.val().length<=128&&newData.val().length>=1"
+          },
+          "n": {
+            ".validate": "newData.isString()&&newData.val().length<=16&&newData.val().length>=1"
+          },
+          "t": {
+            ".validate": "newData.val()===now||newData.val()===data.val()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "mbuy": {
+      "$u": {
+        ".read": "auth!=null&&auth.uid===$u",
+        ".write": "auth!=null&&auth.uid===$u&&!newData.exists()",
+        "$l": {
+          ".write": "auth!=null&&auth.uid===$u&&data.exists()!==newData.exists()",
+          ".validate": "newData.hasChildren(['o','k','p','t'])&&root.child('mkt').child(newData.child('k').val()).exists()&&!root.child('mkt').child(newData.child('k').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.child('k').val()).child('b').child('u').val()===auth.uid&&root.child('mkt').child(newData.child('k').val()).child('l').val()===$l&&root.child('mkt').child(newData.child('k').val()).child('o').val()===newData.child('o').val()&&root.child('mkt').child(newData.child('k').val()).child('p').val()===newData.child('p').val()",
+          "o": {
+            ".validate": "newData.isString()&&newData.val().length<=400&&newData.val().length>=4"
+          },
+          "k": {
+            ".validate": "newData.isString()&&newData.val().length<=140&&newData.val().length>=3"
+          },
+          "p": {
+            ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=50000000"
+          },
+          "t": {
+            ".validate": "newData.val()===now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "msold": {
+      "$i": {
+        ".read": "auth!=null",
+        ".indexOn": [
+          "t"
+        ],
+        "$l": {
+          ".write": "auth!=null&&!data.exists()&&newData.exists()",
+          ".validate": "newData.hasChildren(['p','q','r','t','k'])&&root.child('mkt').child(newData.child('k').val()).exists()&&!root.child('mkt').child(newData.child('k').val()).child('b').exists()&&newData.parent().parent().parent().child('mkt').child(newData.child('k').val()).child('b').child('u').val()===auth.uid&&root.child('mkt').child(newData.child('k').val()).child('l').val()===$l&&root.child('mkt').child(newData.child('k').val()).child('it').val()===$i&&root.child('mkt').child(newData.child('k').val()).child('p').val()===newData.child('p').val()&&root.child('mkt').child(newData.child('k').val()).child('q').val()===newData.child('q').val()&&root.child('mkt').child(newData.child('k').val()).child('r').val()===newData.child('r').val()",
+          "p": {
+            ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=50000000"
+          },
+          "q": {
+            ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=9999"
+          },
+          "r": {
+            ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=10"
+          },
+          "k": {
+            ".validate": "newData.isString()&&newData.val().length<=140&&newData.val().length>=3"
+          },
+          "t": {
+            ".validate": "newData.val()===now"
           },
           "$other": {
             ".validate": false
