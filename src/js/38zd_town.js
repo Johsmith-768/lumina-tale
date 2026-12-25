@@ -77,9 +77,11 @@ heal:t=>{if(SHM!==1){g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.3;for(le
 /* building feet: [dx,dy] from the keeper, half width and height used for tapping, fading and lights */
 const TSB={shop:{d:[0,9],f:1},eqshop:{d:[0,9],f:1},craft:{d:[0,9],f:1},hair:{d:[0,9],f:1},refine:{d:[-4,-20]},stor:{d:[-33,-12],v:'vaultA'},heal:{d:[-38,-14],v:'clinicB'}},TSP=new Map(),TSF={};let TSN=0;
 const tsOn=n=>!!TSB[n.k]&&!!MAP&&MAP.id==='field';
-function tsSpr(k,p){const S=Math.min(3,Math.round(DPS*Z*10)/10),key=k+p,e=TSP.get(key);if(e&&e.S===S)return e;if(TSN<=0)return e||null;TSN--;const c=rcv(180*S,180*S),q=c.getContext('2d'),og=g,sm=SHM;g=q;q.setTransform(S,0,0,S,90*S,152*S);
+/* v0.9.9928 stalls have a store of their own (TSS): kept when the map changes; no stall is ever left out of a frame because its picture is not ready. tsWarm makes them ahead, one a frame, from anywhere on the field */
+const TSS=new Map();let TSWQ=null,TSWS=0;function tsWarm(){if(!me||!MAP||MAP.id!=='field')return;const S=Math.min(3,Math.round(DPS*Z*10)/10);if(TSWS!==S||!TSWQ){TSWS=S;TSWQ=[['anvil',1]];for(const k in TSB){TSWQ.push([k,0]);if(TSB[k].f)TSWQ.push([k,1])}}while(TSWQ.length){const[k,p]=TSWQ.pop(),e=TSS.get(k+p);if(e&&e.S===S)continue;const n=TSN;TSN=1;tsSpr(k,p);TSN=n;return}}
+function tsSpr(k,p){const S=Math.min(3,Math.round(DPS*Z*10)/10),key=k+p,e=TSS.get(key);if(e&&(e.S===S||TSN<=0))return e;if(e)TSN--;const c=rcv(180*S,180*S),q=c.getContext('2d'),og=g,sm=SHM;g=q;q.setTransform(S,0,0,S,90*S,152*S);
  try{if(p===0){q.fillStyle='rgba(30,20,40,.25)';el(0,TSB[k]&&TSB[k].v?3:2,TSB[k]&&TSB[k].v?64:58,TSB[k]&&TSB[k].v?10:9)}const f=k==='anvil'?0:TSB[k].v?VCD[TSB[k].v].d:SHD[k][p];if(k==='anvil')shAnvil(0);else for(SHM=1;SHM<3;SHM++)f(500)}catch(err){}SHM=sm;g=og;
- const tc=trimCv(c),o={S,c:tc.c,x:tc.x/S-90,y:tc.y/S-152,w:tc.w/S,h:tc.h/S};TSP.set(key,o);return o}
+ const tc=trimCv(c),o={S,c:tc.c,x:tc.x/S-90,y:tc.y/S-152,w:tc.w/S,h:tc.h/S};TSS.set(key,o);return o}
 const tsPut=(k,p)=>{const e=tsSpr(k,p);if(e)g.drawImage(e.c,e.x,e.y,e.w,e.h)};
 function tsLive(k,t){if(!TSL[k])return;const sm=SHM;SHM=2;try{TSL[k](t)}catch(e){}SHM=sm;g.globalAlpha=1}
 /* a building fades while our own character stands behind it */

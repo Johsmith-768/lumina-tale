@@ -25,8 +25,8 @@ async def m():
     for k,dx,dy in(('shop',30,-70),('eqshop',-30,-80),('craft',-30,-70),('hair',30,-10),('refine',30,-60),('stor',-60,-50),('heal',-40,-90),('job',0,-20),('guild',0,-20),('tower',0,-20)):
       c=await E("(()=>{const n=NPC.find(n=>n.k==='%s');return[n.x,n.y]})()"%k);await go(c[0]-10,c[1]+90);await E("(mobs.clear(),0)");await tap(c[0]+dx,c[1]+dy);a=await E("me.npc?me.npc.k:dlgNpc?dlgNpc.k:''");await W(2200);o=await E("!$('#dlg').hidden");T('tap %s opens it'%k,a==k and o)
     await go(1790,1660);await W(1200);T('vault fades with us behind',await E("TSF.stor")<.5);await go(1790,1760);await W(1200);T('vault solid again',await E("TSF.stor")==1)
-    T('stalls baked',await E("TSP.size")>=8)
+    T('stalls baked',await E("TSS.size")>=8)
     await go(1600,1710);await A.click('#mm');await W(500);T('town map',await E("$('#mm').width")==720);await A.screenshot(path='/tmp/o/t342_map.png');await A.click('#mm');await W(500);T('small map again',await E("$('#mm').width")==240)
-    await E("(setMap('forest'),0)");await W(1500);T('stall pictures freed on another map',await E("TSP.size")==0);T('no stalls elsewhere',await E("tsHit({x:1432,y:1380})===null"))
+    await E("(setMap('forest'),0)");await W(1500);T('other town pictures freed on another map, stalls kept (v0.9.9928)',await E("TSP.size")==0 and 8<=await E("TSS.size")<=24);T('no stalls elsewhere',await E("tsHit({x:1432,y:1380})===null"))
     T('no page errors',not errs);print(errs[:3]);print('%d/%d'%(ok,n));await b.close()
 asyncio.run(m())
