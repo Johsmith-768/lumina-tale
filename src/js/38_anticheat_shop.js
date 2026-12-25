@@ -2,13 +2,13 @@
 const BAN=new Map(),SUS=new Map();
 const banned=by=>!!by&&(BAN.has(by)||gmBlk(by));
 const susOf=o=>!!o&&(o.sus||(!!o.by&&SUS.has(o.by)));
-function banWatch(){gmWatch();if(banWatch.on||!cloud.db)return;banWatch.on=1;try{cloud.db.doc('bans/list').onSnapshot(sn=>{let v=null;try{v=sn&&typeof sn.data==='function'?sn.data():sn}catch(e){}BAN.clear();if(v&&Array.isArray(v.ids))for(const id of v.ids.slice(0,500))if(typeof id==='string')BAN.set(id,v.n&&typeof v.n[id]==='string'?clip(v.n[id],20):'?');banApply()},()=>{})}catch(e){}}
+function banWatch(){gmWatch();if(banWatch.on||!cloud.db)return;banWatch.on=1;try{cloud.db.doc('bans/list').onSnapshot(sn=>{let v=null;try{v=sn&&typeof sn.data==='function'?sn.data():sn}catch(e){}BAN.clear();if(v&&Array.isArray(v.ids))for(const id of v.ids.slice(0,500))if(typeof id==='string')BAN.set(id,v.n&&typeof v.n[id]==='string'?clip(v.n[id],20):'?');BAN.rdy=1;bnT=0;banApply()},()=>{})}catch(e){}}
 function blockScreen(t,m){if(document.getElementById('kick'))return;const d=document.createElement('div');d.id='kick';d.innerHTML=`<div><b>${esc(t)}</b><p>${esc(m)}</p><button class="big" onclick="location.reload()">โหลดใหม่</button></div>`;document.body.appendChild(d)}
 function banApply(){if(cloud.uid&&banned(cloud.uid)&&!cloud.gm){if(me){KICKED=true;for(const r of[rm,lob,glob])try{if(r)r.leave()}catch(e){}rm=null;lob=null;glob=null;others.clear()}blockScreen('บัญชีนี้ถูกระงับ','เจ้าของเกมระงับบัญชีนี้ไม่ให้เล่นออนไลน์');return}
  for(const[k,o]of[...others])if(banned(o.by))others.delete(k);for(const[k,p]of[...globPeers])if(banned(p.__by))globPeers.delete(k);if(dlgKind==='mod')modUI()}
 async function banSet(by,name,on){if(!cloud.gm||!cloud.db||!by)return;const ids=[...BAN.keys()],n=Object.fromEntries(BAN);
  if(on){if(!ids.includes(by))ids.push(by);n[by]=clip(String(name||'?'),20)}else{const i=ids.indexOf(by);if(i>=0)ids.splice(i,1);delete n[by]}
- try{await cloud.db.doc('bans/list').set({ids,n,t:Date.now()});toast(on?`แบน ${clip(String(name||''),14)} แล้ว`:'ยกเลิกการแบนแล้ว')}catch(e){toast('บันทึกรายชื่อแบนไม่ได้ ('+(e&&e.code||'error')+')')}}
+ try{await cloud.db.doc('bans/list').set({ids,n,t:Date.now()});bnT=0;toast(on?`แบน ${clip(String(name||''),14)} แล้ว`:'ยกเลิกการแบนแล้ว')}catch(e){toast('บันทึกรายชื่อแบนไม่ได้ ('+(e&&e.code||'error')+')')}}
 function susMark(k,o,pr,why){o.sus=true;const key=o.by||k;const old=SUS.get(key);const w=[...new Set([...(old?old.why:[]),...why])].slice(0,6);SUS.set(key,{n:clip(String(pr.n||'?'),14),why:w,by:o.by||'',t:now()});
  if(!old){sys(`⚠️ ตรวจพบความผิดปกติจาก ${clip(String(pr.n||'?'),14)} (${w.join(', ')}) — จะแลกของหรือซื้อขายกับคนนี้ไม่ได้`);if(cloud.gm)toast(`⚠️ ผู้ต้องสงสัย: ${clip(String(pr.n||'?'),14)}`)}if(TR&&TR.peer===k&&TR.s!=='cm')trCancel('อีกฝ่ายถูกตรวจพบความผิดปกติ ยกเลิกการแลก');electHost()}
 const hitCap=pr=>{if(pr.gm)return 99999;const lv=cl(+pr.lv|0,1,120);return cl(18*lv*lv,3000,99999)};
@@ -27,7 +27,7 @@ function susCheck(k,o,pr){if(pr.gm)return;const t=now(),A=o.ac||(o.ac={st:t,d:0,
 function modUI(){if(!cloud.gm)return;const S=[...SUS.values()],B=[...BAN.entries()];
  openDlg('🛠️ เครื่องมือเจ้าของเกม',gmTabsH()+`<p style="margin:0 0 4px"><b>ผู้ต้องสงสัยที่เจอในรอบนี้</b></p>${S.length?S.map(e=>`<div class="vrow"><span class="vn"><b>${esc(e.n)}</b><br><small>${esc(e.why.join(', '))}</small></span>${e.by&&!BAN.has(e.by)?`<button class="warn" data-ban="${esc(e.by)}" data-bn="${esc(e.n)}">แบน</button>`:''}</div>`).join(''):'<p class="note">ยังไม่พบ</p>'}
   <p style="margin:12px 0 4px"><b>ถูกแบน ${B.length} บัญชี</b></p>${B.length?B.map(([id,n])=>`<div class="vrow"><span class="vn"><b>${esc(n)}</b><br><small>${esc(id.slice(0,10))}…</small></span><button data-unban="${esc(id)}">ยกเลิกแบน</button></div>`).join(''):'<p class="note">ยังไม่มี</p>'}
-  <p class="note" style="margin:10px 0 0">ทุกเครื่องช่วยตรวจค่าของผู้เล่นคนอื่น ถ้าผิดปกติจะขึ้น ⚠️ และแลกของหรือซื้อขายด้วยไม่ได้ · คนที่ถูกแบนจะหายไปจากเกมของทุกคน และเข้าเล่นออนไลน์ไม่ได้ (แบนตามบัญชี Claude สร้างตัวใหม่ก็ไม่หลุด) · แตะตัวผู้เล่นเพื่อแบนได้โดยตรง</p>`,null,'mod')}
+  <p class="note" style="margin:10px 0 0">ทุกเครื่องช่วยตรวจค่าของผู้เล่นคนอื่น ถ้าผิดปกติจะขึ้น ⚠️ และแลกของหรือซื้อขายด้วยไม่ได้ · คนที่ถูกแบนจะหายไปจากเกมของทุกคน และเข้าเล่นออนไลน์ไม่ได้ (แบนตามบัญชี สร้างตัวใหม่ก็ไม่หลุด)${tlOn()?' · 🛡️ เซิร์ฟเวอร์กันบัญชีที่ถูกแบนให้ด้วย':''} · แตะตัวผู้เล่นเพื่อแบนได้โดยตรง</p>`,null,'mod')}
 let banArm='';
 
 /* ---------- buy / sell confirmation sheet, valuables guard, buy-back ---------- */

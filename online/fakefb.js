@@ -1,6 +1,8 @@
 /* test double for the Firebase compat SDK subset used by fbshim.js (one shared tree in localStorage, BroadcastChannel for live updates) */
 (()=>{const KEY='fakefb-tree',bc=new BroadcastChannel('fakefb');
- const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+ /* each player's place in a room has its own entry, so two pages writing at the same moment cannot undo each other (v0.9.9918) */
+ const RK='fakefb-r:',load=()=>{let t={};try{t=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(RK))continue;const v=localStorage.getItem(k);if(!v)continue;const[a,b]=k.slice(RK.length).split('/');t.rooms=t.rooms||{};(t.rooms[a]=t.rooms[a]||{})[b]=JSON.parse(v)}return t};
+ const store=t=>{t=Object.assign({},t||{});delete t.rooms;localStorage.setItem(KEY,JSON.stringify(t))};
  const parts=p=>String(p||'').split('/').filter(Boolean);
  const getAt=(t,p)=>{let o=t;for(const k of parts(p)){if(o==null||typeof o!=='object')return null;o=o[k]}return o===undefined?null:o};
  const setAt=(t,p,v)=>{const ks=parts(p);if(!ks.length)return v;let o=t;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}if(v==null)delete o[ks.at(-1)];else o[ks.at(-1)]=v;return t};
@@ -9,14 +11,15 @@
  const snap=(key,v)=>({key,val:()=>v==null?null:JSON.parse(JSON.stringify(v)),exists:()=>v!=null,forEach(f){if(v&&typeof v==='object')for(const k of Object.keys(v))f(snap(k,v[k]))}});
  function notify(){const t=load();for(const L of listeners)L.check(t)}
  bc.onmessage=()=>notify();
- const write=(p,v)=>{const t=setAt(load(),p,fix(v));localStorage.setItem(KEY,JSON.stringify(t||{}));bc.postMessage(1);notify()};
+ const write=(p,v)=>{const q=parts(p);if(q[0]==='rooms'&&q.length>2){const k=RK+q[1]+'/'+q[2];let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}o=q.length===3?fix(v):setAt(o,q.slice(3).join('/'),fix(v));if(o==null||!Object.keys(o).length)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(o))}else store(setAt(load(),p,fix(v)));bc.postMessage(1);notify()};
  const conn=[];/* tests: __fakefbNet(false) = line lost, the server runs onDisconnect; (true) = back */window.__fakefbNet=on=>{if(!on)for(const p of myDisc.splice(0))write(p,null);for(const f of conn)f(snap('connected',!!on))};
  const myDisc=[];addEventListener('beforeunload',()=>{for(const p of myDisc)write(p,null)});
  let uidN=window.__fakeUid||('u'+Math.random().toString(36).slice(2,8));
  function ref(p){p=parts(p).join('/');return{key:parts(p).at(-1)||null,path:p,
   child:c=>ref(p+'/'+c),push(){return ref(p+'/'+'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))},
-  set:async v=>write(p,v),update:async o=>{if(!p){/* several places at once, all or nothing; __fbRules = the real rules checked outside (t360) */if(window.__fbNoGuild)throw{code:'PERMISSION_DENIED'};if(window.__fbRules&&!await window.__fbRules(uidN,JSON.stringify(load()),JSON.stringify(o)))throw{code:'PERMISSION_DENIED'};let t=load();for(const k in o)t=setAt(t,k,fix(o[k]));const pr=v=>{if(v&&typeof v==='object'){for(const k in v)if(pr(v[k])==null)delete v[k];return Object.keys(v).length?v:null}return v};t=pr(t);localStorage.setItem(KEY,JSON.stringify(t||{}));bc.postMessage(1);notify();return}if(p.startsWith('rooms/')&&!(getAt(load(),p)||{}).by)throw{code:'PERMISSION_DENIED'};for(const k in o)write(p+'/'+k,o[k])},remove:async()=>write(p,null),
-  once:async ev=>{if(window.__fbNoGuild&&/^(guilds|glist|gname|guser)/.test(p))throw{code:'PERMISSION_DENIED'};return snap(parts(p).at(-1),getAt(load(),p))},
+  set:async v=>write(p,v),update:async o=>{if(!p){/* several places at once, all or nothing; __fbRules = the real rules checked outside (t360) */if(window.__fbNoGuild||(window.__fbNoLog&&/tlog|tday|grow/.test(Object.keys(o).join())))throw{code:'PERMISSION_DENIED'};if(window.__fbRules&&!await window.__fbRules(uidN,JSON.stringify(load()),JSON.stringify(o)))throw{code:'PERMISSION_DENIED'};let t=load();for(const k in o)t=setAt(t,k,fix(o[k]));const pr=v=>{if(v&&typeof v==='object'){for(const k in v)if(pr(v[k])==null)delete v[k];return Object.keys(v).length?v:null}return v};t=pr(t);store(t);bc.postMessage(1);notify();return}if(p.startsWith('rooms/')&&!(getAt(load(),p)||{}).by)throw{code:'PERMISSION_DENIED'};for(const k in o)write(p+'/'+k,o[k])},remove:async()=>write(p,null),
+  orderByChild(c){let hi=Infinity,n=0,last=0;const q={endAt:v=>(hi=v,q),limitToLast:v=>(n=v,last=1,q),limitToFirst:v=>(n=v,q),once:async()=>{let L=Object.entries(getAt(load(),p)||{}).filter(([,v])=>v&&(v[c]||0)<=hi).sort((a,b)=>a[1][c]-b[1][c]);L=last?L.slice(-n):L.slice(0,n);return snap('q',L.length?Object.fromEntries(L):null)}};return q},
+  once:async ev=>{if(window.__fbNoGuild&&/^(guilds|glist|gname|guser|tlog|tday|grow|ban)/.test(p))throw{code:'PERMISSION_DENIED'};if(window.__fbNoLog&&/^(tlog|tday|grow|ban)/.test(p))throw{code:'PERMISSION_DENIED'};return snap(parts(p).at(-1),getAt(load(),p))},
   onDisconnect:()=>({remove:()=>{if(!myDisc.includes(p))myDisc.push(p)},cancel:()=>{const i=myDisc.indexOf(p);if(i>=0)myDisc.splice(i,1)}}),
   on(ev,cb,er){if(p==='.info/connected'){conn.push(cb);setTimeout(()=>cb(snap('connected',true)),0);return cb}
    if(p.startsWith('rooms')||p.startsWith('data')||p.startsWith('gm')||p.startsWith('bans')||p.startsWith('config')){}

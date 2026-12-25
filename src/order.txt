@@ -123,5 +123,6 @@ js/38zh_start.js
 js/38zi_delacc.js
 js/38zj_guild_art.js
 js/38zk_guild.js
+js/38zl_ledger.js
 js/39_start_news.js
 page/tail.html

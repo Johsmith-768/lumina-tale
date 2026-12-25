@@ -192,3 +192,4 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - King gets looks only: robe (king or queen), crown of the five moon phases, title, and one decree a week for everyone in the land (EXP or material drop +10 % for 2 h, or a festival). No personal ATK / DEF.
    - Losing it: castle lost → back to จันทร์เพ็ญ at once; army short → 7 days to fix; away 14 days → a deputy reigns.
    - Order: 55 round 1 → round 2 → castle + army → land taking → king. All of it needs the database rules.
+57. Anti-cheat order picked by the owner 25 Dec ("123"): (a) trade book, limits, server bans, growth list = DONE v0.9.9918; (b) serial numbers for valuable items, one owner each at the server; (c) consignment market 38 with a market purse (deposit before buying, server moves zeny buyer -> seller), Lv 20+, 10 listings each, 3 days, 5 % tax only on a sale, recent prices, no bound/GM items, owner can take a listing down.
