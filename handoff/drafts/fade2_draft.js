@@ -1,7 +1,7 @@
 /* chapter 9 creatures, second design (owner: "ดูแข็ง ไม่ไปทางเดียวกับแมปอื่น"): made with the same kit MK as the monsters in the game. FD2.<name>(t,ph): feet at 0,0, looking right */
 const FD2=(()=>{const{O,P,F,L,G,E,f,S,at,leaf,eye,claws,dots,tube}=MK;
 const page=(x,y,r,s,k)=>at(x,y,r,s,s,()=>{P([[-6,-4],[-1,-6,6,-4.4],[4.6,0,6.6,4],[0,3,-5.4,4.6],[-4.4,0,-6,-4]]);F('#fffef6','#b9a6d8',-4,-5,5,5,'#efe6f6');for(const j of[-1.8,.4,2.4]){P([[-3.4,j],[0,j-1,3.6,j-.2]],0);L(.8,'rgba(70,50,140,.55)')}});
-/* gold edge along a line */const gold=(p,w)=>{P(p,0);L((w||2)+1.6,O);P(p,0);L(w||2,'#e2a83a');P(p,0);L((w||2)*.35,'#fff2b0')};
+/* gold edge along a line */const gold=(p,w)=>{P(p,0);L((w||2)+1.4,'#8a5418');P(p,0);L(w||2,'#e2a83a');P(p,0);L((w||2)*.35,'#fff2b0')};
 /* feather with a round body */const fea=(x,y,r,l,w,c0,cm,c1)=>at(x,y,r,1,1,()=>{P([[0,0],[w*1.15,-l*.3,w*.72,-l*.72],[w*.4,-l*.95,-w*.12,-l],[-w*.75,-l*.72,-w*.75,-l*.36],[-w*.6,-l*.1,0,0]]);F(c0,c1,-w,-l,w*.7,0,cm);P([[0,-1],[w*.16,-l*.5,-w*.06,-l*.92]],0);L(1.1,'rgba(255,255,255,.75)');for(let i=2;i<6;i++){P([[w*.08,-l*i*.15],[w*.5,-l*(i*.15+.07)]],0);L(.7,'rgba(40,24,90,.35)')}});
 /* ---- 1. ink that climbed out of its bottle, still wearing the name it swallowed ---- */
 function ink(t,ph){const k=Math.sin(ph)*2,b=Math.sin(ph*2)*.8;G(0,-24,34,'110,90,255',.35);
@@ -86,4 +86,4 @@ function eraser(t,ph){const k=Math.sin(ph),b=k*1.6;G(0,-74,86,'120,90,255',.32);
   P([[-12,-20],[-10,-31],[-5,-25],[2,-41],[7,-25],[13,-32],[14,-20],[1,-26,-12,-20]]);F('#fff4c0','#7a3a10',-8,-38,8,-20,'#e2a02e');G(1.6,-27,6,'255,80,120',.7);E(1.6,-27,2.4,3);F('#ffd0dc','#90103a',0,-30,3,-24,'#ff4a74')});
  page(-58,-84+b,-.4,.95);page(-62,-42-b,.5,.75);page(70,-32+b,-.3,.8);page(-20,-158-b,.3,.62);page(76,-124+b,.5,.62);dots(ph,9,60,-8,120,'160,140,255',4)}
 return{ink,fox,knight,tome,eraser}})();
-window.__fd2=(k,S,w,h,ox,oy,ph,sh)=>{const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const x=c.getContext('2d'),og=g;g=x;x.setTransform(S,0,0,S,ox*S,oy*S);x.fillStyle='rgba(20,20,40,.24)';x.beginPath();x.ellipse(0,2,sh,sh*.26,0,0,7);x.fill();try{FD2[k](1000,ph)}catch(e){console.error(e);window.__fe=String(e.stack)}g=og;return c.toDataURL()};
+window.__fd2=(k,S,w,h,ox,oy,ph,sh)=>{const c=document.createElement('canvas');c.width=w*S;c.height=h*S;const x=c.getContext('2d'),og=g;g=x;x.setTransform(S,0,0,S,ox*S,oy*S);x.fillStyle='rgba(20,20,40,.24)';x.beginPath();x.ellipse(0,2,sh,sh*.26,0,0,7);x.fill();try{fOut(()=>FD2[k](1000,ph),0,.9)}catch(e){console.error(e);window.__fe=String(e.stack)}g=og;return c.toDataURL()};
