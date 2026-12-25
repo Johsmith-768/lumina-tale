@@ -31,7 +31,7 @@ async def main():
     print('stor after get:',await A.evaluate("[__g.STOR.inv.map(x=>x.id+'x'+x.q).join(),__g.me.inv.map(x=>x.id+'x'+x.q+'+'+(x.r|0)+(x.c||[]).join()).join()]"))
     await A.screenshot(path='/tmp/stor.png')
     # ---- guild
-    await A.evaluate(npc('guild'));await A.wait_for_timeout(200);await A.fill('#gName','ลูมินาไนท์');await A.click('[data-gem="4"]');await A.click('[data-gmk]')
+    await A.evaluate(npc('guild'));await A.wait_for_timeout(200);await A.fill('#gName','ลูมินาไนท์');await A.click('[data-gucr="0:round"]');await A.click('[data-gmk]')
     print('guild made:',await A.evaluate("[JSON.stringify(__g.me.gd),__g.me.z]"))
     _bd=json.loads(sv('บี','ac',40,'g1',[],100,jlv=30));_bd['slots'][0]['ts']=9e12;B=await page(ctx,errs,'B',json.dumps(_bd))
     await B.evaluate("()=>{const m=__g.me;m.x=1600;m.y=1750;m.tx=m.x;m.ty=m.y}");await A.evaluate("()=>{__g.closeDlg&&0;const m=__g.me;m.x=1650;m.y=1750;m.tx=m.x;m.ty=m.y}");await A.keyboard.press('Escape');await A.wait_for_timeout(1200)

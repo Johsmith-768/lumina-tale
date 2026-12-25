@@ -1,0 +1,28 @@
+import sys
+sys.path.insert(0,'tools')
+from srcpatch import rep,done
+rep("e:cl(s.gd.e|0,0,7)};else s.gd=null;","e:cl(s.gd.e|0,0,7),cr:crFix(s.gd.cr,s.gd.e),o:s.gd.o?1:undefined};else s.gd=null;")
+rep("const GEM=['#e5484d','#f08a24','#f6c744','#45c46a','#3d7bff','#8a5cf0','#e88ab0','#f1ece0'];let GI=null,GIP=null,gSel=0,gArm=0;","let GI=null,GIP=null;")
+rep("e:cl(p.gd[2]|0,0,GEM.length-1)}:null;","e:cl(p.gd[2]|0,0,7),cr:crFix(p.gd[3],p.gd[2]),o:p.gd[4]?1:0}:null;")
+import re
+p='src/js/05_state_maps_save.js'
+rep("""const gemI=(e,sz)=>`<i style="display:inline-block;width:${sz||12}px;height:${(sz||12)+2}px;background:${GEM[e]||GEM[0]};clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);vertical-align:-2px;margin-right:4px"></i>`;""","const gemI=(G,sz)=>crImg(crFix(G.cr,G.e),sz||15,'display:inline-block;vertical-align:-3px;margin-right:4px');")
+rep("${gemI(G.e,16)}<b>${esc(G.n)}</b></p>","${gemI(G,30)}<b>${esc(G.n)}</b></p>")
+rep("${me.gd?gemI(me.gd.e)+'กิลด์ '","${me.gd?gemI(me.gd)+'กิลด์ '")
+rep("${gemI(G.e)}${esc(G.n)}</span>","${gemI(G)}${esc(G.n)}</span>")
+rep("${me.gd&&(!G||G.id!==me.gd.id)?`<button class=\"tl t4\" data-ginv=","${guCanInv()&&(!G||G.id!==me.gd.id)?`<button class=\"tl t4\" data-ginv=")
+rep("gd:me.gd?[me.gd.id,me.gd.n,me.gd.e]:null,gi:","gd:me.gd?[me.gd.id,me.gd.n,me.gd.e,crFix(me.gd.cr,me.gd.e),me.gd.o?1:0]:null,gi:")
+rep("mhp:+p.mhp||1,gd:gdOf(p),castP:p.cast","mhp:+p.mhp||1,gd:gdOf(p),gby:o.by||'?',castP:p.cast")
+s=open('src/js/21_tower_daily_gm.js').read();i=s.index("label(o.gd.n,x+6,yy+41,");j=s.index("g.stroke();g.fill()}",i)
+rep(s[i:j]+"g.stroke();g.fill()}","gdTag(o,x,yy)}")
+s=open('src/js/31_dialogs_quests_trade.js').read();i=s.index(" else if(d.gem!=null){");j=s.index(" else if(d.gno){GIP=null",i)
+rep(s[i:j]," else if(d.ginv){if(guCanInv())guInvite(d.ginv)}\n else if(d.gacc){const G=GIP;GIP=null;if(!G)return;closeDlg();guAccept(G)}\n")
+rep("me.qc=(me.qc|0)+1;me.z+=q.z;","me.qc=(me.qc|0)+1;gpAdd(10);me.z+=q.z;")
+rep("if(T.boss){cnt('b');jrBoss(T);","if(T.boss){cnt('b');if(!T.minion)gpAdd(15);jrBoss(T);")
+rep("cnt('tw');const z=","cnt('tw');gpAdd(20);const z=")
+rep("chEv('tower',f);sys(","chEv('tower',f);gpAdd(2);sys(")
+rep("const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id)","await Promise.race([guWipe(),late(20000,'net')]);const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id)")
+rep("<li>คลังของ เงิน และของทั้งหมด</li>","<li>คลังของ เงิน และของทั้งหมด</li>${GU.g?'<li>ชื่อของคุณในกิลด์ <small>ถ้าเป็นหัวหน้า ตำแหน่งจะโอนให้คนที่ผลงานสูงสุด</small></li>':''}")
+rep("VER='0.9.9916',NEWSD='25 ธ.ค.',NEWSN=178;","VER='0.9.9917',NEWSD='25 ธ.ค.',NEWSN=180;")
+rep("ไม่ซ้ำแบบกันเลย'];","ไม่ซ้ำแบบกันเลย','🌙 กิลด์มียศ 5 ขั้นตามดวงจันทร์ รายชื่อสมาชิก ขอเข้ากิลด์ และประกาศ (เปิดใช้เมื่อเจ้าของเกมเปิดระบบออนไลน์)','🛡️ ออกแบบตรากิลด์เองได้ ผสมทรง ลาย สัญลักษณ์ และสี เห็นใต้ชื่อทุกคนในกิลด์'];")
+done()

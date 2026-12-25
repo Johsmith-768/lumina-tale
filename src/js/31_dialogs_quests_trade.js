@@ -42,7 +42,7 @@ const qText=q=>q.ty==='col'?`เก็บ ${IT[q.it].n} ${Math.min(invCount(q.it
 function questKill(t){cqKill(t);if(!me||!me.qd||me.qd.day!==dayKey())return;for(const q of me.qd.list)if(q.ty==='kill'&&q.m===t&&!q.cl&&q.have<q.need){q.have++;if(q.have===q.need){toast(`เควสต์สำเร็จ! กลับไปส่งที่กิลด์นักผจญภัย`);sfx('buff')}else if(q.have%5===0)toast(qText(q))}}
 function questClaim(i){const q=questsToday()[i];if(!q||q.cl||!qDone(q))return;
  if(q.ty==='col'){let left=q.need;for(const x of[...me.inv])if(x.id===q.it&&left>0){const t=Math.min(left,x.q);delItem(x,t);left-=t}}
- q.cl=1;me.qc=(me.qc|0)+1;me.z+=q.z;addItem(q.rw[0],q.rw[1]);{const k=ncOn('quest')?1.1:1;gainExp(Math.floor(q.exp*k),Math.floor(q.jx*k))}sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
+ q.cl=1;me.qc=(me.qc|0)+1;gpAdd(10);me.z+=q.z;addItem(q.rw[0],q.rw[1]);{const k=ncOn('quest')?1.1:1;gainExp(Math.floor(q.exp*k),Math.floor(q.jx*k))}sfx('lvl');logAdd(`<span class="j">ส่งเควสต์สำเร็จ! +${q.z.toLocaleString()} z · ${esc(IT[q.rw[0]].n)} x${q.rw[1]}</span>`);
  let msg='ส่งเควสต์เรียบร้อย';if(me.qd.list.every(x=>x.cl)&&!me.qd.bonus){me.qd.bonus=1;addItem('gbox',1);msg='ครบ 3 เควสต์! ได้กล่องของขวัญกิลด์'}
  if(me.qc===10){addItem('qhat',1);msg='ส่งเควสต์ครบ 10 ครั้ง! ได้หมวกนักผจญภัย';toast(msg)}
  renderBar();save(true);questUI(dlgNpc,msg)}
@@ -334,7 +334,7 @@ function statUI(){const S=['str','agi','vit','int','dex','luk'];if(dlgKind!=='st
  const L2=R.map(([n,a,b2,f])=>{const fa=f?f(a):a,fb=f?f(b2):b2,d=b2-a;let dl='';if(fa!==fb&&d>0)dl=f?'+'+(n==='CRIT'?d.toFixed(1)+'%':n==='ตี/วิ'?d.toFixed(2):Math.round(d)+'%'):'+'+Math.round(d);return`<div class="r d"><span>${n}</span><b>${fa}${dl?`<u>${dl}</u>`:''}</b></div>`}).join('');
  const plan=Object.entries(STP).filter(([,p])=>p).map(([k,p])=>`${k.toUpperCase()} +${p}`).join(' · ');
  const b=(me.lv<=30?`<p class="note stw0">STR ตีแรง · AGI ตีไวและหลบ · VIT เลือดเยอะ · INT เวทแรง · DEX แม่นและยิงแรง · LUK คริ</p>`:'')+`<div class="two"><div class="cl"><h6>ค่าสถานะ${sp?' (วางแผน)':''}</h6>${L1}</div><div class="cl"><h6>ค่าที่ได้${sp?' (พรีวิว)':''}</h6>${L2}<div class="r d"><span>ระยะตี</span><b>${D.rng}</b></div><div class="r d"><span>ธาตุอาวุธ</span><b>${EL[D.el]}</b></div></div></div>
- <div class="stinfo">${statBonusInfo(D)}</div><button class="kgo ghost wide" data-gui="1">${me.gd?gemI(me.gd.e)+'กิลด์ '+esc(me.gd.n):'กิลด์'}</button>
+ <div class="stinfo">${statBonusInfo(D)}</div><button class="kgo ghost wide" data-gui="1">${me.gd?gemI(me.gd)+'กิลด์ '+esc(me.gd.n):'กิลด์'}</button>
  <div class="stbar"><div class="plan">${sp?`วางแผน ${plan} = ใช้ <b>${sp}</b> แต้ม`:'แตะ + เพื่อวางแผน · กดค้างเพื่อเพิ่มรัว · ยังไม่เสียแต้มจนกดยืนยัน'}</div><div class="rfrow"><button class="kgo ghost" data-stclr="1" ${sp?'':'disabled'}>ล้าง</button><button class="kgo fire" data-stok="1" style="flex:1" ${sp?'':'disabled'}>ยืนยัน${sp?` (${sp} แต้ม)`:''}</button></div></div>`;
  const sv=$('#dlg').scrollTop,keep=dlgKind==='stat';
  openDlg('สเตตัส',`<div class="kaf stw">${meHead('สเตตัส',`${CLS[me.c].n} · Lv ${me.lv}`,`<span class="spb">แต้มเหลือ <b>${me.free}</b>${sp?` → <b class="o">${left}</b>`:''}</span>`)}<div class="kb">${b}</div></div>`,null,'stat');mePor();$('#dlg').scrollTop=keep?sv:0}
@@ -411,11 +411,8 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.sget){const a=d.sget,q=d.q==='all';storOp(()=>storGet(a,q))}
  else if(d.szput||d.szget){const p=!!d.szput;storOp(()=>storZ(p))}
  else if(d.gui)guildUI(null);
- else if(d.gem!=null){gSel=cl(+d.gem|0,0,GEM.length-1);for(const x of document.querySelectorAll('#dB [data-gem]'))x.classList.toggle('sel',+x.dataset.gem===gSel)}
- else if(d.gmk){const nm=String(($('#gName')||{}).value||'').replace(/\s+/g,' ').trim();if(!dlgNpc||me.gd)return;if(nm.length<2||nm.length>16){toast('ชื่อกิลด์ต้องยาว 2–16 ตัวอักษร');return}if(me.lv<15||me.z<5000)return;me.z-=5000;me.gd={id:uid(),n:nm,e:gSel};save(true);sfx('mvp');addFx('txt',me.x,me.y-110,0,0,2000,{s:'ก่อตั้งกิลด์!',c:'#8dffb0'});chat(`ก่อตั้งกิลด์ ${nm} แล้ว!`);guildUI(dlgNpc,'ก่อตั้งกิลด์สำเร็จ!')}
- else if(d.gleave){if(!gArm){gArm=1;b.textContent='แตะอีกครั้งเพื่อยืนยันออกจากกิลด์';return}const n0=me.gd&&me.gd.n;myChat=me.gd?[++cs,'ออกจากกิลด์แล้ว','',me.gd.id]:myChat;me.gd=null;save(true);closeDlg();toast(`ออกจากกิลด์ ${n0||''} แล้ว`)}
- else if(d.ginv){if(!me.gd)return;GI={w:d.ginv.slice(0,6),k:uid(),g:[me.gd.id,me.gd.n,me.gd.e],t:now()};closeDlg();toast(`ส่งคำเชิญเข้ากิลด์ถึง ${trName(d.ginv)} แล้ว`)}
- else if(d.gacc){if(!GIP)return;me.gd=GIP;GIP=null;save(true);closeDlg();sfx('mvp');toast(`เข้าร่วมกิลด์ ${me.gd.n} แล้ว!`);myChat=[++cs,'เข้าร่วมกิลด์แล้ว ฝากตัวด้วย!','',me.gd.id];logAdd(`<span class="g">[กิลด์] เข้าร่วม ${esc(me.gd.n)} แล้ว</span>`)}
+ else if(d.ginv){if(guCanInv())guInvite(d.ginv)}
+ else if(d.gacc){const G=GIP;GIP=null;if(!G)return;closeDlg();guAccept(G)}
  else if(d.gno){GIP=null;closeDlg()}
  else if(d.gmt){if(!me.gm||!['god','isp'].includes(d.gmt))return;me[d.gmt]=me[d.gmt]?0:1;save();gmUI()}
  else if(d.gmdx){if(!me.gm)return;me.dmx=({1:10,10:100,100:1})[GMX()]||1;save();gmUI()}

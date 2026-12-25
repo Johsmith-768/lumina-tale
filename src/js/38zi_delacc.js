@@ -5,14 +5,14 @@ function wipeLocal(){try{for(const k of Object.keys(localStorage))if(k.startsWit
 async function wipeCloud(){const late=(ms,m)=>new Promise((_,r)=>setTimeout(()=>r(new Error(m)),ms));
  const pair=await Promise.race([Promise.all([dbP,userP]),late(12000,'net')]),db=pair[0],user=pair[1];
  if(!db||!user){if(window.LuminaAuth)throw new Error('net');return 0}
- const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id){if(window.LuminaAuth)throw new Error('net');return 0}
+ await Promise.race([guWipe(),late(20000,'net')]);const id=cloud.uid||await Promise.race([user.id(),late(8000,'net')]);if(!id){if(window.LuminaAuth)throw new Error('net');return 0}
  const col=()=>Promise.race([db.collection('data/users/'+id).get(),late(12000,'net')]);let n=0;
  for(const d of(await col()).docs){await Promise.race([db.doc(`data/users/${id}/${d.id}`).delete(),late(12000,'net')]);n++}
  if((await col()).docs.length)throw new Error('left');return n}
 function delAccUI(){if(!cloud.ready||me)return;let o=document.getElementById('delUI');if(o)o.remove();o=document.createElement('div');o.id='delUI';
  const A=window.LuminaAuth,L=slots.filter(valid),W=DELW,gg=A&&!A.isGuest(),nm=L.slice(0,3).map(s=>`${esc(clip(s.n,12))} Lv ${s.lv|0}`).join(', ')+(L.length>3?` +${L.length-3}`:'');
  o.innerHTML=`<div role="dialog" aria-modal="true"><header><b>ลบบัญชีถาวร</b><button type="button" data-da="x">ปิด</button></header>${cloud.gm?`<section><p class="dbg">บัญชีเจ้าของเกมลบจากตรงนี้ไม่ได้</p><p>กันสิทธิ์ดูแลเกมหายโดยไม่ตั้งใจ</p></section>`:`<section><p class="dbg">สิ่งที่จะถูกลบ</p><ul>
- <li>ตัวละคร ${L.length} ตัว${nm?` <small>${nm}</small>`:''}</li><li>คลังของ เงิน และของทั้งหมด</li><li>เซฟ จุดสำรอง และการตั้งค่าในเครื่องนี้</li>${cloud.db||A?'<li>เซฟบนคลาวด์</li>':''}${A?`<li>บัญชีเข้าเกม${gg?' <small>บัญชี Google ของคุณยังอยู่ปกติ</small>':' (Guest)'}</li>`:''}</ul>
+ <li>ตัวละคร ${L.length} ตัว${nm?` <small>${nm}</small>`:''}</li><li>คลังของ เงิน และของทั้งหมด</li>${GU.g?'<li>ชื่อของคุณในกิลด์ <small>ถ้าเป็นหัวหน้า ตำแหน่งจะโอนให้คนที่ผลงานสูงสุด</small></li>':''}<li>เซฟ จุดสำรอง และการตั้งค่าในเครื่องนี้</li>${cloud.db||A?'<li>เซฟบนคลาวด์</li>':''}${A?`<li>บัญชีเข้าเกม${gg?' <small>บัญชี Google ของคุณยังอยู่ปกติ</small>':' (Guest)'}</li>`:''}</ul>
  <p class="wn">ลบแล้วทีมงานกู้คืนให้ไม่ได้ ถ้าเคยเล่นในเครื่องอื่น ต้องลบในเครื่องนั้นด้วย</p>
  <label for="daIn">พิมพ์คำว่า <b>${W}</b> เพื่อยืนยัน</label><input id="daIn" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="daMsg" role="status"></p>
  <div class="bb"><button type="button" data-da="x">เก็บบัญชีไว้</button><button type="button" class="go" data-da="go" disabled>ลบถาวร</button></div></section>`}</div>`;

@@ -1,0 +1,235 @@
+{
+  "rules": {
+    "config": {
+      ".read": true,
+      ".write": false
+    },
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        "$peer": {
+          ".write": "auth != null && (data.exists() ? data.child('by').val() === auth.uid : newData.child('by').val() === auth.uid)",
+          ".validate": "newData.child('by').val() === auth.uid && $room.beginsWith('lf-') && $room.length < 80",
+          "by": {
+            ".validate": "newData.isString()"
+          },
+          "g": {
+            ".validate": "newData.isNumber()"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "p": {
+            "$k": {
+              ".validate": "newData.isString() && newData.val().length < 6500 && $k.length < 24"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "data": {
+      "users": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          "$doc": {
+            ".validate": "($doc === 'gm' || $doc === 'dead' || $doc === 'stor' || ($doc.beginsWith('s') && $doc.length <= 3)) && newData.child('v').isString() && newData.child('v').val().length < 300000",
+            "v": {
+              ".validate": true
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "gm": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === root.child('config/owner').val()"
+    },
+    "bans": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === root.child('config/owner').val()"
+    },
+    "guilds": {
+      "$g": {
+        ".read": "auth!=null",
+        ".write": "auth!=null&&((!data.exists()&&newData.child('m').child(auth.uid).child('r').val()===4&&newData.child('info').child('ld').val()===auth.uid&&newData.parent().parent().child('guser').child(auth.uid).child('g').val()===$g)||(data.exists()&&!newData.exists()&&data.child('m').child(auth.uid).child('r').val()===4))",
+        ".validate": "$g.length<=12&&newData.hasChildren(['info','m'])",
+        "info": {
+          ".write": "auth!=null&&newData.exists()&&data.exists()&&(data.parent().child('m').child(auth.uid).child('r').val()===4||(data.parent().child('m').child(auth.uid).child('r').val()===3&&newData.child('ld').val()===auth.uid&&newData.child('n').val()===data.child('n').val()&&newData.child('k').val()===data.child('k').val()&&newData.child('cr').val()===data.child('cr').val()&&data.parent().child('m').child(data.child('ld').val()).child('s').val()<now-1209600000))",
+          ".validate": "newData.hasChildren(['n','k','cr','ld','t'])&&newData.parent().child('m').child(newData.child('ld').val()).child('r').val()===4&&(!data.exists()||data.child('ld').val()===newData.child('ld').val()||newData.parent().child('m').child(data.child('ld').val()).child('r').val()!==4)",
+          "n": {
+            ".validate": "newData.isString()&&newData.val().length>=2&&newData.val().length<=16"
+          },
+          "k": {
+            ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=48&&newData.parent().parent().parent().parent().child('gname').child(newData.val()).val()===$g"
+          },
+          "cr": {
+            ".validate": "newData.isString()&&newData.val().length<=60"
+          },
+          "ld": {
+            ".validate": "newData.isString()"
+          },
+          "t": {
+            ".validate": "data.exists()?newData.val()===data.val():newData.val()===now"
+          },
+          "op": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "m": {
+          "$u": {
+            ".write": "auth!=null&&(auth.uid===$u&&((!data.exists()&&newData.exists()&&newData.child('r').val()===0&&data.parent().parent().child('i').child(auth.uid).exists()&&newData.parent().parent().parent().parent().child('guser').child(auth.uid).child('g').val()===$g)||(data.exists()&&!newData.exists()&&data.child('r').val()!==4)||(data.exists()&&newData.exists()&&(newData.child('r').val()===data.child('r').val()||(data.child('r').val()===0&&newData.child('r').val()===1&&newData.child('p').val()>=100&&data.child('j').val()<now-259200000)||(data.child('r').val()===4&&newData.child('r').val()===3&&newData.parent().parent().child('info').child('ld').val()!==auth.uid)||(data.child('r').val()===3&&newData.child('r').val()===4&&newData.parent().parent().child('info').child('ld').val()===auth.uid&&data.parent().child(data.parent().parent().child('info').child('ld').val()).child('s').val()<now-1209600000))))||(auth.uid!==$u&&data.exists()&&((!newData.exists()&&data.parent().child(auth.uid).child('r').val()>=3&&data.parent().child(auth.uid).child('r').val()>data.child('r').val())||(newData.exists()&&newData.child('n').val()===data.child('n').val()&&newData.child('c').val()===data.child('c').val()&&newData.child('lv').val()===data.child('lv').val()&&newData.child('p').val()===data.child('p').val()&&newData.child('j').val()===data.child('j').val()&&newData.child('s').val()===data.child('s').val()&&newData.child('pt').val()===data.child('pt').val()&&((data.parent().child(auth.uid).child('r').val()>=3&&data.parent().child(auth.uid).child('r').val()>data.child('r').val()&&data.parent().child(auth.uid).child('r').val()>newData.child('r').val()&&(newData.child('r').val()<=1||(newData.child('r').val()===2&&newData.child('p').val()>=1500)||(newData.child('r').val()===3&&newData.child('p').val()>=4000)))||(data.parent().child(auth.uid).child('r').val()===4&&newData.child('r').val()===4&&data.child('r').val()>=1&&newData.parent().parent().child('info').child('ld').val()===$u)||(data.parent().child(auth.uid).child('r').val()===3&&data.child('r').val()===4&&newData.child('r').val()===3&&newData.parent().parent().child('info').child('ld').val()===auth.uid&&data.parent().child(data.parent().parent().child('info').child('ld').val()).child('s').val()<now-1209600000))))))",
+            ".validate": "newData.hasChildren(['r','n','c','lv','p','j','s','pt'])&&(data.exists()||$u===auth.uid)&&(newData.child('r').val()!==4||newData.parent().parent().child('info').child('ld').val()===$u)",
+            "r": {
+              ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=4"
+            },
+            "n": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=16"
+            },
+            "c": {
+              ".validate": "newData.isString()&&newData.val().length<=3"
+            },
+            "lv": {
+              ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=300"
+            },
+            "p": {
+              ".validate": "data.exists()?(newData.val()===data.val()||(newData.isNumber()&&newData.val()>data.val()&&newData.val()-data.val()<=100&&newData.parent().child('pt').val()===now&&now-data.parent().child('pt').val()>=60000)):newData.val()===0"
+            },
+            "j": {
+              ".validate": "data.exists()?newData.val()===data.val():newData.val()===now"
+            },
+            "s": {
+              ".validate": "newData.val()===data.val()||newData.val()===now"
+            },
+            "pt": {
+              ".validate": "newData.val()===data.val()||newData.val()===now||(!data.exists()&&newData.val()===0)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "nt": {
+          ".write": "auth!=null&&root.child('guilds').child($g).child('m').child(auth.uid).child('r').val()>=2",
+          ".validate": "newData.hasChildren(['s','n','t'])",
+          "s": {
+            ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=120"
+          },
+          "n": {
+            ".validate": "newData.isString()&&newData.val().length<=16"
+          },
+          "t": {
+            ".validate": "newData.val()===now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "i": {
+          "$u": {
+            ".write": "auth!=null&&((auth.uid===$u&&!newData.exists())||root.child('guilds').child($g).child('m').child(auth.uid).child('r').val()>=2)",
+            ".validate": "newData.hasChildren(['by','t'])",
+            "by": {
+              ".validate": "newData.isString()&&newData.val().length<=16"
+            },
+            "t": {
+              ".validate": "newData.val()===now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "a": {
+          "$u": {
+            ".write": "auth!=null&&((auth.uid===$u&&(!newData.exists()||(root.child('guilds').child($g).child('info').child('op').val()!==false&&root.child('guilds').child($g).child('info').exists()&&!root.child('guilds').child($g).child('m').child(auth.uid).exists()&&newData.parent().parent().parent().parent().child('guser').child(auth.uid).child('a').val()===$g)))||(root.child('guilds').child($g).child('m').child(auth.uid).child('r').val()>=2&&!newData.exists()))",
+            ".validate": "newData.hasChildren(['n','c','lv','t'])",
+            "n": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=16"
+            },
+            "c": {
+              ".validate": "newData.isString()&&newData.val().length<=3"
+            },
+            "lv": {
+              ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=300"
+            },
+            "ms": {
+              ".validate": "newData.isString()&&newData.val().length<=60"
+            },
+            "t": {
+              ".validate": "newData.val()===now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "glist": {
+      ".read": "auth!=null",
+      "$g": {
+        ".write": "auth!=null&&((newData.exists()&&newData.parent().parent().child('guilds').child($g).child('m').child(auth.uid).exists())||(newData.exists()&&newData.parent().parent().child('guilds').child($g).exists()&&root.child('guilds').child($g).child('m').child(auth.uid).exists())||(!newData.exists()&&!newData.parent().parent().child('guilds').child($g).exists()))",
+        ".validate": "newData.hasChildren(['n','cr','c','t'])&&newData.child('n').val()===newData.parent().parent().child('guilds').child($g).child('info').child('n').val()&&newData.child('cr').val()===newData.parent().parent().child('guilds').child($g).child('info').child('cr').val()",
+        "n": {
+          ".validate": "newData.isString()"
+        },
+        "cr": {
+          ".validate": "newData.isString()"
+        },
+        "c": {
+          ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=60"
+        },
+        "ld": {
+          ".validate": "newData.isString()&&newData.val().length<=16"
+        },
+        "op": {
+          ".validate": "newData.isBoolean()"
+        },
+        "t": {
+          ".validate": "newData.val()===now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "gname": {
+      "$k": {
+        ".read": "auth!=null",
+        ".write": "auth!=null&&((newData.exists()&&(!data.exists()||!root.child('guilds').child(data.val()).exists())&&newData.parent().parent().child('guilds').child(newData.val()).child('info').child('ld').val()===auth.uid)||(data.exists()&&!newData.exists()&&(root.child('guilds').child(data.val()).child('m').child(auth.uid).child('r').val()===4||!root.child('guilds').child(data.val()).exists())))",
+        ".validate": "newData.isString()&&newData.parent().parent().child('guilds').child(newData.val()).child('info').child('k').val()===$k"
+      }
+    },
+    "guser": {
+      "$u": {
+        ".read": "auth!=null&&auth.uid===$u",
+        ".write": "auth!=null&&auth.uid===$u",
+        "g": {
+          ".validate": "newData.isString()&&newData.val().length<=12&&(!data.exists()||data.val()===newData.val()||!newData.parent().parent().parent().child('guilds').child(data.val()).child('m').child(auth.uid).exists())"
+        },
+        "a": {
+          ".validate": "newData.isString()&&newData.val().length<=12"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

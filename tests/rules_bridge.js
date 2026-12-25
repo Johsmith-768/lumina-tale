@@ -1,0 +1,3 @@
+// used by t360: answers one JSON line {u,t,o} (player, whole tree, update) with 1 or 0 by the real database rules
+const T=require(process.argv[3]||'targaryen'),fs=require('fs'),R=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+require('readline').createInterface({input:process.stdin}).on('line',l=>{let a=0,e='';try{const q=JSON.parse(l),r=T.database(R,q.t).as({uid:q.u}).update('/',q.o);a=r.allowed?1:0;if(!a)e=String(r.info||'').split('\n').filter(x=>/=> false|failed|No \.write/i.test(x)).slice(0,6).join(' // ')}catch(x){e=String(x&&x.message)}process.stdout.write(JSON.stringify([a,e])+'\n')});

@@ -95,7 +95,7 @@ const twDone=k=>((me.cn&&me.cn.twc)|0)>>k&1;
 twReward=()=>{const t=Date.now(),k=(MAP.tt||1)-1,T=TWT[k],first=!twDone(k),got=[];
  if(first){me.cn=me.cn||{};me.cn.twc=((me.cn.twc)|0)|1<<k;const q=5*(k+1);addItem('tcoin',q);addItem('gbox',1);got.push([['tcoin',q],['gbox',1]])}
  if(t<(me.twT||0)){if(first)twWin(T,k,got[0],0,1);else toast(`พิชิตหอคอยแล้ว! รับหีบรางวัลได้อีกครั้งใน ${Math.ceil((me.twT-t)/60000)} นาที`);save(true);return}
- me.twT=t+TWCD;cnt('tw');const z=Math.round((T.z[0]+me.lv*T.z[1])*(tbN('gold')?1.5:1)),L=[];me.z+=z;for(const[id,q]of T.it){addItem(id,q);L.push([id,q])}
+ me.twT=t+TWCD;cnt('tw');gpAdd(20);const z=Math.round((T.z[0]+me.lv*T.z[1])*(tbN('gold')?1.5:1)),L=[];me.z+=z;for(const[id,q]of T.it){addItem(id,q);L.push([id,q])}
  const E=T.eq.filter(id=>IT[id]);if(R()<.4){const id=E[R()*E.length|0];addItem(id,1);L.push([id,1])}const C=Object.keys(IT).filter(id=>IT[id].k==='card'&&!IT[id].nd);if(R()<.12){const id=C[R()*C.length|0];addItem(id,1);L.push([id,1])}
  const low=TWT[k+1]&&me.lv>=TWT[k+1].lv?.4:1,p=T.ex/100*low;gainExp(Math.max(1,Math.floor(need(me.lv)*p)),Math.max(1,Math.floor(jneed(me.c,me.jlv)*p)));
  sfx('mvp');shake=6;addFx('txt',me.x,me.y-130,0,0,2600,{s:'พิชิตหอคอย!',c:'#ffd54a'});const all=[];for(const[i,q]of[...(got[0]||[]),...L]){const o=all.find(e=>e[0]===i);if(o)o[1]+=q;else all.push([i,q])}logAdd(`<span class="j">หีบรางวัลหอคอย ขั้น ${k+1}: ${esc([`${z.toLocaleString()} z`,...all.map(([i,q])=>IT[i].n+(q>1?' x'+q:''))].join(', '))}</span>`);twWin(T,k,all,z,first);save(true)};
