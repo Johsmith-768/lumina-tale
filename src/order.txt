@@ -127,5 +127,6 @@ js/38zl_ledger.js
 js/38zm_serial.js
 js/38zn_market.js
 js/38zo_guild2.js
+js/38zp_mats.js
 js/39_start_news.js
 page/tail.html
