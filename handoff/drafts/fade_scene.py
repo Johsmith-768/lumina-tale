@@ -11,7 +11,7 @@ async def m():
   async with async_playwright() as p:
     b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':360,'height':760},device_scale_factor=3,locale='th-TH');await ctx.add_init_script("localStorage.setItem('lumina-lang','th');localStorage.setItem('lumina-gfx','2')");await ctx.add_init_script(path='/tmp/fake3.js');await ctx.add_init_script("(()=>{const D=Date,o=60*864e5,F=function(...a){return a.length?new D(...a):new D(D.now()+o)};F.prototype=D.prototype;F.now=()=>D.now()+o;F.parse=D.parse;F.UTC=D.UTC;window.Date=F})()")
     A=await page(ctx,e,'A',sv('มะลิ','rk',110,'main',[],3000));await A.wait_for_timeout(1500);E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
-    await E("(MAPS.field.n='ทุ่งที่ถูกลืม',updNet(),window.__g0=drawPlayer,isHost=()=>false,DRS=1,0)")
+    await E("(MAPS.field.n='ทุ่งที่ถูกลืม',updNet(),window.__g0=drawPlayer,isHost=()=>false,DRS=1,lightK=()=>0,0)")
     async def shot(n,x,y):
         await E("(me.x=me.tx=%d,me.y=me.ty=%d,me.hid=0,0)"%(x,y));await A.wait_for_timeout(1500);await E("(mobs.clear(),fxs.length=0,0)");await A.evaluate("()=>{for(const d of document.querySelectorAll('div,button,span'))if(/^\\s*📬 จดหมาย/.test(d.textContent)&&d.textContent.length<24)d.style.visibility='hidden';else if(!d.children.length&&/บท 1:|คุยกับลูมิ/.test(d.textContent))d.textContent='🌙 บท 9: คืนสีให้ทุ่ง (3/8)';for(const s of['#toast','#log','#ncTb','#mlchip','#bossI','#mhint','#wb'])for(const e of document.querySelectorAll(s))e.style.visibility='hidden'}");await E("(mobs.clear(),0)")
         await A.evaluate("()=>{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];window.__cv=c;document.body.dataset.h=1;const st=document.createElement('style');st.id='hh';st.textContent='body *{visibility:hidden!important}canvas.keepme{visibility:visible!important}';document.querySelectorAll('canvas').forEach(q=>{if(q.clientWidth>=340)q.classList.add('keepme')});document.head.appendChild(st)}");await A.wait_for_timeout(120);await A.screenshot(path='/tmp/o/fs_world.png')
@@ -32,11 +32,11 @@ f=np.maximum(1.18-d1,(d2-.72)*1.6+.0)+(n-.5)*.42+(n2-.5)*.10
 a=np.clip((f-.08)*7,0,1)[...,None];out=paper*(1-a)+w*1.03*a
 edge=np.exp(-((f-.08)/.045)**2)[...,None];out=out*(1-edge*.75)+np.array([168,92,86],np.float32)*edge*.75   # wet ink line where the colour ends
 out=np.clip(out,0,255).astype(np.uint8);im=Image.fromarray(out[:,:,::-1]).convert('RGBA')
-S=lambda k,s:(lambda q:q.resize((int(q.width*s),int(q.height*s)),Image.LANCZOS))(Image.open('/tmp/o/fd_%s.png'%k))
-AN={'drop':(75,104),'fox':(96,112),'sketch':(76,132),'book':(85,124),'boss':(190,440)}
-def put(k,x,y,s,fl=0):
-    q=S(k,s);ax,ay=AN[k];ax*=3*s;ay*=3*s
+S=lambda k,s:(lambda q:q.resize((int(q.width*s),int(q.height*s)),Image.LANCZOS))(Image.open('/tmp/o/f2_%s.png'%k))
+AN={'ink':(50,96),'fox':(64,86),'knight':(50,94),'tome':(58,100),'eraser':(116,184)}
+def put(k,x,y,u,fl=0): # u = picture points for one unit of the monster (the player is drawn at about 2.6)
+    s=u/8;q=S(k,s);ax,ay=AN[k];ax*=u;ay*=u
     if fl:q=q.transpose(Image.FLIP_LEFT_RIGHT);ax=q.width-ax
     im.alpha_composite(q,(max(0,int(x-ax)),max(0,int(y-ay))))
-put('boss',560,930,.55);put('sketch',170,1080,.6);put('fox',860,1330,.62);put('drop',215,1400,.5);put('drop',905,1640,.42,1);put('book',250,1790,.6)
+put('eraser',530,900,3.5);put('knight',180,1120,3.3);put('ink',250,1440,3.2);put('fox',850,1330,3.3,1);put('ink',900,1660,2.9,1);put('tome',300,1880,3.4);put('fox',760,1960,3.1,1)
 im.alpha_composite(Image.open('/tmp/o/fs_hud.png').convert('RGBA'));im.convert('RGB').save('/tmp/o/fade_phone.png')
