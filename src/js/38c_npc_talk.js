@@ -8,7 +8,7 @@ function npcMem(n){const L=[],t=now(),pet=me.pet,bs=Array.isArray(me.jbs)?me.jbs
  if(dy>=7)L.push(`อยู่ลูมินามา ${dy} วันแล้วสินะ คุ้นหน้ากันแล้วล่ะ`);
  if(pet)L.push(`${pet.n} ตัวนั้นน่ารักจัง ดูแลดีๆ นะ`);
  if(pet&&pet.rc&&typeof PRC!=='undefined'&&PRC[pet.rc])L.push(`นั่น${petName(pet.d)}สี${PRC[pet.rc].n}เหรอ! ไม่เคยเห็นมาก่อนเลย`);
- if(typeof sqDone==='function'&&sqDone())L.push('ได้ยินว่าเธอรู้ความลับของลูมินาแล้วสินะ…');
+ if(typeof sqDone==='function'&&sqDone()&&n.k!=='stor')L.push('ช่วงนี้ลูมิดูอารมณ์ดีนะ มีเรื่องอะไรหรือเปล่า');
  const k=n.k;
  if(k==='heal'){if(me.dtT&&t-me.dtT<600000)L.push('เพิ่งล้มมาใช่ไหม พักก่อนนะลูก อย่าฝืน');if((cn.k|0)>=1000)L.push(`ล่ามอนไปตั้ง ${(cn.k|0).toLocaleString()} ตัวแล้ว ระวังตัวด้วยนะ`)}
  if(k==='refine'&&I){if(w.r>=7)L.push(`${I.n} +${w.r} เงาวับเลย! ฝีมือข้าหรือเปล่าเนี่ย`);else if(!w.r)L.push(`${I.n} ยังไม่ได้ตีบวกเลยนี่ ลองดูไหม?`)}

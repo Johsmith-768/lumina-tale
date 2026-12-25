@@ -129,5 +129,6 @@ js/38zn_market.js
 js/38zo_guild2.js
 js/38zp_mats.js
 js/38zq_tomb_wall.js
+js/38zr_blessing.js
 js/39_start_news.js
 page/tail.html
