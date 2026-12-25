@@ -90,6 +90,8 @@
   let up=false,lost=false;const full=()=>{const o={};pend=null;sent={};for(const k in mine){const j=JSON.stringify(mine[k]);if(j!==undefined){o[safe(k)]=j;sent[k]=j}}lastW=Date.now();return me.set({by:uid,g:authUser.isAnonymous?1:0,t:TS,p:o})};
   const flush=()=>{wt=0;if(!alive||!pend||lost)return;const d={};for(const k in pend){const j=pend[k]===null?null:JSON.stringify(pend[k]);if(sent[k]!==j){d['p/'+safe(k)]=j;sent[k]=j}}pend=null;lastW=Date.now();
    if(Object.keys(d).length){const t0=performance.now();me.update(d).then(()=>{window.__netRtt=performance.now()-t0},()=>{if(alive&&!lost)full().catch(fail)})}};
+  // leaving the page: take our entry away at once, so nobody sees a leftover copy; back from the page cache: write it again (v0.9.9921)
+  addEventListener('pagehide',()=>{if(alive&&ACT[rn]===tok)me.remove().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted&&alive&&!lost&&ACT[rn]===tok){me.onDisconnect().remove();full().catch(fail)}});
   me.onDisconnect().remove();
   me.set({by:uid,g:authUser.isAnonymous?1:0,t:TS,p:{}}).then(()=>{
    const rmv=s=>{if(alive&&peers.delete(s.key))emit()};base.on('child_added',upd,fail);base.on('child_changed',upd);base.on('child_removed',rmv);

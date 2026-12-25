@@ -2,9 +2,10 @@
 let netMsg='',roomNS=null,lob=null,warping=false,lobT=0,lobCs=-1;const lobOthers=new Map();
 function setNet(h){netMsg=h;updNet()}
 function pBonus(){if(!me)return{n:1,c:1,b:0};const cls=new Set([baseOf(me.c)]);let n=1;for(const o of others.values()){const p=o.p;if(!p||p.dead||dist(+p.x,+p.y,me.x,me.y)>900)continue;n++;cls.add(baseOf(CLS[p.c]?p.c:'nv'))}for(const b of allBots())if(!b.dead&&dist(b.x,b.y,me.x,me.y)<=900){n++;cls.add(baseOf(b.c))}return{n,c:cls.size,b:n>1?Math.min(20,5*(cls.size-1)):0}}
-function updNet(){if(!me||!MAP)return;const ml=`<b style="color:#ffe38a">${esc(MAP.n)}</b>`;
+function updNet(){if(!me||!MAP)return;const sz=updNet.z=!!(MAP.id==='field'&&inTown(me.x,me.y)),ml=`<b style="color:#ffe38a">${esc(MAP.n)}</b>${sz?'<br><span class="szn">🛡️ เขตปลอดภัย</span>':''}`;
  $('#net').innerHTML=ml;const pc=$('#pchip');if(!lob&&!rm){pc.innerHTML=netMsg&&netMsg.includes('ไม่ได้')?'ออฟไลน์':'เล่นคนเดียว';return}
  pc.innerHTML=online||lob?`● ปาร์ตี้ ${lobOthers.size+1}${pBonus().b?` <b class="pbn">+${pBonus().b}%</b>`:''} ${partyOpen?'▴':'▾'}`:'เชื่อมต่อ…'}
+setInterval(()=>{if(me&&MAP&&updNet.z!==(MAP.id==='field'&&inTown(me.x,me.y)))updNet()},500);
 async function joinRoom(code){setNet('กำลังเชื่อมต่อ…');const ns=await roomP;
  if(!ns){setNet('โหมดเล่นคนเดียว');return}roomNS=ns;
  await lobJoin();await joinMap()}
@@ -14,8 +15,8 @@ async function joinMap(){if(!roomNS||!me)return;const mid=MAP.id,tok=++joinTok,n
  try{r=await roomNS.join(name)}catch(e){if(joinTok===tok){peersSeen=true;setNet('เข้าห้องแมพไม่ได้ — เล่นคนเดียว');setTimeout(()=>{if(joinTok===tok&&me&&!rm&&!KICKED&&MAP&&MAP.id===mid)joinMap()},6000)}return}
  if(tok!==joinTok||!MAP||MAP.id!==mid){r.leave().catch(()=>{});return}
  rm=r;r.onPeers(ch=>{if(rm===r){peersSeen=true;onPeers(ch)}},()=>{if(rm===r){rm=null;others.clear();hostPeer=myPeer;updNet();setTimeout(()=>{if(me&&!rm&&!KICKED&&MAP&&MAP.id===mid)joinMap()},3000)}});r.onConnection(c=>{if(rm===r){online=c;updNet()}})}
-function onLobby(ch){const live=new Set();
- for(const p of ch.peers){if(p.sameTab||p.kind!=='viewer')continue;const pr=p.presence;if(!pr||typeof pr.n!=='string')continue;live.add(p.peer);let o=lobOthers.get(p.peer);
+function onLobby(ch){const live=new Set(),dup=dupPeers(ch.peers,p=>p.jt);
+ for(const p of ch.peers){if(p.sameTab||p.kind!=='viewer'||dup.has(p.peer))continue;const pr=p.presence;if(!pr||typeof pr.n!=='string')continue;live.add(p.peer);let o=lobOthers.get(p.peer);
   if(!o){o={p:pr,by:p.by||null,ch:Array.isArray(pr.ch)?+pr.ch[0]||0:0};lobOthers.set(p.peer,o);if(me)sys(`${clip(pr.n,14)} เข้ามาในปาร์ตี้`)}
   else if(o.p!==pr){if(pr.ah===1&&!(o.p&&o.p.ah===1)&&me&&MAP&&pr.map!==MAP.id&&MAPS[pr.map])sys(`⚡ ${clip(pr.n,14)} กำลังถูกอสนีกาฬล่าอยู่ที่${MAPS[pr.map].n} · ไปช่วยกัน!`);o.p=pr;if(Array.isArray(pr.ch)&&+pr.ch[0]>o.ch){o.ch=+pr.ch[0];showChat(p.peer,pr)}}}
  for(const k of[...lobOthers.keys()])if(!live.has(k)){sys(`${clip(lobOthers.get(k).p.n,14)} ออกจากปาร์ตี้`);lobOthers.delete(k)}updNet()}
@@ -23,16 +24,18 @@ function showChat(peer,pr){{const by=(others.get(peer)||{}).by||(lobOthers.get(p
  if(pr.ch[3]){if(me&&me.gd&&me.gd.id===String(pr.ch[3]))logAdd(`<span class="g">[กิลด์] <b>${nm}</b>${far}: ${esc(clip(pr.ch[1],70))}</span>`);return}
  if(em){if(o){o.emo=em;o.et=now()}logAdd(`<span class="c">* <b>${nm}</b>${far} ${esc(em)}</span>`)}else{const msg=clip(pr.ch[1],70);if(o){o.bub=msg;o.bt=now()}logAdd(`<span class="c"><b>${nm}</b>${far}: ${esc(msg)}</span>`)}}
 function lobTick(){if(!lob||!me)return;const t=now();if(t<lobT&&cs===lobCs)return;lobT=t+1000;lobCs=cs;const D=der(me);
- lob.presence({n:me.n,c:me.c,lv:me.lv,jl:me.jlv,map:MAP.id,hp:Math.ceil(me.hp),mhp:D.mhp,dead:me.dead?1:0,gm:me.gm?1:0,gd:me.gd?me.gd.id:'',ah:AH.s===2?1:0,ch:myChat}).catch(()=>{})}
+ lob.presence({jt:me.jt,n:me.n,c:me.c,lv:me.lv,jl:me.jlv,map:MAP.id,hp:Math.ceil(me.hp),mhp:D.mhp,dead:me.dead?1:0,gm:me.gm?1:0,gd:me.gd?me.gd.id:'',ah:AH.s===2?1:0,ch:myChat}).catch(()=>{})}
 const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7';document.body.appendChild(fadeEl);
 async function warp(id,x,y){if(warping||!MAPS[id]||!me)return;if(me.lfk&&!me.dead){if(now()>lfWarnT){lfWarnT=now()+2500;toast('ลงจากจักรกลก่อนถึงจะวาร์ปได้')}return}if(me.vd)vendClose();warping=true;fadeEl.style.opacity='1';
  const old=rm;rm=null;others.clear();hostPeer=myPeer;joinTok++;if(old)Promise.resolve().then(()=>old.leave()).catch(()=>{});
  await new Promise(r=>setTimeout(r,180));
  setMap(id);me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.pend='';me.pick=0;me.npc=null;me.cast=null;me.plock=1;me.jt=Date.now();cam.x=x;cam.y=y-26;closeDlg();
  save(true);sys(`เข้าสู่ ${MAP.n}`);toast(MAP.n);warping=false;updNet();joinMap();setTimeout(()=>{fadeEl.style.opacity='0'},200)}
+/* a page that was closed or lost its line stays in the room until the server notices (up to a minute). Of one account only the newest entry counts, and my own older ones never do (v0.9.9921) */
+function dupPeers(L,t0){const S=new Set(),B=new Map();for(const p of L){if(p.sameTab||!p.by||!p.presence)continue;if(cloud.uid&&p.by===cloud.uid&&!window.__twins){S.add(p.peer);continue}const o=B.get(p.by),v=+t0(p.presence)||0;if(!o)B.set(p.by,{k:p.peer,v});else if(v>o.v){S.add(o.k);B.set(p.by,{k:p.peer,v})}else S.add(p.peer)}return S}
 const mx=a=>Array.isArray(a)?a.reduce((v,e)=>Math.max(v,Array.isArray(e)?+e[0]||0:0),0):0;
-function onPeers(ch){const live=new Set(),chg=[];
- for(const p of ch.peers){if(p.sameTab){myPeer=p.peer;continue}const pr=p.presence;if(!pr||typeof pr.n!=='string'||p.kind!=='viewer'||banned(p.by))continue;if(pr.gmh===1&&p.by&&p.by===GMS.ou)continue;live.add(p.peer);
+function onPeers(ch){const live=new Set(),chg=[],dup=dupPeers(ch.peers,p=>p.jt);
+ for(const p of ch.peers){if(p.sameTab){myPeer=p.peer;continue}if(dup.has(p.peer))continue;const pr=p.presence;if(!pr||typeof pr.n!=='string'||p.kind!=='viewer'||banned(p.by))continue;if(pr.gmh===1&&p.by&&p.by===GMS.ou)continue;live.add(p.peer);
   let o=others.get(p.peer);
   if(!o){o={p:pr,by:p.by||null,lu:now(),rx:+pr.x||0,ry:+pr.y||0,s:{h:mx(pr.h),su:mx(pr.su),fx:mx(pr.fx),pk:mx(pr.pk),kf:mx(pr.kf),sm:mx(pr.sm)},f:1,wk:0,bub:'',bt:0,atkA:0,shout:null,emo:'',et:0};others.set(p.peer,o);try{susCheck(p.peer,o,pr)}catch(e){}}
   else if(o.p!==pr){{const op=o.p||{},tn=now();if(pr.dead&&!op.dead)o.dtT=tn;else if(!pr.dead&&(+pr.hp||0)<(+op.hp||0))o.huT=tn;if(op.lv!=null&&((+pr.lv|0)>(+op.lv|0)||(+pr.jl|0)>(+op.jl|0)))o.chT=tn}o.p=pr;if(p.by)o.by=p.by;o.lu=now();chg.push([p.peer,o,pr]);try{susCheck(p.peer,o,pr)}catch(e){}}

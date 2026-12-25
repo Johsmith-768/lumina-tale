@@ -69,11 +69,13 @@ return{all:stAll,rim}})();
 const LSK=1.02;
 /* water: one loop of 2.6 s in 32 small baked pictures; drawn live only until they are ready */
 const LSW=32,LSWT=2600;let LSF=1,LSFT=0;
+/* the same picture on the ground, behind everybody: shows while the front one is faded */
+function drawStatueBack(){if(LSF>=1)return;const f=TSP.get('lstf'+(sqDone()?1:0)+(GFX>0?1:0));if(!f)return;const{x,y}=SQS;g.fillStyle='rgba(60,36,30,.24)';el(x+3,y+12,92,25);g.globalAlpha=.55*(1-LSF);tsImg(f,x,y);g.globalAlpha=1}
 function drawStatue(t){const done=!!sqDone(),k=(done?1:0)+''+(GFX>0?1:0),bk=(n,P,r,T)=>tsBake('lst'+n+k,-108,-220,216,262,()=>{g.scale(LSK,LSK);if(r)LSTAT.rim(700,done);LSTAT.all(T||700,done,P)}),a=bk('a',1,1),b=bk('b',4,0),{x,y}=SQS;
  /* I am behind it: the statue turns see-through (one flat picture, so the layers do not show through each other) */
  const bh=me&&!me.dead&&me.y<y&&me.y>y-215&&Math.abs(me.x-x)<(me.y>y-60?104:92),dt=Math.min(100,Math.max(0,t-LSFT));LSFT=t;LSF=cl(LSF+(bh?-dt:dt)/260,0,1);
- g.fillStyle='rgba(60,36,30,.24)';el(x+3,y+12,92,25);
- const f=bk('f',31,1);if(LSF<1&&f){g.globalAlpha=.38+.62*LSF;tsImg(f,x,y);g.globalAlpha=1}
+ if(LSF>=1){g.fillStyle='rgba(60,36,30,.24)';el(x+3,y+12,92,25)}
+ const f=bk('f',31,1);if(LSF<1&&f){if(LSF>0){g.globalAlpha=LSF;tsImg(f,x,y);g.globalAlpha=1}}
  else{if(a)tsImg(a,x,y);const live=P=>{g.save();g.translate(x,y);g.scale(LSK,LSK);LSTAT.all(t,done,P);g.restore()};
   if(a&&b){live(2);const i=Math.floor(t/LSWT*LSW)%LSW,w=tsBake('lsw'+i+(GFX>0?1:0),8,-128,64,112,()=>{g.scale(LSK,LSK);LSTAT.all(i/LSW*LSWT,done,16)});if(w)tsImg(w,x,y);else live(16);tsImg(b,x,y);live(8)}}
  const S=sqSt();if(S&&S.k==='spot'&&S.map==='field'&&sqCh()===SQC[1])cGlow(x,y-120,70+8*Math.sin(t/250),'255,236,160',.45);
