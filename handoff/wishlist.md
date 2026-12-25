@@ -182,3 +182,11 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - Crest maker: 6 shapes x 6 patterns x 12 symbols x 10 colours. Guild level 1-10: members 15-40, storage 30-120.
    - ROUND 1: crest, ranks, member list, asking to join / inviting, notice. ROUND 2: weekly work together, level, storage with a log. Later: item 35 war, 36D tower.
    - NEEDS new paths in online/database.rules.json (guilds/<id>); the owner has not pasted the current rules yet, so put both in one file and paste once. Rank rights must be enforced in the rules, not only in the window. Add guild data to wipeCloud (delete account) and the privacy text.
+
+56. The guild leader becomes king (owner 25 Dec: "หัวหน้ากิลด์จะเลื่อนเป็นราชาได้ ต้องมีเงื่อนไข เช่น มีปราสาท มีกองกำลัง"): drawn, NOT in the game, waiting for the owner. handoff/drafts/king_draft.js (after guild_draft.js; helpers from 25q), king_shot.py. 6th rank จันทร์ทรงกลด. Ties items 55 and 35: take a land → castle → army → coronation.
+   - 5 conditions: castle level 3, army 200 points, guild Lv 7, crown trial won with 3+ guild mates, 60 % of the active members agree. One king per land, 4 lands (proposal: desert, mushroom forest, canyon, ice castle).
+   - Castle: ค่ายจันทรา (6 soldiers) → ป้อมจันทร์ (12) → วังจันทร์ทรงกลด (20), built with materials and guild money.
+   - Army = members seen in 7 days (Lv/10 each) + NPC soldiers in guild colours: spear 5, bow 6, mage 8, flag 8. Six Lv100 members + a full castle reach 200, so small guilds can. Units are led by จันทร์เสี้ยว.
+   - King gets looks only: robe (king or queen), crown of the five moon phases, title, and one decree a week for everyone in the land (EXP or material drop +10 % for 2 h, or a festival). No personal ATK / DEF.
+   - Losing it: castle lost → back to จันทร์เพ็ญ at once; army short → 7 days to fix; away 14 days → a deputy reigns.
+   - Order: 55 round 1 → round 2 → castle + army → land taking → king. All of it needs the database rules.

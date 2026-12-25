@@ -1,0 +1,27 @@
+import asyncio,sys,base64
+sys.path.insert(0,'/tmp')
+import h
+from h import page,sv
+from playwright.async_api import async_playwright
+D='/home/claude/mock/guild/';Q=open('/home/claude/src/proj/src/js/25q_jobs5_look.js').read();HELP=Q[Q.index("{const hi=(w")+1:Q.index("const D5={")]
+s=open('/tmp/srv/dbg.html').read();k=s.rindex("sxFit();renderSlots();")
+s=s[:k]+open(D+'guild_draft.js').read()+"\n{"+open(D+'king_draft.js').read().replace('/*HELP*/',HELP)+"\nkgSet(window.GDC);}\n"+s[k:]
+open('/tmp/srv/king.html','w').write(s);h.U='http://localhost:8765/king.html'
+T="""const c=document.createElement('canvas');c.width=1200;c.height=H;const x=c.getContext('2d');const T=(s,X,Y,z,q,w)=>{x.textAlign='center';x.font=(w||600)+' '+z+'px Mitr';x.fillStyle=q;x.fillText(s,X,Y)},bg=(X,Y,w,h,a,b)=>{const q=x.createLinearGradient(0,Y,0,Y+h);q.addColorStop(0,a);q.addColorStop(1,b);x.fillStyle=q;x.beginPath();x.roundRect(X,Y,w,h,34);x.fill()};x.fillStyle='#171a34';x.fillRect(0,0,1200,H);"""
+async def m():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':360,'height':760},device_scale_factor=2,locale='th-TH');await ctx.add_init_script("localStorage.setItem('lumina-gfx','2')");await ctx.add_init_script(path='/tmp/fake3.js')
+    A=await page(ctx,e,'A',sv('มะลิ','rk',120,'main',[{'u':'k','id':'wfw','q':1,'r':0,'c':[]}],100));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q);await A.wait_for_timeout(1500);await A.evaluate("Promise.all(['600 20px Mitr','400 20px Mitr'].map(f=>document.fonts.load(f,'ก')))")
+    sav=lambda n,u:open('/tmp/o/kg_%s.png'%n,'wb').write(base64.b64decode(u.split(',')[1]))
+    G=lambda js:A.evaluate("s=>__g['(('+s+'))']","(()=>{try{"+js+"}catch(e){return 'x,'+btoa(unescape(encodeURIComponent(e.stack)))}})()")
+    sav('king',await G("const H=1010;"+T+"""T('ราชา: จันทร์ทรงกลด',600,64,46,'#ffe9b0');bg(24,96,564,820,'#5a62c0','#d8d0f4');bg(612,96,564,820,'#c07ac0','#ffe4ee');kgCh(x,'rk','kg_king',306,830,8.6,{hair:HAIR[2],hs:3});kgCh(x,'pr','kg_queen',894,830,8.6,{hair:HAIR[4],hs:1});T('ราชา',306,896,40,'#232650');T('ราชินี',894,896,40,'#5a1f50');x.save();x.translate(600,150);x.restore();T('เลือกแบบไหนก็ได้ ใส่ปีกจริงแล้ววงแสงหลบให้เอง',600,972,30,'#c8d0f4',400);return c.toDataURL()"""))
+    sav('army',await G("const H=780;"+T+"""T('กองกำลัง: ทหารสีประจำกิลด์',600,64,46,'#ffe9b0');[['sd_spear','sw','พลหอก','เฝ้าประตู'],['sd_bow','ar','พลธนู','ยิงจากกำแพง'],['sd_mage','mg','พลเวท','สร้างโล่'],['sd_flag','ac','พลธง','ปลุกใจทั้งหน่วย']].forEach(([k,cl,n,d],i)=>{bg(20+i*292,96,280,650,'#a8a0e0','#f0e8f8');kgCh(x,cl,k,(k==='sd_flag'?108:160)+i*292,600,k==='sd_flag'?4.7:5.6,{wt:k==='sd_bow'?'bow':k==='sd_mage'?'staff':'none',hair:HAIR[i+1],hs:[2,0,3,1][i]});T(n,160+i*292,672,38,'#232650');T(d,160+i*292,716,27,'#4a4670',400)});return c.toDataURL()"""))
+    sav('castle',await G("const H=1560;"+T+"""T('ปราสาท 3 ขั้น',600,64,46,'#ffe9b0');const P=[[24,96,564,600,0,2.7],[612,96,564,600,1,2.2],[24,720,1152,810,2,2.32]];P.forEach(([X,Y,w,h,l,s])=>{bg(X,Y,w,h,['#a8d0f0','#9ab8ec','#3a3f8e'][l],['#e8f4e0','#e8f0e4','#b8a0e0'][l]);x.save();x.beginPath();x.roundRect(X,Y,w,h,34);x.clip();x.fillStyle=['#8ac078','#80b478','#6a78b0'][l];x.fillRect(X,Y+h-150,w,150);x.translate(X+w/2,Y+h-104);kgCastle(x,l,s,1400);x.restore();T(['ขั้น 1 · ค่ายจันทรา','ขั้น 2 · ป้อมจันทร์','ขั้น 3 · วังจันทร์ทรงกลด'][l],X+w/2,Y+h-26,36,l>1?'#fff':'#1f3a24')});return c.toDataURL()"""))
+    await E("(()=>{const n=NPC.find(n=>n.k==='guild');me.x=me.tx=n.x;me.y=me.ty=n.y+45;return 0})()")
+    for n in('path','castle','army','king'):
+        await E("(me.skn_,0)");r=await E("(()=>{try{const o=meOpts;meOpts=()=>Object.assign(o(),'%s'==='king'?{skn:'kg_king'}:{});K.%s();mePor();meOpts=o;$('#dlg').scrollTop=0;return $('#dlg').scrollHeight-$('#dlg').clientHeight}catch(e){return e.stack}})()"%(n,n));print(n,r);await A.wait_for_timeout(200);await A.screenshot(path='/tmp/o/kw_%s.png'%n)
+    # in the map: castle, king and soldiers
+    await E("(closeDlg(),0)");await E("(warp('canyon',1200,1300),0)");await A.wait_for_timeout(3500);print(await E("""(()=>{mobs.clear();try{decos.length=0}catch(e){};const C=drawPlayer;me.x=me.tx=1200;me.y=me.ty=1330;const ob=drawObjs0();return 0;function drawObjs0(){window.__K=1;drawPlayer=function(o,x,y,t,mine){if(mine&&!window.__in){window.__in=1;const F=(cl,sk,nm,dx,dy,f,ex)=>{C(Object.assign({c:cl,f,wk:0,mv:false,sit:false,dead:false,hair:HAIR[nm.length%HAIR.length],hs:nm.length%5,wr:0,hrf:0,wt:'none',hv:'',ey:'',gy:'',mo:'',we:'',ar:0,ws:'',ax:null,skn:sk,name:nm,hp:1,mhp:1,castP:null,atkA:-1e9,x:x+dx},ex||{}),x+dx,y+dy,t,false)};g.save();g.translate(x,y-96);kgCastle(g,2,1,t);g.restore();
+      F('ar','sd_bow','พลธนู',-112,-58,1,{wt:'bow'});F('mg','sd_mage','พลเวท',112,-58,-1,{wt:'staff'});F('sw','sd_spear','พลหอก',-62,-30,1);F('sw','sd_spear','พลหอก ',62,-30,-1);F('ac','sd_flag','พลธง',-118,34,1);o=Object.assign({},o,{skn:'kg_king',name:'มะลิ',ttl:'ราชาแห่งหุบผาวายุ',gd:{id:'a',n:'แสงจันทรา',e:5}});C(o,x,y,t,mine);F('pr','kg_queen','ข้าวหอม',74,44,-1,{gd:{id:'a',n:'แสงจันทรา',e:5}});window.__in=0;return}C(o,x,y,t,mine)}}})()"""))
+    await A.wait_for_timeout(1200);await E('(mobs.clear(),0)');await A.wait_for_timeout(150);await A.evaluate("()=>{for(const s of['#toast','#log','#mhint','#bossbar'])for(const e of document.querySelectorAll(s))e.style.display='none'}");await A.screenshot(path='/tmp/o/kw_map.png');print(e[:3]);await b.close()
+asyncio.run(m())
