@@ -211,3 +211,4 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - 23 materials share one diamond picture with other colours (list: ic 'gem' without ICV/GA): need pictures of their own.
    - bshield (Iron Shield) has a red cross: owner wants hearts, no red cross.
    - Bosses / minis have a purple / gold ring outside the black line: on purpose, ask before touching.
+   - 23 materials drawn, waiting for the owner: handoff/drafts/mats23_draft.js (MATI[id], box 48, middle 0,0), mats23_shot.py. To build: new part before 23_item_icons is used, in drawIcon `if(MATI[id]){MATI[id]();throw 0}` inside BD.
