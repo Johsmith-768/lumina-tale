@@ -17,7 +17,7 @@ function h3Play(x1,y1,x2,y2,dmg,c,o){const w=H3K[(c>>2)&7]||'none',t=now(),who=o
  h3Fx(w,x1,y1,x2,y2,c,!o);fxSound(w==='bow'?'ar':w==='mace'||w==='sword'?'bash':'sw',x1,y1,x2,y2,dmg,c,o);
  if(o&&!DNO.o)return;const dl=w==='bow'?230:w==='staff'?200:w==='katar'?150:80;
  if(dmg<0){num(x2,y2-10,'Miss','#8fd3ff',o?.75:.9,dl);return}if(!(dmg>0))return;
- if(!o){dAvg=dAvg?dAvg*.92+dmg*.08:dmg;comboAdd(x2,y2,dmg,dl);if(c&1)shake=Math.max(shake,3)}
+ if(!o){dAvg=dAvg?dAvg*.92+dmg*.08:dmg;comboAdd(x2,y2,dmg,dl);feelHit(dmg,c&1,dl);if(c&1)shake=Math.max(shake,3)}
  num(x2,y2-10,fmtD(dmg),w==='dagger'?'#ff7070':(c&1)?'#ffde3b':'#ffd25a',o?1.05:1.4,dl,{b:1,tag:'ฮิต 3!',tc:'#ffe9a0'})}
 // body pose for hit 3 (drawn inside drawPlayer, origin at the feet)
 function h3Pose(o,t){const h=o.h3P;if(!h||o.dead||o.lfk)return;const a=(t-h.t)/380;if(!(a>=0&&a<1))return;const f=o.f||1,s=Math.sin(Math.PI*a);

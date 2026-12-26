@@ -6,8 +6,8 @@ function dlgReset(){const d=$('#dlg');d.style.minHeight='';d.style.top='';d.styl
 function dlgSess(title,kind){const d=$('#dlg');if(!DLRO&&window.ResizeObserver){DLRO=new ResizeObserver(dlgFit);DLRO.observe(d)}const same=!d.hidden&&DLS&&DLS.ti===title&&DLS.k===(kind||'');if(same)return;DLS={ti:title,k:kind||'',h:0,pin:0};dlgReset()}
 function dlgFit(){dlgFit0();try{ncTab()}catch(e){}}
 function dlgFit0(){const d=$('#dlg');if(d.hidden||!DLS)return;const r=d.getBoundingClientRect();if(r.height<4)return;
- if(!DLS.pin&&!d.classList.contains('kafd')){DLS.pin=1;const tp=Math.max(8,Math.round(r.top));d.style.top=tp+'px';d.style.transform='translateX(-50%)';d.style.maxHeight=`min(84vh,calc(100% - ${tp+8}px))`}
- if(r.height>DLS.h+.5)DLS.h=r.height;else if(r.height<DLS.h-1)d.style.minHeight=Math.min(DLS.h,innerHeight*.84)+'px'}
+ if(!DLS.pin&&!d.classList.contains('kafd')){DLS.pin=1;const tp=Math.max(8,Math.round(r.top/UZ));d.style.top=tp+'px';d.style.transform='translateX(-50%)';d.style.maxHeight=`min(${84/UZ}vh,calc(100% - ${tp+8}px))`}
+ if(r.height>DLS.h+.5)DLS.h=r.height;else if(r.height<DLS.h-1)d.style.minHeight=Math.min(DLS.h,innerHeight*.84)/UZ+'px'}
 function closeDlg(keepTrade){if(CF)cfClose();if(dlgKind==='trade'&&!keepTrade&&TR&&!TR.end&&TR.s!=='req')trCancel('ยกเลิกการแลกแล้ว');$('#dlg').hidden=true;DLS=null;dlgReset();dlgNpc=null;dlgKind='';ncTab()}
 function toggleDlg(k){if(!me)return;if(!$('#dlg').hidden&&dlgKind===k){closeDlg();return}if(k==='inv'){invSel='';invUI()}else if(k==='sound')soundUI();else k==='skill'?skillUI():statUI()}
 

@@ -57,7 +57,7 @@ function pickUp(it){if(me&&me.lfk){if(now()>lfWarnT){lfWarnT=now()+2500;toast('�
 function pickNearest(){if(!me||me.dead)return;if(gi.filter(it=>dist(it.x,it.y,me.x,me.y)<300).length>=2){sweepStart();return}let b=null,bd=450;for(const it of gi){const d=dist(it.x,it.y,me.x,me.y);if(d<bd){bd=d;b=it}}if(!b){toast('ไม่มีของตกอยู่ใกล้ ๆ');return}me.pick=b.k;me.at=0;me.pend='';me.npc=null}
 const nameOf=p6=>{if(me&&p6===my6())return me.n;for(const[k,o]of others)if(k.slice(0,6)===p6)return clip(o.p.n,14);return'ผู้เล่น'};
 function onKill(id,t,x,y,ps,mvp,ex){ex=!!ex;if(seenK.has(id))return;seenK.add(id);const T=Number.isInteger(t)?MT[t]:null;if(!T)return;if(t===RB0+5&&me&&me.fq&&me.fq.s===6&&!me.fq.core&&MAP&&MAP.id==='mfactory'&&dist(me.x,me.y,x,y)<900){me.fq.core=1;toast('⚙️ แกนปฏิกรณ์แตก! ปราบอัสตราได้แล้ว')}if(T.wb)wbHourDone=wbPhase().h;
- {const dp=deadPos.get(id)||{x,y,f:1};deadPos.delete(id);addFx('corpse',dp.x,dp.y,0,0,T.boss?1400:650,{t,f:dp.f||1});sfxAt('die',dp.x,dp.y,T.boss?1:.7);if(T.boss){shake=10;if(mvp)sfx('mvp');bDeath(dp,T)}}
+ {const dp=deadPos.get(id)||{x,y,f:1};deadPos.delete(id);addFx('corpse',dp.x,dp.y,0,0,T.boss?1400:650,{t,f:dp.f||1});sfxAt('die',dp.x,dp.y,T.boss?1:.7);if(T.boss){shake=10;if(me&&dist(me.x,me.y,dp.x,dp.y)<700){feelStop(110,0);feelBuzz([25,50,45],1)}if(mvp)sfx('mvp');bDeath(dp,T)}}
  if(!T.boss&&GFX>0){VFX('shards',x,y-T.r,0,0,650,{r:T.r*2.2+20,n:9,rgb:'255,250,235',sz:4,grav:1,lift:50});addFx('ring',x,y-T.r*.5,0,0,350,{r:T.r*1.6+14,c:'#ffffff'})}
  for(let i=0;i<(T.boss?30:12);i++)addFx('pt',x,y-T.r,(R()-.5)*240,-R()*220,700+R()*300,{c:T.boss?'#ffd54a':['#fff','#cfe9ff','#fff3b0'][i%3]});
  if(T.boss){sys(`${T.n}ถูกล้มแล้ว!`);if(typeof mvp==='string'&&mvp){sys(`ฮีโร่: ${nameOf(mvp)}`);addFx('txt',x,y-150,0,0,2600,{s:'ฮีโร่!',c:'#ffd54a'})}}
@@ -90,7 +90,7 @@ function playFx(e,o){let[,k,x1,y1,x2,y2,dmg,c]=e;if(k==='h3'){h3Play(x1,y1,x2,y2
   const crit=!!(c&1)&&(k==='sw'||k==='ar'),E=!o&&lastEK&&t-lastEK.t<400?lastEK:null;if(E)lastEK=null;let col=E&&E.mg?'#e0b0ff':'#fff',big=1,tag='',tc='#fff';
   if(crit){col='#ffde3b';big=1.3}
   if(!o){if(E&&E.k>1.01){tag='แพ้ทาง!';tc='#7dffb0'}else if(E&&E.k<.99){tag='ต้านทาน';tc='#b8c0d0'}
-   dAvg=dAvg?dAvg*.92+dmg*.08:dmg;big*=cl(.92+.28*Math.log2(dmg/dAvg),.85,1.6);if(crit&&dmg>dAvg*2.5)shake=Math.max(shake,3);comboAdd(x2,y2,dmg,delay)}else big*=.8;
+   dAvg=dAvg?dAvg*.92+dmg*.08:dmg;big*=cl(.92+.28*Math.log2(dmg/dAvg),.85,1.6);if(crit&&dmg>dAvg*2.5)shake=Math.max(shake,3);feelHit(dmg,crit,delay);comboAdd(x2,y2,dmg,delay)}else big*=.8;
   num(x2,y2-10,fmtD(dmg),col,big,delay,{b:crit?1:0,tag,tc})};
  if(o&&k!=='n')o.atkA=t;if(FXN[k0]&&who)who.shout={s:FXN[k0],t};
  const _F=MFX[k0]||MFX[k];if(_F){vQual=GFX===0?0:Math.min((o||GFX<2||CROWD)?1:2,vPerf>40?0:vPerf>24?1:2);let r=null;try{r=_F(x1,y1,x2,y2,c,t,dmg)}finally{vQual=2}if(r!=null)shownum(r)}
