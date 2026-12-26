@@ -39,7 +39,7 @@ const dais4=(x,y,w,n)=>{for(let i=n-1;i>=0;i--){const a=w*(1-i*0+i*.13),b=a*.235
 
 /* where things stand on each screen */
 function sxLay(){const h=SX.h,cx=SX.w/2,up=Math.max(0,h-648);return{
- title:()=>{const s=1.06*Math.min(1.32,1+up/648*.8),y=h-174-up*.1;return{cx,sy:y,ss:s,my:y-192*s/1.06,mr:100*s/1.06,hy:h-120-up*.06,logo:42+up*.2}},
+ title:()=>{const s=1.06*Math.min(1.32,1+up/648*.8),y=h-174-up*.1;return{cx,sy:y,ss:s,my:y-192*s/1.06,mr:100*s/1.06,hy:h-120-up*.06,logo:Math.max(26,Math.min(42+up*.2,y-292*s/1.06-167))}},
  sel:()=>{const dy=h-268,R=Math.min(150,(dy-58)/2.55,SX.cw/2-30);return{cx,dy,R,gy:dy-R*1.16,s:3.7*R/124}},
  new:()=>{const dy=h-362,f=Math.min(1.35,dy/286);return{cx,dy,s:2.75*f,f}},
  lobby:()=>{const sh=Math.min(312+up*.35,h*.482);return{cx,sh,f:Math.min(1.25,sh/312)}}}}
@@ -69,7 +69,7 @@ lobby(P){const{cx,sh,f}=P,w=W4,h=H4;g.fillStyle=lg4(0,0,0,sh,'#2c2a6e',[.5,'#7a4
  at4(cx,Y(0),f,()=>{g.strokeStyle='#5a3a3a';g.lineWidth=1.2;g.beginPath();g.moveTo(-156,116);g.quadraticCurveTo(-80,150,0,98);g.quadraticCurveTo(82,150,156,116);g.stroke();for(let i=1;i<14;i++){const u=i/14,s=u<.5?u*2:u*2-1,y=u<.5?(1-s)*(1-s)*116+2*(1-s)*s*150+s*s*98:(1-s)*(1-s)*98+2*(1-s)*s*150+s*s*116,x=312*u-156;glow4(x,y+5,11,'255,200,110',.8);g.fillStyle=['#ffe08a','#ff9ab8','#9ad8ff'][i%3];g.beginPath();g.ellipse(x,y+5,3,4,0,0,7);g.fill()}})}};
 /* paint the scene of the open screen once; again only after a change of size */
 function sxScene(){const key=sxScr+'|'+SX.w.toFixed(1)+'|'+SX.h.toFixed(1)+'|'+SX.q.toFixed(2);if(SX.key===key)return;SX.key=key;const c=$('#sxCv'),f=$('#sxFx'),q=SX.q;c.width=Math.ceil(SX.w*q);c.height=Math.ceil(SX.h*q);f.width=c.width;f.height=c.height;W4=SX.w;H4=SX.h;const o=g;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);try{SXS[sxScr](SX.L=sxLay()[sxScr]())}catch(e){console.warn('start scene',e)}finally{g=o;SHM=0}
- const L=SX.L;if(sxScr==='title')$('#sxLogo').style.top=L.logo+'px';if(sxScr==='sel')for(const b of document.querySelectorAll('.xar'))b.style.top=L.gy+10+'px';if(sxScr==='lobby')$('#lbSh').style.height=SX.h-L.sh+'px'}
+ const L=SX.L;if(sxScr==='title')$('#sxLogo').style.top=L.logo+'px',$('#sxSub').style.top=L.logo+139+'px';if(sxScr==='sel')for(const b of document.querySelectorAll('.xar'))b.style.top=L.gy+10+'px';if(sxScr==='lobby')$('#lbSh').style.height=SX.h-L.sh+'px'}
 const lookO=lk=>({hair:lk.hair,hs:lk.hs,wr:lk.wr,wt:lk.wt,hv:lk.hv,ey:lk.ey,gy:lk.gy,mo:lk.mo,sd:lk.sd,we:lk.we,ar:lk.ar,ws:lk.ws,ax:lk.ax,skn:lk.skn});
 /* a small head-and-shoulders picture for a button */
 function sxPor(cv,c,o,w,h,x,y,s){const q=Math.min(4,SX.q*1.05);cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const G=g;g=cv.getContext('2d');g.setTransform(q,0,0,q,0,0);try{at4(x,y,s,()=>drawChar(c,Object.assign({f:1,wk:3,mv:false},o),1400000))}catch(e){}finally{g=G}}

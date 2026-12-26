@@ -212,3 +212,5 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
    - bshield (Iron Shield) has a red cross: owner wants hearts, no red cross.
    - Bosses / minis have a purple / gold ring outside the black line: on purpose, ask before touching.
    - 23 materials DONE in v0.9.9923 (src/js/38zp_mats.js). Draft: handoff/drafts/mats23_draft.js (MATI[id], box 48, middle 0,0), mats23_shot.py. To build: new part before 23_item_icons is used, in drawIcon `if(MATI[id]){MATI[id]();throw 0}` inside BD.
+
+60. BUILT in v0.9.9934 (A). Subtitle on the title screen (owner 26 Dec, picture first): "เรื่องราวที่สูญหาย" / EN "The Stories We Lost" ("The Lost Pages" is taken by other games). handoff/drafts/title_sub_shot.py → mockups/title_subtitle.png. A = Mitr on a dark ribbon (recommended), B = Charmonman (needs room for tall vowels). Logo picture unchanged; on short phones and PC the logo moves up 14 px.
