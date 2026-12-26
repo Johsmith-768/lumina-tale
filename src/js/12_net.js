@@ -26,11 +26,16 @@ function showChat(peer,pr){{const by=(others.get(peer)||{}).by||(lobOthers.get(p
 function lobTick(){if(!lob||!me)return;const t=now();if(t<lobT&&cs===lobCs)return;lobT=t+1000;lobCs=cs;const D=der(me);
  lob.presence({jt:me.jt,n:me.n,c:me.c,lv:me.lv,jl:me.jlv,map:MAP.id,hp:Math.ceil(me.hp),mhp:D.mhp,dead:me.dead?1:0,gm:me.gm?1:0,gd:me.gd?me.gd.id:'',ah:AH.s===2?1:0,ch:myChat}).catch(()=>{})}
 const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7';document.body.appendChild(fadeEl);
-async function warp(id,x,y){if(warping||!MAPS[id]||!me)return;if(me.lfk&&!me.dead){if(now()>lfWarnT){lfWarnT=now()+2500;toast('ลงจากจักรกลก่อนถึงจะวาร์ปได้')}return}if(me.vd)vendClose();warping=true;fadeEl.style.opacity='1';
+/* v0.9.9933 ENT.on = the cover is closed and pictures are being made as fast as possible (bWarmTick, propWarm); need = jobs of monsters near you still waiting */
+const ENT={on:0,t0:0,n:0,need:0};
+function entBegin(){ENT.on=1;ENT.t0=performance.now();ENT.n=0;ENT.need=0;const k=ENT.t0;setTimeout(()=>{if(ENT.on&&ENT.t0===k)entEnd()},1600)/* no frames (hidden tab): open anyway */}
+function entEnd(){ENT.on=0;fadeEl.style.transition='opacity .25s';fadeEl.style.opacity='0'}
+function entTick(){if(!ENT.on)return;const d=performance.now()-ENT.t0;ENT.n++;if(d>800||(d>200&&ENT.n>2&&ENT.need<=0&&!PWQ.length))entEnd()}
+async function warp(id,x,y){if(warping||!MAPS[id]||!me)return;if(me.lfk&&!me.dead){if(now()>lfWarnT){lfWarnT=now()+2500;toast('ลงจากจักรกลก่อนถึงจะวาร์ปได้')}return}if(me.vd)vendClose();warping=true;fadeEl.style.transition='opacity .15s';fadeEl.style.opacity='1';
  const old=rm;rm=null;others.clear();hostPeer=myPeer;joinTok++;if(old)Promise.resolve().then(()=>old.leave()).catch(()=>{});
  await new Promise(r=>setTimeout(r,180));
  setMap(id);me.x=x;me.y=y;me.tx=x;me.ty=y;me.at=0;me.pend='';me.pick=0;me.npc=null;me.cast=null;me.plock=1;me.jt=Date.now();cam.x=x;cam.y=y-26;closeDlg();
- save(true);sys(`เข้าสู่ ${MAP.n}`);toast(MAP.n);warping=false;updNet();joinMap();setTimeout(()=>{fadeEl.style.opacity='0'},200)}
+ save(true);sys(`เข้าสู่ ${MAP.n}`);toast(MAP.n);warping=false;updNet();joinMap();if(window.__noent)setTimeout(entEnd,200);else entBegin()}
 /* a page that was closed or lost its line stays in the room until the server notices (up to a minute). Of one account only the newest entry counts, and my own older ones never do (v0.9.9921) */
 function dupPeers(L,t0){const S=new Set(),B=new Map();for(const p of L){if(p.sameTab||!p.by||!p.presence)continue;if(cloud.uid&&p.by===cloud.uid&&!window.__twins){S.add(p.peer);continue}const o=B.get(p.by),v=+t0(p.presence)||0;if(!o)B.set(p.by,{k:p.peer,v});else if(v>o.v){S.add(o.k);B.set(p.by,{k:p.peer,v})}else S.add(p.peer)}return S}
 const mx=a=>Array.isArray(a)?a.reduce((v,e)=>Math.max(v,Array.isArray(e)?+e[0]||0:0),0):0;

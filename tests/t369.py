@@ -14,6 +14,9 @@ async def m():
     await E("(me.tut=9,me.x=me.tx=TOWN.x+520,me.y=me.ty=TOWN.y+520,me.gd={id:'x',n:'PowerRanger',e:0,cr:crFix('')},guRankOf=()=>4,setInterval(()=>mobs.clear(),30),0)");await A.wait_for_timeout(5000)
     r=await E("""(()=>{const out=[];for(const[f,d]of[['500 8px Mitr',1],['700 40px serif',1],['13px Mitr',.85],['500 12px Mitr',.72],['600 22px Mitr',.6]]){DRS=d;resize();g=main;g.setTransform(DPR*Z,0,0,DPR*Z,0,0);g.font=f;const X=[],o=g.drawImage;g.drawImage=function(c,x,y,w,h){X.push([+x.toFixed(1),+(x+w).toFixed(1)])};gdTag({gd:{n:'PowerRanger',cr:crFix(''),e:0}},100,100);delete g.drawImage;out.push(X)}DRS=1;resize();return out})()""")
     T('name, crest and badge at the same place with any font and any step',all(x==r[0] for x in r),r[0]);n,c,k=r[0];T('crest and badge touch the name, name in the middle',0<=(n[0]+4)-c[1]<=6 and 0<=k[0]-(n[1]-4)<=6 and abs((n[0]+n[1])/2-100)<1,(n,c,k))
+    for _ in range(20):
+      if await E('BWQ.length+PWQ.length')==0:break
+      await A.wait_for_timeout(1000)
     r=await E("(async()=>{const R=rcv,o=[];let n=0;rcv=(...a)=>{n++;return R(...a)};for(const d of[.85,.72,.6,.72,.85,1]){n=0;const s0=pxScale(),D=DCACHE;DRS=d;DRSP=1;await new Promise(r=>setTimeout(r,1200));o.push([d,n,pxScale()===s0,D===DCACHE,cv.width])}rcv=R;return o})()")
     T('a step keeps the pictures',all(x[2] and x[3] and x[1]<=20 for x in r),r);T('the canvas does get smaller',r[2][4]<r[0][4]<r[5][4],[x[4] for x in r])
     for d in('1','.6'):

@@ -71,7 +71,7 @@ let HCL=0,HCT=0;const HBLANK={cv:document.createElement('canvas'),em:[],B:HB1,st
 function hCrowd(id,t){HOS.set(id,t);if(t-HOT>500||t<HOT){HOT=t;let n=0;for(const[k,u]of HOS){if(t-u>1000||u>t)HOS.delete(k);else n++}HOC=n;for(const k in HAU)if(t-HAU[k].t>4000)delete HAU[k];const L=HOC>10?2:HOC>3?1:0;/* goes up at once, comes down after 5 s, so people walking in and out do not switch the steps */if(L>=HCL){HCL=L;HCT=t}else if(t-HCT>5000||t<HCT){HCL=L;HCT=t}}return Math.max(HOC,1)}
 function hDrop(M,k,F){M.delete(k);F.gone=1;if(HPL.length<6)HPL.push(F.cv);else F.cv.width=0}
 /* v0.9.9931: HTN = the picture is a hit flash (white, then red), HWM = made ahead of time (no ring, no marks) */
-let HTN=0,HWM=0;
+let HTN=0,HWM=0,HMF=null,HMK='',HMT=0;/* HMF = my last picture, HMK = its look and kind, HMT = when one was last made */
 function hStore(c,o,t,S,atk,busy,wq,mine,id){const C=mine?0:HCL,hu=o.huT?t-o.huT:1e9,hh=hu>=0&&hu<380&&!(C&&(o.mv||o.sit||o.castP!=null)),fm=WFLY?+o.__flyM||0:0,fk=!WFLY?'':fm<(C?.5:.06)?'f0':fm>(C?.5-1e-9:.92)?'f1':0;if(fk===0||window.__nostore||(o.sit&&(o.vd||o.castP!=null||atk))||(!mine&&(jyJob(c)||window.__nostoreo))||(o.chT&&t-o.chT<1100)||(hh&&(o.mv||o.sit||o.castP!=null))||(o.emo&&o.et&&t-o.et<3000)||(o.jyA&&t-o.jyA.t<1200))return null;
  const cr=mine?0:hCrowd(id,t);if(cr>HOMAX)return null;const cast=o.castP!=null&&!atk;if(cast&&o.mv)return null;if(atk&&o.castP!=null)return null;
  const lv=chLv(o),L0=CLS[c]&&CLS[c].base||c,sg=!!(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'),NH=wt0(c,o)==='katar'||jyJob(c),h3=NH?o.h3P:null,hd=h3&&atk?h3.t-o.atkA:0;/* only these two look at the three-hit pose while the body is drawn; for the rest it is a tilt outside the picture */let st,tb,tl,wk=0,at=-1e9,h2=null,ht=0,sA=1e4;
@@ -87,12 +87,13 @@ function hStore(c,o,t,S,atk,busy,wq,mine,id){const C=mine?0:HCL,hu=o.huT?t-o.huT
   tl=o.sit?640:sg&&SIGLG[o.ws]?600:L0==='mg'?520:L0==='ac'?900:L0==='mc'?760:640;const P=tl*6.283185307,mv=ga>=600&&ga<950&&!C,n=mv?3:Math.round(P/(C>1?500:ga<600?(mine?170:260):mine?75:C?260:130)),i=Math.min(n-1,Math.floor((t%P)/P*n)),j=mv?Math.floor((ga-600)/70):0;tb=Math.round(4e6/P)*P+(i+.5)/n*P;if(ga<600)sA=0;else if(mv)sA=600+(j+.5)*70;st=(o.sit?'s':ga<600?'b':mv?'t'+j+'.':'i')+i+'/'+n}
  const jy=jyJob(c)?(o.jyn|0)+'.'+(me.jyS|0)+'.'+(me.jmh|0):'',key=pcLook(c,o)+'|'+S.toFixed(3)+'|'+(o.__w?1:0)+NOSH+NOGLW+(LK>0?'k':'')+NORIM+HTN+jy+'|'+fk+st;
  const MP=mine?HFS:HFO;let F=MP.get(key);if(F){MP.delete(key);MP.set(key,F)}else{const pv=HLD.get(id);if(!mine){if(HLB<=0){if(pv&&pv.F&&!pv.F.gone&&pv.S===S&&pv.look===c+(o.skn||'')&&t-pv.t<(C>1?900:C?600:260)&&t>=pv.t){HLN++;return hAu(pv.F,o,t,S,mine)}/* somebody who has no picture yet waits for a free frame; the name shows meanwhile */if(C&&!(pv&&pv.F)){HLN++;return HBLANK}}HLB--}
+  const mk=mine?key.slice(0,key.length-st.length)+st[0]:'';if(mine){const d=t-HMT;if(!HWM&&HMF&&!HMF.gone&&HMF.S===S&&HMK===mk&&d>=0&&d<(atk||hh?42:o.mv?70:130))return hAu(HMF,o,t,S,mine);if(!HWM)HMT=t}
   F={cv:HPL.pop()||document.createElement('canvas')};const sv=[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM],k=sigKey(o),s0=SIGT.get(k),h0=HTL;o.atkA=at;o.h3P=h2;o.wk=wk;o.huT=ht;if(fk){o.__flyT=tb;o.__flyM=fk==='f1'?1:0}if(sg)SIGT.set(k,atk||hh||o.mv?tb:tb-sA);HTL=tl||1e-9;
   if(!mine)F.B=HB1;try{F.em=hRend(F.cv,S,o,()=>drawChar0(c,o,tb),F.B)}finally{HTL=h0;[o.atkA,o.h3P,o.wk,o.huT,o.__flyT,o.__flyM]=sv;if(sg){if(s0===undefined)SIGT.delete(k);else SIGT.set(k,s0)}}
   if(HTN&&hh){const q=F.cv.getContext('2d');q.save();q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-atop';q.fillStyle=st.endsWith('w')?'rgba(255,255,255,.7)':'rgba(255,60,50,.28)';q.fillRect(0,0,F.cv.width,F.cv.height);q.restore()}
   F.S=S;F.b=F.cv.width*F.cv.height*4;HFN++;MP.set(key,F);if(mine){HFB+=F.b;while(HFB>HFMAX&&HFS.size>1){const[k0,f0]=HFS.entries().next().value;HFB-=f0.b;hDrop(HFS,k0,f0)}}else{HOB+=F.b;while(HOB>HOMEM*1048576&&HFO.size>1){const[k0,f0]=HFO.entries().next().value;HOB-=f0.b;hDrop(HFO,k0,f0)}}}
  if(!mine){if(HLD.size>=40)for(const[k,v]of HLD)if(t-v.u>3000||HLD.size>=40){HLD.delete(k);if(HLD.size<30)break}}
- if(HWM)return F;
+ if(HWM){HMT=Math.max(HMT,HWR);return F}if(mine){HMF=F;HMK=key.slice(0,key.length-st.length)+st[0]}
  if(!mine)HLD.set(id,{F,S,cv:F.cv,look:c+(o.skn||''),t,u:t,st:1});
  return hAu(F,o,t,S,mine)}
 /* the ring on the ground, shared by everyone with the same refine level */
@@ -100,7 +101,8 @@ function hAu(F,o,t,S,mine){F.au=null;if(o.ar>=7&&!WFLY){const ak=o.ar+'|'+S.toFi
 function hPut(A,o,S,M0){const fl=(o.f||1)<0?-1:1;g.save();if(fl<0)g.scale(-1,1);g.drawImage(A.cv,HBX,HBY,A.cv.width/S,A.cv.height/S);if(LK>0){const M=g.getTransform();for(const a of A.em){if(EMQ.length>=400)break;const r=Object.assign({},a);r.M=mMul(M,a.M);r.A=g.globalAlpha;EMQ.push(r)}}g.restore()}
 /* pictures of the swing and of being hit are made while you stand near monsters, one now and then, so the first blows of a fight do not stutter */
 let HWK='',HWI=0,HWT=0,HMS=0;/* HMS = scale of my last upright picture: a leaning or squashed body (three-hit pose) uses the same pictures */
-function hWarm(c,o,t,S,id){if(HTN||t-HWT<90&&t>=HWT||o.huT&&t-o.huT<1500||o.atkA&&t-o.atkA<1200||wt0(c,o)==='katar'||jyJob(c))return;const key=pcLook(c,o)+'|'+S.toFixed(3)+(LK>0?'k':'')+(o.__w?1:0);if(key!==HWK){HWK=key;HWI=0}
+let HWR=0;
+function hWarm(c,o,t,S,id){HWR=t;if(HTN||t-HWT<110&&t>=HWT||t-HMT<40&&t>=HMT||o.huT&&t-o.huT<1500||o.atkA&&t-o.atkA<1200||wt0(c,o)==='katar'||jyJob(c))return;const key=pcLook(c,o)+'|'+S.toFixed(3)+(LK>0?'k':'')+(o.__w?1:0);if(key!==HWK){HWK=key;HWI=0}
  const na=chLv(o)>=10?2:1,sg=!!(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'),A1=20+16*na,N=A1+(sg?15:0);if(HWI>=N)return;if(!HWI&&(!mobs.size||TOWN&&Math.hypot(me.x-TOWN.x,me.y-TOWN.y)<420)){HWT=t+400;return}
  const pn=NOSH,ph=HTN;HWT=t;HWM=1;try{for(let z=0;z<4&&HWI<N;z++){const i=HWI++,n0=HFN,o2=Object.assign({},o,{atkA:-1e9,huT:0,chT:0,emo:0,castP:null,h3P:null,mv:false});let t2;
   if(i<20){const f=i<7,k=f?i:i-7;if(!f&&k<6)continue;NOSH=f?1:pn;HTN=f?1:0;o2.huT=5e6;t2=5e6+(k+.5)*30;hStore(c,o2,t2,S,false,true,-1,true,id)}

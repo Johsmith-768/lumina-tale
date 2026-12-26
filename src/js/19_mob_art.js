@@ -27,10 +27,12 @@ function hueRot(c,w,h,deg){try{const im=c.getImageData(0,0,w,h),d=im.data,a=deg*
  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const r=d[i],g2=d[i+1],b=d[i+2];d[i]=r*m[0]+g2*m[1]+b*m[2];d[i+1]=r*m[3]+g2*m[4]+b*m[5];d[i+2]=r*m[6]+g2*m[7]+b*m[8]}c.putImageData(im,0,0)}catch(e){}}
 const BWQ=[],BWS=new Set();let BWM='';
 function bWarmTick(){if(!MAP||!me)return;if(BWM!==MAP.id){BWM=MAP.id;BWQ.length=0;BWS.clear()}
+ if(ENT.on&&ENT.n===1){const L=[...mobs.values()].map(m=>[Math.hypot(m.rx-me.x,m.ry-me.y),m.t]).sort((a,b)=>a[0]-b[0]);if(!L.length)for(const b of BANDS||[])for(const q of b.t||[])L.push([0,q[0]]);/* not the host: the monsters come a moment later */
+  for(const[d,ti]of L){if(BWS.has('m'+ti)||!MT[ti])continue;BWS.add('m'+ti);for(let q=0;q<MFR;q++){BWQ.push(['m',ti,q]);if(d<650)ENT.need++}}}
  if(!BWQ.length&&(bWarmTick.n=(bWarmTick.n|0)+1)%30===0){for(const m of mobs.values()){const ti=m.t;if(BWS.has('m'+ti))continue;BWS.add('m'+ti);for(let q=0;q<MFR;q++)BWQ.push(['m',ti,q])}
   const wk=new Set();try{const k=WEV[lookEv(me)];if(k)wk.add(k)}catch(e){}for(const o of others.values()){const k=o.p&&WEV[o.p.ey];if(k)wk.add(k)}for(const k of wk){if(BWS.has('w'+k))continue;BWS.add('w'+k);for(let f=0;f<WNF;f++)for(const far of[0,1])BWQ.push(['w',k,f,far])}}
  if(!BWQ.length||document.hidden)return;const t0=performance.now();let n=0;
- while(BWQ.length&&n<2&&performance.now()-t0<4){const j=BWQ.shift();n++;try{if(j[0]==='m'){const T=MT[j[1]];if(T){SPB=1;mobSprite(T,j[1],j[2])}}else{const W=WNG[j[1]];if(W){SFCB=1;wingFrame(j[1],W,j[2]*WPER/WNF+1,!!j[3],sfcKs())}}}catch(e){}}}
+ const cov=ENT.on;if(!cov&&SPB<=0)return;/* this frame already made one */while(BWQ.length&&(cov?performance.now()-t0<22:n<1)){const j=BWQ.shift();n++;if(cov)ENT.need--;try{if(j[0]==='m'){const T=MT[j[1]];if(T){SPB=1;mobSprite(T,j[1],j[2])}}else{const W=WNG[j[1]];if(W){SFCB=1;wingFrame(j[1],W,j[2]*WPER/WNF+1,!!j[3],sfcKs())}}}catch(e){}}}
 function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if(MSPR.size>320)MSPR.clear();msprMap=mk}const key=ti*16+q+kx*1e6;let S=MSPR.get(key);if(S)return S;
  if(SPB<=0)for(let k=1;k<MFR;k++){const f=MSPR.get(ti*16+(q+k)%MFR+kx*1e6);if(f)return f}SPB--;
  const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24+(T.bx||(mini&&GHK.has(T.dv)?18:0)))*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
