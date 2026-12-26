@@ -72,7 +72,7 @@ function hCrowd(id,t){HOS.set(id,t);if(t-HOT>500||t<HOT){HOT=t;let n=0;for(const
 /* every 20 s: pictures nobody has asked for in a while go (my old outfit after 1 min, people who left after 1 min, wings and small baked things after 2 min), and big scenery of places I left 90 s ago */
 let HLKC='',picAw={};function picSweep(){const t=now();for(const[k,F]of HFS)if(t-F.u>60000&&HLKC&&!k.startsWith(HLKC)&&F!==HMF){HFB-=F.b;hDrop(HFS,k,F)}for(const[k,F]of HFO)if(t-F.u>60000){HOB-=F.b;hDrop(HFO,k,F)}
  for(const[k,c]of SFC)if(t-(c.u||0)>120000){SFC.delete(k);SFCPX-=c.width*c.height}for(const[k,P]of EWP)if(t-P.t>8000){P.cv.width=0;EWP.delete(k)}
- if(me&&MAP){const z=(o,k)=>{if(o&&o[k]){o[k].width=0;o[k]=null}};const away=(k,here)=>{if(here||!picAw[k])picAw[k]=t;return t-picAw[k]>90000};if(away('o',MAP.oasis))z(OAS,'cv');if(away('g',MAP.garden))z(BFG,'cv');if(away('p',MAP.id==='peak')){z(PKM,'O');z(PKM,'PV');if(PKM.T){for(const c of PKM.T.values())c.width=0;PKM.T.clear()}}}}
+ if(me&&MAP){const z=(o,k)=>{if(o&&o[k]){o[k].width=0;o[k]=null}};const away=(k,here)=>{if(here||!picAw[k])picAw[k]=t;return t-picAw[k]>90000};if(away('o',MAP.oasis))z(OAS,'cv');if(away('g',MAP.garden))z(BFG,'cv');if(away('p',MAP.id==='peak')){if(PKM.stop)PKM.stop();z(PKM,'O');z(PKM,'PV');if(PKM.T){for(const c of PKM.T.values())c.width=0;PKM.T.clear()}}}}
 setInterval(()=>{try{if(!document.hidden)picSweep()}catch(e){}},20000);
 function hDrop(M,k,F){M.delete(k);F.gone=1;if(HPL.length<6)HPL.push(F.cv);else F.cv.width=0}
 /* v0.9.9931: HTN = the picture is a hit flash (white, then red), HWM = made ahead of time (no ring, no marks) */

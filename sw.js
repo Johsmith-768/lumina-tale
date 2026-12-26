@@ -1,7 +1,7 @@
 /* Lumina Tale service worker (v0.9.9945). VER is filled in by build.py, so every release brings a new worker.
    One release = one box: the page, its code and the icons are taken together, so a page never meets the code of another release.
    With a line the page always comes from the net; the box is used only when the net fails or says nothing for 6 s. Firebase and fonts are never touched. */
-const VER='0.9.9946',BOX='lumina-'+VER,CODE=['js/game-'+VER+'.js'],FILES=['./',...CODE,'manifest.webmanifest','icons/icon-192.png'];
+const VER='0.9.9947',BOX='lumina-'+VER,CODE=['js/game-'+VER+'.js'],FILES=['./',...CODE,'manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(BOX).then(async c=>{await c.addAll(CODE.concat(FILES.slice(2)));const r=await fetch('./',{cache:'no-cache'}),t=await r.clone().text();if(!r.ok||!t.includes('game-'+VER+'.js'))throw Error('page of another release');await c.put('./',r)}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('lumina-')&&k!==BOX).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),s=new URL(self.registration.scope);if(q.method!=='GET'||u.origin!==s.origin||!u.pathname.startsWith(s.pathname))return;const p=u.pathname.slice(s.pathname.length);

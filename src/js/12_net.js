@@ -30,7 +30,7 @@ const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;
 const ENT={on:0,t0:0,n:0,need:0};
 function entBegin(){glyWarm();ENT.on=1;ENT.t0=performance.now();ENT.n=0;ENT.need=0;const k=ENT.t0;setTimeout(()=>{if(ENT.on&&ENT.t0===k)entEnd()},1600)/* no frames (hidden tab): open anyway */}
 function entEnd(){ENT.on=0;fadeEl.style.transition='opacity .25s';fadeEl.style.opacity='0'}
-function entTick(){if(!ENT.on)return;const d=performance.now()-ENT.t0;ENT.n++;if(d>800||(d>200&&ENT.n>2&&ENT.need<=0&&!PWQ.length))entEnd()}
+function entTick(){if(!ENT.on)return;const d=performance.now()-ENT.t0;ENT.n++;if(d>(MAP&&MAP.peak&&!PKM.O?1400:800)||(d>200&&ENT.n>2&&ENT.need<=0&&!PWQ.length&&!(MAP&&MAP.peak&&!PKM.O)))entEnd()}
 async function warp(id,x,y){if(warping||!MAPS[id]||!me)return;if(me.lfk&&!me.dead){if(now()>lfWarnT){lfWarnT=now()+2500;toast('ลงจากจักรกลก่อนถึงจะวาร์ปได้')}return}if(me.vd)vendClose();warping=true;fadeEl.style.transition='opacity .15s';fadeEl.style.opacity='1';
  const old=rm;rm=null;others.clear();hostPeer=myPeer;joinTok++;if(old)Promise.resolve().then(()=>old.leave()).catch(()=>{});
  await new Promise(r=>setTimeout(r,180));

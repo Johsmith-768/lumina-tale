@@ -49,7 +49,7 @@ const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id)
 const ICQ={t:0,ms:0,w:0},IC0="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E#ic=";
 const iconURL=id=>{if(iconU[id]||window.__icnow)return icMake(id);const n=performance.now();if(n-ICQ.t>40){ICQ.t=n;ICQ.ms=0}if(ICQ.ms<14){const u=icMake(id);ICQ.ms+=performance.now()-n;ICQ.t=performance.now();return u}if(!ICQ.w){ICQ.w=1;setTimeout(icFill,0)}return IC0+encodeURIComponent(id)};
 function icFill(){ICQ.w=0;const a=performance.now();for(const e of document.querySelectorAll('img[src*="#ic="]')){const id=decodeURIComponent(e.getAttribute('src').split('#ic=')[1]);if(IT[id])e.src=icMake(id);else e.removeAttribute('src');if(performance.now()-a>9){ICQ.w=1;setTimeout(icFill,12);return}}}
-setInterval(()=>{if(!me||document.hidden||vPerf>24||fpWarm(performance.now())||me.atkA&&now()-me.atkA<2500)return;const x=me.inv.find(x=>IT[x.id]&&!iconU[x.id]);if(!x)return;const f=()=>icMake(x.id);if(window.requestIdleCallback)requestIdleCallback(d=>{if(d.timeRemaining()>6||d.didTimeout)f()},{timeout:4000});else f()},350);
+setInterval(()=>{if(!me||document.hidden||vPerf>24||fpWarm(performance.now())||me.atkA&&now()-me.atkA<2500||me.mv||me.at||!$('#dlg').hidden)return;const x=me.inv.find(x=>IT[x.id]&&!iconU[x.id]);if(!x)return;const f=()=>icMake(x.id);if(window.requestIdleCallback)requestIdleCallback(d=>{if(d.timeRemaining()>6||d.didTimeout)f()},{timeout:4000});else f()},350);
 
 /* ---------- frame ---------- */
 /* networked things are drawn ~IDELAY ms in the past, interpolated between received snapshots */
