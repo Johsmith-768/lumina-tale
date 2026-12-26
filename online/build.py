@@ -1,13 +1,18 @@
 # Build the public (Firebase) version of the game from the Claude build (../dist.html).
 #   python3 build.py         -> index.html   (real Firebase SDK from gstatic)
-#   python3 build.py test    -> test.html    (fakefb.js test double, for local tests)
+#   python3 build.py test    -> test.html    (fakefb.js test double, for local tests; one file)
+#   python3 build.py stest   -> stest/index.html + js/ (the public shape with the test double)
+# v0.9.9940: the public page is small and the code is in js/game-VER.js, English in js/en-VER.js (fetched only for English).
+#   The browser keeps those files and, after a few visits, their compiled form; a script inside the page is compiled anew each time.
+#   ship.sh keeps the files of the last versions for pages opened from an old copy; a missing one reloads the page once.
 import sys,re,json
 import os;P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 s=open(sys.argv[2] if len(sys.argv)>2 else P+'dist.html').read()
 cfg=open(P+'online/firebase-config.js').read()
 cfg=cfg[cfg.index('{'):cfg.rindex('}')+1]
 shim=open(P+'online/fbshim.js').read()
-test=len(sys.argv)>1 and sys.argv[1]=='test'
+split=len(sys.argv)<2 or sys.argv[1]!='test'
+test=len(sys.argv)>1 and sys.argv[1] in('test','stest')
 V='10.14.1'
 if test:
     sdk='<script>'+open(P+'online/fakefb.js').read()+'</script>'
@@ -19,5 +24,20 @@ M='<canvas id="cv">'
 assert s.count(M)==1
 s=s.replace(M,inj+M,1)
 s=s.replace('<title>Lumina Fields Online</title>','<title>Lumina Tale</title>')
-out=sys.argv[3] if len(sys.argv)>3 else P+'online/'+('test.html' if test else 'index.html')
+out=sys.argv[3] if len(sys.argv)>3 else P+'online/'+(('stest/index.html' if split else 'test.html') if test else 'index.html')
+if split:
+    D=os.path.dirname(os.path.abspath(out))+'/js/';os.makedirs(D,exist_ok=True)
+    for f in os.listdir(D):os.remove(D+f)
+    i=s.rindex('<script>');j=s.index('</script>',i);code=s[i+8:j];v=re.search(r"\bVER='([\d.]+)'",code)[1]
+    m=re.search(r"const L_EN=LANG==='en'\?JSON\.parse\((\".*?[^\\]\")\):\{\};\n",code);assert m,'english'
+    en=json.loads(m[1].replace('<\\/','</'));json.loads(en)
+    code=code[:m.start()]+"const L_EN=window.L_EN0||{};\n"+code[m.end():]
+    open(D+f'game-{v}.js','w').write(code);open(D+f'en-{v}.js','w').write('window.L_EN0='+en.replace('\u2028',' ').replace('\u2029',' ')+';')
+    miss="(function(){try{if(sessionStorage.lgR)return;sessionStorage.lgR=1}catch(e){}location.replace(location.pathname+'?r='+Date.now()+location.hash)})()"
+    tail=("<script>(function(){var l='';try{l=localStorage.getItem('lumina-lang')||''}catch(e){}if(l!=='th'&&l!=='en')l=/^th/i.test(navigator.language||'')?'th':'en';if(l==='en')document.write('<script src=\"js/en-"+v+".js\"><\\/script>')})()</script>"
+      f'<script src="js/game-{v}.js" onerror="{miss}" onload="try{{sessionStorage.removeItem(\'lgR\')}}catch(e){{}}"></script>')
+    s=s[:i]+tail+s[j+9:]
+    pre=f'<link rel="preload" as="script" href="js/game-{v}.js">'
+    if not test:pre+=''.join(f'<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/{V}/firebase-{x}-compat.js">' for x in ('app','auth','database'))
+    s=s.replace('<title>',pre+'<title>',1)
 open(out,'w').write(s);print('wrote',out,len(s))
