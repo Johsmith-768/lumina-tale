@@ -19,7 +19,7 @@ const GPC=[['ไม่มีเงาเรือง',{ns:1}],['ไม่มี�
 function gpuProbe(){if(GP.on)return;GP.on=1;GP.ng=NOGLW;NOGLW=0;GP.fc=FPSC;FPSC=0;GP.res=[];GP.base=[];GP.lc=0;const CE=document.createElement;document.createElement=function(n){if(n==='canvas')GP.lc=performance.now();return CE.apply(this,arguments)};gpPanel('กำลังทดสอบ… อยู่นิ่งๆ ไม่ต้องแตะจอ (~1-2 นาที)');
  const seq=[];for(let i=0;i<GPC.length;i++){seq.push([-1,{}]);seq.push([i,GPC[i][1]])}
  let s=-1,t0=0,phase=0,cur=null;
- const fin=()=>{document.createElement=CE;gpSet({});NOGLW=GP.ng||0;FPSC=GP.fc||0;GP.on=0;gpPanel();try{localStorage.setItem('lumina-gpuprobe',JSON.stringify({t:Date.now(),ua:navigator.userAgent,ver:VER,gfx:GFX,res:GP.res}))}catch(e){}};
+ const fin=()=>{document.createElement=CE;gpSet({});NOGLW=GP.ng||0;FPSC=GP.fc||0;GP.on=0;GP.tst=null;GW.cb=t=>{GP.tst=t;if(GP.el)gpPanel()};GW.ask=1;gpPanel();try{localStorage.setItem('lumina-gpuprobe',JSON.stringify({t:Date.now(),ua:navigator.userAgent,ver:VER,gfx:GFX,res:GP.res}))}catch(e){}};
  const tick=ts=>{if(!GP.on)return;FPSC=0;
   if(s<0||(phase?ts-t0>3000:ts-t0>1000&&(ts-GP.lc>700||ts-t0>6000))){
    if(phase&&cur){const sec=(ts-t0)/1000,fps=GP.fr/sec,dr=GP.dn?GP.dr/GP.dn:0,ok=GP.fr?GP.ok*100/GP.fr:0;
@@ -33,5 +33,5 @@ function gpPanel(msg){let e=GP.el;if(!e){e=GP.el=document.createElement('div');e
  const c=(v,a,b)=>v>=a?'#7dffa0':v>=b?'#ffd36a':'#ff7a7a',sg=v=>(v>=0?'+':'')+v.toFixed(0),
   rows=GP.res.map(r=>`${r[0].padEnd(14,' ')} ${r[1].toFixed(0).padStart(3)}  ${r[2].toFixed(0).padStart(3)}  <span style="color:${c(r[3],5,-2)}">${sg(r[3]).padStart(4)}</span>  ${r[4].toFixed(1).padStart(5)}  ${r[5].toFixed(0).padStart(3)}%`).join('\n'),
   bs=GP.base.length?`ปกติ ${GP.base[0].toFixed(0)} → ${GP.base[GP.base.length-1].toFixed(0)} fps (ตกลง = เครื่องร้อน)`:'';
- e.innerHTML=`<b>🧪 ทดสอบการ์ดจอ</b> v${VER} · กราฟิก ${['ต่ำ','กลาง','สูง'][GFX]} · ${innerWidth}x${innerHeight} @${devicePixelRatio}\n${msg||(GP.on?'กำลังทดสอบ…':'เสร็จแล้ว · แคปจอส่งให้ทีมได้เลย')}\n${bs}\n<span style="color:#9aa6c8">ชุดทดสอบ        FPS ปกติ  ต่าง   วาด ทันเวลา</span>\n${rows}${GP.on?'':'\n<button id="gpX" style="margin-top:8px;width:100%">ปิด</button>'}`;
+ e.innerHTML=`<b>🧪 ทดสอบการ์ดจอ</b> v${VER} · กราฟิก ${['ต่ำ','กลาง','สูง'][GFX]} · ${innerWidth}x${innerHeight} @${devicePixelRatio}\n${msg||(GP.on?'กำลังทดสอบ…':'เสร็จแล้ว · แคปจอส่งให้ทีมได้เลย')}\n${bs}\n<span style="color:#9aa6c8">ชุดทดสอบ        FPS ปกติ  ต่าง   วาด ทันเวลา</span>\n${rows}${GP.on?'':(GP.tst?`\nคำสั่งเดี่ยว ms · สี ${GP.tst.fill} · ลาย ${GP.tst.pat} · ภาพ ${GP.tst.cpu}/${GP.tst.gpu}\n${esc(smoGpu())}`:'')+(gwLog.length?'\n⚠️ '+esc(gwLine()):'')}${GP.on?'':'\n<button id="gpX" style="margin-top:8px;width:100%">ปิด</button>'}`;
  const x=e.querySelector('#gpX');if(x)x.onclick=()=>{e.remove();GP.el=null}}

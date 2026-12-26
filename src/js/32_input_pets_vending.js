@@ -12,7 +12,7 @@ $('#chatIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Ente
 /* ---------- input ---------- */
 function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-W/2)/Z+cam.x,y:(e.clientY-r.top-H/2)/Z+cam.y}}
 let hold=false;
-cv.addEventListener('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=toWorld(e);hold=true;me.sweep=0;
+cvOn('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=toWorld(e);hold=true;me.sweep=0;
  for(const n of NPCS)if(dist(p.x,p.y,n.x,n.y-26)<34){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}
  if(TGR&&me.at&&mobs.get(me.at)&&mobs.get(me.at).t===TGR.ti&&p.x>=TGR.x0&&p.x<=TGR.x1&&p.y>=TGR.y0&&p.y<=TGR.y1){hold=false;mobInfo(TGR.ti);return}
  if(dist(p.x,p.y,me.x,me.y-26)<20&&!me.at&&!me.cast){hold=false;toggleSit();return}
@@ -22,7 +22,7 @@ cv.addEventListener('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.s
  let best=null,bd=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,m.ry-T.r*(T.boss?2:1));if(d<T.r*(T.boss?2.2:1)+30&&d<bd){bd=d;best=m}}
  if(best){if(me.at!==best.id)me.pend='';me.at=best.id;me.lk=0;me.melee=0;me.npc=null;me.pick=0;hold=false;if(isCaster()){const ms=mainSpell();if(ms){if(!me.cast)useSk(ms)}else if(now()>(me.msWarn||0)){me.msWarn=now()+6000;toast('อัปเวทโจมตีก่อน แล้วตั้ง "เวทหลัก" ในหน้าสกิล')}}return}
  if(JS&&JS.on&&JS.id!==e.pointerId)return;if(me.cast){me.cast=null;toast('ยกเลิกการร่าย')}{const tn=now();if(me.at&&me.lk&&tn-(me.gt||0)<380){me.at=0;me.lk=0;toast('ปลดล็อกเป้าแล้ว')}else if(me.at)me.lk=1;me.gt=tn}me.pend='';me.npc=null;me.pick=0;me.mvCmd=0;me.melee=0;me.tx=p.x;me.ty=p.y;addFx('click',p.x,p.y,0,0,450)});
-cv.addEventListener('pointermove',e=>{if(joyMove(e))return;if(!hold||!me||me.dead||me.cast)return;const p=toWorld(e);me.tx=p.x;me.ty=p.y});
+cvOn('pointermove',e=>{if(joyMove(e))return;if(!hold||!me||me.dead||me.cast)return;const p=toWorld(e);me.tx=p.x;me.ty=p.y});
 addEventListener('pointerup',e=>{hold=false;joyUp(e)});addEventListener('pointercancel',e=>{hold=false;joyUp(e)});
 $('#bRes').onclick=respawn;
 addEventListener('keydown',e=>{if(!me||(e.target.tagName==='INPUT'&&e.target.type!=='range'))return;const k=e.key.toLowerCase();

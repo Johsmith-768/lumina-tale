@@ -75,6 +75,7 @@ js/32c_petol.js
 js/32d_rarepet.js
 js/32b_joystick.js
 js/33_gfx_salon_guide.js
+js/33b_gpu_lost.js
 js/34_story.js
 js/34b_murals.js
 js/35_templar.js
