@@ -11,7 +11,7 @@
 Object.assign(IT,ITJ.asani);JIC.ah='⚡';JIC.gd='🛡️';
 const AHT=MT.length;MT.push({n:'อสนีกาฬ',lv:60,hp:100000,atk:0,exp:0,jx:0,sp:150,ag:0,d:'ahunt',r:42,h:110,el:'a',sz:'l',rc:'brute',dr:[],minion:1,ahu:1});
 const AHID=-777,AHDUR=180000,AHCD=7200000,AHSAY=['ไป!','ยังไม่ถึงเวลาของเจ้า','ข้าจะรับไว้เอง','วิ่ง! อย่าหันกลับมา'];
-const AH={s:0,t:0,end:0,m:null,mapId:'',lost:0,hp:0,mhp:0,kt:[],chk:0,g:null,gk:0,gr:0,fe:null,gf:0,ef:0,fr:[]};
+const AH={s:0,pre:0,t:0,end:0,m:null,mapId:'',lost:0,hp:0,mhp:0,kt:[],chk:0,g:null,gk:0,gr:0,fe:null,gf:0,ef:0,fr:[]};
 /* how each guardian helps: hold = ms without damage and the hunter held, spd / run = speed and ms, sp = part of the max SP given back */
 const AHG=[{k:'a',hold:9000,spd:1.4,run:9000,sp:0,s:'🛡 ใครบางคนยืนขวางไว้ ไม่ถอยสักก้าว… หนีไป!'},{k:'b',hold:6000,spd:1.6,run:12000,sp:0,s:'🛡 ใครบางคนรับสายฟ้าแทนคุณ ลมพัดส่งหลังคุณ… วิ่ง!'},{k:'c',hold:6000,spd:1.4,run:8000,sp:.5,s:'🛡 ใครบางคนรับสายฟ้าแทนคุณ ตามดาวบนพื้นไป!'}],AHGP=[.4,.7,1];
 const ahWay=()=>{const p=MAP.id==='field'?TOWN:sqWay('field');let a=p?Math.atan2(p.y-me.y,p.x-me.x):0;const m=AH.m;if(m&&dist(m.x,m.y,me.x,me.y)<460){const h=Math.atan2(m.y-me.y,m.x-me.x),d=Math.atan2(Math.sin(a-h),Math.cos(a-h));if(Math.abs(d)<1.1)a=h+(d<0?-1.1:1.1)}/* never past the hunter */return a};
@@ -25,7 +25,7 @@ function ahHP(){const L=me.lv,a=MT.filter(T=>T&&!T.boss&&!T.mini&&!T.minion&&!T.
  const med=a.length?a[a.length>>1]:Math.max(2000,L*120);return Math.max(60000,Math.round(med*30))}
 
 /* ---------- flow ---------- */
-function ahWarn(){if(AH.s)return;AH.s=1;AH.t=now()+10000;sfx('zap');bBanner('⚡ มีบางอย่างจ้องมองคุณอยู่…','ฟ้าคำราม · อีก 10 วินาที','#9fd8ff');ahEdge(1);sys('⚡ ฟ้าคำรามอยู่ไกลๆ… มีบางอย่างกำลังตามกลิ่นคุณ')}
+function ahWarn(){if(AH.s)return;AH.pre=0;AH.s=1;AH.t=now()+10000;sfx('zap');bBanner('⚡ มีบางอย่างจ้องมองคุณอยู่…','ฟ้าคำราม · อีก 10 วินาที','#9fd8ff');ahEdge(1);sys('⚡ ฟ้าคำรามอยู่ไกลๆ… มีบางอย่างกำลังตามกลิ่นคุณ')}
 function ahStart(){AH.s=2;AH.rd=0;AH.gr=0;AH.gk=(R()*3)|0;if(ahMe().gd!==new Date().toDateString()||AH.gf){const k=AHG[AH.gk].k;let n=0;const f=()=>{try{if(!GD3.warm(k,n++))setTimeout(f,350)}catch(e){}};setTimeout(f,1200)}AH.end=now()+AHDUR;const lv=Math.min(160,me.lv+5);AH.mhp=AH.hp=ahHP();AH.hl=new Map();Object.assign(MT[AHT],{lv,hp:AH.mhp});ahMe().cd=Date.now()+AHCD;ahSpawn();
  bBanner('⚡ อสนีกาฬ ออกล่า!','หนีเข้าเมือง · รอดให้ครบ 3 นาที · หรือล้มมัน','#9fd8ff');sfx('mvp');shake=Math.max(shake,8);ahEdge(2)}
 function ahSpawn(){const a=R()*6.283;let x=cl(me.x+Math.cos(a)*620,80,WS-80),y=cl(me.y+Math.sin(a)*620,80,WS-80);
@@ -79,7 +79,7 @@ function ahTick(dt){if(!me||!MAP)return;const t=now();ahArtTick(t);ahRemTick(dt)
  if(AH.fe&&t>AH.fe.until)AH.fe=null;
  if(AH.fe&&AH.fe.map===MAP.id&&!me.dead&&dist(me.x,me.y,AH.fe.x,AH.fe.y)<46&&!(AH.g&&!AH.g.out)){addItem('ah_feather');toast('✨ ได้รับ ขนนกทอง');sfx('pick');AH.fe=null;save()}
  if(AH.g){const G=AH.g;if(!G.out&&t-G.hit>1500&&AH.m){G.hit=t;sfx('zap');shake=Math.max(shake,3)}if(!G.out&&(t>G.until||dist(me.x,me.y,G.x,G.y)>520)){G.out=t;for(let i=0;i<16;i++)addFx('pt',G.x,G.y-50,(R()-.5)*160,-R()*200,700+R()*300,{c:['#fff6c0','#ffd84a','#ffffff'][i%3]})}if(G.out&&t>G.out+600)AH.g=null}
- if(AH.s===0){if(t>AH.chk){AH.chk=t+600000;if(ahElig()&&R()<1/8)ahWarn()}return}
+ if(AH.s===0){if(AH.pre>0){if(t>=AH.pre){AH.pre=0;if(ahElig())ahWarn()}return}/* decided, but shown 36 s later: its pictures are made one by one meanwhile */if(t>AH.chk){AH.chk=t+600000;if(ahElig()&&R()<1/8)AH.pre=t+36000}return}
  if(me.dead){ahEnd('dead');return}
  if(AH.s===1){if(t>=AH.t){if(ahSafe()){AH.s=0;ahEdge(0);AH.chk=t+600000;return}ahStart()}return}
  if(ahSafe()){ahEnd('safe');return}
