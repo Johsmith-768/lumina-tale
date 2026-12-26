@@ -234,10 +234,10 @@ WNG.prism={au:'255,200,255',n:'ปีกปริซึม',fl:(t,mv)=>Math.sin(
   g.save();g.lineCap='round';g.strokeStyle='#fffaff';g.lineWidth=5;g.beginPath();g.moveTo(1,-1);g.lineTo(18,-21);g.lineTo(36,-31);g.stroke();g.restore()}};
 let WFLY=0;WNG.dragon.st=1;const WEV={ws:'seraph',wd:'dragon',wl:'luna',wa:'astral',wp:'phoenix',wr:'prism'},WST={},WCV=[null,null];
 /* v0.9.9 frame cache: key → canvas drawn once at a resolution bucket; ~24 MB cap, oldest out first; at most 2 builds per frame */
-const SFC=new Map();let SFCB=2,SFCPX=0;
+const SFC=new Map();let SFCB=2,SFCPX=0;const SFCMX=(+navigator.deviceMemory||4)>=6?9e6:6e6;
 function sfcKs(){const M=g.getTransform();return Math.max(1,Math.min(2.5,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2))}
-function sfcGet(key,ks,W,H,X0,Y0,draw){const k=key+'@'+ks;let c=SFC.get(k);if(c)return c;if(SFCB<=0)return null;SFCB--;c=document.createElement('canvas');c.width=Math.ceil(W*ks);c.height=Math.ceil(H*ks);const q=c.getContext('2d'),og=g;g=q;q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);try{draw()}catch(e){}finally{g=og}
- SFC.set(k,c);SFCPX+=c.width*c.height;while(SFCPX>6e6&&SFC.size>1){const[k0,c0]=SFC.entries().next().value;SFCPX-=c0.width*c0.height;SFC.delete(k0)}return c}
+function sfcGet(key,ks,W,H,X0,Y0,draw){const k=key+'@'+ks;let c=SFC.get(k);if(c){if(SFCPX>4.5e6){SFC.delete(k);SFC.set(k,c)}/* nearly full: the ones in use go to the back of the queue */return c}if(SFCB<=0)return null;SFCB--;c=document.createElement('canvas');c.width=Math.ceil(W*ks);c.height=Math.ceil(H*ks);const q=c.getContext('2d'),og=g;g=q;q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);try{draw()}catch(e){}finally{g=og}
+ SFC.set(k,c);SFCPX+=c.width*c.height;while(SFCPX>SFCMX&&SFC.size>1){const[k0,c0]=SFC.entries().next().value;SFCPX-=c0.width*c0.height;SFC.delete(k0)}return c}
 const WNF=6,WPER=1885;
 const WNED={mxjet:1,mxsun:1,w6d:1,w6e:1,w6f:1};/* these have dark plates of their own */
 function wingEdge(k){if(!WNED[k])edgeUnder(g.canvas,.65).put()}
@@ -270,7 +270,7 @@ function emiWing(e,b,L,t){const M=e.M,c=WGC[e.w]||hsl2((t/9)%360,1,.65);let x0=1
  const A=EWC[0],q=A.getContext('2d'),og=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.globalCompositeOperation='lighter';q.setTransform(M.a*RS,M.b*RS,M.c*RS,M.d*RS,(M.e-x0)*RS,(M.f-y0)*RS);
  g=q;try{q.globalAlpha=.22*L;q.drawImage(emiSpr(c),-72,-122,144,134);q.globalAlpha=.28*L;drawWings(e.w,e.o,t,false)}finally{g=og}
  if(b&&!(b.o&&b.o.dead)){const B=EWC[1],r=B.getContext('2d');r.setTransform(1,0,0,1,0,0);r.clearRect(0,0,w,h);r.globalCompositeOperation='source-over';r.globalAlpha=1;r.setTransform(b.M.a*RS,b.M.b*RS,b.M.c*RS,b.M.d*RS,(b.M.e-x0)*RS,(b.M.f-y0)*RS);
-  if(b.hd){const m=b.hd.M;r.setTransform(m.a*RS,m.b*RS,m.c*RS,m.d*RS,(m.e-x0)*RS,(m.f-y0)*RS);r.drawImage(b.hd.cv,HBX,HBY,HBW,HBH)}else{const ns=NOSH,wf=WFLY;g=r;NOSH=1;WFLY=1;try{drawChar(b.c,b.o,t)}catch(err){}finally{g=og;NOSH=ns;WFLY=wf}}
+  if(b.hd){const m=b.hd.M;r.setTransform(m.a*RS,m.b*RS,m.c*RS,m.d*RS,(m.e-x0)*RS,(m.f-y0)*RS);r.drawImage(b.hd.cv,...b.hd.B)}else{const ns=NOSH,wf=WFLY;g=r;NOSH=1;WFLY=1;try{drawChar(b.c,b.o,t)}catch(err){}finally{g=og;NOSH=ns;WFLY=wf}}
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='destination-out';q.drawImage(B,0,0,w,h,0,0,w,h)}
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='lighter';g.drawImage(A,0,0,w,h,x0,y0,w/RS,h/RS);g.restore()}
 function emiPass(t){if(!EMQ.length)return;const L=LK;g.save();EMIN=1;try{
@@ -283,7 +283,7 @@ function emiPass(t){if(!EMQ.length)return;const L=LK;g.save();EMIN=1;try{
   else if(e.k==='aura'){g.globalAlpha=.6*L;groundAura(e.l,t)}
   else if(e.k==='body'){const o=e.o;if(o.dead||o.sit&&o.vd)continue;const lv=Math.max(o.wr|0,o.ar|0,o.hrf|0,+String(o.sd||'').slice(1)||0);if(lv<7)continue;const k=lv>=10?1:lv>=9?.8:.6,c=lv>=10?hsl2((t/8)%360,1,.75):rfRGB(lv,t);
    g.globalAlpha=.42*L*k;g.drawImage(emiSpr([255,244,225]),-62,-98,124,124);g.globalAlpha=.28*L*k;g.drawImage(emiSpr(c),-70,-110,140,140);
-   g.globalCompositeOperation='source-over';g.globalAlpha=.62*L*k;if(e.hd){g.save();g.setTransform(e.hd.M);g.drawImage(e.hd.cv,HBX,HBY,HBW,HBH);g.restore()}else if(e.ly){const Y=e.ly;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Y.cv,0,0,Y.w,Y.h,Y.x0,Y.y0,Y.w,Y.h);g.restore()}else{const ns=NOSH,wf=WFLY;NOSH=1;WFLY=1;try{drawChar(e.c,o,t)}finally{NOSH=ns;WFLY=wf}}
+   g.globalCompositeOperation='source-over';g.globalAlpha=.62*L*k;if(e.hd){g.save();g.setTransform(e.hd.M);g.drawImage(e.hd.cv,...e.hd.B);g.restore()}else if(e.ly){const Y=e.ly;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Y.cv,0,0,Y.w,Y.h,Y.x0,Y.y0,Y.w,Y.h);g.restore()}else{const ns=NOSH,wf=WFLY;NOSH=1;WFLY=1;try{drawChar(e.c,o,t)}finally{NOSH=ns;WFLY=wf}}
    g.globalCompositeOperation='lighter';for(let i=0;i<(lv>=10?7:4);i++){const u=((t/900)+i/7)%1,x=Math.sin(i*2.3+t/700)*14,y=-14-i*7-u*10,s=(1-Math.abs(u-.5)*2)*2.4*k;g.globalAlpha=L;g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.fillRect(x-s,y-.4,s*2,.8);g.fillRect(x-.4,y-s,.8,s*2);g.fillStyle='#fff';g.fillRect(x-.5,y-.5,1,1)}}}
  }finally{EMIN=0;EMQ.length=0;g.restore()}}
 
