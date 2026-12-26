@@ -63,12 +63,12 @@ MAPS.cathedral.portals.push({x:2520,y:1300,to:'mushwood',ax:220,ay:1200,n:'à¸›à¹
 // map dressing (ground layer): glowing moss, giant glowing mushrooms, bouncy caps, drifting spores
 function mwProps(t){const vw=W/Z/2+260,vh=H/Z/2+260;g.save();
  // glowing moss patches
- for(let i=0;i<60;i++){const x=(i*571+130)%WS,y=(i*977+60)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.fillStyle='rgba(90,220,190,.07)';el(x,y,40+(i%4)*12,12+(i%3)*4);g.fillStyle='rgba(160,255,220,.5)';for(let k=0;k<4;k++){g.beginPath();g.arc(x-20+k*13,y+((k*7)%9)-4,1.4,0,7);g.fill()}}
+ for(let i=0;i<60;i++){const x=(i*571+130)%WS,y=(i*977+60)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.fillStyle='rgba(90,220,190,.07)';el(x,y,40+(i%4)*12,12+(i%3)*4);g.fillStyle='rgba(160,255,220,.5)';for(let k=0;k<4;k++)dotPut(x-20+k*13,y+((k*7)%9)-4,1.4,1.4)}
  // giant glowing mushrooms
  for(let i=0;i<30;i++){const x=(i*811+260)%(WS-200)+100,y=(i*1291+180)%(WS-200)+100;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;
   BIGP.put(BIGP.gm(i),x,y)}
  // bounce pads
  for(let i=0;i<10;i++){const x=(i*1013+500)%(WS-400)+200,y=(i*1543+700)%(WS-400)+200;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;const sq=1+.05*Math.sin(t/180+i);g.save();g.translate(x,y);g.scale(sq,1/sq);BIGP.put(BIGP.pad(),0,0);g.restore()}
  // drifting spores
- for(let i=0;i<70;i++){const x=(i*397+Math.sin(t/2000+i)*60)%WS,y=((i*733-t*.02)%WS+WS)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.globalAlpha=.4+.4*Math.sin(t/400+i);g.fillStyle=['#bff6ff','#e6c8ff','#fff3a8'][i%3];g.beginPath();g.arc(x,y,1.5+(i%3)*.6,0,7);g.fill()}
+ for(let i=0;i<70;i++){const x=(i*397+Math.sin(t/2000+i)*60)%WS,y=((i*733-t*.02)%WS+WS)%WS;if(Math.abs(x-cam.x)>vw||Math.abs(y-cam.y)>vh)continue;g.globalAlpha=.4+.4*Math.sin(t/400+i);g.fillStyle=['#bff6ff','#e6c8ff','#fff3a8'][i%3];dotPut(x,y,1.5+(i%3)*.6,1.5+(i%3)*.6)}
  g.globalAlpha=1;g.restore();mwBloomFx(t)}

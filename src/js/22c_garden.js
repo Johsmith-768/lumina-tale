@@ -39,12 +39,18 @@ function bfgArch(x,y,t){g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(x,
  g.beginPath();g.moveTo(x-27,y-44);g.quadraticCurveTo(x,y-70,x+27,y-44);g.lineTo(x+27,y-37);g.quadraticCurveTo(x,y-60,x-27,y-37);g.closePath();g.fill();g.stroke();
  g.strokeStyle='#3e8a3e';g.lineWidth=2;g.beginPath();g.moveTo(x-21,y);g.quadraticCurveTo(x-30,y-26,x-17,y-52);g.quadraticCurveTo(x,y-64,x+17,y-50);g.stroke();
  g.fillStyle='#4f9a44';for(const[lx,ly]of[[-25,-14],[-22,-34],[-10,-58],[8,-60],[18,-50]]){g.beginPath();g.ellipse(x+lx,y+ly,3.2,1.8,.6,0,7);g.fill()}
- const p=.6+.4*Math.sin(t/700);g.save();g.shadowColor='#ffe08a';g.shadowBlur=8*p;g.fillStyle=`rgba(255,226,140,${.55+.4*p})`;g.beginPath();g.moveTo(x,y-63);g.quadraticCurveTo(x+4,y-57,x+.6,y-50);g.quadraticCurveTo(x-4,y-57,x,y-63);g.fill();g.restore()}
+ const j=Math.round((.6+.4*Math.sin(t/700))*12);g.save();g.translate(x,y-57);glowPic('ba'+j,-12,-15,24,30,()=>{const p=j/12;g.shadowColor='#ffe08a';g.shadowBlur=8*p;g.fillStyle=`rgba(255,226,140,${.55+.4*p})`;g.beginPath();g.moveTo(0,-6);g.quadraticCurveTo(4,0,.6,7);g.quadraticCurveTo(-4,0,0,-6);g.fill()});g.restore()}
 function bfgBell(x,y,t,i){const sw=Math.sin(t/900+i)*1.5,p=.55+.45*Math.sin(t/800+i*1.7);g.strokeStyle='#2e6a3a';g.lineWidth=1.4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+3,y-10,x+sw,y-19);g.stroke();
- g.save();g.shadowColor='#7ae0ff';g.shadowBlur=10*p;g.fillStyle=`rgba(190,240,255,${.75+.25*p})`;g.beginPath();g.moveTo(x+sw-4.5,y-19);g.quadraticCurveTo(x+sw,y-28,x+sw+4.5,y-19);g.quadraticCurveTo(x+sw,y-15.5,x+sw-4.5,y-19);g.fill();g.restore()}
+ const j=Math.round(p*12);g.save();g.translate(x+sw,y-19);glowPic('bb'+j,-14,-16,28,28,()=>{const p=j/12;g.shadowColor='#7ae0ff';g.shadowBlur=10*p;g.fillStyle=`rgba(190,240,255,${.75+.25*p})`;g.beginPath();g.moveTo(-4.5,0);g.quadraticCurveTo(0,-9,4.5,0);g.quadraticCurveTo(0,3.5,-4.5,0);g.fill()});g.restore()}
+/* v0.9.9937 a small thing with a blurred glow is painted once at screen size and then only copied (a blur every frame is the dearest thing for a phone's graphics chip).
+   k = name of the picture, box = where it lies around the current origin */
+const GLOP=new Map();let GLOPK=0;function glowPic(k,bx,by,bw,bh,fn){const K=Math.max(1,DPR*Z);if(K!==GLOPK){GLOPK=K;GLOP.clear()}let c=GLOP.get(k);if(!c){if(GLOP.size>140)GLOP.clear();c=document.createElement('canvas');c.width=Math.ceil(bw*K);c.height=Math.ceil(bh*K);const G=g;g=c.getContext('2d');g.setTransform(K,0,0,K,-bx*K,-by*K);try{fn()}finally{g=G}GLOP.set(k,c)}g.drawImage(c,bx,by,c.width/K,c.height/K)}
+/* a small round dot of one colour: a copied picture instead of a shape cut anew for each dot */
+const DOTC=new Map();function dotPut(x,y,rx,ry){const k=g.fillStyle;if(typeof k!=='string'){el(x,y,rx,ry);return}let c=DOTC.get(k);if(!c){if(DOTC.size>60)DOTC.clear();c=document.createElement('canvas');c.width=c.height=20;const q=c.getContext('2d');q.fillStyle=k;q.beginPath();q.arc(10,10,9,0,7);q.fill();DOTC.set(k,c)}g.drawImage(c,x-rx*1.111,y-ry*1.111,rx*2.222,ry*2.222)}
 /* over everything: butterflies + fireflies */
 const BFC=['#8ff0ff','#ffb8f0','#fff28a','#b8a0ff','#8affc8'];
-function bfgFly(x,y,s,col,rot,op,t){g.save();g.translate(x,y);g.rotate(rot);g.shadowColor=col;g.shadowBlur=6;const w=op;
+function bfgFly(x,y,s,col,rot,op,t){const j=Math.round((op-.35)/.65*8);g.save();g.translate(x,y);g.rotate(rot);g.scale(s/.8,s/.8);glowPic('bf'+col+j,-14,-13,28,26,()=>bfgFly0(.8,col,.35+j*.65/8));g.restore()}
+function bfgFly0(s,col,w){g.save();g.shadowColor=col;g.shadowBlur=6;
  g.fillStyle=col;g.globalAlpha=.92;g.beginPath();g.ellipse(-5*s*w,-3*s,6*s*w,5*s,-.5,0,7);g.ellipse(5*s*w,-3*s,6*s*w,5*s,.5,0,7);g.fill();
  g.globalAlpha=.75;g.beginPath();g.ellipse(-4*s*w,4*s,4*s*w,3.5*s,.4,0,7);g.ellipse(4*s*w,4*s,4*s*w,3.5*s,-.4,0,7);g.fill();
  g.globalAlpha=1;g.fillStyle='#fffbe8';g.beginPath();g.ellipse(-5*s*w,-3*s,2*s*w,1.6*s,-.5,0,7);g.ellipse(5*s*w,-3*s,2*s*w,1.6*s,.5,0,7);g.fill();
@@ -53,7 +59,7 @@ function bfgOver(t){const G=MAP.garden;if(!G)return;if(Math.abs(cam.x-G.x)>W/Z/2
  for(let i=0;i<24;i++){const ph=i*2.399,sp=1/(5200+(i*373)%3000),a=t*sp*6.283+ph,rr=G.r*(.25+((i*53)%60)/100),x=G.x+Math.cos(a)*rr+Math.sin(t/1300+i)*14,y=G.y-24+Math.sin(a*1.3)*rr*.55+Math.sin(t/700+i*3)*8;
   const dx=-Math.sin(a),op=.35+.65*Math.abs(Math.sin(t/(90+(i%5)*12)+i));bfgFly(x,y,.5+((i*29)%20)/100,BFC[i%5],dx*.35,op,t)}
  {const op=.35+.65*Math.abs(Math.sin(t/140));bfgFly(P.ax+24+Math.sin(t/1600)*4,P.ay-60+Math.sin(t/900)*3,.62,'#ffd86a',.25,op,t)}
- for(let i=0;i<40;i++){const x=G.x+Math.sin(t/(2100+i*37)+i*1.7)*G.r*1.05,y=G.y-30+Math.cos(t/(2600+i*29)+i*2.3)*G.r*.75,a=.35+.5*Math.max(0,Math.sin(t/(380+i*11)+i));g.fillStyle=`rgba(240,255,170,${a})`;g.beginPath();g.arc(x,y,1.2,0,7);g.fill();g.fillStyle=`rgba(240,255,170,${a*.25})`;g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}
+ for(let i=0;i<40;i++){const x=G.x+Math.sin(t/(2100+i*37)+i*1.7)*G.r*1.05,y=G.y-30+Math.cos(t/(2600+i*29)+i*2.3)*G.r*.75,a=.35+.5*Math.max(0,Math.sin(t/(380+i*11)+i));g.fillStyle='#f0ffaa';g.globalAlpha=a;dotPut(x,y,1.2,1.2);g.globalAlpha=a*.25;dotPut(x,y,3.4,3.4)}g.globalAlpha=1;
  bfgHud(t)}
 /* rest bonus: called from updMe after normal regen */
 function bfgRegen(D,dt){if(!me||me.dead||!inGarden(me.x,me.y)){BFG.inT=0;return}const t=now();if(!BFG.inT)BFG.inT=t;if(t-(me.huT||0)<3000)return;

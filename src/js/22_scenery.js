@@ -117,11 +117,11 @@ function ambient(t,x0,x1,y0,y1){const th=xmSnowOn()?'ice':MAP.theme,max=th==='la
  for(let i=0;i<amb.length;i++){let a=amb[i];a.life-=dt;a.ph+=dt*3;a.x+=(a.vx+(a.k==='leaf'||a.k==='petal'?Math.sin(a.ph)*25:0))*dt;a.y+=a.vy*dt;
   if(a.life<=0||a.th!==th||a.x<x0-80||a.x>x1+80||a.y<y0-80||a.y>y1+80){amb[i]=newAmb(th,x0,x1,y0,y1,false);continue}
   const fade=Math.min(1,a.life);g.globalAlpha=fade*(a.k==='mote'?.35:a.k==='sand'?.7:.85);g.fillStyle=a.c;
-  if(a.k==='petal'){g.save();g.translate(a.x,a.y);g.rotate(a.ph);el(0,0,3,1.8);g.restore()}
-  else if(a.k==='leaf'){g.save();g.translate(a.x,a.y);g.rotate(a.ph*.8);el(0,0,4,2);g.restore()}
-  else if(a.k==='fly'){const f=Math.abs(Math.sin(t/70+a.ph));el(a.x-2,a.y,2.5,3*f+.5);el(a.x+2,a.y,2.5,3*f+.5)}
-  else if(a.k==='ffly'||a.k==='ember'){g.globalAlpha*=.5+.5*Math.sin(t/200+a.ph);g.fillStyle=a.c;el(a.x,a.y,2,2);g.globalAlpha*=.35;el(a.x,a.y,6,6)}
-  else if(a.k==='snow'){g.globalAlpha=fade*.9;el(a.x+Math.sin(a.ph)*6,a.y,2,2)}else if(a.k==='sand'){g.fillRect(a.x,a.y,26,2);g.globalAlpha*=.4;g.fillRect(a.x-30,a.y+1,30,1.5)}else el(a.x,a.y,1.6,1.6)}
+  if(a.k==='petal'){g.save();g.translate(a.x,a.y);g.rotate(a.ph);dotPut(0,0,3,1.8);g.restore()}
+  else if(a.k==='leaf'){g.save();g.translate(a.x,a.y);g.rotate(a.ph*.8);dotPut(0,0,4,2);g.restore()}
+  else if(a.k==='fly'){const f=Math.abs(Math.sin(t/70+a.ph));dotPut(a.x-2,a.y,2.5,3*f+.5);dotPut(a.x+2,a.y,2.5,3*f+.5)}
+  else if(a.k==='ffly'||a.k==='ember'){g.globalAlpha*=.5+.5*Math.sin(t/200+a.ph);g.fillStyle=a.c;dotPut(a.x,a.y,2,2);g.globalAlpha*=.35;dotPut(a.x,a.y,6,6)}
+  else if(a.k==='snow'){g.globalAlpha=fade*.9;dotPut(a.x+Math.sin(a.ph)*6,a.y,2,2)}else if(a.k==='sand'){g.fillRect(a.x,a.y,26,2);g.globalAlpha*=.4;g.fillRect(a.x-30,a.y+1,30,1.5)}else dotPut(a.x,a.y,1.6,1.6)}
  g.globalAlpha=1}
 function lowHp(t){if(!me||me.dead)return;const r=me.hp/der(me).mhp;if(r>=.25)return;const a=.25+(.25-r)/.25*(.3+.15*Math.sin(t/180));g.save();g.setTransform(DPR,0,0,DPR,0,0);const gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(200,0,0,0)');gr.addColorStop(1,`rgba(200,0,0,${a})`);g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore()}
 const dk=document.createElement('canvas');
