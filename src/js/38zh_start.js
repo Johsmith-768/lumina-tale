@@ -81,7 +81,7 @@ const SXF=new Map();let SXN=0,SXS1='';
 /* a painted frame without its empty margins (searched on a copy an eighth of the size) */
 let SXC=null;function sxTrim(v,B,S){const w=Math.ceil(v.width/8),h=Math.ceil(v.height/8);if(!SXC)SXC=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const q=SXC;q.canvas.width=w;q.canvas.height=h;q.drawImage(v,0,0,w,h);const d=q.getImageData(0,0,w,h).data;let a=w,b=h,c=-1,e=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>3){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>e)e=y}
  if(c<0){a=b=0;c=e=0}a=Math.max(0,a-1)*8;b=Math.max(0,b-1)*8;const W=Math.max(1,Math.min(v.width,(c+2)*8)-a),H=Math.max(1,Math.min(v.height,(e+2)*8)-b),o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').drawImage(v,-a,-b);v.width=v.height=0;o.bx=[B[0]+a/S,B[1]+b/S,W/S,H/S];return o}
-function sxFree(){for(const E of SXF.values())for(const c of E.f)c.width=c.height=0;SXF.clear()}
+function sxFree(){if($('#start').hidden)for(const k in CV2){const c=CV2[k].c;if(c.width*c.height>3e5){c.width=c.height=0;delete CV2[k]}}for(const E of SXF.values())for(const c of E.f)c.width=c.height=0;SXF.clear()}
 let SXB=0;/* first pictures this tick */
 function sxAct(i,m,c,x,y,s,o,t,f,A){const B=A?[-92,-128,184,158]:[-74,-112,148,132],S0=Math.min(s*SX.fq,9)*((+navigator.deviceMemory||4)<4?.7:1),n=A?27:16,at=j=>A?j<0?j*128:j<12?j*40:480+(j-12)*128:j*120/* the swing itself gets more frames */,P=3,O=Object.assign({f:f||1,mv:false,hair:HAIR[0],hs:1},o||{}),k=i+c+S0.toFixed(2)+JSON.stringify(O);let E=SXF.get(k);
  if(!E){for(const[q,e]of SXF)if(e.i===i){for(const v of e.f)v.width=v.height=0;SXF.delete(q)}E={i,S:S0,f:[],b:0,z:0,T:Math.ceil(t/2400)*2400};SXF.set(k,E)}

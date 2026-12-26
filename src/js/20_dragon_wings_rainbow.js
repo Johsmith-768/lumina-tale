@@ -234,10 +234,10 @@ WNG.prism={au:'255,200,255',n:'ปีกปริซึม',fl:(t,mv)=>Math.sin(
   g.save();g.lineCap='round';g.strokeStyle='#fffaff';g.lineWidth=5;g.beginPath();g.moveTo(1,-1);g.lineTo(18,-21);g.lineTo(36,-31);g.stroke();g.restore()}};
 let WFLY=0;WNG.dragon.st=1;const WEV={ws:'seraph',wd:'dragon',wl:'luna',wa:'astral',wp:'phoenix',wr:'prism'},WST={},WCV=[null,null];
 /* v0.9.9 frame cache: key → canvas drawn once at a resolution bucket; ~24 MB cap, oldest out first; at most 2 builds per frame */
-const SFC=new Map();let SFCB=2,SFCPX=0;const SFCMX=(+navigator.deviceMemory||4)>=6?9e6:6e6;
+const SFC=new Map();let SFCB=2,SFCPX=0;const SFCMX=(+navigator.deviceMemory||4)>=6?7e6:5e6;
 function sfcKs(){const M=g.getTransform();return Math.max(1,Math.min(2.5,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2))}
-function sfcGet(key,ks,W,H,X0,Y0,draw){const k=key+'@'+ks;let c=SFC.get(k);if(c){if(SFCPX>4.5e6){SFC.delete(k);SFC.set(k,c)}/* nearly full: the ones in use go to the back of the queue */return c}if(SFCB<=0)return null;SFCB--;c=document.createElement('canvas');c.width=Math.ceil(W*ks);c.height=Math.ceil(H*ks);const q=c.getContext('2d'),og=g;g=q;q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);try{draw()}catch(e){}finally{g=og}
- SFC.set(k,c);SFCPX+=c.width*c.height;while(SFCPX>SFCMX&&SFC.size>1){const[k0,c0]=SFC.entries().next().value;SFCPX-=c0.width*c0.height;SFC.delete(k0)}return c}
+function sfcGet(key,ks,W,H,X0,Y0,draw){const k=key+'@'+ks;let c=SFC.get(k);if(c){c.u=now();if(SFCPX>4.5e6){SFC.delete(k);SFC.set(k,c)}/* nearly full: the ones in use go to the back of the queue */return c}if(SFCB<=0)return null;SFCB--;c=document.createElement('canvas');c.width=Math.ceil(W*ks);c.height=Math.ceil(H*ks);const q=c.getContext('2d'),og=g;g=q;q.setTransform(ks,0,0,ks,-X0*ks,-Y0*ks);try{draw()}catch(e){}finally{g=og}
+ c.u=now();SFC.set(k,c);SFCPX+=c.width*c.height;while(SFCPX>SFCMX&&SFC.size>1){const[k0,c0]=SFC.entries().next().value;SFCPX-=c0.width*c0.height;SFC.delete(k0)}return c}
 const WNF=6,WPER=1885;
 const WNED={mxjet:1,mxsun:1,w6d:1,w6e:1,w6f:1};/* these have dark plates of their own */
 function wingEdge(k){if(!WNED[k])edgeUnder(g.canvas,.65).put()}
@@ -263,17 +263,20 @@ function bodyLayer(e,c,o,t){const M=e.M;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(co
 const EMG={};let EMGn=0;function emiSpr(rgb){const k=rgb.map(v=>Math.min(255,Math.round(v/51)*51)).join(',');if(!EMG[k]&&EMGn>300){for(const q in EMG)delete EMG[q];EMGn=0}if(!EMG[k])EMGn++;let c=EMG[k];if(!c){c=EMG[k]=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${k},.9)`);gr.addColorStop(.35,`rgba(${k},.38)`);gr.addColorStop(1,`rgba(${k},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64)}return c}
 const WGC={seraph:[255,236,170],dragon:[255,110,60],luna:[150,190,255],astral:[180,140,255],phoenix:[255,150,50],prism:null};
 /* wing glow is drawn into a small layer, the owner's body silhouette is cut out of it, then the layer is added: wings stay behind the character */
-const EWC=[null,null];
+let EWB=2;const EWC=[null,null],EWP=new Map()/* per person: his wing light, made again after 110 ms, moved along meanwhile */;
 function emiWing(e,b,L,t){const M=e.M,c=WGC[e.w]||hsl2((t/9)%360,1,.65);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of[[-92,-140],[92,-140],[-92,22],[92,22]]){const X=M.a*x+M.c*y+M.e,Y=M.b*x+M.d*y+M.f;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
- x0=Math.floor(x0);y0=Math.floor(y0);const RS=.5,w=Math.ceil((x1-x0)*RS),h=Math.ceil((y1-y0)*RS);if(w<2||h<2||w>1600||h>1600)return;
- for(let i=0;i<2;i++){const cv=EWC[i]||(EWC[i]=document.createElement('canvas'));if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,h)}}
- const A=EWC[0],q=A.getContext('2d'),og=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.globalCompositeOperation='lighter';q.setTransform(M.a*RS,M.b*RS,M.c*RS,M.d*RS,(M.e-x0)*RS,(M.f-y0)*RS);
+ const RS=.5,w=Math.ceil((x1-x0)*RS-.01)+1,h=Math.ceil((y1-y0)*RS-.01)+1;x0=Math.floor(x0);y0=Math.floor(y0);if(w<2||h<2||w>1600||h>1600)return;
+ const id=b&&b.o&&(b.o.name||b.o.n);let P=id?EWP.get(id):null;if(id&&!P){if(EWP.size>=30){const[k0,p0]=EWP.entries().next().value;p0.cv.width=0;EWP.delete(k0)}P={cv:document.createElement('canvas'),t:-1e9,w:0,h:0,dx:0,dy:0,f:0};EWP.set(id,P)}
+ const mine=!!me&&id&&String(id).endsWith(me.n),hold=mine?(CROWD?45:0):EWB>0?110:400;/* at most two people get a new one per frame */if(P&&P.t<=t&&t-P.t<hold&&P.w===w&&P.h===h&&P.f===M.a*(b.o.f||1)){P.u=t;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='lighter';g.drawImage(P.cv,0,0,w,h,Math.round(M.e)+P.dx,Math.round(M.f)+P.dy,w/RS,h/RS);g.restore();return}
+ for(let i=P?1:0;i<2;i++){const cv=EWC[i]||(EWC[i]=document.createElement('canvas'));if(cv.width<w||cv.height<h){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,h)}}
+ if(P){if(P.cv.width!==w||P.cv.height!==h){P.cv.width=w;P.cv.height=h}P.t=t;if(!mine)EWB--;P.w=w;P.h=h;P.dx=x0-Math.round(M.e);P.dy=y0-Math.round(M.f);P.f=M.a*(b.o.f||1)}
+ const A=P?P.cv:EWC[0],q=A.getContext('2d'),og=g;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.globalCompositeOperation='lighter';q.setTransform(M.a*RS,M.b*RS,M.c*RS,M.d*RS,(M.e-x0)*RS,(M.f-y0)*RS);
  g=q;try{q.globalAlpha=.22*L;q.drawImage(emiSpr(c),-72,-122,144,134);q.globalAlpha=.28*L;drawWings(e.w,e.o,t,false)}finally{g=og}
  if(b&&!(b.o&&b.o.dead)){const B=EWC[1],r=B.getContext('2d');r.setTransform(1,0,0,1,0,0);r.clearRect(0,0,w,h);r.globalCompositeOperation='source-over';r.globalAlpha=1;r.setTransform(b.M.a*RS,b.M.b*RS,b.M.c*RS,b.M.d*RS,(b.M.e-x0)*RS,(b.M.f-y0)*RS);
   if(b.hd){const m=b.hd.M;r.setTransform(m.a*RS,m.b*RS,m.c*RS,m.d*RS,(m.e-x0)*RS,(m.f-y0)*RS);r.drawImage(b.hd.cv,...b.hd.B)}else{const ns=NOSH,wf=WFLY;g=r;NOSH=1;WFLY=1;try{drawChar(b.c,b.o,t)}catch(err){}finally{g=og;NOSH=ns;WFLY=wf}}
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='destination-out';q.drawImage(B,0,0,w,h,0,0,w,h)}
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='lighter';g.drawImage(A,0,0,w,h,x0,y0,w/RS,h/RS);g.restore()}
-function emiPass(t){if(!EMQ.length)return;const L=LK;g.save();EMIN=1;try{
+function emiPass(t){if(!EMQ.length)return;const L=LK;EWB=2;g.save();EMIN=1;try{
  for(let ei=0;ei<EMQ.length;ei++){const e=EMQ[ei];if(!(e.A>.98))continue;g.setTransform(e.M);g.globalCompositeOperation='lighter';g.shadowBlur=0;
   if(e.k==='wing'){if(DRS<.75)continue;let b=null;for(let j=ei+1;j<EMQ.length&&j<ei+4;j++)if(EMQ[j].k==='body'){b=EMQ[j];break}else if(EMQ[j].k==='wing')break;
    const bo=b&&b.o,blv=bo?Math.max(bo.wr|0,bo.ar|0,bo.hrf|0,+String(bo.sd||'').slice(1)||0):0;
