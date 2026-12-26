@@ -1,0 +1,26 @@
+LUMINA-PERF v0.9.9945 10:11 | 360x748@3 | cpu8 | ram8 | Qualcomm  Adreno (TM) 616 | Chrome 159 | gfx0 | fps60 | 19>29
+all {"fps":49.3,"p99":86,"lg":1055,"mx":2083.9,"c":{"การ์ดจอ/อื่น":190,"ลอจิก":6,"พื้น":596,"วัตถุ":201,"เตรียมภาพ":49,"สคริปต์ f":1,"สคริปต์ DIV#bar.onclick@1440756":2,"สคริปต์ winPics":2,"สคริปต์ DIV#dB.onclick@1538025":6,"สคริปต์ DIV#dB.onclick@2574394":2}}
+starfall|in 15s fps36.7 p99 133 lg/m 328.4 mx 223 draw 15.8 rest 11.4 parts 1.3/9.5/3.9/0.7/0.1/0.3 q71.1 lock0 mob22 pl0 {"การ์ดจอ/อื่น":11,"ลอจิก":2,"พื้น":71}
+volcano|ft 34s fps40.7 p99 118 lg/m 246.1 mx 451 draw 12.8 rest 11.8 parts 1/6.7/3.8/0.9/0.2/0.1 q74.8 lock0 mob22 pl0 {"พื้น":116,"การ์ดจอ/อื่น":13,"วัตถุ":12}
+volcano|in 16s fps35.9 p99 160 lg/m 234.8 mx 398 draw 16.8 rest 11.1 parts 1/8.5/3.5/0.8/0/3 q65.9 lock0 mob23 pl0 {"พื้น":52,"เตรียมภาพ":6,"วัตถุ":1,"การ์ดจอ/อื่น":3}
+starfall|no 47s fps44.8 p99 98 lg/m 229.5 mx 352 draw 10.7 rest 11.6 parts 1.1/3.6/5.3/0.5/0/0.2 q75.6 lock0 mob22 pl0 {"การ์ดจอ/อื่น":14,"วัตถุ":107,"เตรียมภาพ":3,"สคริปต์ f":1,"พื้น":55,"สคริปต์ DIV#bar.onclick@1440756":1}
+mfactory|in 5s fps41.8 p99 108 lg/m 183.1 mx 244 draw 13.3 rest 10.7 parts 0.9/1.6/6.1/0.6/0.1/4.1 q85 lock0 mob22 pl0 {"พื้น":1,"เตรียมภาพ":8,"วัตถุ":6,"การ์ดจอ/อื่น":1}
+volcano|no 31s fps49 p99 112 lg/m 154.6 mx 216 draw 9 rest 11.4 parts 1/4.7/2.5/0.7/0/0 q77.7 lock0 mob23 pl0 {"พื้น":80}
+field|in 16s fps37.1 p99 188 lg/m 114.5 mx 673 draw 17.1 rest 9.9 parts 0.9/2.5/7.8/0.9/0.1/4.8 q83.3 lock0 mob39 pl0 {"วัตถุ":4,"เตรียมภาพ":16,"การ์ดจอ/อื่น":11}
+starfall|ft 74s fps48.7 p99 92 lg/m 126.7 mx 187 draw 9.3 rest 11.2 parts 1.2/2.6/4.3/1/0.1/0.1 q73.4 lock0 mob22 pl0 {"วัตถุ":51,"การ์ดจอ/อื่น":18,"ลอจิก":1,"พื้น":85,"เตรียมภาพ":1}
+abyss|ft 100s fps49.8 p99 83 lg/m 93.9 mx 891 draw 8.2 rest 11.8 parts 1/2.2/4/0.6/0.2/0.1 q60.8 lock0 mob28 pl0 {"วัตถุ":19,"การ์ดจอ/อื่น":25,"สคริปต์ DIV#bar.onclick@1440756":1,"พื้น":110,"เตรียมภาพ":1}
+peak|in 5s fps28.8 p99 200 lg/m 45.2 mx 2084 draw 9.4 rest 25.3 parts 0.8/4.3/2.8/1.3/0.2/0.1 q100 lock0 mob0 pl0 {"พื้น":2,"การ์ดจอ/อื่น":2}
+abyss|in 5s fps52.2 p99 64 lg/m 81.2 mx 191 draw 7.4 rest 11.7 parts 0.9/1.7/2.6/0.2/0/2 q50 lock0 mob28 pl0 {"พื้น":3,"เตรียมภาพ":4}
+mfactory|ui 3s fps51.4 p99 91 lg/m 59.7 mx 93 draw 6.3 rest 13.1 parts 1.2/0.9/3.3/0.6/0.2/0.1 q88.7 lock0 mob22 pl0 {"การ์ดจอ/อื่น":3}
+abyss|ui 31s fps50.4 p99 66 lg/m 52 mx 1364 draw 5.5 rest 14.3 parts 1/0.8/3.1/0.5/0/0.1 q67.6 lock0 mob28 pl0 {"การ์ดจอ/อื่น":23,"สคริปต์ DIV#dB.onclick@1538025":3,"ลอจิก":1}
+field|ui 47s fps51.7 p99 63 lg/m 51.3 mx 181 draw 8.2 rest 11.1 parts 1.1/1.9/4/0.8/0.1/0.2 q69.4 lock0 mob39 pl0 {"ลอจิก":2,"การ์ดจอ/อื่น":25,"วัตถุ":1,"สคริปต์ winPics":2,"สคริปต์ DIV#dB.onclick@1538025":2,"สคริปต์ DIV#dB.onclick@2574394":2,"เตรียมภาพ":6}
+field|ft 7s fps48.8 p99 50 lg/m 27.1 mx 52 draw 9.4 rest 11.1 parts 1/2.3/4.9/1/0.2/0 q60 lock0 mob37 pl0 {"พื้น":1,"การ์ดจอ/อื่น":2}
+starfall|ui 8s fps56.7 p99 52 lg/m 36.3 mx 107 draw 4.7 rest 13 parts 0.9/0.7/2.7/0.3/0/0.1 q50 lock0 mob21 pl0 {"การ์ดจอ/อื่น":4,"สคริปต์ DIV#dB.onclick@1538025":1}
+peak|ui 5s fps55.5 p99 72 lg/m 33.7 mx 87 draw 6.1 rest 12 parts 0.8/1.5/1.7/1.9/0.1/0 q100 lock0 mob0 pl0 {"การ์ดจอ/อื่น":3}
+field|no 59s fps54.8 p99 38 lg/m 17.2 mx 90 draw 7.9 rest 10.3 parts 0.9/1.9/4/0.8/0.1/0.1 q73.8 lock0 mob39 pl0 {"การ์ดจอ/อื่น":12,"เตรียมภาพ":4,"พื้น":1}
+abyss|no 40s fps56.1 p99 40 lg/m 19.3 mx 78 draw 5.4 rest 12.4 parts 0.9/1/2.9/0.4/0/0.1 q62.6 lock0 mob28 pl0 {"การ์ดจอ/อื่น":7,"พื้น":6}
+mfactory|ft 30s fps55.8 p99 40 lg/m 16 mx 68 draw 6 rest 12 parts 0.9/0.8/3.2/0.8/0.2/0.1 q88 lock0 mob22 pl0 {"การ์ดจอ/อื่น":8}
+peak|no 30s fps57.5 p99 36 lg/m 10 mx 67 draw 5.7 rest 11.7 parts 0.8/1.5/1.9/1.3/0.1/0 q100 lock0 mob0 pl0 {"การ์ดจอ/อื่น":5}
+worst 2084,13,peak|in,การ์ดจอ/อื่น,331 ; 1364,20,abyss|ui,สคริปต์ DIV#dB.onclick@1538025,557 ; 891,7,abyss|ft,สคริปต์ DIV#bar.onclick@1440756,547 ; 673,631,field|in,วัตถุ,103 ; 451,433,volcano|ft,พื้น,424 ; 398,388,volcano|in,พื้น,62 ; 359,346,volcano|in,พื้น,379 ; 352,347,starfall|no,วัตถุ,253 ; 329,304,abyss|ft,วัตถุ,580 ; 324,313,peak|in,พื้น,329 ; 318,305,field|in,วัตถุ,369 ; 301,296,abyss|ft,วัตถุ,469
+gpu [{"t":1798302431502,"v":"0.9.9945","m":"starfall","x":626,"y":2228,"gfx":2,"dpr":1,"ms":63,"s":[1.4,44.5,14.8,1.9,0.3],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 33 > 9 > back"},{"t":1798302648104,"v":"0.9.9945","m":"volcano","x":1624,"y":2481,"gfx":2,"dpr":1,"ms":62,"s":[1.1,55.8,4.4,0.8,0.3],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 70 > 33 > back"},{"t":1798302804509,"v":"0.9.9945","m":"abyss","x":1830,"y":2119,"gfx":2,"dpr":1,"ms":66,"s":[1.3,55.7,8,0.9,0.5],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 61 > 18"}]
+min 50,45,52,42,53,53,45,51,55,45,58

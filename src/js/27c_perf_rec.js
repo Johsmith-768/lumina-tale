@@ -13,12 +13,12 @@ function smoKey(n){if(!$('#start').hidden)return sxScr+'|st';if(!me||!MAP)return
  if(SMOF.map!==MAP.id){SMOF.map=MAP.id;SMOF.mt=n}if(ENT.on||n-SMOF.mt<5000)return MAP.id+'|in';if(!$('#dlg').hidden)return MAP.id+'|ui';if(others.size>=3)return MAP.id+'|pp';
  return MAP.id+(t-(me.atkA||-1e9)<3000||t-(me.huT||-1e9)<3000||me.cast?'|ft':'|no')}
 function smoBegin(n){const dt=n-SMOF.l;if(SMOF.l&&SMOF.k&&dt>0&&dt<4000)smoAdd(dt);SMOF.l=n;SMOF.k='';SMOF.f.fill(0)}
-function smoEnd(){const n=performance.now();SMOF.f[5]+=n-PF.p;SMOF.ms=n-SMOF.l;SMOF.k=smoKey(n)}
+function smoEnd(){SMOF.gm=gmTop();const n=performance.now();SMOF.f[5]+=n-PF.p;SMOF.ms=n-SMOF.l;SMOF.k=smoKey(n)}
 function smoAdd(dt){const D=SMOD;if(!D)return;let b=D.b[SMOF.k];if(!b)b=D.b[SMOF.k]={n:0,T:0,D:0,s:[0,0,0,0,0,0],lg:0,mx:0,q:0,lk:0,mo:0,pl:0,h:{},c:{}};
  b.n++;b.T+=dt;b.D+=SMOF.ms;for(let i=0;i<6;i++)b.s[i]+=SMOF.f[i];b.q+=DRS;if(FPSC)b.lk++;if(dt>b.mx)b.mx=dt;const q=Math.min(200,Math.round(dt));b.h[q]=(b.h[q]||0)+1;
  if(!(b.n&63)){let m=0;if(me)for(const x of mobs.values())if(!x.dead)m++;b.mo=Math.max(b.mo,m);b.pl=Math.max(b.pl,others.size)}
  D.T+=dt;const mi=Math.floor(D.T/6e4),M=D.m[mi]||(D.m[mi]=[0,0]);M[0]++;M[1]+=dt;
- if(dt>50){b.lg++;let c=SMOGPU;if(SMOF.ms>=dt*.5){let j=0;for(let i=1;i<6;i++)if(SMOF.f[i]>SMOF.f[j])j=i;c=SMOSN[j]}b.c[c]=(b.c[c]||0)+1;
+ if(dt>50){b.lg++;let c=SMOGPU;if(SMOF.ms>=dt*.5){let j=0;for(let i=1;i<6;i++)if(SMOF.f[i]>SMOF.f[j])j=i;c=SMOSN[j];if(j===1){const w=SMOF.gm;if(w)c+=':'+w.split(' ')[0]}}b.c[c]=(b.c[c]||0)+1;
   const H={d:Math.round(dt),w:Math.round(SMOF.ms),k:SMOF.k,c,s:Math.round(D.T/1000)};SMOF.rc.push([SMOF.l,SMOF.l+dt,H]);if(SMOF.rc.length>40)SMOF.rc.shift();D.h.push(H);if(D.h.length>24){D.h.sort((x,y)=>y.d-x.d);D.h.length=16}}
  if(D.T/1000>SMOMAX){smoStop();toast('บันทึกความลื่นครบ 60 นาทีแล้ว ดูผลได้ในเมนู GM')}}
 /* the browser can say which script held a long frame (other than the frame's own drawing): the cause is then named */

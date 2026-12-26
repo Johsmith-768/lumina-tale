@@ -1,5 +1,7 @@
 /* ---------- scenery v2: static props are drawn once into an outlined, shaded sprite and reused ---------- */
 let DCACHE={},DRES=2,dresK=0;
+/* a picture made in main memory (rcv) that is drawn every frame: an ordinary canvas takes its place */
+function gcv(c){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);c.width=c.height=0;return o}
 function rcv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});return c}
 let SPB=2;
 function trimCv(c){const w=c.width,h=c.height,A=new Uint32Array(c.getContext('2d').getImageData(0,0,w,h).data.buffer),T=0x09000000;let y0=0,y1=h-1,x0=w,x1=-1;const row=y=>{const r=y*w;for(let x=0;x<w;x++)if(A[r+x]>=T)return true;return false};

@@ -19,7 +19,7 @@ try{AMBM.peak={p:1,l:1}}catch(e){}
 const genWorldPk0=genWorld;
 genWorld=function(M){genWorldPk0(M);if(!M.peak)return;for(let i=deco.length-1;i>=0;i--){const d=deco[i];if(!['tree','bush','rock'].includes(d.k)||pkKm(d.x,d.y)>.82||Math.hypot(d.x-900,d.y-1340)<140||Math.hypot(d.x-1100,d.y-1050)<120)deco.splice(i,1)}for(let i=flw.length-1;i>=0;i--)if(pkKm(flw[i].x,flw[i].y)>.9)flw.splice(i,1)};
 const PKWA=pkA(1110,1445);
-function pkBakeO(){const s=.5,N=1800*s,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.scale(s,s);let S=7;const r=()=>(S=S*16807%2147483647)/2147483647;
+function pkBakeO(){const s=.5,N=1800*s,c=rcv(N,N);const x=c.getContext('2d');x.scale(s,s);let S=7;const r=()=>(S=S*16807%2147483647)/2147483647;
  const sk=x.createLinearGradient(0,0,0,1800);sk.addColorStop(0,'#bfe0ff');sk.addColorStop(.5,'#e6f1ff');sk.addColorStop(1,'#ffe6ee');x.fillStyle=sk;x.fillRect(0,0,1800,1800);
  for(const[px,py,w,h,a]of[[260,300,520,300,.5],[860,240,640,360,.42],[1480,310,480,260,.5],[1180,340,360,200,.62]]){x.globalAlpha=a;x.fillStyle='#8aa8d8';x.beginPath();x.moveTo(px-w/2,py+60);x.lineTo(px,py-h+60);x.lineTo(px+w/2,py+60);x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(px-w*.12,py-h*.72+60);x.lineTo(px,py-h+60);x.lineTo(px+w*.12,py-h*.72+60);x.lineTo(px+w*.03,py-h*.66+60);x.lineTo(px-w*.03,py-h*.74+60);x.closePath();x.fill()}x.globalAlpha=1;
  const cl2=(cx,cy,rr,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,rr);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.75,`rgba(252,253,255,${a*.95})`);gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill()};
@@ -30,7 +30,7 @@ function pkBakeO(){const s=.5,N=1800*s,c=document.createElement('canvas');c.widt
  {const[wx,wy]=pkEdge(PKWA,1);x.fillStyle='rgba(210,238,255,.95)';x.fillRect(wx-12,wy-6,26,96)}
  x.globalCompositeOperation='destination-out';pkPath(x,1);x.fill();x.globalCompositeOperation='source-over';
  x.strokeStyle='#5a9a40';x.lineWidth=10;pkPath(x,.997);x.stroke();
- for(let i=0;i<46;i++){const a=r()*6.283,[px,py]=pkEdge(a,1);if(Math.sin(a)<-.2&&r()<.5)continue;const w=14+r()*22;x.fillStyle=r()<.5?'#a8a092':'#bdb5a8';x.beginPath();x.moveTo(px-w,py+4);x.lineTo(px-w*.4,py-w*.55);x.lineTo(px+w*.3,py-w*.4);x.lineTo(px+w,py+6);x.closePath();x.fill();x.strokeStyle='rgba(60,50,40,.35)';x.lineWidth=2;x.stroke()}return c}
+ for(let i=0;i<46;i++){const a=r()*6.283,[px,py]=pkEdge(a,1);if(Math.sin(a)<-.2&&r()<.5)continue;const w=14+r()*22;x.fillStyle=r()<.5?'#a8a092':'#bdb5a8';x.beginPath();x.moveTo(px-w,py+4);x.lineTo(px-w*.4,py-w*.55);x.lineTo(px+w*.3,py-w*.4);x.lineTo(px+w,py+6);x.closePath();x.fill();x.strokeStyle='rgba(60,50,40,.35)';x.lineWidth=2;x.stroke()}return gcv(c)}
 /* v0.9.928 meadow like the butterfly garden: garden-style flowers in dense drifts, grass tufts, soft light patches, natural stream (banks, pebbles, reeds, rocks, flowing highlights) and pond (stone rim, depth, lilies, lotus, reeds, ripples), sun shafts, glowing butterflies. Baked in 4×4 tiles at 1.5× only when seen, max one tile per frame. */
 let PKG,PKV;
 {const P=PKM;const TW=360,TH=280,X0=180,Y0=320,NC=4,NR=4,SC=1.5;const TILES=new Map();
@@ -61,7 +61,7 @@ let PKG,PKV;
   st={cv,w,h,ax:x,ay:y};STP.set(k,st);return st};
  const TFS=[0,1].map(v=>{const R=3,cv=document.createElement('canvas');cv.width=8*R;cv.height=7*R;const c=cv.getContext('2d');c.scale(R,R);c.strokeStyle=v?'rgba(110,180,80,.7)':'rgba(70,140,60,.7)';c.lineWidth=1;c.beginPath();c.moveTo(4,6);c.lineTo(3.3,1.5);c.moveTo(4,6);c.lineTo(6.3,2);c.stroke();return cv});
  function bake(tx,ty){return bakeR(X0+tx*TW,Y0+ty*TH,TW,TH,SC)}
- function bakeR(ox,oy,TW,TH,SC){const PD2=6,cv=document.createElement('canvas');cv.width=Math.ceil((TW+PD2*2)*SC);cv.height=Math.ceil((TH+PD2*2)*SC);const c=cv.getContext('2d');c.scale(SC,SC);c.translate(-ox+PD2,-oy+PD2);
+ function bakeR(ox,oy,TW,TH,SC){const PD2=6,cv=rcv(Math.ceil((TW+PD2*2)*SC),Math.ceil((TH+PD2*2)*SC));const c=cv.getContext('2d');c.scale(SC,SC);c.translate(-ox+PD2,-oy+PD2);
   const vis=(x,y,m)=>x>ox-m-8&&x<ox+TW+m+8&&y>oy-m-8&&y<oy+TH+m+8;
   c.save();pkPath(c,.995);c.clip();
   c.fillStyle='#7cc064';c.fillRect(ox-8,oy-8,TW+16,TH+16);
@@ -82,9 +82,9 @@ let PKG,PKV;
   for(const[x,y,w,h]of ROCKS){if(!vis(x,y,60))continue;c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(x,y+h*.4,w*.6,h*.3,0,0,7);c.fill();const rg=c.createLinearGradient(0,y-h/2,0,y+h/2);rg.addColorStop(0,'#cfc8be');rg.addColorStop(1,'#9a938a');c.fillStyle=rg;c.beginPath();c.ellipse(x,y,w/2,h/2,0,0,7);c.fill();c.strokeStyle='rgba(80,70,60,.35)';c.lineWidth=1.5;c.stroke();c.fillStyle='#8cc46a';c.beginPath();c.ellipse(x-w*.12,y-h*.26,w*.34,h*.2,0,0,7);c.fill()}
   // flowers (garden style)
   for(const[x,y,col,s]of FL){if(!vis(x,y,12))continue;const st=stamp(col,s);c.drawImage(st.cv,x-st.ax,y-st.ay,st.w,st.h)}
-  c.restore();return cv}
+  c.restore();return gcv(cv)}
  PKM.T=TILES;
- PKG=function(t){if(!PKM.O)PKM.O=pkBakeO();if(!PKM.PV)PKM.PV=bakeR(X0,Y0,NC*TW,NR*TH,.3);let bk=0;const vx0=cam.x-W/Z/2-40,vx1=cam.x+W/Z/2+40,vy0=cam.y-H/Z/2-40,vy1=cam.y+H/Z/2+40;
+ /* one big picture a frame */PKG=function(t){let bk=0;if(!PKM.O){PKM.O=pkBakeO();return}if(!PKM.PV){PKM.PV=bakeR(X0,Y0,NC*TW,NR*TH,.3);bk=1}const vx0=cam.x-W/Z/2-40,vx1=cam.x+W/Z/2+40,vy0=cam.y-H/Z/2-40,vy1=cam.y+H/Z/2+40;
   for(let ty=0;ty<NR;ty++)for(let tx=0;tx<NC;tx++){const ox=X0+tx*TW,oy=Y0+ty*TH;if(ox>vx1||ox+TW<vx0||oy>vy1||oy+TH<vy0)continue;const k=tx+','+ty;let cv=TILES.get(k);if(!cv&&!bk){cv=bake(tx,ty);TILES.set(k,cv);bk=1}if(cv)g.drawImage(cv,6*SC,6*SC,TW*SC,TH*SC,ox,oy,TW+.6,TH+.6);else g.drawImage(PKM.PV,(ox-X0+6)*.3,(oy-Y0+6)*.3,TW*.3,TH*.3,ox,oy,TW+.6,TH+.6)}
   if(GFX>0){g.save();g.lineCap='round';for(let i=0;i<26;i++){const q=((t/5200)+i/26)%1,j=Math.min(STR.length-2,(q*(STR.length-1))|0),a=STR[j],b=STR[j+1],f=q*(STR.length-1)-j,x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=Math.sin(i*2.1)*7;
     g.strokeStyle=`rgba(255,255,255,${.5+.3*Math.sin(t/300+i)})`;g.lineWidth=1.8;g.beginPath();g.moveTo(x-dy/L*o-dx/L*5,y+dx/L*o-dy/L*5);g.lineTo(x-dy/L*o+dx/L*5,y+dx/L*o+dy/L*5);g.stroke()}

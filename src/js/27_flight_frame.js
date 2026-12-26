@@ -44,7 +44,12 @@ function rar(id){const I=IT[id];if(!I)return'common';if(I.uq)return'boss';if(I.k
 function itEl(x){const I=IT[x.id];if(!I)return'';const e=I.k==='card'?(I.for==='weapon'&&I.el):(I.sl==='weapon'&&(I.el||(x.c||[]).map(c=>IT[c]&&IT[c].el).find(Boolean)));return e&&e!=='n'&&ELC[e]?e:''}
 function ico(x,cls){const I=IT[x.id],r=rar(x.id),n=(x.c||[]).length,ct=I&&I.k==='card'?cardTier(x.id):'',tr=(x.r|0)>=7?' t'+Math.min(10,x.r|0):ct&&ct!=='c'?' cd-'+ct:'',ee=itEl(x);return`<span class="ico r-${r}${tr}${cls?' '+cls:''}">${ee?`<i class="eld" style="--ec:${ELC[ee]}">${ELI[ee]}</i>`:''}<img src="${iconURL(x.id)}" alt="" draggable="false">${x.r?`<b class="rf">+${x.r}</b>`:''}${csOf(x)?`<i class="cs">${'●'.repeat(n)}${'○'.repeat(Math.max(0,csOf(x)-n))}</i>`:''}${stackable(x.id)&&x.q>=1?`<i class="qn">${fmtQ(x.q)}</i>`:''}</span>`}
 const fmtQ=q=>q<10000?String(q):Math.floor(q/1000)+'k';
-const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id));const iconURL=id=>iconU[id]||(iconU[id]=wmIcon(icon(id)).toDataURL());
+const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id));const icMake=id=>iconU[id]||(iconU[id]=wmIcon(icon(id)).toDataURL());
+/* v0.9.9946: opening a bag tab made 50+ icons at once (1.4 s on the owner's phone). The first few of a moment are made at once, the rest stand empty and are filled in 9 ms steps; quiet moments make the bag's icons ahead */
+const ICQ={t:0,ms:0,w:0},IC0="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E#ic=";
+const iconURL=id=>{if(iconU[id]||window.__icnow)return icMake(id);const n=performance.now();if(n-ICQ.t>40){ICQ.t=n;ICQ.ms=0}if(ICQ.ms<14){const u=icMake(id);ICQ.ms+=performance.now()-n;ICQ.t=performance.now();return u}if(!ICQ.w){ICQ.w=1;setTimeout(icFill,0)}return IC0+encodeURIComponent(id)};
+function icFill(){ICQ.w=0;const a=performance.now();for(const e of document.querySelectorAll('img[src*="#ic="]')){const id=decodeURIComponent(e.getAttribute('src').split('#ic=')[1]);if(IT[id])e.src=icMake(id);else e.removeAttribute('src');if(performance.now()-a>9){ICQ.w=1;setTimeout(icFill,12);return}}}
+setInterval(()=>{if(!me||document.hidden||vPerf>24||fpWarm(performance.now())||me.atkA&&now()-me.atkA<2500)return;const x=me.inv.find(x=>IT[x.id]&&!iconU[x.id]);if(!x)return;const f=()=>icMake(x.id);if(window.requestIdleCallback)requestIdleCallback(d=>{if(d.timeRemaining()>6||d.didTimeout)f()},{timeout:4000});else f()},350);
 
 /* ---------- frame ---------- */
 /* networked things are drawn ~IDELAY ms in the past, interpolated between received snapshots */
@@ -79,6 +84,9 @@ let PERF=false;try{PERF=localStorage.getItem('lumina-perf')==='1'}catch(e){}
 const PF={fr:0,ms:0,mx:0,lg:0,t0:0,ft:[],el:null,last:0,s:[0,0,0,0,0],p:0,ob:0};
 /* SMOON = the smoothness log is on, SMOF = its frame in work (27c) */
 let SMOON=0;const SMOF={l:0,ms:0,k:'',f:[0,0,0,0,0,0],rc:[],map:null,mt:0,sv:0,el:null};
+/* v0.9.9946 parts inside the ground: gmk(name) = time since the last mark; the log names the biggest one of a slow frame */
+const GNM={t:0,m:{}};function gmk(n){if(!SMOON&&!GW.rec)return;const t=performance.now();if(n)GNM.m[n]=(GNM.m[n]||0)+t-GNM.t;else GNM.m={};GNM.t=t}
+function gmTop(){let k='',b=0;for(const n in GNM.m)if(GNM.m[n]>b){b=GNM.m[n];k=n}return k?k+' '+b.toFixed(0):''}
 function pfm(i){if(!PERF&&!SMOON&&!GW.rec)return;const n=performance.now();if(GW.rec)GW.s[i]+=n-PF.p;if(PERF)PF.s[i]+=n-PF.p;if(SMOON)SMOF.f[i]+=n-PF.p;PF.p=n}
 function perfFrame(ms){if(!PERF)return;PF.fr++;PF.ms+=ms;if(ms>PF.mx)PF.mx=ms;const t=performance.now();if(PF.last&&t-PF.last>50)PF.lg++;PF.last=t}
 function perfSync(){const on=PERF&&cloud.gm;let e=PF.el;if(!on){if(e)e.hidden=true;return}
@@ -110,13 +118,13 @@ function draw(ts){const n0=performance.now();if(!(ts>0)||ts>n0+5)ts=n0;fpMap(n0)
 function draw0(){lastRaf=now();if(DRSP){DRSP=0;resize()}SPB=1;SFCB=2;PCB=2;TSN=1;tsWarm();logic();pfm(0);const t=now();g=main;if(!MAP){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#24461f';g.fillRect(0,0,W,H);return}
  const C0=ctr(),fx=me?me.x:C0.x+Math.sin(t/9000)*500,fy=me?me.y-26:C0.y+Math.cos(t/11000)*300;if(me&&Math.hypot(fx-cam.x,fy-cam.y)<120){cam.x=fx;cam.y=fy}else{cam.x+=(fx-cam.x)*.15;cam.y+=(fy-cam.y)*.15}
  if(!AMB.shk)shake=0;const shx=shake>.3?(R()-.5)*shake:0,shy=shake>.3?(R()-.5)*shake:0;shake*=.88;
- const gl=GW.st===2;if(gl)gndLay(DPR*(W/2-cam.x*Z+shx),DPR*(H/2-cam.y*Z+shy));else{g.fillStyle=MAP.bg;if(!edgeFull()){g.setTransform(DPR,0,0,DPR,0,0);g.fillRect(0,0,W,H)}}
+ gmk();const gl=GW.st===2;if(gl)gndLay(DPR*(W/2-cam.x*Z+shx),DPR*(H/2-cam.y*Z+shy));else{g.fillStyle=MAP.bg;if(!edgeFull()){g.setTransform(DPR,0,0,DPR,0,0);g.fillRect(0,0,W,H)}}
  g.setTransform(DPR*Z,0,0,DPR*Z,DPR*(W/2-cam.x*Z+shx),DPR*(H/2-cam.y*Z+shy));
  const x0=cam.x-W/2/Z-90,x1=cam.x+W/2/Z+90,y0=cam.y-H/2/Z-90,y1=cam.y+H/2/Z+160,vis=(x,y)=>x>x0&&x<x1&&y>y0&&y<y1;
- if(!gl){const ax=Math.max(0,x0),ay=Math.max(0,y0);if(!edgeBack()){if(GNT[MAP.id])g.fillStyle=grdPat(GNT[MAP.id]);g.fillRect(ax,ay,Math.min(WS,x1)-ax,Math.min(WS,y1)-ay)}edgeRim();
- if(MAP.roads)roadDraw()}
- if(TOWN)drawTown(t);xmGround(t);if(MAP.arena)drawArenaGround();if(!(gl&&gndFlat()))for(const f of flw)if(vis(f.x,f.y)){if(flwPut(f))continue;g.fillStyle=MAP.theme==='forest'?'#2f6a2a':'#3f8f3a';g.fillRect(f.x-.5,f.y-4,1,4);g.fillStyle=f.c;el(f.x,f.y-5,2.4,2.4)}
- if(MAP.id==='mfactory'){mfProps(t);fqMarks(t)}if(MAP.id==='canyon')cnProps(t);if(MAP.peak)pkGround(t);if(MAP.id==='mushwood')mwProps(t);if(MAP.garden)bfgProps(t);if(MAP.oasis)oasProps(t);for(const p of MAP.portals)if(vis(p.x,p.y))gateDraw(p,t);
+ if(!gl){const ax=Math.max(0,x0),ay=Math.max(0,y0);if(!edgeBack()){if(GNT[MAP.id])g.fillStyle=grdPat(GNT[MAP.id]);g.fillRect(ax,ay,Math.min(WS,x1)-ax,Math.min(WS,y1)-ay)}gmk('ผืนดิน');edgeRim();gmk('ขอบแมพ');
+ if(MAP.roads)roadDraw()}gmk('ถนน');
+ if(TOWN)drawTown(t);xmGround(t);if(MAP.arena)drawArenaGround();if(!(gl&&gndFlat()))for(const f of flw)if(vis(f.x,f.y)){if(flwPut(f))continue;g.fillStyle=MAP.theme==='forest'?'#2f6a2a':'#3f8f3a';g.fillRect(f.x-.5,f.y-4,1,4);g.fillStyle=f.c;el(f.x,f.y-5,2.4,2.4)}gmk('ดอกไม้');
+ if(MAP.id==='mfactory'){mfProps(t);fqMarks(t)}if(MAP.id==='canyon')cnProps(t);if(MAP.peak)pkGround(t);if(MAP.id==='mushwood')mwProps(t);if(MAP.garden)bfgProps(t);if(MAP.oasis)oasProps(t);for(const p of MAP.portals)if(vis(p.x,p.y))gateDraw(p,t);gmk('ของบนพื้น');
  for(const e of fxs)if(e.k==='click'){const p=(t-e.t0)/e.d;g.strokeStyle=`rgba(255,255,255,${1-p})`;g.lineWidth=2;g.beginPath();g.ellipse(e.x,e.y,6+p*12,(6+p*12)*.4,0,0,7);g.stroke()}
  const lroom=me?der(me).maxw-weight(me):1e9;
  for(const it of gi){const I=IT[it.id],rk=rar(it.id),rc=RAR[rk][1];if(!vis(it.x,it.y)){if(me&&(rk==='card'||rk==='boss'||rk==='rare')&&dist(it.x,it.y,me.x,me.y)<1100)lootArrow(it,rc,t);continue}const rare=rk==='card'?2:rk==='common'?0:1,b=Math.sin(t/300+it.k)*2,q=it.q||1,heavy=I.w*1>lroom,left=(it.life||60000)-(t-it.t),pop=it.bump&&t-it.bump<250?1+.25*(1-(t-it.bump)/250):1;g.fillStyle='rgba(0,0,0,.2)';el(it.x,it.y,9,3);if(heavy){g.strokeStyle='rgba(230,60,60,.75)';g.lineWidth=1.5;g.beginPath();g.ellipse(it.x,it.y,13,5,0,0,7);g.stroke()}
@@ -130,7 +138,7 @@ function draw0(){lastRaf=now();if(DRSP){DRSP=0;resize()}SPB=1;SFCB=2;PCB=2;TSN=1
  for(const e of fxs)if(e.k==='lvl'||e.k==='jlvl')lvBack(e,t);
  for(const e of fxs)if(e.k==='zone'){const p=(t-e.t0)/e.d;if(p>=0&&p<1){const a=p<.1?p/.1:p>.9?(1-p)/.1:1;g.save();g.translate(e.x,e.y);g.scale(1,.42);g.globalAlpha=.35*a;g.fillStyle='#fff3b0';g.beginPath();g.arc(0,0,120,0,7);g.fill();g.globalAlpha=.9*a;g.strokeStyle='#ffe58a';g.lineWidth=3;g.beginPath();g.arc(0,0,120,0,7);g.stroke();g.rotate(t/1500);g.lineWidth=6;g.beginPath();g.moveTo(-60,0);g.lineTo(60,0);g.moveTo(0,-60);g.lineTo(0,60);g.stroke();g.restore()}}
  for(const e of fxs)if(e.k==='dust'){const p=(t-e.t0)/e.d;if(p>=0&&p<1){g.globalAlpha=(1-p)*.55;g.fillStyle=e.c;el(e.x,e.y-p*6,4+p*8,2+p*3);g.globalAlpha=1}}
- scnClouds(t);
+ gmk('วงเตือน');scnClouds(t);gmk('เงาเมฆ');
  const Ls=[];for(const d of deco)if(vis(d.x,d.y))Ls.push([d.y,()=>drawDeco(d),1]);
  for(const e of fxs)if(e.k==='corpse'&&vis(e.x,e.y)){const p=cl((t-e.t0)/e.d,0,1);Ls.push([e.y,()=>{g.save();g.globalAlpha=p<.2?1:1-(p-.2)/.8;g.translate(e.x,e.y);g.rotate(p*.4*(e.f||1));g.scale(1+p*.12,1-p*.38);g.translate(-e.x,-e.y);drawMob({t:e.t,rx:e.x,ry:e.y+p*4,f:e.f,ph:0,fl:0,atkA:0,hp:0,id:-1,dying:p},e.t0,true);g.restore()}])}
  tpPush(Ls,t,vis);cpPush(Ls,t,vis);
@@ -144,7 +152,7 @@ function draw0(){lastRaf=now();if(DRSP){DRSP=0;resize()}SPB=1;SFCB=2;PCB=2;TSN=1
  if(me&&me.vd)Ls.push([me.y+.5,()=>drawVendSign(me.x,me.y-92,me.vd.n)]);
  if(me&&me.tut&&me.tut<=5)Ls.push([me.y+1,()=>drawTutArrow(t)]);if(me){sqTick();for(const f of lfPos())if(vis(f.x,f.y-40))Ls.push([f.y,()=>drawLFlag(f.x,f.y,t)]);if(MAP&&MAP.id==='field'&&vis(SQS.x,SQS.y)){Ls.push([SQS.y+6,()=>drawStatue(t)]);Ls.push([-1e9+2,drawStatueBack]);if(LSF>=1)Ls.push([-1e9+3,()=>npcTag({n:TPST.n,k:'lstat',x:SQS.x,y:SQS.y+24})])};if(MAP&&MAP.garden)bfgPush(Ls,t,vis);if(MAP&&MAP.oasis)oasPush(Ls,t,vis);Ls.push([-1e9,()=>drawSqSpots(t,0)]);Ls.push([1e9,()=>drawSqSpots(t,1)]);if(!(me.tut&&me.tut<=5))Ls.push([1e9+1,()=>drawSqArrow(t)])}
  if(me){const D=der(me);Ls.push([me.y,()=>{const hd=me.hid>t||!!(me.gi&&cloud.gm);if(hd){g.save();g.globalAlpha=.4}EMH=hd;drawPlayer({c:me.c,f:me.f,wk:me.wk,mv:me.mv,sit:me.sit,dead:me.dead,hair:HAIR[me.hr],hs:me.hs|0,wr:(wep(me)||{}).r|0,hrf:hrfOf(me),sd:shOf(me),ttl:me.ttl&&ACHM[me.ttl]?ACHM[me.ttl][1]:'',wt:D.wt,hv:lookHv(me),ey:lookEv(me),gy:lookGy(me),mo:lookMv(me),we:weOf(D.el),ar:arOf(me),ws:wsOf(me),ax:axOf(me),skn:sknOf(me),pk:me.pike&&me.pkOn?1:0,lfk:me.lfk,lfe:me.lfE,atkA:me.atkA,h3P:me.h3P,name:(me.gm?'[GM] ':'')+me.n,gm:!!me.gm,ss:me.sts?((me.sts.stun||0)>t?1:(me.sts.frz||0)>t?2:(me.sts.psn||0)>t?3:0):0,gd:me.gd,hp:me.hp,mhp:D.mhp,castP:me.cast?cl((t-me.cast.t0)/(me.cast.end-me.cast.t0),0,1):null,shout:me.shout,bub:me.bub,bt:me.bt,emo:me.emo,et:me.et,huT:me.huT,dtT:me.dtT,chT:me.chT,x:me.x},me.x,me.y,t,true);EMH=0;if(hd)g.restore()}])}
- pfm(1);if(PERF)PF.ob+=Ls.length;LK=lightK();EMQ.length=0;EBI=0;HLB=HCL?1:2;EMH=0;Ls.sort((a,b)=>(a[0]||0)-(b[0]||0));{const TM=g.getTransform();for(const e of Ls){if(e[2]){try{e[1]()}catch(err){drawErr(err,'obj');g.setTransform(TM);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0}continue}g.save();try{e[1]()}catch(err){drawErr(err,'obj')}finally{g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0}}}edgeFog();pfm(2);tpOver(t,vis);ambOver(t);if(MAP.peak)pkOver(t);try{ahOver(t)}catch(e){}if(MAP.garden)bfgOver(t);else if(MAP.oasis)oasOver(t);else{if(BFG.was||BFG.an)bfgHud(t);if(typeof OAS!=='undefined'&&OAS.bk)oasBtn(t)}
+ gmk('จัดลำดับ');pfm(1);if(PERF)PF.ob+=Ls.length;LK=lightK();EMQ.length=0;EBI=0;HLB=HCL?1:2;EMH=0;Ls.sort((a,b)=>(a[0]||0)-(b[0]||0));{const TM=g.getTransform();for(const e of Ls){if(e[2]){try{e[1]()}catch(err){drawErr(err,'obj');g.setTransform(TM);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0}continue}g.save();try{e[1]()}catch(err){drawErr(err,'obj')}finally{g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0}}}edgeFog();pfm(2);tpOver(t,vis);ambOver(t);if(MAP.peak)pkOver(t);try{ahOver(t)}catch(e){}if(MAP.garden)bfgOver(t);else if(MAP.oasis)oasOver(t);else{if(BFG.was||BFG.an)bfgHud(t);if(typeof OAS!=='undefined'&&OAS.bk)oasBtn(t)}
  vTick(t);for(let i=fxs.length-1;i>=0;i--){const e=fxs[i],p=(t-e.t0)/e.d;if(p>=1){fxs.splice(i,1);continue}if(p<0)continue;
   if(e.k==='corpse'||e.k==='dust'||e.k==='zone'){}
   else if(e.k==='bird'){const q=p<.5?p*2:2-p*2,x=e.x+(e.x2-e.x)*q,y=e.y+(e.y2-e.y)*q-Math.sin(q*Math.PI)*60,f=e.x2>e.x?1:-1;g.save();g.translate(x,y);g.scale(p<.5?f:-f,1);g.fillStyle='#7a5030';el(0,0,9,5);const w=Math.sin(t/40)*8;g.beginPath();g.moveTo(-2,-2);g.lineTo(-10,-10-w);g.lineTo(4,-3);g.fill();g.fillStyle='#e8e0c8';el(7,-2,4,3.5);g.fillStyle='#f2c33a';g.beginPath();g.moveTo(10,-2);g.lineTo(14,0);g.lineTo(10,1);g.fill();g.restore()}
