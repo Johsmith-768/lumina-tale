@@ -108,13 +108,17 @@
 
  /* ---------- guild data (v0.9.9917): plain values, several places in one write; '@now' = server time. The rules decide what is allowed ---------- */
  const GOK=/^(guilds|glist|gname|guser|tlog|tday|grow|ban|uniq|uday|purse|mkt|mbuy|msold|gwk|gst|gbank|glog|gtake)(\/|$)/,gp=p=>{p=path(p);if(!GOK.test(p))throw{code:'invalid_argument'};return p},gv=v=>v==='@now'?TS:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,gv(x)])):v;
+ /* v0.9.9945: without a line nothing of trade, market or guild is sent: Firebase would keep it and send it whenever the line is back, long after the player was told it failed */
+ let lineUp=false;const lineW=new Set();authReady.then(()=>{try{rtdb.ref('.info/connected').on('value',s=>{lineUp=!!s.val();if(lineUp){for(const f of lineW)f();lineW.clear()}})}catch(e){lineUp=true}});
+ const line=()=>lineUp?Promise.resolve():new Promise((ok,no)=>{const f=()=>{clearTimeout(t);ok()},t=setTimeout(()=>{lineW.delete(f);no({code:'unavailable',message:'no line'})},6000);lineW.add(f)});
+ window.LuminaNet={retry:()=>{rtdb.goOffline();rtdb.goOnline()}};
  let skew=0;authReady.then(()=>{try{rtdb.ref('.info/serverTimeOffset').on('value',s=>{skew=+s.val()||0})}catch(e){}});
  const pick=async(p,c,n,f)=>{await authReady;const o={};(await f(rtdb.ref(gp(p)).orderByChild(c)).once('value')).forEach(ch=>{o[ch.key]=ch.val()});return o};
  const guild={now:()=>Date.now()+skew,last:(p,c,n)=>pick(p,c,n,q=>q.limitToLast(n)),first:(p,c,n,t)=>pick(p,c,n,q=>q.endAt(t).limitToFirst(n)),
   eq:(p,c,v)=>pick(p,c,0,q=>q.equalTo(v)),
   id:async()=>(await authReady).uid,
   get:async p=>{await authReady;return(await rtdb.ref(gp(p)).once('value')).val()},
-  upd:async o=>{await authReady;const u={};for(const k in o)u[gp(k)]=gv(o[k]);await rtdb.ref().update(u)},
+  upd:async o=>{await authReady;await line();const u={};for(const k in o)u[gp(k)]=gv(o[k]);await rtdb.ref().update(u)},
   watch:(p,f,er)=>{let r=null,off=false,h=null;authReady.then(()=>{if(off)return;r=rtdb.ref(gp(p));h=r.on('value',s=>f(s.val()),e=>{if(er)er(e)})});return()=>{off=true;if(r)r.off('value',h)}}};
 
  window.claude={use:async n=>{await authReady;return n==='room'?room:n==='db'?db:n==='user'?user:n==='guild'?guild:null}};

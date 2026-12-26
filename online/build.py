@@ -39,5 +39,12 @@ if split:
     s=s[:i]+tail+s[j+9:]
     pre=f'<link rel="preload" as="script" href="js/game-{v}.js">'
     if not test:pre+=''.join(f'<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/{V}/firebase-{x}-compat.js">' for x in ('app','auth','database'))
+    # v0.9.9945 installable: manifest, icons, service worker (online/sw.src.js -> sw.js); the browser's offer comes before the game code is there, so it is kept
+    pre+=('<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="theme-color" content="#1a1c48"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lumina Tale"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+      "<script>window.LUMI_PUB=1;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.LUMI_BIP=e});if('serviceWorker'in navigator&&(!navigator.webdriver||window.__swT))addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('sw.js').catch(function(){})},window.__swT||5000)})</script>")
+    H=os.path.dirname(os.path.abspath(out))+'/'
+    open(H+'sw.js','w').write(open(P+'online/sw.src.js').read().replace('@VER@',v))
+    if test:
+        import shutil;shutil.copy(P+'online/manifest.webmanifest',H);shutil.copytree(P+'online/icons',H+'icons',dirs_exist_ok=True)
     s=s.replace('<title>',pre+'<title>',1)
 open(out,'w').write(s);print('wrote',out,len(s))

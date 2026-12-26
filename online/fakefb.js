@@ -38,6 +38,6 @@
  const auth={get currentUser(){return cur},onAuthStateChanged(f){authSubs.push(f);setTimeout(()=>f(cur),0)},
   signInWithPopup:async()=>{cur=mkU(false);authSubs.forEach(f=>f(cur))},signInAnonymously:async()=>{cur=mkU(true);authSubs.forEach(f=>f(cur))},signOut:async()=>{cur=null;authSubs.forEach(f=>f(null))}};
  if(window.__fakeAutoLogin){cur=mkU(true)}
- const db={ref:p=>ref(p||'')};
+ const db={ref:p=>ref(p||''),goOffline(){window.__fbGo=(window.__fbGo||0)+1;window.__fakefbNet(false)},goOnline(){if(!window.__fbDown)window.__fakefbNet(true)}};
  const firebase={initializeApp:()=>({}),auth:Object.assign(()=>auth,{GoogleAuthProvider:function(){}}),database:Object.assign(()=>db,{ServerValue:{TIMESTAMP:TSV}})};
  window.firebase=firebase;window.__fakefbWrite=write;window.__fakefbLoad=load;})();
