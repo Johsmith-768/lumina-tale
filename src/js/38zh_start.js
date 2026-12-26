@@ -1,12 +1,12 @@
 /* ===== v0.9.988 start screens: title (moonlit night), new character (dawn), choose character (moon gate), lobby (evening town).
    The scene of a screen is painted once on #sxCv (sxScene), characters and petals live on #sxFx (sxLive, called by drawSlots).
    Everything is laid out in design pixels: SX.w x SX.h (at least 360 x 600), scale SX.k; the sections get the same scale (sxFit). ===== */
-const SX={k:1,w:360,h:648,cw:360,key:'',ih:0,q:2,L:null};let W4=360,H4=648,sxMenu=false,sxTab='hs';
+const SX={k:1,w:360,h:648,cw:360,key:'',ih:0,q:2,fq:2,L:null};let W4=360,H4=648,sxMenu=false,sxTab='hs';
 const sxTyping=()=>{const a=document.activeElement;return!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='hidden'&&$('#start').contains(a))};
 function sxFit(){if($('#start').hidden)return;const iw=innerWidth,ih=innerHeight;if(sxTyping()&&ih<SX.ih){sxKb();return}
  const k=Math.max(.45,Math.min(1.7,iw/360,ih/600));SX.k=k;SX.w=iw/k;SX.h=ih/k;SX.ih=ih;SX.cw=Math.min(SX.w,400);const x=(iw-SX.cw*k)/2;
  for(const s of document.querySelectorAll('#start .sx')){s.style.width=SX.cw+'px';s.style.height=SX.h+'px';s.style.transform=`translate(${x}px,0) scale(${k})`;s.style.top='0'}
- SX.q=k*Math.min(devicePixelRatio||1,GFX===0?1.5:3);SX.key='';sxKb()}
+ SX.q=k*Math.min(devicePixelRatio||1,GFX===0?1.5:3);SX.fq=k*Math.min(devicePixelRatio||1,GFX===0?1:GFX===1?1.5:2.5)/* the moving layer */;SX.key='';sxKb()}
 /* the phone keyboard covers the lower half: lift the screen so the box being typed in stays visible */
 function sxKb(){const S=document.querySelector('#start .sx:not([hidden])');if(!S)return;$('#start').scrollTop=0;if(!sxTyping()){S.style.top='0';return}const a=document.activeElement;S.style.top='0';const vh=window.visualViewport?visualViewport.height:innerHeight,o=a.getBoundingClientRect().bottom+18-vh;S.style.top=o>0?-o+'px':'0'}
 addEventListener('resize',()=>sxFit());if(window.visualViewport)visualViewport.addEventListener('resize',sxKb);
@@ -68,18 +68,29 @@ lobby(P){const{cx,sh,f}=P,w=W4,h=H4;g.fillStyle=lg4(0,0,0,sh,'#2c2a6e',[.5,'#7a4
  shop4('shop',X(-88),Y(226),.84*f);shop4('mkt',X(88),Y(226),.84*f);at4(cx,Y(216),.6*f,()=>{LSTAT.rim(700,false);LSTAT.all(700,false,31)});
  at4(cx,Y(0),f,()=>{g.strokeStyle='#5a3a3a';g.lineWidth=1.2;g.beginPath();g.moveTo(-156,116);g.quadraticCurveTo(-80,150,0,98);g.quadraticCurveTo(82,150,156,116);g.stroke();for(let i=1;i<14;i++){const u=i/14,s=u<.5?u*2:u*2-1,y=u<.5?(1-s)*(1-s)*116+2*(1-s)*s*150+s*s*98:(1-s)*(1-s)*98+2*(1-s)*s*150+s*s*116,x=312*u-156;glow4(x,y+5,11,'255,200,110',.8);g.fillStyle=['#ffe08a','#ff9ab8','#9ad8ff'][i%3];g.beginPath();g.ellipse(x,y+5,3,4,0,0,7);g.fill()}})}};
 /* paint the scene of the open screen once; again only after a change of size */
-function sxScene(){const key=sxScr+'|'+SX.w.toFixed(1)+'|'+SX.h.toFixed(1)+'|'+SX.q.toFixed(2);if(SX.key===key)return;SX.key=key;const c=$('#sxCv'),f=$('#sxFx'),q=SX.q;c.width=Math.ceil(SX.w*q);c.height=Math.ceil(SX.h*q);f.width=c.width;f.height=c.height;W4=SX.w;H4=SX.h;const o=g;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);try{SXS[sxScr](SX.L=sxLay()[sxScr]())}catch(e){console.warn('start scene',e)}finally{g=o;SHM=0}
+function sxScene(){const key=sxScr+'|'+SX.w.toFixed(1)+'|'+SX.h.toFixed(1)+'|'+SX.q.toFixed(2);if(SX.key===key)return;SX.key=key;const c=$('#sxCv'),f=$('#sxFx'),q=SX.q;c.width=Math.ceil(SX.w*q);c.height=Math.ceil(SX.h*q);f.width=Math.ceil(SX.w*SX.fq);f.height=Math.ceil(SX.h*SX.fq);W4=SX.w;H4=SX.h;const o=g;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);try{SXS[sxScr](SX.L=sxLay()[sxScr]())}catch(e){console.warn('start scene',e)}finally{g=o;SHM=0}
  const L=SX.L;if(sxScr==='title')$('#sxLogo').style.top=L.logo+'px',$('#sxSub').style.top=L.logo+139+'px';if(sxScr==='sel')for(const b of document.querySelectorAll('.xar'))b.style.top=L.gy+10+'px';if(sxScr==='lobby')$('#lbSh').style.height=SX.h-L.sh+'px'}
 const lookO=lk=>({hair:lk.hair,hs:lk.hs,wr:lk.wr,wt:lk.wt,hv:lk.hv,ey:lk.ey,gy:lk.gy,mo:lk.mo,sd:lk.sd,we:lk.we,ar:lk.ar,ws:lk.ws,ax:lk.ax,skn:lk.skn});
 /* a small head-and-shoulders picture for a button */
 function sxPor(cv,c,o,w,h,x,y,s){const q=Math.min(4,SX.q*1.05);cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const G=g;g=cv.getContext('2d');g.setTransform(q,0,0,q,0,0);try{at4(x,y,s,()=>drawChar(c,Object.assign({f:1,wk:3,mv:false},o),1400000))}catch(e){}finally{g=G}}
 function sxTag(s,x,y){g.font='500 11.5px Mitr,sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=3.4;g.strokeStyle='rgba(58,28,48,.9)';g.strokeText(s,x,y);g.fillStyle='#fff';g.fillText(s,x,y)}
 function sxPet(t,n,y0,y1){const r=rnd4(9),C=['#ffb3cd','#fff0a8','#ffffff','#cbb4ff'],H=y1-y0;for(let i=0;i<n;i++){const v=.012+r()*.014,x=(r()*W4+Math.sin(t/1700+i)*16+t*.006)%(W4+20)-10,y=y0+(r()*H+t*v)%H,s=.6+r()*.9,e=Math.min(1,(y-y0)/40,(y1-y)/40);g.save();g.translate(x,y);g.rotate(t/1400+i);g.globalAlpha=.85*Math.max(0,e);g.fillStyle=C[i%4];g.beginPath();g.ellipse(0,0,4.2*s,2*s,0,0,7);g.fill();g.restore()}}
+/* v0.9.9936 moving characters without painting them every frame: each one is painted n times (one loop) and then only played back.
+   A = my character on the choose screen (one swing every 2.4 s), else standing; the last frames fade into the ones before the start, so turning lights do not jump. Freed on a change of screen and in the game */
+const SXF=new Map();let SXN=0,SXS1='';
+/* a painted frame without its empty margins (searched on a copy an eighth of the size) */
+let SXC=null;function sxTrim(v,B,S){const w=Math.ceil(v.width/8),h=Math.ceil(v.height/8);if(!SXC)SXC=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const q=SXC;q.canvas.width=w;q.canvas.height=h;q.drawImage(v,0,0,w,h);const d=q.getImageData(0,0,w,h).data;let a=w,b=h,c=-1,e=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>3){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>e)e=y}
+ if(c<0){a=b=0;c=e=0}a=Math.max(0,a-1)*8;b=Math.max(0,b-1)*8;const W=Math.max(1,Math.min(v.width,(c+2)*8)-a),H=Math.max(1,Math.min(v.height,(e+2)*8)-b),o=document.createElement('canvas');o.width=W;o.height=H;o.getContext('2d').drawImage(v,-a,-b);v.width=v.height=0;o.bx=[B[0]+a/S,B[1]+b/S,W/S,H/S];return o}
+function sxFree(){for(const E of SXF.values())for(const c of E.f)c.width=c.height=0;SXF.clear()}
+function sxAct(i,m,c,x,y,s,o,t,f,A){sh4(x,y,s);const B=A?[-92,-128,184,158]:[-74,-112,148,132],S0=Math.min(s*SX.fq,9)*((+navigator.deviceMemory||4)<4?.7:1),n=A?27:16,at=j=>A?j<0?j*128:j<12?j*40:480+(j-12)*128:j*120/* the swing itself gets more frames */,P=3,O=Object.assign({f:f||1,mv:false,hair:HAIR[0],hs:1},o||{}),k=i+c+S0.toFixed(2)+JSON.stringify(O);let E=SXF.get(k);
+ if(!E){for(const[q,e]of SXF)if(e.i===i){for(const v of e.f)v.width=v.height=0;SXF.delete(q)}E={i,S:S0,f:[],b:0,z:0,T:Math.ceil(t/2400)*2400};SXF.set(k,E)}
+ const L=E.f.length,S=E.S;if(L<n+P&&(!L||(A?!L||t-E.b>=at(L)-at(L-1)-14||t<E.b:SXN%m===i))){const j=L<n?L:L-n-P,T=E.T+at(j),v=document.createElement('canvas');v.width=Math.ceil(B[2]*S);v.height=Math.ceil(B[3]*S);const G=g;g=v.getContext('2d');g.setTransform(S,0,0,S,-B[0]*S,-B[1]*S);try{drawChar(c,Object.assign({},O,{wk:T/300},A?{atkA:j<0?E.T-2400:E.T}:0),T)}finally{g=G}const w=sxTrim(v,B,S);if(!L){const mb=w.width*w.height*4*(n+P)/1048576,mx=(A?72:16)*(GFX>1?1:.6);if(mb>mx)E.S=S*Math.sqrt(mx/mb)/* the store has a size limit: the rest is painted a little smaller */}E.f.push(w);E.b=t;if(E.f.length===n+P)E.z=A?t-at(n-1):t}
+ const K=E.f.length,p=(a,w)=>{g.globalAlpha=w;g.drawImage(E.f[a],...E.f[a].bx)};at4(x,y,s,()=>{if(K<n+P){p(A?Math.min(K-1,n-1):0,1);return}const u=Math.max(0,t-E.z)%at(n);let a=n-1;while(a&&at(a)>u)a--;p(a,1);if(a>=n-P)p(n+a-n+P,(a-n+P+1)/(P+1))})}
 /* the living part: heroes, my character, people in the lobby, petals */
-function sxLive(t){const c=$('#sxFx'),x=c.getContext('2d'),q=SX.q,P=SX.L;if(!P)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(q,0,0,q,0,0);g=x;const cx=P.cx,N=GFX>0?1:0;
- if(sxScr==='title'){for(const[k,o,dx,dy,s,f]of SXH)ch4(k,cx+dx,P.hy+dy,s,o,t+dx*9,f);if(N)sxPet(t,16,P.my-60,P.hy+20)}
- else if(sxScr==='sel'){const lk=looks[selSlot];if(lk)ch4(lk.c,cx,P.dy+1,P.s,Object.assign(lookO(lk),{atkA:Math.floor(t/2400)*2400}),t);if(N)sxPet(t,10,P.gy-60,P.dy+30)}
- else if(sxScr==='new'){ch4('nv',cx,P.dy+2,P.s,{hair:HAIR[hr],hs:hsel},t);if(N)sxPet(t,12,70,P.dy+50)}
- else if(sxScr==='lobby'){const s=lbChar(),f=P.f,Y=y=>P.sh-(312-y)*f;let i=0;for(const p of globPeers.values()){if(p.st===1||i>1)continue;const d=i?1:-1;i++;const nm=clip(p.n,14);ch4(CLS[p.c]?p.c:'nv',cx+d*118*f,Y(284),1.1*f,{hair:HAIR[lbHash(nm).charCodeAt(0)%HAIR.length],hs:nm.length%5},t+i*700,-d);sxTag(nm,cx+d*118*f,Y(284)+13)}
-  if(s){const lk=lookOf(s)||{c:s.c,hair:HAIR[s.hr|0],hs:s.hs|0};ch4(lk.c,cx,Y(288),1.18*f,lookO(lk),t);sxTag(clip(s.n,14),cx,Y(288)+16)}}
+function sxLive(t){SXN++;if(SXS1!==sxScr){SXS1=sxScr;sxFree()}const c=$('#sxFx'),x=c.getContext('2d'),q=SX.fq,P=SX.L;if(!P)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(q,0,0,q,0,0);g=x;const cx=P.cx,N=GFX>0?1:0;
+ if(sxScr==='title'){for(let i=0;i<5;i++){const[k,o,dx,dy,s,f]=SXH[i];sxAct(i,5,k,cx+dx,P.hy+dy,s,o,t,f)}if(N)sxPet(t,16,P.my-60,P.hy+20)}
+ else if(sxScr==='sel'){const lk=looks[selSlot];if(lk)sxAct(0,1,lk.c,cx,P.dy+1,P.s,lookO(lk),t,1,1);if(N)sxPet(t,10,P.gy-60,P.dy+30)}
+ else if(sxScr==='new'){sxAct(0,1,'nv',cx,P.dy+2,P.s,{hair:HAIR[hr],hs:hsel},t);if(N)sxPet(t,12,70,P.dy+50)}
+ else if(sxScr==='lobby'){const s=lbChar(),f=P.f,Y=y=>P.sh-(312-y)*f;let i=0;for(const p of globPeers.values()){if(p.st===1||i>1)continue;const d=i?1:-1;i++;const nm=clip(p.n,14);sxAct(i,3,CLS[p.c]?p.c:'nv',cx+d*118*f,Y(284),1.1*f,{hair:HAIR[lbHash(nm).charCodeAt(0)%HAIR.length],hs:nm.length%5},t,-d);sxTag(nm,cx+d*118*f,Y(284)+13)}
+  if(s){const lk=lookOf(s)||{c:s.c,hair:HAIR[s.hr|0],hs:s.hs|0};sxAct(0,3,lk.c,cx,Y(288),1.18*f,lookO(lk),t);sxTag(clip(s.n,14),cx,Y(288)+16)}}
  g=main}
