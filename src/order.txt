@@ -90,6 +90,7 @@ js/38_anticheat_shop.js
 js/38b_journal.js
 js/38c_npc_talk.js
 js/38d_asani.js
+js/38d2_guard_art.js
 js/38e_letters.js
 js/38f_lantern.js
 js/38g_magic_potion.js

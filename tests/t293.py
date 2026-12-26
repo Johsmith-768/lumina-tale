@@ -33,7 +33,7 @@ async def m():
     chk(await E("(()=>{const a=me.hp;hurtMe(500,MT[1],null,false);return me.hp>=a})()"),'hurtMe blocked while guarded')
     chk(await E("me.jr.some(j=>j.k==='gd')"),'journal guardian line')
     await W(500);await A.screenshot(path='/tmp/t293_guard.png')
-    chk(await E("(AH.g.k>=0&&AH.gc[AH.g.k]&&AH.gc[AH.g.k].width>50)"),'guardian art baked')
+    chk(await E("(AH.g.k>=0&&GD3.img(AHG[AH.g.k].k).width>50)"),'guardian art baked')
     # second guardian same day blocked
     await E("(AH.g=null,me.ahInv=0,AH.m.fz=0,me.hp=Math.round(der(me).mhp*.3),ahBite(AH.m),0)")
     chk(await E("!AH.g"),'only once per day')
