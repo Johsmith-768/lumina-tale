@@ -36,6 +36,6 @@ async def m():
     # walking, casting, hurt, sitting, emote, death all still draw
     chk(await EA("(()=>{me.sit=true;draw0();me.sit=false;me.huT=now();draw0();me.tx=me.x+200;for(let i=0;i<20;i++)draw0();me.tx=me.x;me.dead=true;draw0();me.dead=false;draw0();return true})()"),'other poses draw')
     # many looks: memory stays inside the limit
-    mb=await EA("(()=>{for(let i=0;i<260;i++){const o={c:'kn',f:1,wk:0,mv:false,hair:'#'+(100000+i*77),hs:1,wt:'sword',ar:0,wr:7,name:me.n,atkA:-1e9,hp:1,mhp:1};g=main;g.save();g.setTransform(1.44,0,0,1.44,200,300);HFS;drawChar('kn',o,now());g.restore()}return HFB/1048576})()");chk(mb<=36.5,'memory limit holds: %.1f MB'%mb)
+    mb=await EA("(()=>{for(let i=0;i<260;i++){const o={c:'kn',f:1,wk:0,mv:false,hair:'#'+(100000+i*77),hs:1,wt:'sword',ar:0,wr:7,name:me.n,atkA:-1e9,hp:1,mhp:1};g=main;g.save();g.setTransform(1.44,0,0,1.44,200,300);HFS;drawChar('kn',o,now());g.restore()}return HFB/1048576})()");chk(mb<=(await EA("HFMAX/1048576"))+.5,'memory limit holds: %.1f MB'%mb)
     chk(not errs,'no page errors %s'%errs[:2]);print('%d/%d'%(ok,n));await b.close()
 asyncio.run(m())

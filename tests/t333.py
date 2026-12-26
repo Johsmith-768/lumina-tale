@@ -32,6 +32,6 @@ async def m():
       return[['6 swing',run(6,{at:1},1),run(6,{at:1},0)],['6 at +9',run(6,{ar:9,wr:9},1),run(6,{ar:9,wr:9},0)],['6 walk +9',run(6,{ar:9,wr:9,mv:true},1),run(6,{ar:9,wr:9,mv:true},0)],['14 swing',run(14,{at:1},1),run(14,{at:1},0)],['24 swing',run(24,{at:1},1),run(24,{at:1},0)]]})()""")
     for l,a,b2 in C:print('  ',l,'before',a,'now',b2);chk(b2<a*(1.25 if l[:2] in('14','24') else .8),'%s: %.1f -> %.1f ms'%(l,a,b2))
     q=await EA("(()=>{const r=[];for(const[c,l]of[['rk',{ar:10,wr:10}],['pr',{ar:8,wr:8,castP:.5}],['kn',{ar:9,wr:9,sit:true}]]){const a=[];for(const lv of[1,0]){const lk=LK;__one(c,l,'Dark',4.1e6,lv);LK=.8;__one(c,l,'Dark',4.1e6,lv);a.push(EMQ.map(e=>e.k).sort().join());LK=lk}r.push(a)}return r})()");print('  ',q);chk(all(a==b2 for a,b2 in q),'glow parts for the dark pass are the same')
-    mb=await EA("[HFB/1048576,HOB/1048576,HOMEM,HPL.length,[...HFO.values()].reduce((a,f)=>a+f.b,0)/1048576]");chk(mb[0]<=36.5 and mb[1]<=mb[2]+.5 and mb[3]<=6 and abs(mb[1]-mb[4])<.01,'memory limits hold %s'%[round(x,1) for x in mb])
+    mb=await EA("[HFB/1048576,HOB/1048576,HOMEM,HPL.length,[...HFO.values()].reduce((a,f)=>a+f.b,0)/1048576]");chk(mb[0]<=(await EA("HFMAX/1048576"))+.5 and mb[1]<=mb[2]+.5 and mb[3]<=6 and abs(mb[1]-mb[4])<.01,'memory limits hold %s'%[round(x,1) for x in mb])
     chk(not errs,'no page errors %s'%errs[:2]);print('%d/%d'%(ok,n));await b.close()
 asyncio.run(m())

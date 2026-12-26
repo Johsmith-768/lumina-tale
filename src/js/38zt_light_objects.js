@@ -27,3 +27,5 @@ function bbPic(key,w,h,ox,oy,draw){const S=Math.min(3,Math.ceil(DPS*Z*2-.02)/2),
 /* stars in the moon gate and the two candle flames of the statue */
 function stStar(x,y,r){const e=g===main&&tsBake('ststar',-9,-9,18,18,()=>MK.S(0,0,8,'#fffbe2',0));if(!e)return MK.S(x,y,r,'#fffbe2',0);const k=r/8;g.drawImage(e.c,x+e.x*k,y+e.y*k,e.w*k,e.h*k)}
 function stCandle(x,y,t,done,live){const N=12,P=6.2832*160,i=Math.floor(t/P*N)%N,e=tsBake('lcan'+i,-84,-24,168,28,()=>{g.scale(LSK,LSK);LSTAT.all(i/N*P,done,8)});if(e)tsImg(e,x,y);else live(8)}
+/* v0.9.9931: the small icons over the chosen monster: one picture per kind; the tap area (TGR) moves with it */
+{const F0=tgIcons,TA=new Map();tgIcons=(T,ti,x,y)=>{if(g!==main)return F0(T,ti,x,y);const I=tgInfo(T),k='t'+ti+'|'+(I.el||'')+'|'+kTxt(I.k),c=bbPic(k,190,26,95,13,()=>{F0(T,ti,0,0);TA.set(k,TGR)}),a=TA.get(k);g.drawImage(c,x-95,y-13,190,26);if(a)TGR={x0:a.x0+x,x1:a.x1+x,y0:a.y0+y,y1:a.y1+y,ti}}}

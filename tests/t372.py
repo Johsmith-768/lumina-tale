@@ -12,7 +12,7 @@ async def m():
     b=await p.chromium.launch()
     e=[];ctx=await b.new_context(viewport={'width':360,'height':748},device_scale_factor=2);await ctx.add_init_script("localStorage.setItem('lumina-gfx','2')");await ctx.add_init_script(path='/tmp/fake3.js')
     A=await page(ctx,e,'A',sv('m','kn',99,'main',[],3000));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
-    await E("(me.tut=9,fpWarm=()=>true,setInterval(()=>mobs.clear(),30),me.x=me.tx=TOWN.x,me.y=me.ty=TOWN.y+30,0)")
+    await E("(me.tut=9,setInterval(()=>mobs.clear(),30),me.x=me.tx=TOWN.x,me.y=me.ty=TOWN.y+30,0)")
     await A.evaluate("""window.CMP=null""")
     await E("""(window.K9={},(o=>{tsBake=function(k){const a=TSP.get(k),r=o.apply(null,arguments);if(r&&r!==a)K9[k]=(K9[k]||0)+1;return r}})(tsBake),0)""")
     await A.wait_for_timeout(14000)
