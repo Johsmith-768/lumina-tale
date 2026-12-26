@@ -22,7 +22,7 @@ function gwFrame(ms){const n=performance.now();if(!me||document.hidden||GP.on||$
  if(GW.st===1){if(++GW.sn<2)return;/* the first window after the change still makes pictures */const L=GW.ov;if(a<18){L.r='swap ok '+a.toFixed(0);GW.st=0;GW.rec=0}else{L.r='light '+a.toFixed(0);GW.st=2;GW.g0=GFX;GW.chk=n+(window.__gwT?2500:45000);if(GFX>0)slowSave();else gwSay();gndDrop()}gwSave();return}
  if(GW.st===2){if(!GW.w2){GW.w2=1;GW.ov.r+=' > '+a.toFixed(0);gwSave()}if(n>GW.chk){GW.chk=n+(window.__gwT?2500:45000);GW.ask=1;GW.cb=t=>{if((t.pat==null?t.fill:t.pat)<4&&t.cpu<4&&t.gpu<4&&GW.last<25)gwBack()}}}}
 function gwSay(){if(GW.said)return;GW.said=1;toast('🐢 เบราว์เซอร์หยุดใช้การ์ดจอ เกมใช้โหมดเบาให้ชั่วคราว · ปิดแท็บที่ไม่ใช้ แล้วปิดเบราว์เซอร์ให้สนิทและเปิดใหม่ จะลื่นเหมือนเดิม')}
-function gwBack(){GW.st=0;GW.w2=0;GW.bad=0;GW.rec=0;gndDrop();if(GW.g0>0&&GFX===0){GFX=GW.g0;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0}GW.g0=-1;if(GW.ov){GW.ov.r+=' > back';gwSave()}toast('✨ การ์ดจอกลับมาทำงานแล้ว ภาพกลับเป็นปกติ')}
+function gwBack(){GW.st=0;GW.w2=0;GW.bad=0;GW.rec=0;gndDrop();if(GW.g0>0&&GFX===0)gfxTo(GW.g0);GW.g0=-1;if(GW.ov){GW.ov.r+=' > back';gwSave()}toast('✨ การ์ดจอกลับมาทำงานแล้ว ภาพกลับเป็นปกติ')}
 /* --- the ground as one picture, a little larger than the screen; walking copies it over and paints only the new strip --- */
 const GNL={a:null,b:null,k:'',ox:0,oy:0};
 function gndDrop(){for(const k of['a','b'])if(GNL[k]){GNL[k].width=GNL[k].height=0;GNL[k]=null}GNL.k=''}

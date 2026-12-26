@@ -1,17 +1,21 @@
 /* ---------- graphics quality ---------- */
 function applyGfx(){const a=document.getElementById('atmo');if(a)a.style.display=GFX===0?'none':''}
-function setGfx(v){GFX=v;try{localStorage.setItem('lumina-gfx',String(v))}catch(e){}DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0}
+function gfxTo(v){GFX=v;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0;for(const[k,F]of HFS)hDrop(HFS,k,F);for(const[k,F]of HFO)hDrop(HFO,k,F);HFB=HOB=0;HLD.clear();HMF=null}
+function setGfx(v){try{localStorage.setItem('lumina-gfx',String(v));localStorage.removeItem('lumina-gfxa')}catch(e){}gfxTo(v)}
 applyGfx();
 /* v0.8.34 dynamic resolution: slow frames -> render fewer pixels (sharpness only, effects stay); fast again -> back up */
-{let fs=0,fn=0,fl=0,t0=0,good=0,bad=0,lockT=0,upT=-1e9,wt=20000;/* wt: wait before going sharper again; doubles when that did not hold */const st=[1,1,.85,.72,.6,.5];let k=0,sl=0,sls=0,em=0;/* v0.9.9929: frames of 250 ms and more count when there are at least three in a window (one alone is a hiccup) *//* step 1 = shadow glow off, same resolution */
+{let fs=0,fn=0,fl=0,t0=0,good=0,bad=0,lockT=0,upT=-1e9,wt=20000;/* wt: wait before going sharper again; doubles when that did not hold */const st=[1,1,.85,.72,.6,.5];let k=0,sl=0,sls=0,em=0,b0=0,bn=0,nog=0;/* b0 = frame time before the picture was made coarser; at the last step, when that saved less than 15 %, the pixels are not what is slow: sharp again, next try after 3 min *//* v0.9.9929: frames of 250 ms and more count when there are at least three in a window (one alone is a hiccup) *//* step 1 = shadow glow off, same resolution */
  const tick=t=>{if(fl&&me&&!document.hidden&&!(typeof GP!=='undefined'&&GP.on)){const d=t-fl;if(d<250){fs+=d;fn++}else if(d<2500){sls+=d;sl++}if(!t0)t0=t;if(t-t0>2000){const a=sl>=3?(fs+sls)/(fn+sl):fs>1100?fs/fn:0;sl=0;sls=0;
-   if(fpWarm(performance.now())){good=0;bad=0;em=0}else if(a>24){em=a>80&&k===st.length-1?em+1:0;if(em>=3){em=-1e9;slowSave()}if(++bad>=2&&k<st.length-1){k=a>60?st.length-1:k+1;bad=0;good=0;wt=t-upT<30000?Math.min(120000,wt*2):20000;lockT=t+wt;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else{bad=0;if(a)em=Math.min(em,0)}
+   if(fpWarm(performance.now())){good=0;bad=0;em=0}else if(a>24){em=a>80&&k===st.length-1?em+1:0;if(em>=3){em=-1e9;slowSave()}if(k===st.length-1&&a<=60&&b0&&++bn>=2){if(a>b0*.85){k=1;DRS=1;DRSP=1;nog=t+180000;lockT=t+20000}b0=0;bn=0}else if(++bad>=2&&k<st.length-1&&(t>nog||a>60||k<1)){if(k<=1){b0=a;bn=0}k=a>60?st.length-1:k+1;bad=0;good=0;wt=t-upT<30000?Math.min(120000,wt*2):20000;lockT=t+wt;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else{bad=0;if(a)em=Math.min(em,0)}
    if(a&&a<18&&!FPSC&&k>0&&t>lockT){if(++good>=3){k--;good=0;upT=t;lockT=t+8000;NOGLW=k>=1?1:0;if(DRS!==st[k]){DRS=st[k];DRSP=1}}}else if(!(a&&a<18&&!FPSC))good=0;fs=0;fn=0;t0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 /* still crawling at the lowest sharpness: the browser has most likely lost the graphics chip. Lowest graphics for this visit only (the player's own setting is not touched) */
-function slowSave(){if(GFX>0){GFX=0;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0}toast('🐢 เครื่องวาดภาพช้ามาก เปิดโหมดประหยัดให้ชั่วคราว · ปิดแอปเบราว์เซอร์ให้สนิทแล้วเปิดใหม่ จะลื่นเหมือนเดิม')}
+function slowSave(){if(GFX>0)gfxTo(0);toast('🐢 เครื่องวาดภาพช้ามาก เปิดโหมดประหยัดให้ชั่วคราว · ปิดแอปเบราว์เซอร์ให้สนิทแล้วเปิดใหม่ จะลื่นเหมือนเดิม')}
 /* auto quality: only while the player has never picked a graphics level themselves */
 {let gUser=false;try{gUser=localStorage.getItem('lumina-gfx')!==null}catch(e){}let fs=0,fn=0,fl=0,ft0=0;
- const tick=t=>{if(fl&&me&&!document.hidden&&!gUser&&GFX>0){const d=t-fl;if(d<1500){fs+=d;fn++}if(!ft0)ft0=t;if(t-ft0>6000){if(fn>5&&fs/fn>30){GFX--;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0;toast(`ลดคุณภาพกราฟิกอัตโนมัติให้ลื่นขึ้น (${['ต่ำ','กลาง','สูง'][GFX]}) · ปรับเองได้ที่ ☰ → ตั้งค่า`)}fs=0;fn=0;ft0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ /* v0.9.9943: {g: level that ran well here, t: until when, n: how often it had to go down}. After t one level higher is tried again */
+ let ga=null;if(!gUser){try{ga=JSON.parse(localStorage.getItem('lumina-gfxa'))}catch(e){}const v=ga&&[0,1].includes(ga.g)&&ga.t>0?Date.now()<ga.t?ga.g:ga.g+1:/Android|iPhone|Mobi/i.test(navigator.userAgent)&&((+navigator.deviceMemory||4)<=2||(+navigator.hardwareConcurrency||8)<=4)?1:GFX;if(v!==GFX){GFX=v;DRSP=1;applyGfx()}}
+ const keep=()=>{const n=Math.min(4,(ga&&ga.n|0)+1);ga={g:GFX,t:Date.now()+[0,2,5,10,20][n]*864e5,n};try{localStorage.setItem('lumina-gfxa',JSON.stringify(ga))}catch(e){}};
+ const tick=t=>{if(fl&&me&&fpWarm(performance.now())){fs=fn=0;ft0=t}else if(fl&&me&&!document.hidden&&!gUser&&GFX>0&&!(typeof GP!=='undefined'&&GP.on)){const d=t-fl;if(d<1500){fs+=d;fn++}if(!ft0)ft0=t;if(t-ft0>6000){if(fn>5&&fs/fn>30){gfxTo(GFX-1);keep();toast(`ลดคุณภาพกราฟิกอัตโนมัติให้ลื่นขึ้น (${['ต่ำ','กลาง','สูง'][GFX]}) · ปรับเองได้ที่ ☰ → ตั้งค่า`)}fs=0;fn=0;ft0=t}}fl=t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
  addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gfx]'))gUser=true},true)}
 
 /* ---------- hair salon ---------- */
