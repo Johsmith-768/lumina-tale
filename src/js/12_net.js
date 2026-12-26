@@ -3,8 +3,8 @@ let netMsg='',roomNS=null,lob=null,warping=false,lobT=0,lobCs=-1;const lobOthers
 function setNet(h){netMsg=h;updNet()}
 function pBonus(){if(!me)return{n:1,c:1,b:0};const cls=new Set([baseOf(me.c)]);let n=1;for(const o of others.values()){const p=o.p;if(!p||p.dead||dist(+p.x,+p.y,me.x,me.y)>900)continue;n++;cls.add(baseOf(CLS[p.c]?p.c:'nv'))}for(const b of allBots())if(!b.dead&&dist(b.x,b.y,me.x,me.y)<=900){n++;cls.add(baseOf(b.c))}return{n,c:cls.size,b:n>1?Math.min(20,5*(cls.size-1)):0}}
 function updNet(){if(!me||!MAP)return;const sz=updNet.z=!!(MAP.id==='field'&&inTown(me.x,me.y)),ml=`<b style="color:#ffe38a">${esc(MAP.n)}</b>${sz?'<br><span class="szn">🛡️ เขตปลอดภัย</span>':''}`;
- $('#net').innerHTML=ml;const pc=$('#pchip');if(!lob&&!rm){pc.innerHTML=netMsg&&netMsg.includes('ไม่ได้')?'ออฟไลน์':'เล่นคนเดียว';return}
- pc.innerHTML=online||lob?`● ปาร์ตี้ ${lobOthers.size+1}${pBonus().b?` <b class="pbn">+${pBonus().b}%</b>`:''} ${partyOpen?'▴':'▾'}`:'เชื่อมต่อ…'}
+ setH($('#net'),ml);const pc=$('#pchip');if(!lob&&!rm){setH(pc,netMsg&&netMsg.includes('ไม่ได้')?'ออฟไลน์':'เล่นคนเดียว');return}
+ setH(pc,online||lob?`● ปาร์ตี้ ${lobOthers.size+1}${pBonus().b?` <b class="pbn">+${pBonus().b}%</b>`:''} ${partyOpen?'▴':'▾'}`:'เชื่อมต่อ…')}
 setInterval(()=>{if(me&&MAP&&updNet.z!==(MAP.id==='field'&&inTown(me.x,me.y)))updNet()},500);
 async function joinRoom(code){setNet('กำลังเชื่อมต่อ…');const ns=await roomP;
  if(!ns){setNet('โหมดเล่นคนเดียว');return}roomNS=ns;

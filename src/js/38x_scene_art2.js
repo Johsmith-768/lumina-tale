@@ -140,6 +140,11 @@ const carpet=()=>{const C=WS/2,y0=Math.max(C-30,cam.y-H/Z/2-60),y1=Math.min(MAP.
 /* torches and star lamps: stamps of small flame and glow pictures */
 function propFire(d,k){const t=now(),x=d.x,y=d.y,s=d.s,A=g.globalAlpha,w=GFX>0?Math.sin(t/90+x)*.05+Math.sin(t/47+y)*.04:0;g.globalAlpha=A*(.75+w*2);if(k==='torch_s'){const fx=pHash(y,x)>.5?-11:11;prSt('glW',x+fx*s,y-38*s,s*.7,s*.7);g.globalAlpha=A;prSt('starL',x+fx*s,y-37*s,s*(1+w),s*(1+w))}else{prSt('glO',x,y-39.4*s,s*.88,s*.88);g.globalAlpha=A;prSt('flameO',x,y+(-33+12*(1+w))*s,s*.8*(1-w*.8),s*.8*(1+w))}g.globalAlpha=A}
 /* called by setMap: only the pictures of the map being played are kept */
-function sceneReset(){DCACHE={};if(!MAP.roads)TSP.clear();PWM='';PWQ=[];if(!MAP.roads)ROADC=CAMPF=null;if(!MAP.arena)AGC=null}
+/* v0.9.9948 the town's pictures are small (3 MB): they stay. Trees, stones and walls of the last two maps stay too where memory allows, so walking back in does not draw them again */
+const DCO=[];let DCM='',DCX=0;/* DCX: was there snow when this map was entered (asked while standing in it) */const dcKey=(id,x)=>[id,GFX,dresK,DPS,Z,x].join('|');
+const dcMB=D=>{let n=0;for(const k in D){const c=D[k]&&(D[k].c||D[k]);if(c&&c.width)n+=c.width*c.height*4/1e6}return n};
+function dcSwap(){const roomy=GRDN>2;if(DCM&&roomy){const k=dcKey(DCM,DCX);if(dresK&&dcMB(DCACHE)<16){const i=DCO.findIndex(o=>o.id===DCM);if(i>=0)DCO.splice(i,1);DCO.push({id:DCM,k,D:DCACHE})}}
+ DCM=MAP.id;DCX=xmSnowOn()?1:0;const i=DCO.findIndex(o=>o.id===DCM);let D=null;if(i>=0){const o=DCO.splice(i,1)[0];if(o.k===dcKey(DCM,DCX))D=o.D}while(DCO.length>2)DCO.splice(DCO[0].id==='field'?1:0,1);/* the field is the one everybody comes back to */DCACHE=D||{}}
+function sceneReset(){dcSwap();if(TSP.size>260)TSP.clear();PWM='';PWQ=[];if(!MAP.roads&&GRDN<=2)ROADC=CAMPF=null;if(!MAP.arena)AGC=null}
 /* big pictures a map needs (made ahead by propWarm) */
 function bigList(){const id=MAP.id,L=[];if(id==='mushwood'){for(let i=0;i<12;i++)L.push(()=>BIGP.gm(i));L.push(()=>BIGP.pad())}else if(id==='canyon'){for(let i=0;i<12;i++)L.push(()=>BIGP.mesa(i));L.push(()=>BIGP.totem())}else if(id==='mfactory'){for(let i=0;i<6;i++)L.push(()=>BIGP.mf(i));L.push(()=>BIGP.pv())}else if(id==='cathedral'){for(const p of CP)if(!/candle|cflame|grave/.test(p.k))L.push(()=>BIGP.cp(p.k,p.v));for(const k of['candle','cgrave','cflame'])SCART[k].forEach((_,v)=>L.push(()=>propSprite(k,v,0)));L.push(()=>BIGP.cp('font',0))}for(const p of MAP.portals||[])L.push(()=>gateMake(p));return edgeMake().concat(L)}

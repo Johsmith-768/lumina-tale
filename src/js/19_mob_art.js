@@ -28,13 +28,15 @@ function hueRot(c,w,h,deg){try{const im=c.getImageData(0,0,w,h),d=im.data,a=deg*
 const BWQ=[],BWS=new Set();let BWM='';
 function bWarmTick(){if(!MAP||!me)return;if(BWM!==MAP.id){BWM=MAP.id;BWQ.length=0;BWS.clear()}
  if(ENT.on&&ENT.n===1){const L=[...mobs.values()].map(m=>[Math.hypot(m.rx-me.x,m.ry-me.y),m.t]).sort((a,b)=>a[0]-b[0]);if(!L.length)for(const b of BANDS||[])for(const q of b.t||[])L.push([0,q[0]]);/* not the host: the monsters come a moment later */
-  for(const[d,ti]of L){if(BWS.has('m'+ti)||!MT[ti])continue;BWS.add('m'+ti);for(let q=0;q<MFR;q++){BWQ.push(['m',ti,q]);if(d<650)ENT.need++}}}
+  const F1=[],FR=[];for(const[d,ti]of L){if(BWS.has('m'+ti)||!MT[ti])continue;BWS.add('m'+ti);for(let q=0;q<MFR;q++){(q?FR:F1).push(['m',ti,q]);if(d<650)ENT.need++}}BWQ.push(...F1,...FR)/* one picture of every kind first: then nothing has to be made in the middle of a fight */}
  if(!BWQ.length&&(bWarmTick.n=(bWarmTick.n|0)+1)%30===0){for(const m of mobs.values()){const ti=m.t;if(BWS.has('m'+ti))continue;BWS.add('m'+ti);for(let q=0;q<MFR;q++)BWQ.push(['m',ti,q])}
   const wk=new Set();try{const k=WEV[lookEv(me)];if(k)wk.add(k)}catch(e){}for(const o of others.values()){const k=o.p&&WEV[o.p.ey];if(k)wk.add(k)}for(const k of wk){if(BWS.has('w'+k))continue;BWS.add('w'+k);for(let f=0;f<WNF;f++)for(const far of[0,1])BWQ.push(['w',k,f,far])}}
  if(!BWQ.length||document.hidden)return;const t0=performance.now();let n=0;
- const cov=ENT.on;if(!cov&&SPB<=0)return;/* this frame already made one */while(BWQ.length&&(cov?performance.now()-t0<22:n<1)){const j=BWQ.shift();n++;if(cov)ENT.need--;try{if(j[0]==='m'){const T=MT[j[1]];if(T){SPB=1;mobSprite(T,j[1],j[2])}}else{const W=WNG[j[1]];if(W){SFCB=1;wingFrame(j[1],W,j[2]*WPER/WNF+1,!!j[3],sfcKs())}}}catch(e){}}}
+ const cov=ENT.on;if(!cov&&SPB<=0)return;/* this frame already made one */while(BWQ.length&&(cov?performance.now()-t0<26:n<1)){const j=BWQ.shift();n++;if(cov)ENT.need--;try{if(j[0]==='m'){const T=MT[j[1]];if(T){SPB=1;mobSprite(T,j[1],j[2])}}else{const W=WNG[j[1]];if(W){SFCB=1;wingFrame(j[1],W,j[2]*WPER/WNF+1,!!j[3],sfcKs())}}}catch(e){}}if(!cov)sprRest(performance.now()-t0)}
+/* v0.9.9948 outside the cover a picture that took c ms is followed by a pause of 5c, so walking and fighting stay even; another ready frame of the same monster shows meanwhile */
+let MSPN=0;const sprRest=c=>{if(!ENT.on&&c>1)MSPN=performance.now()+Math.min(400,c*5)};
 function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if(MSPR.size>320)MSPR.clear();msprMap=mk}const key=ti*16+q+kx*1e6;let S=MSPR.get(key);if(S)return S;
- if(SPB<=0)for(let k=1;k<MFR;k++){const f=MSPR.get(ti*16+(q+k)%MFR+kx*1e6);if(f)return f}SPB--;
+ if(SPB<=0)for(let k=1;k<MFR;k++){const f=MSPR.get(ti*16+(q+k)%MFR+kx*1e6);if(f)return f}SPB--;const mt0=performance.now();
  const sc=T.sc||1,boss=T.boss&&!T.minion,mini=!!T.mini,W=Math.ceil((T.r*1.7+24+(T.bx||(mini&&GHK.has(T.dv)?18:0)))*sc),H=Math.ceil(((T.h||40)*1.3+28)*(mini?1:sc)+(boss?30:0)),B=Math.ceil(T.r*.6*sc+10);
  const RS=Math.min(pxScale(),560/(2*W),560/(H+B)),w=Math.ceil(2*W*RS),h=Math.ceil((H+B)*RS);
  const a=rcv(w,h);const ax=a.getContext('2d');ax.setTransform(RS,0,0,RS,W*RS,H*RS);const sg=g;g=ax;MOB_NOSH=true;
@@ -45,7 +47,7 @@ function mobSprite(T,ti,q,kx){kx=kx|0;const mk=MAP?MAP.id:'';if(msprMap!==mk){if
  const ring=(col,o)=>{sx.globalCompositeOperation='source-over';sx.clearRect(0,0,w,h);sx.drawImage(al,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=col;sx.fillRect(0,0,w,h);for(let i=0;i<8;i++){const r=i*Math.PI/4;ox.drawImage(sil,Math.cos(r)*o*RS,Math.sin(r)*o*RS)}};
  if(boss)ring('rgba(200,60,255,.7)',3.2);else if(mini){ring('rgba(255,170,40,.6)',4);ring('rgba(255,210,90,.9)',2.4)}
  if(!GH)ring('rgba(30,18,34,.95)',1.4);ox.drawImage(a,0,0);
- const tc=trimCv(out);S={c:tc.c,x:tc.x/RS-W,y:tc.y/RS-H,w:tc.w/RS,h:tc.h/RS};MSPR.set(key,S);return S}
+ const tc=trimCv(out);S={c:tc.c,x:tc.x/RS-W,y:tc.y/RS-H,w:tc.w/RS,h:tc.h/RS};MSPR.set(key,S);sprRest(performance.now()-mt0);return S}
 function eGlow(S,rgb){if(S.eg&&S.egc===rgb)return S.eg;const c=S.c,k=c.width/S.w,p=Math.ceil(8*k),sil=document.createElement('canvas');sil.width=c.width;sil.height=c.height;const sx=sil.getContext('2d');sx.drawImage(c,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle=`rgb(${rgb})`;sx.fillRect(0,0,c.width,c.height);
  const o=document.createElement('canvas');o.width=c.width+p*2;o.height=c.height+p*2;const ox=o.getContext('2d');for(const[r,a]of[[7,.09],[4.6,.15],[2.4,.28]])for(let i=0;i<12;i++){const q=i*Math.PI/6;ox.globalAlpha=a;ox.drawImage(sil,p+Math.cos(q)*r*k,p+Math.sin(q)*r*k)}S.eg=o;S.egc=rgb;S.egp=p/k;return o}
 /* boss warning circles: filled danger zone, closing ring, rotating ticks */
