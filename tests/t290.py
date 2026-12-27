@@ -34,7 +34,7 @@ async def main():
     chk('peak dressing cost < 3 ms per frame',ms<3)
     chk('ridge is jagged, not a smooth oval',await E("(()=>{let mn=9,mx=0;for(let i=0;i<360;i++){const f=pkF(i/360*6.2832);mn=Math.min(mn,f);mx=Math.max(mx,f)}return mx-mn>.08})()"))
     chk('meadow tiles bake lazily',await E("PKM.T.size")>0 and await E("PKM.T.size")<=16)
-    chk('butterflies drawn',await E("PKV.toString().includes('i<22')"))
+    chk('butterflies drawn',await E("PKV.toString().includes('i<12')"))
     chk('deco is only nature (tree/bush/rock)',await E("deco.every(d=>['tree','bush','rock'].includes(d.k))"))
     chk('journal notes the first visit',await E("(me.jr||[]).some(e=>e.s.includes('ยอดเขาสายลม'))"))
     chk('no page errors '+str(errs[:2]),not errs)
