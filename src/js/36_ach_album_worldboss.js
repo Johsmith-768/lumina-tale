@@ -39,13 +39,13 @@ setInterval(achCheck,3000);
 
 
 /* ---------- world boss: every hour at :30 a dragon attacks south of town ---------- */
-const WBX=1600,WBY=2440;let wbHourDone=-1;
+const WBX=1600,WBY=2440;
 function wbPhase(){const ms=Date.now(),h=Math.floor(ms/3600000),m=(ms%3600000)/60000;return{h,active:m>=30&&m<45,next:m<30?(30-m)*60:m>=45?(90-m)*60:0,left:m>=30&&m<45?(45-m)*60:0}}
 function wbHost(){if(WBT<0||!MAP||MAP.id!=='field'||!isHost()||!peersSeen)return;const P=wbPhase();let alive=null;for(const m of mobs.values())if(m.t===WBT){alive=m;break}
- if(P.active&&!alive&&wbHourDone!==P.h){spawnMob(WBT,WBX,WBY,9);wbHourDone=P.h;sys(`🐉 ${MT[WBT].n} บุกทางใต้ของเมือง!`)}
+ if(P.active&&!alive&&!wbDone(P.h)){spawnMob(WBT,WBX,WBY,9);sys(`🐉 ${MT[WBT].n} บุกทางใต้ของเมือง!`)}
  if(!P.active&&alive){mobs.delete(alive.id)}}
 function wbHud(){const el=document.getElementById('wbI');if(!el)return;if(WBT<0||!MAP||MAP.id!=='field'){el.textContent='';return}const P=wbPhase();let alive=null;for(const m of mobs.values())if(m.t===WBT){alive=m;break}
- const f=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;el.textContent=alive?`🐉 บอสโลกบุก! ${Math.round(alive.hp/MT[WBT].hp*100)}% · ${f(P.left)}`:P.active?(wbHourDone===P.h?'🐉 บอสโลกถูกล้มแล้ว':'🐉 บอสโลกกำลังมา…'):P.next<=600?`🐉 บอสโลกใน ${f(P.next)}`:''}
+ const f=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;el.textContent=alive?`🐉 บอสโลกบุก! ${Math.round(alive.hp/MT[WBT].hp*100)}% · ${f(P.left)}`:P.active?(wbDone(P.h)?'🐉 บอสโลกถูกล้มแล้ว':'🐉 บอสโลกกำลังมา…'):P.next<=600?`🐉 บอสโลกใน ${f(P.next)}`:''}
 setInterval(wbHud,1000);
 function openWBox(){const r=R();let msg='';if(r<.3){const cs=Object.keys(IT).filter(k=>IT[k].k==='card'&&!/^c_m/.test(k)&&(IT[k].s||0)<5000);const c=cs[R()*cs.length|0];addItem(c,1);msg='การ์ด '+IT[c].n}else if(r<.55){addItem('smithc',1);msg='ผลึกช่างตี'}else if(r<.75){addItem('orange',20);msg='ยาส้ม x20'}else if(r<.9){addItem('lure',1);addItem('pfood',10);msg='ขนมล่อสัตว์ + อาหารสัตว์ x10'}else{const z=20000+me.lv*300;me.z+=z;msg=z.toLocaleString()+' z'}
  toast('เปิดหีบบอสโลก ได้ '+msg);logAdd(`<span class="j">หีบบอสโลก: ${esc(msg)}</span>`);sfx('card')}
