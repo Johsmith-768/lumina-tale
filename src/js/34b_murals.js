@@ -1,6 +1,6 @@
 /* ===== v0.9.82: painted story murals (old-fresco style) — drawn by code, shown in the mural dialog. Hidden symbols foreshadow the secret story. ===== */
 const MURW=(()=>{
-const MC={plas:'#e9d6aa',plas2:'#d9bf8a',ink:'#2e1c10',gold:'#d9a93a',gold2:'#f6dc84',red:'#9c3a26',ochre:'#c4842e',teal:'#2d6f6c',blue:'#3a5a8c',sky:'#a9c7c2',skin:'#e0b48a',skin2:'#b9855c',hair:'#7a2e3a',white:'#f5ecd6',leaf:'#5a7d34',night:'#1d2440'};
+const MC={plas:'#e9d6aa',plas2:'#d9bf8a',ink:'#2e1c10',gold:'#d9a93a',gold2:'#f6dc84',red:'#9c3a26',ochre:'#c4842e',teal:'#2d6f6c',blue:'#3a5a8c',sky:'#a9c7c2',skin:'#e0b48a',skin2:'#b9855c',hair:'#f0c040',white:'#f5ecd6',leaf:'#5a7d34',night:'#1d2440'};
 function mR(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 function sh(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return`rgb(${r},${g},${b})`}
 /* ---------- surface ---------- */
