@@ -145,5 +145,6 @@ js/38zx_status_bar.js
 js/38zy_round_map.js
 js/38zz_prewarm.js
 js/38zza_fan.js
+js/38zzb_update.js
 js/39_start_news.js
 page/tail.html
