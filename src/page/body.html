@@ -1,18 +1,18 @@
 <canvas id="cv"></canvas><div id="atmo"></div>
 <div id="hud" hidden><button id="gmBtn" hidden>GM</button>
  <div id="info">
-  <button id="iMenu" class="imb" data-act="menu" aria-label="เมนู"><span class="ham">☰</span><small>เมนู</small><span class="badge" data-badge="menu" hidden></span></button>
+  <button id="iMenu" class="imb" data-act="menu" aria-label="เมนู"><span class="ham">☰</span><small>เมนู</small><span class="badge" data-badge="menu" hidden></span><span class="lvb">Lv<b id="iLv"></b></span></button>
   <div class="ib">
-   <div class="l1"><b id="iName" class="ol"></b><span class="pill g">Lv<b id="iLv"></b></span></div>
+   <div class="l1"><b id="iName" class="ol"></b></div>
    <div class="l2 ol"><span id="iCls"></span> · Job <b id="iJl"></b></div>
-   <div class="cap"><span class="ic hp">♥</span><div class="trk"><i id="bHp"></i><span id="tHp" class="ol"></span></div></div>
+   <div class="cap"><span class="ic hp">♥</span><div class="trk"><s id="bHpT"></s><i id="bHp"></i><span id="tHp" class="ol"></span></div></div>
    <div class="cap"><span class="ic sp">✦</span><div class="trk sp"><i id="bSp"></i><span id="tSp" class="ol"></span></div></div>
    <div class="xe ol"><span>EXP</span><div class="trk ex"><i id="bEx"></i></div><span id="pEx"></span><span class="jl">JOB</span><div class="trk jx"><i id="bJx"></i></div><span id="pJx"></span></div>
    <div class="xt" hidden><span id="tEx"></span><br><span id="tJx"></span><br><span class="gold" id="iZ"></span></div>
   </div>
  </div>
  <div id="tx" aria-hidden="true"><div class="r" id="txE"></div><div class="r j" id="txJ"></div></div>
- <div id="buffs"></div>
+ <div id="buffs"><div id="bfq"></div><div id="bfs" hidden></div></div>
  <div id="side"><canvas id="mm" width="240" height="240"></canvas><div id="net"></div><div id="bossI" class="chip boss"></div><div id="wbI" class="chip boss"></div><div id="pchip" class="chip"></div><div id="pbars"></div><div id="sv" hidden></div><div id="party" hidden></div></div>
  <div id="log"></div>
  <div id="chatbox" hidden><div class="emo" id="emoRow"></div><div class="r"><input id="chatIn" maxlength="70" placeholder="พิมพ์แชท หรือ /gg /heh /ok" autocomplete="off"><button id="chatSend">ส่ง</button></div></div>
