@@ -159,7 +159,7 @@ function xmGround(t){if(xmSnowOn())xmDrifts()}
 /* ---------- Santa NPC ---------- */
 CJ.santa={b:'#c8343a',b2:'#8a1a22',tr:'#f4f4f4',lg:'#8a1a22',bt:'#2a1a12',sl:'#c8343a'};
 NPCL.santa=['โฮ่ โฮ่ โฮ่! สุขสันต์วันคริสต์มาส!','เอาถุงเท้ามาแลกของขวัญสิ','เด็กดีได้ของขวัญนะ','มนุษย์หิมะยักษ์ซ่อนกระดิ่งทองไว้นะ'];
-HVS.push('xsanta','xantler','xelf');MVS.push('sb','rn');EVS.push('wf');
+HVS.push('xsanta','xantler','xelf');MVS.push('sb','rn','lm');EVS.push('wf');
 
 /* ---------- items ---------- */
 Object.assign(IT,ITJ.xmas);

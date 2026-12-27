@@ -102,4 +102,4 @@ drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return
  for(const[f,q,T]of fq){og.save();og.setTransform(T.a,T.b,T.c,T.d,T.e+x0,T.f+y0);try{f(...q)}finally{og.restore()}}};
 /* NPC looks: Lumi's own outfit everywhere she stands, eye shapes for the others */
 const EYN=['กลม','คม','อ่อนโยน','สดใส'];
-{const E={heal:10,refine:5,shop:15,eqshop:0,quest:5,guild:5,craft:15,job:10,hair:19,tower:10};for(const L of[NPC,ARN])for(const n of L){if(n.k==='stor'||n.k==='kout'){n.skn='lumi';n.hs=11;n.wt='none';n.hair='#8e2f42'}else if(E[n.k]!=null)n.hs=E[n.k]}}
+{const E={heal:10,refine:5,shop:15,eqshop:0,quest:5,guild:5,craft:15,job:10,hair:19,tower:10};for(const L of[NPC,ARN])for(const n of L){if(n.k==='stor'||n.k==='kout'){n.skn='lumi';n.hs=11;n.wt='none';n.hair='#8a4232'}else if(E[n.k]!=null)n.hs=E[n.k]}}

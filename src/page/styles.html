@@ -859,4 +859,13 @@ html:not(.fan) #log{bottom:calc(66px + env(safe-area-inset-bottom))!important}ht
 @media(max-width:350px){.uzb .skw .nf .hs.pg{--x:9px;--y:54px}}
 /* v0.99601 sideways with large buttons: the world boss line stands beside the map, not under the fan */
 @media(max-height:430px){.uzb.fan #wbI{position:absolute!important;right:122px;top:112px;width:max-content}}
+/* v0.99609 the scenes of the side story */
+.ssw .ssp{display:block;width:min(100%,290px);aspect-ratio:800/880;margin:0 auto 8px;border-radius:14px;border:2px solid #1b2233;background:#dbe6f5}
+.ssw .ssl{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #e1e7f5;border-radius:14px;padding:8px 10px}
+.ssw .ssl img{width:52px;height:52px;border-radius:50%;border:2px solid #e8b830;flex:none}
+.ssw .ssl b{color:#8a5a10;font-size:13px}.ssw .ssl p{margin:2px 0 0;font-size:15px;line-height:1.55;color:#2a3350}
+.ssw .ssn{margin:0;padding:10px 12px;border-radius:14px;background:#eef2fb;font-size:14.5px;line-height:1.6;color:#46517a}
+.ssw .ssb{display:flex;flex-direction:column;gap:7px;margin-top:10px}.ssw .ssb button{min-height:46px;font-size:15px}
+.ssr{display:flex;flex-direction:column;gap:6px;margin-top:6px}.ssr button{min-height:40px;text-align:left}
+@media(max-height:430px){.ssw{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start}.ssw .ssp{width:170px;grid-row:1/3;margin:0}.ssw>:not(.ssp){grid-column:2}}
 </style>
