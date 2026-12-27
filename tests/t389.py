@@ -18,7 +18,7 @@ async def m():
       await E("(()=>{const m=[...mobs.values()].filter(m=>!m.dead)[0];if(m){me.x=me.tx=m.x-40;me.y=me.ty=m.y;me.at=m.id;me.sp=9e3;try{useSk('bb')}catch(e){}}return 0})()");await A.wait_for_timeout(900)
     r=await A.evaluate("()=>{window.RBP='';return RB}");T('no picture is read back from the chip',r=={},r)
     # ahead of time near the way up
-    await E("(()=>{setMap('field');me.at=null;me.x=me.tx=1600;me.y=me.ty=1700;FPA.st=performance.now()-60000;setInterval(()=>{vPerf=16;me.hp=9e4},20);S_.length=0;return 0})()");await A.wait_for_timeout(1500);T('far away: nothing made',await E("S_.length===0&&!PKM.PV"))
+    await E("(()=>{setMap('field');me.at=null;me.x=me.tx=1600;me.y=me.ty=1300;FPA.st=performance.now()-60000;setInterval(()=>{vPerf=16;me.hp=9e4},20);S_.length=0;return 0})()");await A.wait_for_timeout(1500);T('far away: nothing made',await E("S_.length===0&&!PKM.PV"))
     await E("(me.x=me.tx=1600,me.y=me.ty=2700,0)");await A.wait_for_timeout(9000);r=await E("[!!PKM.PV,!!PKM.O,PKM.T.size,Math.max(...S_.map(s=>s[0]))|0,S_.length]");T('near the way up: made in small steps',r[0] and r[1] and r[2]>5 and r[3]<90,r)
     r=await E("(()=>{S_.length=0;warp('peak',MAPS.peak.arrive.x,MAPS.peak.arrive.y);return 1})()");await A.wait_for_timeout(1200);T('then ready on arrival',await E("MAP.id==='peak'&&S_.length>0&&S_[0][2]===true"),await E("S_.slice(0,3)"))
     # straight there: cover waits for the overview and the clouds

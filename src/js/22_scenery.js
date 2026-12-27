@@ -3,7 +3,7 @@ let DCACHE={},DRES=2,dresK=0;
 /* a picture made in main memory (rcv) that is drawn every frame: an ordinary canvas takes its place */
 function gcv(c){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);c.width=c.height=0;return o}
 function rcv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d',{willReadFrequently:true});return c}
-let SPB=2;
+let SPB=2;let MKN=0;/* v0.99602: a new picture (monster, townsperson, own pose) was made in this frame, the others wait for the next one */
 function trimCv(c){const w=c.width,h=c.height,A=new Uint32Array(c.getContext('2d').getImageData(0,0,w,h).data.buffer),T=0x09000000;let y0=0,y1=h-1,x0=w,x1=-1;const row=y=>{const r=y*w;for(let x=0;x<w;x++)if(A[r+x]>=T)return true;return false};
  while(y0<h&&!row(y0))y0++;if(y0>=h)return{c:document.createElement('canvas'),x:0,y:0,w:1,h:1};while(y1>y0&&!row(y1))y1--;
  for(let y=y0;y<=y1;y++){const r=y*w;for(let x=0;x<x0;x++)if(A[r+x]>=T){x0=x;break}for(let x=w-1;x>x1;x--)if(A[r+x]>=T){x1=x;break}}
@@ -86,8 +86,8 @@ const NPCC={};
 const NPCF=6,NPCT=[200,870,1540,2210,2880,3550];
 function npcSprite(n){const S=DPS*Z,key=n.c+'|'+n.hair+'|'+(n.hs|0)+'|'+(n.skn||'')+'|'+(GFX>0)+'|'+S.toFixed(3);let e=NPCC[n.k];if(e&&e.key===key)return e;
  return NPCC[n.k]={key,S,fr:[]}}
-function npcFrame(n,i){const E=npcSprite(n);let F=E.fr[i];if(F)return F;if(E.fr[0]&&SPB<=0)return E.fr[0];SPB--;if(!E.fr[0])i=0;const S=E.S,c=rcv(Math.ceil(112*S),Math.ceil(148*S)),q=c.getContext('2d'),og=g;g=q;q.setTransform(S,0,0,S,56*S,124*S);
- try{drawChar(n.c,{f:1,wk:0,mv:false,hair:n.hair,hs:n.hs|0,skn:n.skn,wt:n.wt,atkA:-1e9,x:0,hv:n.hv,mo:n.mo},i<NPCF?NPCT[i]:4220)}catch(err){}finally{g=og}const tc=trimCv(c);return E.fr[i]={c:tc.c,x:tc.x/S-56,y:tc.y/S-124,w:tc.w/S,h:tc.h/S}}
+function npcFrame(n,i){const E=npcSprite(n);let F=E.fr[i];if(F)return F;if(E.fr[0]&&(SPB<=0||MKN&&!ENT.on))return E.fr[0];SPB--;MKN=1;const mt0=performance.now();if(!E.fr[0])i=0;const S=E.S,c=rcv(Math.ceil(112*S),Math.ceil(148*S)),q=c.getContext('2d'),og=g;g=q;q.setTransform(S,0,0,S,56*S,124*S);
+ try{drawChar(n.c,{f:1,wk:0,mv:false,hair:n.hair,hs:n.hs|0,skn:n.skn,wt:n.wt,atkA:-1e9,x:0,hv:n.hv,mo:n.mo},i<NPCF?NPCT[i]:4220)}catch(err){}finally{g=og}const tc=trimCv(c);sprRest(performance.now()-mt0);return E.fr[i]={c:tc.c,x:tc.x/S-56,y:tc.y/S-124,w:tc.w/S,h:tc.h/S}}
 const NPCL={heal:['มาให้ป้ารักษาไหมจ๊ะ','อย่าฝืนตัวเองนะลูก','เลือดน้อยแวะมาหาป้าได้เลย'],shop:['ยาแดงสดใหม่จ้า!','ซื้อยาติดตัวก่อนออกล่านะ','ของครบ ราคาเป็นมิตร'],refine:['ตีบวกไหม? ใจถึงก็มา!','+10 ไม่ได้มาง่าย ๆ นะ','ค้อนนี้ไม่เคยพลาด… มั้ง'],job:['พร้อมเปลี่ยนอาชีพหรือยัง?','ฝึกฝนทุกวันนะ','เก็บเลเวลอาชีพให้ถึงก่อน'],eqshop:['อาวุธใหม่มาแล้ว!','เกราะดีช่วยชีวิตได้นะ','แวะดูของในร้านก่อนสิ'],quest:['มีเควสต์ใหม่ทุกวัน!','ทำเควสต์ได้รางวัลดีนะ','วันนี้ล่าอะไรดี?'],stor:['ฝากของไว้กับลูมิได้นะคะ','กระเป๋าหนักแล้วหรือคะ?','วันนี้จะวาร์ปไปไหนดีคะ'],kout:['เหนื่อยไหมคะ พักก่อนนะ','จะกลับเมืองไหมคะ?'],guild:['ตั้งกิลด์กับเพื่อนสิ!','อยู่กับกิลด์ได้ EXP เพิ่มนะ'],hair:['เปลี่ยนทรงผมไหม?','วันนี้ผมสวยนะ','อยากเปลี่ยนชื่อก็ได้นะ'],tower:['หอคอยรอผู้กล้าอยู่','ขึ้นไปได้กี่ชั้นแล้ว?'],craft:['เอาวัตถุดิบมาประดิษฐ์ของสิ','ของสะสมเอามาทำของได้นะ'],arena:['ลานประลองอยู่ทางตะวันตก!','มาลองฝีมือกับผู้เล่นอื่นสิ','แพ้ในลานไม่เสีย EXP นะ']};
 let NPCB=0;function npcSay(n,t){const L=(n.k==='kout'&&MAP&&MAP.garden&&typeof bfgSeen4==='function'&&bfgSeen4())?BFGL:NPCL[n.k];if(!L||t-NPCB<3800||t-mapT0<2500)return;NPCB=t;let i=(R()*L.length)|0;if(L.length>1&&i===n._li)i=(i+1)%L.length;n._li=i;n._b=L[i];n._bt=t}
 function npcLife(n,t){const d=me?dist(me.x,me.y,n.x,n.y):1e9,near=d<120;
@@ -127,10 +127,11 @@ function ambient(t,x0,x1,y0,y1){const th=xmSnowOn()?'ice':MAP.theme,max=th==='la
  g.globalAlpha=1}
 function lowHp(t){if(!me||me.dead)return;const r=me.hp/der(me).mhp;if(r>=.25)return;const a=.25+(.25-r)/.25*(.3+.15*Math.sin(t/180));g.save();g.setTransform(DPR,0,0,DPR,0,0);const gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(200,0,0,0)');gr.addColorStop(1,`rgba(200,0,0,${a})`);g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore()}
 const dk=document.createElement('canvas');
+let DKH=null;function dkHole(){if(!DKH){DKH=document.createElement('canvas');DKH.width=DKH.height=128;const q=DKH.getContext('2d'),r=q.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#000');r.addColorStop(.6,'rgba(0,0,0,.6)');r.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=r;q.fillRect(0,0,128,128)}return DKH}
 function darkness(){if(!MAP||!(MAP.dark||etHas('dark')||bDarkOn()))return;const DS=.25,dw=Math.ceil(cv.width*DS),dh=Math.ceil(cv.height*DS);if(dk.width!==dw||dk.height!==dh){dk.width=dw;dk.height=dh}const q=dk.getContext('2d');
  q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,dk.width,dk.height);q.fillStyle='rgba(6,6,18,.84)';q.fillRect(0,0,dk.width,dk.height);q.globalCompositeOperation='destination-out';
- const hole=(wx,wy,r,a)=>{const sx=(W/2+(wx-cam.x)*Z)*DPR*DS,sy=(H/2+(wy-cam.y)*Z)*DPR*DS,R=r*Z*DPR*DS;if(!isFinite(sx)||!isFinite(sy)||!(R>0))return;if(sx<-R||sy<-R||sx>dk.width+R||sy>dk.height+R)return;const gr=q.createRadialGradient(sx,sy,0,sx,sy,R);gr.addColorStop(0,`rgba(0,0,0,${a})`);gr.addColorStop(.6,`rgba(0,0,0,${a*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(sx-R,sy-R,R*2,R*2)};
+ const hole=(wx,wy,r,a)=>{const sx=(W/2+(wx-cam.x)*Z)*DPR*DS,sy=(H/2+(wy-cam.y)*Z)*DPR*DS,R=r*Z*DPR*DS;if(!isFinite(sx)||!isFinite(sy)||!(R>0))return;if(sx<-R||sy<-R||sx>dk.width+R||sy>dk.height+R)return;q.globalAlpha=a;q.drawImage(dkHole(),sx-R,sy-R,R*2,R*2)};
  if(me)hole(me.x,me.y-20,(MAP.dark||etHas('dark'))?330:bDarkR(),1);for(const o of others.values())hole(o.rx,o.ry-20,210,.85);for(const d of deco)if(d.k==='torch')hole(d.x,d.y-34,170,.9);for(const p of MAP.portals)hole(p.x,p.y,150,.85);for(const e of fxs)if(e.k==='zap'||e.k==='fire'||e.k==='ring'||(e.k==='vfx'&&VLIT[e.f]&&now()>=e.t0))hole(e.x,e.y,e.f==='circle'||e.f==='boom'?160:120,.6);
- g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.drawImage(dk,0,0,cv.width,cv.height);g.restore()}
+ q.globalAlpha=1;g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.drawImage(dk,0,0,cv.width,cv.height);g.restore()}
 function zap(x,y,a){g.strokeStyle=`rgba(230,245,255,${a})`;g.lineWidth=3;g.beginPath();let px=x+(R()-.5)*20,py=y-230;g.moveTo(px,py);for(let i=1;i<=7;i++){px=x+(R()-.5)*(i<7?26:0);py=y-230+i*230/7;g.lineTo(px,py)}g.stroke();g.strokeStyle=`rgba(120,180,255,${a*.6})`;g.lineWidth=7;g.stroke();g.fillStyle=`rgba(200,230,255,${a*.5})`;el(x,y,22,8)}
 
