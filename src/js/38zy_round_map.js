@@ -6,9 +6,14 @@ const MMI=(()=>{const mk=(o,t)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><pa
  gift:mk(G,'<path d="M4 8.500h16v4H4z" fill="#fff"/><path d="M5 12.500h14v7H5z" fill="#ffe0e4"/><path d="M12 12.500h7v7h-7z" fill="#f7c0c8"/><path d="M10.500 8.500h3v11h-3z" fill="#e0a02a"/><path d="M10.500 8.500C7 8 7 4 9.500 4.500 11 4.800 12 7 12 7s1-2.200 2.500-2.500C17 4 17 8 13.500 8.500z" fill="#ffd86a"/>')}})();
 /* a round button beside the map: id, sign, colours, what a tap does. First in the list = on top */
 function mmBtn(id,ic,cls,nm,fn){let e=document.getElementById(id);if(!e){e=document.createElement('button');e.type='button';e.id=id;e.className='rb '+cls;e.setAttribute('aria-label',nm);e.innerHTML=MMI[ic]+'<em></em>';e.onclick=ev=>{ev.stopPropagation();fn()};const B=$('#mmb');id==='nyI'?B.prepend(e):B.append(e)}return e}
-$('#mmk').innerHTML=MMI.skull;const MMV={R:950,x:0,y:0,a:0,id:''},MMK=new Path2D(MMI.sk);let MMC='';
+$('#mmk').innerHTML=MMI.skull;
+/* v0.9.9953 the disc is small and full of tiny round shapes: drawn in main memory and handed over as one picture. As a graphics-chip canvas every redraw interrupted the big game picture */
+$('#mm').getContext('2d',{willReadFrequently:true});let MMSG='',MMOFF=0;
+/* what the disc shows, to two units: nothing moved = nothing drawn */
+function mmSig(){let h=(me.x>>3)*31+(me.y>>3),n=0;for(const m of mobs.values())if(!m.dead&&Math.abs(m.rx-me.x)<990&&Math.abs(m.ry-me.y)<990){h=(h*33+(m.rx>>4)*7+(m.ry>>4))|0;n++}for(const o of others.values())h=(h*33+(o.rx>>4)*7+(o.ry>>4))|0;return MAP.id+h+'|'+n+'|'+(mmBossOk()?1:0)}
+const MMV={R:950,x:0,y:0,a:0,id:''},MMK=new Path2D(MMI.sk);let MMC='';
 function mmSkull(q,x,y,u,al,live){q.save();q.globalAlpha=al;q.translate(x,y);q.scale(u*.62,u*.62);q.translate(-12,-12);q.lineJoin='round';q.lineWidth=live?5:3.4;q.strokeStyle=live?'#ff4a3a':'#1b1730';q.stroke(MMK);q.fillStyle='#fff';q.fill(MMK);q.fillStyle='#4a2a80';for(const c of[9,15]){q.beginPath();q.arc(c,11.500,2.200,0,7);q.fill()}q.restore()}
-function mmDraw(t){const c=$('#mm'),q=c.getContext('2d');if(!me||!MAP)return;const big=c.classList.contains('big');if(big&&MAP.id==='field'&&inTown(me.x,me.y)){townMap(c,q);return}
+function mmDraw(t){const c=$('#mm'),q=c.getContext('2d');if(!me||!MAP||MMOFF)return;const big=c.classList.contains('big');if(t>=0&&!big&&c.width===270){const k=mmSig();if(k===MMSG&&MMV.id===MAP.id)return;MMSG=k}else MMSG='';if(big&&MAP.id==='field'&&inTown(me.x,me.y)){townMap(c,q);return}
  const N=big?720:270,u=big?2.250:3;if(c.width!==N)c.width=c.height=N;const V=MMV,dx=me.x-V.x,dy=me.y-V.y,d=Math.hypot(dx,dy);if(V.id!==MAP.id||d>500){V.id=MAP.id;V.x=me.x;V.y=me.y}else if(d>6){V.a=Math.atan2(dy,dx)+Math.PI/2;V.x=me.x;V.y=me.y}
  const s=big?N/WS:N/2/V.R,ox=big?0:N/2-me.x*s,oy=big?0:N/2-me.y*s,X=x=>x*s+ox,Y=y=>y*s+oy,rim=N/2-5*u;
  q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;if(!big){q.fillStyle='#10162c';q.fillRect(0,0,N,N)}q.save();q.beginPath();q.rect(ox,oy,WS*s,WS*s);q.clip();q.fillStyle=MAP.mm;q.fillRect(0,0,N,N);

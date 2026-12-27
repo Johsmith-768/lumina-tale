@@ -39,7 +39,7 @@ async def main():
     print(await E("()=>[__g.NOGLW,__g.FPSC]"))
     r=await E("()=>[__g.GP.on,__g.GP.res.length,__g.GP.base.length,__g.GP.res.map(x=>[x[0],Math.round(x[1]),Math.round(x[2]),Math.round(x[3])]),__g.NOGLW,__g.FPSC,document.getElementById('gpP').textContent]")
     for x in r[3]:print(x)
-    ck(r[0]==0 and r[1]==6 and r[2]==6 and all(abs(x[3]-(x[1]-x[2]))<=1 for x in r[3]),'6 setups each paired with a normal run')
+    ck(r[0]==0 and r[1]==10 and r[2]==10 and all(abs(x[3]-(x[1]-x[2]))<=1 for x in r[3]),'10 setups each paired with a normal run')
     ck(r[4]==1 and r[5]==1,'glow-off and 30 lock restored after the test')
     ck('ตกลง = เครื่องร้อน' in r[6] and 'เสร็จแล้ว' in r[6],'panel shows normal drift line + done')
     await A.screenshot(path='/tmp/t259_panel.png')
