@@ -41,8 +41,7 @@ async def m():
     await E("(warp('peak',900,1290),0)");await A.wait_for_timeout(4500);T(await E("MAP.id==='peak'&&!!PKM.PV&&!!PKM.O&&PKM.T.size>3"),'warp to the peak: ground there')
     # icons in two steps
     r=await E("(()=>{const id='red';delete iconC[id];delete iconU[id];const a=icon(id);return[!!iconC[id],!iconU[id],icMake(id).startsWith('data:image/png')]})()");T(all(r),'icon: draw, then pack %s'%r)
-    # log
-    r=await E("(()=>{smoStart();const D=SMOD;D.b['field|ft']=undefined;delete D.b['field|ft'];SMOF.k='field|ft';SMOF.ms=5;smoT('dom');smoAdd(70);SMOF.k='field|ft';for(let i=0;i<40;i++)smoAdd(16);return[D.g,smoText(D).split('\\n').find(l=>l.startsWith('tag'))]})()");T(r[0]['h']==1 and r[0]['b'].get('dom')==1 and r[0]['n']>=2 and 'dom 100/' in r[1],'the log says what came before a stall %s'%r)
+    # log (its extra marks of 9949 were taken out in 9954)
     r=await E("(()=>{ENT.on=1;const a=smoKey(performance.now());ENT.on=0;const b=smoKey(performance.now());smoStop();return[a,b]})()");T(r[0].endswith('|cv') and not r[1].endswith('|cv'),'behind the curtain is its own line %s'%r)
     r=await E("(async()=>{const m=me,M=MAP,T=TOWN,gg=g;ROADC=CAMPF=null;TSP.clear();draw0=()=>{};me=null;$('#start').hidden=false;sxScr='sel';CPRE=0;await new Promise(r=>setTimeout(r,2600));const o=[!!CAMPF,!!ROADC,[...TSP.keys()].filter(k=>k.startsWith('lst')).length,MAP===M,TOWN===T,g===gg||g===main];me=m;$('#start').hidden=true;return o})()");T(all(r),'road, camp and statue made at the character list, nothing else touched %s'%r)
     T(not e,'no errors %s'%e[:2]);await b.close();print(f'{ok}/{n}')

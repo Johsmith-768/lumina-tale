@@ -5,14 +5,9 @@ const SMOM={st:'หน้าเริ่ม',cv:'ใต้ม่าน',in:'เ�
 const smoNew=()=>({v:VER,t0:Date.now(),T:0,b:{},h:[],m:[],mem0:0,mem1:0});
 let SMOD=null;
 function smoLoad(){try{const o=JSON.parse(localStorage.getItem(SMOK)||'null');return o&&o.d&&o.d.b&&Array.isArray(o.d.h)&&Array.isArray(o.d.m)?o:null}catch(e){return null}}
-function smoSave(){if(!SMOD)return;try{localStorage.setItem(SMOK,JSON.stringify({on:SMOON,d:SMOD}))}catch(e){}}
-function smoStart(){smoHooks();SMOD=smoNew();SMOON=1;SMOF.l=0;smoSave();smoDot()}
+function smoSave(){if(!SMOD||GP.on)return;try{localStorage.setItem(SMOK,JSON.stringify({on:SMOON,d:SMOD}))}catch(e){}}
+function smoStart(){SMOD=smoNew();SMOON=1;SMOF.l=0;smoSave();smoDot()}
 function smoStop(){SMOON=0;SMOF.l=0;smoSave();smoDot()}
-/* v0.9.9949 what happened just before a stall that is not ours: share of stalls with it in the last moment, against its share of all frames. pic = a new picture, dom = the page changed, snd, save, hit = own attack, fx = many effects */
-const SMTG={},SMTN=['pic','dom','snd','save','hit','fx'],smoT=k=>{if(SMOON)SMTG[k]=performance.now()};let SMTO=0;
-function smoHooks(){if(SMTO)return;SMTO=1;const c=document.createElement;document.createElement=function(n){if(SMOON&&n==='canvas')smoT('pic');return c.apply(this,arguments)};new MutationObserver(l=>{if(SMOON&&l.some(m=>!(m.target.id==='smodot')))smoT('dom')}).observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});const s0=sfx;sfx=function(){smoT('snd');return s0.apply(this,arguments)};const v0=save;save=function(){smoT('save');return v0.apply(this,arguments)}}
-function smoTags(dt,hit){const D=SMOD,n=performance.now(),q=D.g||(D.g={n:0,h:0,a:{},b:{},lo:0,sty:0});if(me&&now()-(me.atkA||-1e9)<dt+60)SMTG.hit=n;if(fxs.length>8)SMTG.fx=n;const w=hit?dt+30:80,o=hit?q.b:q.a;hit?q.h++:q.n++;for(const k of SMTN)if(n-(SMTG[k]||-1e9)<w)o[k]=(o[k]||0)+1}
-function smoTagTxt(D){const q=D.g;if(!q||!q.h)return'';return'\ntag '+q.h+' '+SMTN.map(k=>k+' '+Math.round((q.b[k]||0)/q.h*100)+'/'+Math.round((q.a[k]||0)/Math.max(1,q.n)*100)).join(' ')+' | loaf '+q.lo+' style '+q.sty}
 /* where and when this frame belongs */
 function smoKey(n){if(!$('#start').hidden)return sxScr+'|st';if(!me||!MAP)return'?|no';const t=now();
  if(SMOF.map!==MAP.id){SMOF.map=MAP.id;SMOF.mt=n}if(ENT.on)return MAP.id+'|cv';if(n-SMOF.mt<5000)return MAP.id+'|in';if(!$('#dlg').hidden)return MAP.id+'|ui';if(others.size>=3)return MAP.id+'|pp';
@@ -21,13 +16,13 @@ function smoBegin(n){const dt=n-SMOF.l;if(SMOF.l&&SMOF.k&&dt>0&&dt<4000)smoAdd(d
 function smoEnd(){SMOF.gm=gmTop();const n=performance.now();SMOF.f[5]+=n-PF.p;SMOF.ms=n-SMOF.l;SMOF.k=smoKey(n)}
 function smoAdd(dt){const D=SMOD;if(!D)return;let b=D.b[SMOF.k];if(!b)b=D.b[SMOF.k]={n:0,T:0,D:0,s:[0,0,0,0,0,0],lg:0,mx:0,q:0,lk:0,mo:0,pl:0,h:{},c:{}};
  b.n++;b.T+=dt;b.D+=SMOF.ms;for(let i=0;i<6;i++)b.s[i]+=SMOF.f[i];b.q+=DRS;if(FPSC)b.lk++;if(dt>b.mx)b.mx=dt;const q=Math.min(200,Math.round(dt));b.h[q]=(b.h[q]||0)+1;
- if(!(b.n&15)&&me)smoTags(dt,0);if(!(b.n&63)){let m=0;if(me)for(const x of mobs.values())if(!x.dead)m++;b.mo=Math.max(b.mo,m);b.pl=Math.max(b.pl,others.size)}
+ if(!(b.n&63)){let m=0;if(me)for(const x of mobs.values())if(!x.dead)m++;b.mo=Math.max(b.mo,m);b.pl=Math.max(b.pl,others.size)}
  D.T+=dt;const mi=Math.floor(D.T/6e4),M=D.m[mi]||(D.m[mi]=[0,0]);M[0]++;M[1]+=dt;
  if(dt>50){b.lg++;let c=SMOGPU;if(SMOF.ms>=dt*.5){let j=0;for(let i=1;i<6;i++)if(SMOF.f[i]>SMOF.f[j])j=i;c=SMOSN[j];if(j===1){const w=SMOF.gm;if(w)c+=':'+w.split(' ')[0]}}b.c[c]=(b.c[c]||0)+1;
-  if(c===SMOGPU&&me)smoTags(dt,1);const H={d:Math.round(dt),w:Math.round(SMOF.ms),k:SMOF.k,c,s:Math.round(D.T/1000)};SMOF.rc.push([SMOF.l,SMOF.l+dt,H]);if(SMOF.rc.length>40)SMOF.rc.shift();D.h.push(H);if(D.h.length>24){D.h.sort((x,y)=>y.d-x.d);D.h.length=16}}
+  const H={d:Math.round(dt),w:Math.round(SMOF.ms),k:SMOF.k,c,s:Math.round(D.T/1000)};SMOF.rc.push([SMOF.l,SMOF.l+dt,H]);if(SMOF.rc.length>40)SMOF.rc.shift();D.h.push(H);if(D.h.length>24){D.h.sort((x,y)=>y.d-x.d);D.h.length=16}}
  if(D.T/1000>SMOMAX){smoStop();toast('บันทึกความลื่นครบ 60 นาทีแล้ว ดูผลได้ในเมนู GM')}}
 /* the browser can say which script held a long frame (other than the frame's own drawing): the cause is then named */
-try{if(typeof PerformanceObserver==='function'&&(PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame'))new PerformanceObserver(L=>{if(!SMOON||!SMOD)return;for(const e of L.getEntries()){if(SMOD.g&&e.duration>50)for(const[a,z,H]of SMOF.rc)if(H.c===SMOGPU&&!H.L&&e.startTime<z&&e.startTime+e.duration>a){H.L=1;SMOD.g.lo++;if(e.styleAndLayoutStart&&e.startTime+e.duration-e.styleAndLayoutStart>e.duration*.4)SMOD.g.sty++}let x=null;for(const s of e.scripts||[])if(s.sourceFunctionName!=='draw'&&(!x||s.duration>x.duration))x=s;if(!x||x.duration<e.duration*.5)continue;
+try{if(typeof PerformanceObserver==='function'&&(PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame'))new PerformanceObserver(L=>{if(!SMOON||!SMOD)return;for(const e of L.getEntries()){let x=null;for(const s of e.scripts||[])if(s.sourceFunctionName!=='draw'&&(!x||s.duration>x.duration))x=s;if(!x||x.duration<e.duration*.5)continue;
  for(const[a,z,H]of SMOF.rc)if(H.c===SMOGPU&&e.startTime<z&&e.startTime+e.duration>a){const nm='สคริปต์ '+(x.sourceFunctionName?String(x.sourceFunctionName):String(x.invoker||'?').replace('TimerHandler:','')+(x.sourceCharPosition>0?'@'+x.sourceCharPosition:'')).slice(0,28),b=SMOD.b[H.k];H.c=nm;if(b){b.c[SMOGPU]--;b.c[nm]=(b.c[nm]||0)+1}break}}}).observe({type:'long-animation-frame'})}catch(e){}
 document.addEventListener('visibilitychange',()=>{SMOF.l=0;if(SMOON)smoSave()});addEventListener('pagehide',()=>{if(SMOON)smoSave()});
 function smoTime(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
@@ -58,6 +53,6 @@ function smoShow(){if(SMOON)smoSave();const D=SMOD;if(!D||!(D.T>0)){toast('ย�
  <div style="display:flex;gap:6px;margin-top:9px">${bt('x','ปิด',1)}${bt('copy','คัดลอกรายละเอียด',1.6)}${SMOON?bt('stop','หยุดบันทึก',1.2):''}</div></div>`;
  e.onclick=async ev=>{ev.stopPropagation();const b=ev.target.closest('[data-smo]');if(!b)return;const k=b.dataset.smo;if(k==='x')e.remove();else if(k==='stop'){smoStop();smoShow()}else if(k==='copy'){try{await navigator.clipboard.writeText(smoText(D));toast('คัดลอกแล้ว วางในแชทได้เลย')}catch(er){toast('คัดลอกไม่ได้ ใช้ภาพหน้าจอแทน')}}}}
 /* the same as text, with the parts of a frame, for a closer look */
-function smoText(D){const{A,R}=smoSum(D),f=v=>+v.toFixed(1);return'LUMINA-PERF v'+D.v+' '+smoTime(D.T/1000)+' | '+[innerWidth+'x'+innerHeight+'@'+f(devicePixelRatio),'cpu'+navigator.hardwareConcurrency,'ram'+navigator.deviceMemory,smoGpu(),'Chrome '+smoChr(),'gfx'+GFX,'fps'+FPM,D.mem0+'>'+D.mem1].join(' | ')+'\nall '+JSON.stringify({fps:f(A.n*1000/A.T),p99:smoPct(A.h,.99),lg:A.lg,mx:f(A.mx),c:A.c})+'\n'+R.map(r=>[r.k,Math.round(r.sec)+'s','fps'+f(r.fps),'p99 '+r.p99,'lg/m '+f(r.lgm),'mx '+Math.round(r.mx),'draw '+f(r.dr),'rest '+f(r.gp),'parts '+r.s.map(f).join('/'),'q'+f(r.q*100),'lock'+f(r.lk),'mob'+r.mo,'pl'+r.pl,JSON.stringify(D.b[r.k].c)].join(' ')).join('\n')+'\nworst '+D.h.slice().sort((x,y)=>y.d-x.d).slice(0,12).map(h=>[h.d,h.w,h.k,h.c,h.s].join(',')).join(' ; ')+smoTagTxt(D)+(gwLog.length?'\ngpu '+JSON.stringify(gwLog):'')+'\nmin '+D.m.map(m=>m?Math.round(m[0]*1000/m[1]):0).join(',')}
+function smoText(D){const{A,R}=smoSum(D),f=v=>+v.toFixed(1);return'LUMINA-PERF v'+D.v+' '+smoTime(D.T/1000)+' | '+[innerWidth+'x'+innerHeight+'@'+f(devicePixelRatio),'cpu'+navigator.hardwareConcurrency,'ram'+navigator.deviceMemory,smoGpu(),'Chrome '+smoChr(),'gfx'+GFX,'fps'+FPM,D.mem0+'>'+D.mem1].join(' | ')+'\nall '+JSON.stringify({fps:f(A.n*1000/A.T),p99:smoPct(A.h,.99),lg:A.lg,mx:f(A.mx),c:A.c})+'\n'+R.map(r=>[r.k,Math.round(r.sec)+'s','fps'+f(r.fps),'p99 '+r.p99,'lg/m '+f(r.lgm),'mx '+Math.round(r.mx),'draw '+f(r.dr),'rest '+f(r.gp),'parts '+r.s.map(f).join('/'),'q'+f(r.q*100),'lock'+f(r.lk),'mob'+r.mo,'pl'+r.pl,JSON.stringify(D.b[r.k].c)].join(' ')).join('\n')+'\nworst '+D.h.slice().sort((x,y)=>y.d-x.d).slice(0,12).map(h=>[h.d,h.w,h.k,h.c,h.s].join(',')).join(' ; ')+(gwLog.length?'\ngpu '+JSON.stringify(gwLog):'')+'\nmin '+D.m.map(m=>m?Math.round(m[0]*1000/m[1]):0).join(',')}
 /* go on after a reload */
-{const o=smoLoad();if(o){SMOD=o.d;if(o.on&&SMOD.T/1000<SMOMAX){SMOON=1;setTimeout(()=>{smoHooks();smoDot()},0)}}}
+{const o=smoLoad();if(o){SMOD=o.d;if(o.on&&SMOD.T/1000<SMOMAX){SMOON=1;setTimeout(smoDot,0)}}}
