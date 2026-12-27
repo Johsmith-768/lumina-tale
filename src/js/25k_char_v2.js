@@ -69,11 +69,22 @@ function cv2C(k,w,h){let e=CV2[k];if(!e||e.c.width<w||e.c.height<h){const W=Math
   const x=c.getContext('2d');if(k[1]==='A')x.stroke=function(){const s=this.strokeStyle;if(s==='rgba(38, 26, 40, 0.92)'){const l=this.lineWidth;this.strokeStyle='rgba(74,42,66,.34)';this.lineWidth=l>2?l*.86:l*.72;CanvasRenderingContext2D.prototype.stroke.apply(this,arguments);this.strokeStyle=s;this.lineWidth=l}else CanvasRenderingContext2D.prototype.stroke.apply(this,arguments)};
   e=CV2[k]={c,x}}return e}
 const cpuCx=new WeakMap(),isCpu=q=>{let v=cpuCx.get(q);if(v===undefined){v=0;try{v=q.getContextAttributes().willReadFrequently?1:0}catch(e){}cpuCx.set(q,v)}return v};
+/* v0.9.9960 the edge below scale 4, by numbers. Phone tests: at 1x (where no edge is made) a fight had 30-60 long frames a minute, from 1.2x up 100-250, however many pixels: every new pose sent three layers to and fro on the graphics chip about 20 times.
+   Now the body is drawn by the processor and its alpha is read once: hardened (a^8, so soft glows get no edge), widened by q to the sides, then up and down, as the layers did it. Same picture */
+const EDL=new Uint8Array(256);for(let i=0;i<256;i++){let v=i;for(let k=0;k<7;k++)v=Math.round(v*i/255);EDL[i]=v}
+let EDO=0;/* 1 = the old way with layers, for the test in the owner's menu */
+const EDB={n:0,h:null,v:null,im:null};
+function edgeNum(a,b,bx,by,w,h,q){const s=a.getImageData(bx,by,w,h).data,n=w*h;if(EDB.n<n){EDB.n=n;EDB.h=new Uint8Array(n);EDB.v=new Uint8Array(n)}if(!EDB.im||EDB.im.width!==w||EDB.im.height!==h)EDB.im=b.createImageData(w,h);
+ const H=EDB.h,V=EDB.v,I=new Uint32Array(EDB.im.data.buffer),mix=(m,l,r)=>{const x=255-m;return 255-Math.round(x*x*(255-l)*(255-r)/16581375)};
+ for(let i=0,j=3;i<n;i++,j+=4){const x=s[j];H[i]=x===255?255:x<90?0:EDL[x]}
+ for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++){const m=H[o+x];if(m===255){V[o+x]=255;continue}const l=x>=q?H[o+x-q]:0,r=x+q<w?H[o+x+q]:0;V[o+x]=m|l|r?l===255||r===255?255:mix(m,l,r):0}}
+ for(let y=0;y<h;y++){const o=y*w,U=y>=q?-q*w:0,D=y+q<h?q*w:0;for(let x=0;x<w;x++){const i=o+x,m=V[i];let c=m;if(m!==255){const u=U?V[i+U]:0,d=D?V[i+D]:0;c=m|u|d?u===255||d===255?255:mix(m,u,d):0}I[i]=c?(c<<24|0x1a0c0a)>>>0:0}}
+ b.putImageData(EDB.im,0,0)}
 const drawCharBase=drawChar0;
 drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return drawCharBase(c,o,t)}finally{V2T=t0}}
  const og=g,M=og.getTransform(),S=Math.hypot(M.a,M.b);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of[[-75,-142],[75,-142],[-75,42],[75,42]]){const X=M.a*x+M.c*y+M.e,Y=M.b*x+M.d*y+M.f;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
  x0=Math.floor(x0);y0=Math.floor(y0);const w=Math.ceil(x1-x0),h=Math.ceil(y1-y0);if(!(S>=.8)||w>1500||h>1800){try{return drawCharBase(c,o,t)}finally{V2T=t0}}
- const cp=isCpu(og)?'c':S>=4?'p':'g',A=cv2C(cp+'A',w,h),a=A.x,oe=EMLG,ex=EMX,ey=EMY;
+ const cp=S<4&&!EDO||isCpu(og)?'c':S>=4?'p':'g',kx=w>320||h>400?'x':'',A=cv2C(cp+'A'+kx,w,h),a=A.x,oe=EMLG,ex=EMX,ey=EMY;
  a.save();a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,w+1,h+1);a.setTransform(M.a,M.b,M.c,M.d,M.e-x0,M.f-y0);
  if(og===main){EMLG=a;EMX=x0;EMY=y0}else if(og===EMLG){EMLG=a;EMX=ex+x0;EMY=ey+y0}
  const fq=CV2Q=[];g=a;V2=1;let bad=null;try{drawCharBase(c,o,t)}catch(e){bad=e}finally{V2=0;CV2Q=null;V2T=t0;g=og;EMLG=oe;EMX=ex;EMY=ey}
@@ -81,11 +92,12 @@ drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return
  /* edge: only the box the body can fill (the wide margins hold glows, which get no edge) */
  let bx=0,by=0,bw=w,bh=h;if(!o.dead&&!M.b&&!M.c){const X=[M.a*-60+M.e-x0,M.a*60+M.e-x0];bx=Math.max(0,Math.floor(Math.min(X[0],X[1])));bw=Math.min(w-bx,Math.ceil(120*S));by=Math.max(0,Math.floor(M.d*-104+M.f-y0));bh=Math.min(h-by,Math.ceil(120*S))}
  /* v0.9.971: same pixels as before, but no canvas is ever drawn onto itself (each of those made the browser copy the whole canvas) */
- const r=Math.max(.9,S<4?.85*S:3.4+(S-4)*.55),B=cv2C(cp+'B',bw,bh),b=B.x;
+ const r=Math.max(.9,S<4?.85*S:3.4+(S-4)*.55),B=cv2C(cp+'B'+kx,bw,bh),b=B.x;
+ if(S<4&&cp==='c'){if(bw>0&&bh>0){edgeNum(a,b,bx,by,bw,bh,Math.max(1,Math.round(r*.8)));a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';a.drawImage(B.c,0,0,bw,bh,bx,by,bw,bh);a.restore()}}else{
  b.save();b.setTransform(1,0,0,1,0,0);b.beginPath();b.rect(0,0,bw,bh);b.clip();b.globalCompositeOperation='copy';b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='destination-in';for(let i=0;i<7;i++)b.drawImage(A.c,bx,by,bw,bh,0,0,bw,bh);b.globalCompositeOperation='source-in';b.fillStyle='#0a0c1a';b.fillRect(0,0,bw,bh);b.globalCompositeOperation='source-over';
  a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';
- if(S<4){const q=Math.max(1,Math.round(r*.8));/* whole pixels: a fractional shift would sample stale rows outside the box */const D=cv2C(cp+'D',bw,bh),d=D.x;d.save();d.setTransform(1,0,0,1,0,0);d.beginPath();d.rect(0,0,bw,bh);d.clip();d.clearRect(0,0,bw,bh);for(const u of[0,0,q,-q])d.drawImage(B.c,0,0,bw,bh,u,0,bw,bh);d.restore();a.beginPath();a.rect(bx,by,bw,bh);a.clip();for(const u of[0,0,q,-q])a.drawImage(D.c,0,0,bw,bh,bx,by+u,bw,bh)}
- else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.round(Math.cos(q)*r),by+Math.round(Math.sin(q)*r),bw,bh)}}a.restore();b.restore();
+ if(S<4){const q=Math.max(1,Math.round(r*.8));const D=cv2C(cp+'D',bw,bh),d=D.x;d.save();d.setTransform(1,0,0,1,0,0);d.beginPath();d.rect(0,0,bw,bh);d.clip();d.clearRect(0,0,bw,bh);for(const u of[0,0,q,-q])d.drawImage(B.c,0,0,bw,bh,u,0,bw,bh);d.restore();a.beginPath();a.rect(bx,by,bw,bh);a.clip();for(const u of[0,0,q,-q])a.drawImage(D.c,0,0,bw,bh,bx,by+u,bw,bh)}
+ else{const n=Math.ceil(r*2.6);for(let i=0;i<n;i++){const q=i/n*6.283;a.drawImage(B.c,0,0,bw,bh,bx+Math.round(Math.cos(q)*r),by+Math.round(Math.sin(q)*r),bw,bh)}}a.restore();b.restore();}
  og.save();og.setTransform(1,0,0,1,0,0);og.shadowBlur=0;og.shadowColor='transparent';og.drawImage(A.c,0,0,w,h,x0,y0,w,h);og.restore();
  for(const[f,q,T]of fq){og.save();og.setTransform(T.a,T.b,T.c,T.d,T.e+x0,T.f+y0);try{f(...q)}finally{og.restore()}}};
 /* NPC looks: Lumi's own outfit everywhere she stands, eye shapes for the others */
