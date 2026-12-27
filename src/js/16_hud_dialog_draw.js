@@ -9,7 +9,7 @@ function lfHud(force){lfHudT=now();lfHudMk();const B=document.getElementById('lf
  if(M){const t=now();document.querySelectorAll('#bar [data-lfs]').forEach(b=>{const w=M.cd[+b.dataset.lfs]-t,o=b.querySelector('.lcd');if(o){o.style.display=w>0?'flex':'none';o.textContent=w>0?Math.ceil(w/1000):''}})}
  if(vis&&!M){const S=lfS(),ok=!lfWhy()&&Object.values(S.own).some(Boolean);document.getElementById('lfC').textContent=(S.c%1?S.c.toFixed(1):S.c);B.style.boxShadow=ok?`0 0 ${12+6*Math.sin(now()/200)}px rgba(255,220,120,.95)`:'0 2px 10px rgba(0,0,0,.45)';B.style.opacity=ok?1:.72}
  if(M){const t=now(),D=LFD[M.k];document.getElementById('lfN').textContent=D.ic+' '+D.n;document.getElementById('lfT').textContent='⏱ '+Math.max(0,Math.ceil((M.end-t)/1000))+' วิ';document.getElementById('lfH').style.width=cl(M.hp/M.mhp*100,0,100)+'%';
-  document.querySelectorAll('[data-lfs]').forEach(b=>{const i=+b.dataset.lfs,s=D.sk[i],w=M.cd[i]-t;b.children[0].textContent=s.ic;b.children[1].textContent=s.n;const o=b.children[2];if(w>0){o.style.display='flex';o.textContent=Math.ceil(w/1000)}else o.style.display='none'})}}
+  document.querySelectorAll('#lfPan [data-lfs]').forEach(b=>{const i=+b.dataset.lfs,s=D.sk[i],w=M.cd[i]-t;b.children[0].textContent=s.ic;b.children[1].textContent=s.n;const o=b.children[2];if(w>0){o.style.display='flex';o.textContent=Math.ceil(w/1000)}else o.style.display='none'})}}
 /* ---- dialog ---- */
 function lfUI(msg){if(!me)return;const S=lfS(),why=lfWhy(),ac=invCount('acoin');
  const card=k=>{const D=LFD[k],own=!!S.own[k],w=own?(why||lfWhyK(k)):'';let btn;

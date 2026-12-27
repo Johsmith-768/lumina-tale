@@ -1,6 +1,6 @@
 /* ===== v0.9.9944 feel of a hard hit, screen stays on, size of buttons and texts =====
    HS: the picture (only the picture, the game itself runs on) stands still for a moment on a hard hit of mine; never on a slow phone, at most once in 0.9 s */
-const FEEL={hs:1,vb:1,wk:1,uz:1};try{const v=JSON.parse(localStorage.getItem('lumina-feel')||'{}');for(const k of['hs','vb','wk'])if(v[k]===0)FEEL[k]=0;if([0,1,2].includes(v.uz))FEEL.uz=v.uz}catch(e){}
+const FEEL={hs:1,vb:1,wk:1,uz:1};try{const v=JSON.parse(localStorage.getItem('lumina-feel')||'{}');for(const k of['hs','vb','wk'])if(v[k]===0)FEEL[k]=0;if([0,1,2].includes(v.uz))FEEL.uz=v.uz;if(['r','l','row'].includes(v.bm))FEEL.bm=v.bm}catch(e){}
 const feelSave=()=>{try{localStorage.setItem('lumina-feel',JSON.stringify(FEEL))}catch(e){}};
 const HS={a:0,b:0,l:-1e9,n:0},FVB={l:-1e9};
 function feelStop(ms,dl){if(!FEEL.hs||vPerf>24)return;const t=performance.now()+(dl||0);if(t-HS.l<900)return;HS.l=t;HS.a=t;HS.b=t+ms}

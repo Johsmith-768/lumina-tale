@@ -64,6 +64,7 @@ js/27_flight_frame.js
 js/27b_gpu_probe.js
 js/27c_perf_rec.js
 js/28_hotbar_hud.js
+js/28c_skill_signs.js
 js/29_side_chapter.js
 js/29b_mushwood_quest.js
 js/30_hotkey_exp.js
@@ -141,5 +142,6 @@ js/38zw_same_text.js
 js/38zx_status_bar.js
 js/38zy_round_map.js
 js/38zz_prewarm.js
+js/38zza_fan.js
 js/39_start_news.js
 page/tail.html

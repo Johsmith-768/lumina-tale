@@ -30,7 +30,7 @@ function cbN(){if(!me)return[];if(!Array.isArray(me.cmb))me.cmb=[];me.cmb=me.cmb
 const isCB=h=>typeof h==='string'&&/^c:[0-3]$/.test(h)&&!!(me&&Array.isArray(me.cmb)&&me.cmb[+h[2]]&&me.cmb[+h[2]].s.length);
 const cbName=h=>{const c=me.cmb[+h[2]];return c?c.n:''};
 function cbDots(i){const C=me.cmb[i];if(!C)return'';const run=CMB&&CMB.i===i;return C.s.map((x,j)=>`<span class="${run?(j<CMB.k?(CMB.st[j]===2?'x':'d'):j===CMB.k?'c':''):''}"></span>`).join('')}
-function cbSlot(k,h,key){const i=+h[2],C=me.cmb[i];return`<button class="sq cb${CMB&&CMB.i===i?' run':''}" data-slot="${k}" data-cb="${i}" aria-label="${esc(C.n)}">${key}<span class="bai">${C.ic}</span><small>${esc(C.n.slice(0,6))}</small><span class="dots">${cbDots(i)}</span></button>`}
+function cbSlot(k,h,key,fp){const i=+h[2],C=me.cmb[i];return`<button class="sq cb ${fp||''}${CMB&&CMB.i===i?' run':''}" data-slot="${k}" data-cb="${i}" aria-label="${esc(C.n)}">${key}<span class="bai">${C.ic}</span><span class="dots">${cbDots(i)}</span></button>`}
 const cbTip=h=>{const C=me.cmb[+h[2]];return`<b>${C.ic} ${esc(C.n)}</b><br><small>${C.s.map(id=>esc(SKL[id].n)).join(' › ')}</small><br><small>แตะเพื่อร่าย · แตะซ้ำเพื่อยกเลิก · ลากไปวางช่องอื่นเพื่อย้าย</small>`};
 function cbStop(msg){if(!CMB)return;CMB=null;if(msg)toast(msg);cbHud()}
 function cbRun(i){if(!me)return;cbN();const C=me.cmb[i];if(!C||!C.s.length){cbUI(i);return}if(MAP&&MAP.arena){toast('ใช้คอมโบในลานประลองไม่ได้');return}if(me.lfk){toast('ขณะขับจักรกลใช้คอมโบไม่ได้');return}if(me.dead)return;if(CMB&&CMB.i===i){cbStop('ยกเลิกคอมโบ');return}
