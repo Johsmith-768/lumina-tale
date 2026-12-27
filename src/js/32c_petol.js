@@ -17,5 +17,5 @@ drawPet=function(x,y,d,f,nm,t,mv,emo,rb,rc){const RC=typeof PRC!=='undefined'&&P
   if(RC&&GFX>0){g.globalCompositeOperation='lighter';cGlow(0,-MT[ti].r*.6,MT[ti].r*1.3+10,RC.c,.22+.08*Math.sin(t/300));g.globalCompositeOperation='source-over';for(let i=0;i<3;i++){const a=t/700+i*2.1,s=.5+.5*Math.sin(t/220+i*2);g.globalAlpha=s;spark(Math.cos(a)*(MT[ti].r*.7+8),-MT[ti].r*.6+Math.sin(a)*10,2+s*1.6,`rgb(${RC.c})`)}g.globalAlpha=1}
   if(d==='mmoth'&&GFX>0){g.globalCompositeOperation='lighter';cGlow(0,-14,26,'150,200,255',.3+.1*Math.sin(t/400));g.globalCompositeOperation='source-over'}
   g.restore()}
- label(nm,x,y+15,'#ffd9ea',9.5);
+ label(nm,x,y+15+(TXK-1)*9,'#ffd9ea',9.5);
  if(emo&&t-emo.t<2200){g.save();g.globalAlpha=Math.min(1,(2200-(t-emo.t))/400);label(emo.s,x,y-MT[ti].r*1.3-16,emo.s==='♥'?'#ff6a9a':'#fff',emo.s==='♥'?16:11);g.restore()}};

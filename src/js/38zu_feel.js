@@ -17,6 +17,6 @@ for(const ev of['pointerdown','keydown'])addEventListener(ev,()=>{const old=perf
 document.addEventListener('visibilitychange',()=>{wkTick()});setInterval(wkTick,5000);
 /* size of buttons, texts and windows: one number for the page's style (--uz) */
 const UZS=[.88,1,1.15];let UZ=1;
-function uzSet(i){FEEL.uz=i;UZ=UZS[i];const r=document.documentElement;r.style.setProperty('--uz',UZ);r.classList.toggle('uzz',UZ!==1);r.classList.toggle('uzb',UZ>1);hudIH='';if(DLS){DLS.pin=0;DLS.h=0;dlgReset();dlgFit()}}
+function uzSet(i){FEEL.uz=i;UZ=UZS[i];TXK=[1,1.2,1.4][i];const r=document.documentElement;r.style.setProperty('--uz',UZ);r.classList.toggle('uzz',UZ!==1);r.classList.toggle('uzb',UZ>1);hudIH='';if(DLS){DLS.pin=0;DLS.h=0;dlgReset();dlgFit()}}
 uzSet(FEEL.uz);
 $('#dB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-feel],[data-uiz]');if(!b)return;const d=b.dataset;if(d.uiz!=null)uzSet(+d.uiz);else{FEEL[d.feel]=FEEL[d.feel]?0:1;if(d.feel==='vb'&&FEEL.vb)feelBuzz(25,1);if(d.feel==='wk')wkTick()}feelSave();soundUI()});

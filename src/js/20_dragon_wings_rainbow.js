@@ -70,7 +70,7 @@ function drawMobRaw(m,t,bodyOnly,extraOnly){const T=MT[m.t],hit=t-m.fl<150;if(!e
  if(m.sm)smnTag(m,t);
  const top=m.ry-(T.h||36)*(m.ex?1.22:1),MH=mxh(m);
  if(m.hp<MH||tg||T.boss||m.ex||T.un){const w=T.boss||T.un?90:m.ex?52:40;g.fillStyle='rgba(20,20,30,.75)';g.fillRect(m.rx-w/2-1,m.ry+8,w+2,6);g.fillStyle=T.un?`hsl(${(t/6)%360},90%,62%)`:T.boss?'#c34cff':m.ex?`rgb(${ERGB[T.el]||ERGB.n})`:'#f04a4a';g.fillRect(m.rx-w/2,m.ry+9,w*cl(m.hp/MH,0,1),4)}
- if(T.un)label(`🌈 ${T.n} · ${UAFN[uAff(m)]} Lv${T.lv}`,m.rx,top,`hsl(${(t/6)%360},100%,82%)`,12);else if(m.ex&&!T.boss){label(`${eName(m)} Lv${T.lv}`,m.rx,top,`rgb(${ERGB[T.el]||ERGB.n})`,12);if(tg)tgIcons(T,m.t,m.rx,top-19)}else if(tg||T.boss||T.mini||T.rar){label(`${T.mini?'★ ':T.rar?'✦ ':''}${T.n} Lv${T.lv}`,m.rx,top,T.boss?'#ffd54a':T.mini?'#ffb454':T.rar?'#8ae8ff':'#ffb0b0',12);if(tg&&!T.boss&&!T.mini)tgIcons(T,m.t,m.rx,top-19)}}
+ if(T.un)label(`🌈 ${T.n} · ${UAFN[uAff(m)]} Lv${T.lv}`,m.rx,top,`hsl(${(t/6)%360},100%,82%)`,12);else if(m.ex&&!T.boss){label(`${eName(m)} Lv${T.lv}`,m.rx,top,`rgb(${ERGB[T.el]||ERGB.n})`,12);if(tg)tgIcons(T,m.t,m.rx,top-19*TXK)}else if(tg||T.boss||T.mini||T.rar){label(`${T.mini?'★ ':T.rar?'✦ ':''}${T.n} Lv${T.lv}`,m.rx,top,T.boss?'#ffd54a':T.mini?'#ffb454':T.rar?'#8ae8ff':'#ffb0b0',12);if(tg&&!T.boss&&!T.mini)tgIcons(T,m.t,m.rx,top-19*TXK)}}
 const GDP=[{hair:'#ffe08a',hair2:'#e8a83a',robe:'#fffaf0',robe2:'#f6e3b8',trim:'#e8b84a',wing:'#fffdf6',wing2:'#f4dca0',halo:'#ffe27a',glow:'rgba(255,220,120,',txt:'#fff2b0',dk:'#7a4300',gb:'rgba(120,70,0,.88)',nm:'✦ เทพธิดาลูมินาอวยพร',q:['"แสงแห่งลูมินา','จงอวยพรเส้นทางของเจ้า"']},
  {hair:'#d9ecff',hair2:'#8fb2f0',robe:'#f4f8ff',robe2:'#c9dbff',trim:'#7fb0ff',wing:'#f3f8ff',wing2:'#b9d2ff',halo:'#bfe3ff',glow:'rgba(150,210,255,',txt:'#c8f0ff',dk:'#1a3c7a',gb:'rgba(30,80,140,.88)',nm:'✦ มิเรลลาอวยพร',q:['"ปัญญาแห่งดวงจันทร์','จงนำทางวิชาของเจ้า"']}];
 function lvPos(e){const F=e.fo;return F?(F===me?[me.x,me.y]:[F.rx,F.ry]):[e.x,e.y]}
@@ -140,14 +140,15 @@ function mobInfo(ti){const T=MT[ti];if(!T)return;const D=der(me),wl=[];
   <h5>⚔️ แพ้ทาง</h5><div class="vc">${st}<span class="g">💳 การ์ด vs ${esc(RCN[T.rc]||'')}</span>${wts?`<span class="g">📏 ${esc(SZ[T.sz])} 100%: ${esc(wts)}</span>`:''}</div>
   <h5>🎒 ของคุณตอนนี้</h5><table class="vt">${rows}</table>${dr?`<h5>🎁 ดรอป</h5><div class="vc">${dr}</div>`:''}</div>`);
  setTimeout(()=>{const c=document.getElementById('miC');if(!c)return;try{const S=mobSprite(T,ti,0),q=c.getContext('2d'),k=Math.min(120/S.w,120/S.h,4);q.drawImage(S.c,80-S.w*k/2,145-S.h*k,S.w*k,S.h*k)}catch(e){}},30)}
-const LBC=new Map();let LBCN=0;
-function npcTag(n){const bg=n.k==='job'?'rgba(150,80,210,.9)':'rgba(60,110,220,.85)',M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2||1);
+/* v0.9.9950 size of the texts in the world (names, damage): 1 / 1.2 / 1.4 with the size setting (uzSet) */
+let TXK=1.2;const LBC=new Map();let LBCN=0;
+function npcTag(n){const bg=n.k==='job'?'rgba(150,80,210,.9)':'rgba(60,110,220,.85)',M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*TXK*(g===main?DPS/DPR:1)*2-.02)/2||1);
  if(window.__lblOff||!(ks>0)){g.fillStyle=bg;g.font='500 12px Mitr';const w=g.measureText(n.n).width+12;rr(n.x-w/2,n.y+8,w,17,8);g.fillStyle='#fff';g.textAlign='center';g.fillText(n.n,n.x,n.y+21);return}
  const k=''+n.n+'|'+bg+'|'+ks;let e=LBC.get(k);
  if(!e){if(LBC.size>600){LBC.clear();LBCN=0}const q=document.createElement('canvas').getContext('2d');q.font='500 12px Mitr';const w=Math.ceil(q.measureText(n.n).width+12),h=17;q.canvas.width=Math.ceil((w+2)*ks);q.canvas.height=Math.ceil((h+2)*ks);q.setTransform(ks,0,0,ks,ks,ks);
   const og=g;g=q;try{g.fillStyle=bg;rr(0,0,w,h,8)}finally{g=og}q.fillStyle='#fff';q.font='500 12px Mitr';q.textAlign='center';q.fillText(n.n,w/2,13);e={c:q.canvas,w:w+2,h:h+2};LBC.set(k,e);LBCN++}
- g.drawImage(e.c,n.x-e.w/2,n.y+7,e.w,e.h)}
-function label(s,x,y,c,sz){sz=sz||12;const M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2||1);if(window.__lblOff||!(ks>0)){g.font=`500 ${sz}px Mitr,sans-serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(10,15,30,.85)';g.strokeText(s,x,y);g.fillStyle=c||'#fff';g.fillText(s,x,y);return g.measureText(s).width}
+ g.drawImage(e.c,n.x-e.w*TXK/2,n.y+7,e.w*TXK,e.h*TXK)}
+function label(s,x,y,c,sz){sz=(sz||12)*TXK;const M=g.getTransform(),ks=Math.min(4,Math.ceil(Math.hypot(M.a,M.b)*(g===main?DPS/DPR:1)*2-.02)/2||1);if(window.__lblOff||!(ks>0)){g.font=`500 ${sz}px Mitr,sans-serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(10,15,30,.85)';g.strokeText(s,x,y);g.fillStyle=c||'#fff';g.fillText(s,x,y);return g.measureText(s).width}
  const k=s+'|'+(c||'')+'|'+sz+'|'+ks;let e=LBC.get(k);
  if(!e){if(LBC.size>600){LBC.clear();LBCN=0}const q=document.createElement('canvas').getContext('2d');q.font=`500 ${sz}px Mitr,sans-serif`;const w=Math.ceil(q.measureText(s).width)+8,up=Math.ceil(sz*1.3)+3,dn=Math.ceil(sz*.45)+3;
   q.canvas.width=Math.ceil(w*ks);q.canvas.height=Math.ceil((up+dn)*ks);q.setTransform(ks,0,0,ks,0,0);q.font=`500 ${sz}px Mitr,sans-serif`;q.textAlign='center';q.lineWidth=3;q.lineJoin='round';q.strokeStyle='rgba(10,15,30,.85)';q.strokeText(s,w/2,up);q.fillStyle=c||'#fff';q.fillText(s,w/2,up);
