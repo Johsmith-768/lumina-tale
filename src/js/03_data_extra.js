@@ -119,7 +119,9 @@ function drawArenaGround(){arenaFloor()}
 
 const need0=lv=>Math.floor((18*lv**1.75+30)*(lv>=99?1+(lv-98)*.25:1));
 const NXP=[[20,3800],[30,11200],[40,27000],[50,75700],[60,162500],[70,255000],[80,630000],[90,1082800],[99,1897700],[105,3094000],[110,6540000],[115,9035700],[120,10350000]];
-const need=lv=>{let v=0;if(lv>20){v=NXP[NXP.length-1][1];for(let i=0;i<NXP.length-1;i++){const a=NXP[i],b=NXP[i+1];if(lv<=b[0]){const f=(lv-a[0])/(b[0]-a[0]);v=Math.exp(Math.log(a[1])*(1-f)+Math.log(b[1])*f);break}}}return Math.max(need0(lv),Math.floor(v))};
+/* v0.99606 the first maps last longer: x1 up to Lv5, x1.8 from 12 to 35, x1 again from 50 */
+const needK=lv=>lv<=5||lv>=50?1:lv<12?1+.8*(lv-5)/7:lv<=35?1.8:1+.8*(50-lv)/15,need=lv=>Math.floor(need1(lv)*needK(lv));
+const need1=lv=>{let v=0;if(lv>20){v=NXP[NXP.length-1][1];for(let i=0;i<NXP.length-1;i++){const a=NXP[i],b=NXP[i+1];if(lv<=b[0]){const f=(lv-a[0])/(b[0]-a[0]);v=Math.exp(Math.log(a[1])*(1-f)+Math.log(b[1])*f);break}}}return Math.max(need0(lv),Math.floor(v))};
 const NVJ=[0,10,18,28,40,91,151,205,268,340];
 const jmax=c=>c==='nv'?10:50,jneed=(c,j)=>c==='nv'?(NVJ[j]||1e9):isThird(c)?Math.floor(55*j**1.75+150):isSecond(c)?Math.floor(40*j**1.7+80):Math.floor(25*j**1.65+45);
 const stCost=x=>Math.floor((x-1)/10)+2;

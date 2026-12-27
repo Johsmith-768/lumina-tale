@@ -15,7 +15,7 @@ function hostTick(dt){if(!MAP||!peersSeen||MAP.arena)return;smnTick(now());bSupM
  else for(let b=0;b<NB;b++)if(cnt[b]<BANDS[b].q&&t>=spawnT[b]){const s=pickSpawn(b,livePos());uniqRoll(eliteRoll(spawnMob(s.t,s.x,s.y,b)));spawnT[b]=t+RESPAWN}
  if(MAP.tower){if(MAP.endless){if(!livePos().length){if(!twEmpty)twEmpty=t;if(t-twEmpty>20000&&TW.s){mobs.clear();TW={r:'',f:0,s:0,t:0,m:[]}}}else{twEmpty=0;etTick(t)}}else towerTick(t)}
  {const MI=MINI[MAP.id];if(MI&&filled){let alive=false;for(const m of mobs.values())if(m.t===MI.t){alive=true;break}if(alive)miniAt=0;else if(!miniAt)miniAt=t+180000+R()*120000;else if(t>miniAt){const B=BANDS.find(B=>B.t.some(e=>MT[e[0]].d===MT[MI.t].d))?BANDS.findIndex(B=>B.t.some(e=>MT[e[0]].d===MT[MI.t].d)):0,sp=pickSpawn(B,livePos());spawnMob(MI.t,sp.x,sp.y,-2);miniAt=0;sys(`★ ${MT[MI.t].n} ปรากฏตัวแล้ว!`)}}}
- rarTick(t);spTick(t);if(BOSS&&!boss){if(!bossAt)bossAt=t+bT0();else if(t>bossAt){spawnMob(BOSS.t,BOSS.x,BOSS.y,-1);bossAt=0;sys(`${MT[BOSS.t].n} ปรากฏตัวแล้ว!`)}}
+ mnTick(t);rarTick(t);spTick(t);if(BOSS&&!boss){if(!bossAt)bossAt=t+bT0();else if(t>bossAt){spawnMob(BOSS.t,BOSS.x,BOSS.y,-1);bossAt=0;sys(`${MT[BOSS.t].n} ปรากฏตัวแล้ว!`)}}
  const pl=[];if(me&&!me.dead&&!inTown(me.x,me.y))pl.push({p:my6(),x:me.x,y:me.y,hid:me.hid>t,cast:!!me.cast,lv:me.lv|0});
  for(const[k,o]of others){const p=o.p;if(!p.dead&&!inTown(+p.x,+p.y))pl.push({p:k.slice(0,6),x:+p.x,y:+p.y,hid:!!p.hid,cast:!!p.cast,lv:+p.lv||0})}
  for(const b of allBots())if(!b.dead&&!inTown(b.x,b.y))pl.push({p:b.id,x:b.x,y:b.y,hid:false,cast:false});
@@ -25,14 +25,14 @@ function hostTick(dt){if(!MAP||!peersSeen||MAP.arena)return;smnTick(now());bSupM
   if(tg&&m.pt&&m.pt[tg.p]&&T.boss&&dist(tg.x,tg.y,m.x,m.y)<T.r+90)m.pt[tg.p][0]=t;/* holds it for the others */
   let gx,gy,sp;
   m.st=m.frz>t?1:m.rt>t?2:m.ps>t?3:0;
-  if(T.bk&&tg)bAI(m,T,t,pl);
+  if(T.bk&&tg)bAI(m,T,t,pl);else if(T.mk)mAI(m,T,t,pl);
   if(T.raid&&tg&&!T.bk){const enr=m.hp<T.hp*.25;if(!m.nv)m.nv=t+5000;if(!m.ln)m.ln=t+3000;
    if(t>m.nv){m.nv=t+(enr?6500:9000);bossEvent('nova',m.x,m.y,230,1600,m.t)}
    if(t>m.ln){m.ln=t+(enr?3200:5500);const near=pl.filter(a=>dist(a.x,a.y,m.x,m.y)<650);const v=near[Math.floor(R()*near.length)];if(v)bossEvent('lance',v.x,v.y,95,1300,m.t)}
    for(const th of[.7,.4])if(m.hp<T.hp*th&&!(m.sm||[]).includes(th)){m.sm=(m.sm||[]).concat(th);const mn=T.mn!=null?T.mn:20;for(let i=0;i<3;i++){const a=i*2.09;spawnMob(mn,m.x+Math.cos(a)*130,m.y+Math.sin(a)*70,-2)}sys(`${T.n} เรียก${MT[mn].n}มาช่วย!`)}}
   if(tg){gx=tg.x;gy=tg.y;sp=dist(m.x,m.y,gx,gy)<(T.mg?T.mg.r-40:T.r+26)?0:T.sp*1.35}
   else{if(t>m.wt){const a=R()*6.283,r=R()*170;m.dx=cl(m.sx+Math.cos(a)*r,60,WS-60);m.dy=cl(m.sy+Math.sin(a)*r,60,WS-60);m.wt=t+2500+R()*4000}gx=m.dx;gy=m.dy;sp=T.sp*.5;if(!(m.ps>t)){m.hp=Math.min(mxh(m),m.hp+T.hp*.02*dt);if(m.pt&&m.hp>=mxh(m)){m.pt=null;m.dm=null}}}
-  if(T.bk){const o=bMove(m,T,t,gx,gy,sp);gx=o[0];gy=o[1];sp=o[2]}if(MAP.endless&&etHas('fast'))sp*=1.5;if(m.st===1||m.st===2)sp=0;const dx=gx-m.x,dy=gy-m.y,d=Math.hypot(dx,dy);if(d>2&&sp){const s=Math.min(d,sp*dt);m.x+=dx/d*s;m.y+=dy/d*s}
+  if(T.bk||T.mk){const o=(T.bk?bMove:mMove)(m,T,t,gx,gy,sp);gx=o[0];gy=o[1];sp=o[2]}if(MAP.endless&&etHas('fast'))sp*=1.5;if(m.st===1||m.st===2)sp=0;const dx=gx-m.x,dy=gy-m.y,d=Math.hypot(dx,dy);if(d>2&&sp){const s=Math.min(d,sp*dt);m.x+=dx/d*s;m.y+=dy/d*s}
   const td=TOWN?dist(m.x,m.y,TOWN.x,TOWN.y):1e9;const tk=TOWN?TOWN.r+(T.boss?BTOWN:24):0;if(td<tk){const k=tk/(td||1);m.x=TOWN.x+(m.x-TOWN.x)*k;m.y=TOWN.y+(m.y-TOWN.y)*k}bfgPush2(m);}}
 
 /* ---------- Trial Tower: 5 floors; the host runs the waves, everyone inside shares the run ---------- */
