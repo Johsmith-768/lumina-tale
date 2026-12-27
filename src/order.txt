@@ -139,5 +139,6 @@ js/38zu_feel.js
 js/38zv_app.js
 js/38zw_same_text.js
 js/38zx_status_bar.js
+js/38zy_round_map.js
 js/39_start_news.js
 page/tail.html

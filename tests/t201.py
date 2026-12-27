@@ -17,7 +17,7 @@ async def main():
     await A.evaluate("()=>document.querySelector('[data-gmtab=gift]').click()");await A.wait_for_timeout(300)
     await A.select_option('#gmGi','orange');await A.fill('#gmGq','7');await A.fill('#gmGz','1234');await A.fill('#gmGm','ทดสอบจดหมาย');await A.evaluate("()=>document.querySelector('[data-gmgift]').click()");await A.wait_for_timeout(3500)
     z1=await B.evaluate("()=>[__g.me.z,__g.me.inv.filter(x=>x.id==='orange').reduce((a,x)=>a+x.q,0)]");print('B before/after gift (not auto)',z0,z1);assert z1==z0
-    chip=await B.evaluate("()=>{const e=document.getElementById('mlI');return e&&!e.hidden?e.textContent:''}");print('B chip',chip);assert '1' in chip
+    chip=await B.evaluate("()=>{const e=document.getElementById('mlI');return e&&!e.hidden?e.textContent:''}");print('B chip',chip);assert int(chip or 0)>=1
     L=await B.evaluate("()=>__g.mailList().map(m=>[m.t,m.got,m.z,JSON.stringify(m.it)])");print('B mails',L);assert len(L)==1 and L[0][0]=='ทดสอบจดหมาย'
     # open from the chip, read, claim
     await B.evaluate("()=>document.getElementById('mlI').click()");await B.wait_for_timeout(300)

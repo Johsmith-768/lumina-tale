@@ -16,7 +16,7 @@ async def main():
     for P in (A,B):await P.evaluate("()=>{const me=__g.me;me.x=me.tx=1600;me.y=me.ty=1900;setInterval(()=>{for(const[k,m]of [...__g.mobs])if(__g.MT[m.t].wb)__g.mobs.delete(k);if(__g.me.dead){__g.me.dead=false}__g.me.hp=Math.max(__g.me.hp,1000)},200)}")
     await E("()=>__g.nyBar()")
     r=await E("()=>[!!document.getElementById('nyI'),document.getElementById('nyI')&&document.getElementById('nyI').textContent,__g.nyCan()]");print(r)
-    ck(r[0] and 'รับได้' in r[1] and r[2],'calendar chip shows claimable')
+    ck(r[0] and '!' in r[1] and r[2],'calendar chip shows claimable')
     r=await E("()=>{const m=(__g.me.ml||[]).find(x=>x.id==='exp0915');return m?[m.it,m.t]:null}");print(r);ck(r is None,'old EXP-change mail is gone since v0.9.977')
     await E("()=>__g.nyUI()");await A.wait_for_timeout(300);await A.screenshot(path='/tmp/merc/n1.png')
     r=await E("()=>{const me=__g.me,c=id=>(me.inv.find(x=>x.id===id)||{q:0}).q,z0=me.z,r0=c('red');__g.nyClaim();const a=[c('red')-r0,__g.nyCan()];__g.nyClaim();return a.concat([c('red')-r0,__g.nySt().n])}");print(r)

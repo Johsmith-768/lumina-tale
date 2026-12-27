@@ -44,11 +44,11 @@ function nyUI(){if(!me)return;const on=nyOn(),S=nySt(),can=nyCan(),y=S.y;
  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px">${cells}</div>
  <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><div style="flex:1;font-size:12px">รับแล้ว <b class="gold">${S.n}/14</b> วัน · ${st}</div><button class="big" data-nyc="1" ${can?'':'disabled'} style="flex:none;width:auto;padding:0 16px">รับรางวัล</button></div>`,null,'ny')}
 function nyBar(){if(!me)return;const sd=document.getElementById('side');if(!sd)return;let e=document.getElementById('nyI');const on=nyOn()&&!me.gm;
- if(!on){if(e)e.remove()}else{if(!e){e=document.createElement('div');e.id='nyI';e.className='chip';e.onclick=ev=>{ev.stopPropagation();nyUI()};sd.insertBefore(e,document.getElementById('mlI')||sd.firstChild)}
-  const can=nyCan(),h=`🎆 ปีใหม่ ${nySt().n}/14${can?' <b style="background:#ff4a5a;color:#fff;border-radius:9px;padding:0 6px;font-size:11px">รับได้</b>':''}`;if(e.innerHTML!==h)e.innerHTML=h;
-  if(can&&!nyBar.told){nyBar.told=1;sys('🎆 ปฏิทินปีใหม่: วันนี้รับรางวัลได้แล้ว กดปุ่ม 🎆 ด้านข้าง')}}
+ if(!on){if(e)e.remove()}else{e=mmBtn('nyI','gift','ev','กิจกรรมปีใหม่',nyUI);
+  const can=nyCan();e.hidden=!can;e.lastChild.textContent='!';
+  if(can&&!nyBar.told){nyBar.told=1;sys('🎆 ปฏิทินปีใหม่: วันนี้รับรางวัลได้แล้ว กดปุ่มกล่องของขวัญข้างแผนที่')}}
  let x=document.getElementById('xpI');const left=(+me.xpbU||0)-Date.now();
- if(left>0){if(!x){x=document.createElement('div');x.id='xpI';x.className='chip';sd.insertBefore(x,document.getElementById('mlI')||sd.firstChild)}const h=`⭐ EXP x2 · ${Math.ceil(left/60000)} นาที`;if(x.textContent!==h)x.textContent=h}else if(x)x.remove();
+ if(left>0){if(!x){x=document.createElement('div');x.id='xpI';x.className='chip';sd.insertBefore(x,document.getElementById('pchip'))}const h=`⭐ EXP x2 · ${Math.ceil(left/60000)} นาที`;if(x.textContent!==h)x.textContent=h}else if(x)x.remove();
  townMail();
  /* the v0.9.15 EXP letter was for characters of that time; since v0.9.977 new ones do not get it */if(0){me.cn=me.cn||{};me.cn.m915=1;mailAdd({id:'exp0915',ic:'📈',t:'ปรับสูตร EXP ใหม่ (v0.9.15)',s:'ตั้งแต่ Lv 20 ขึ้นไป หลอด EXP ยาวขึ้นตามลำดับ เพื่อให้การเก็บเลเวลช่วงปลายมีความหมายมากขึ้น เลเวลและ EXP ที่มีอยู่ไม่หายไปไหน แค่เปอร์เซ็นต์จะดูลดลง · ตีมอนที่เลเวลใกล้ตัวได้ EXP เต็ม ต่ำกว่าตัวเองเกิน 10 เลเวลจะได้น้อยลง · ขอบคุณที่เล่นด้วยกันนะ รับของชดเชยเล็ก ๆ ด้านล่างได้เลย',it:[['nyexp',2],['smithc',1]],exp:Date.now()+30*86400000})}}
 function nyUse(x,id){if(id==='nyfw'){delItem(x,1);pushFx('nyfw',me.x,me.y,0,0,(Math.random()*1e6)|0);cnt('nyf')}
@@ -86,8 +86,8 @@ function mailClick(d){if(d.mlo){mlSel=d.mlo;mailUI();return true}if(d.mlc){const
  if(d.mlall){let k=0,f=0;for(const m of mailList())if(!m.got&&mlHas(m)){if(mailClaim(m.id,true))k++;else f++}sfx('jlvl');mailUI(`รับของแล้ว ${k} ฉบับ`+(f?` · รับไม่ได้ ${f} ฉบับ (กระเป๋าหนักหรือเป็นตัวละคร GM)`:''));mailBar();return true}return false}
 /* HUD chip under the minimap: only while there is unread mail */
 function mailBar(force){if(!me)return;try{nyBar()}catch(e){}if(mailBar.me!==me){mailBar.me=me;MLN=-1}try{xmMail()}catch(e){}let n=0;try{n=mlNew()}catch(e){}const sd=document.getElementById('side');if(!sd)return;let e=document.getElementById('mlI');
- if(!e){e=document.createElement('div');e.id='mlI';e.className='chip';e.onclick=ev=>{ev.stopPropagation();mlSel='';mailUI()};sd.insertBefore(e,document.getElementById('pchip'))}
- e.hidden=!n;if(n)setH(e,`📬 จดหมายใหม่ ${n}`);for(const c of document.querySelectorAll('[data-act=mail] .mlc')){c.hidden=!n;c.textContent=n}if(MLN>=0&&n>MLN)toast(`📬 มีจดหมายใหม่ ${n} ฉบับ`);else if(MLN<0&&n&&!force)toast(`📬 มีจดหมายใหม่ ${n} ฉบับ · กดที่ป้ายใต้แผนที่เพื่อเปิด`);MLN=n}
+ if(!e)e=mmBtn('mlI','mail','ml','จดหมาย',()=>{mlSel='';mailUI()});
+ e.hidden=!n;if(n)e.lastChild.textContent=n>99?'99':n;for(const c of document.querySelectorAll('[data-act=mail] .mlc')){c.hidden=!n;c.textContent=n}if(MLN>=0&&n>MLN)toast(`📬 มีจดหมายใหม่ ${n} ฉบับ`);else if(MLN<0&&n&&!force)toast(`📬 มีจดหมายใหม่ ${n} ฉบับ · กดปุ่มซองจดหมายข้างแผนที่เพื่อเปิด`);MLN=n}
 setInterval(()=>{try{if(me&&!me.dead)mailBar()}catch(e){}},2000);
 /* Christmas: one welcome mail per event season */
 function xmMail(){if(!XMA||!me)return;const d=new Date(),y=d.getMonth()===0?d.getFullYear()-1:d.getFullYear();
