@@ -15,7 +15,7 @@ async def m():
     r=await E(SIM);print('  ',{k:v[:8] for k,v in r.items()})
     T('one hiccup now and then: nothing changes',r['calm']==[]);T('hiccups that end at .72: it stays there',r['helps']==[[2,3]],r['helps'])
     T('sharp again after a calm minute',len(r['back'])==1 and r['back'][0][1]==1 and 10<=r['back'][0][0]<=16,r['back'])
-    u=r['useless'];T('does not help: .72, .5, sharp again, then 3 min rest',[x[1] for x in u[:3]]==[3,5,1] and u[3][0]-u[2][0]>=90,u);T('.72 is not enough: .5',[x[1] for x in r['need5']]==[3,5],r['need5'])
+    u=r['useless'];T('does not help: .72, sharp again, then 3 min rest',[x[1] for x in u[:2]]==[3,1] and u[2][0]-u[1][0]>=90,u);T('never below .72',all(x[1] in(1,3) for v in r.values() for x in v))
     o=r['osc'];T('comes back each time: waits grow, few changes in 13 min',len(o)<=12,[len(o),o])
     # the real loop
     await E("(me.tut=9,me.god=1,window.sgT=0,window.__sgT=1,warp('desert',1500,1950),0)");await A.wait_for_timeout(1500);await E("(FPM='60',0)")

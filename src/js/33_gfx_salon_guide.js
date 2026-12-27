@@ -4,13 +4,12 @@ function gfxTo(v){GFX=v;DRSP=1;applyGfx();DCACHE={};MSPR.clear();dresK=0;for(con
 function setGfx(v){try{localStorage.setItem('lumina-gfx',String(v));localStorage.removeItem('lumina-gfxa')}catch(e){}gfxTo(v)}
 applyGfx();
 /* v0.9.9959 hiccups: the average may be fine (50 fps) while 60-200 frames a minute take over 40 ms, because the graphics chip is late. q = such frames in the last 2 s.
-   5 or more in 6 s: coarser (.72, then .5). After 6 s it is judged: not at least 40 % fewer = the pixels are not to blame, sharp again and no new try for 3 min.
+   5 or more in 6 s: coarser (.72; before v0.99601 also .5). After 6 s it is judged: not at least 40 % fewer = the pixels are not to blame, sharp again and no new try for 3 min.
    Sharp again after a calm minute; comes the trouble back within a minute, the wait doubles (8 min at most). Returns the new step or -1 */
 const SG={L:[],s0:0,nst:0,m:1,on:0,up:-1e9,hold:0};
 function sgStep(q,t,k,a){const G=SG;G.L.push(q);if(G.L.length>3)G.L.shift();if(G.L.length<3)return-1;const s=G.L[0]+G.L[1]+G.L[2];
- if(G.s0){if(s>G.s0*.6){G.L=[];if(k<5)return 5;G.s0=0;G.on=0;G.nst=t+180000;return 1}G.s0=0;return-1}
- if(G.on&&s>=5&&k<5&&t<G.hold){G.s0=s;G.L=[];return 5}
- if(!G.on&&s>=5&&k<5&&t>=G.nst){if(t-G.up<60000)G.m=Math.min(8,G.m*2);G.s0=s;G.on=1;G.hold=t+60000*G.m;G.L=[];return k<3?3:5}
+ if(G.s0){if(s>G.s0*.6){G.L=[];G.s0=0;G.on=0;G.nst=t+180000;return 1}G.s0=0;return-1}
+ if(!G.on&&s>=5&&k<3&&t>=G.nst){if(t-G.up<60000)G.m=Math.min(8,G.m*2);G.s0=s;G.on=1;G.hold=t+60000*G.m;G.L=[];return 3}
  if(G.on&&t>G.hold&&s<=1&&a<18.5){G.on=0;G.up=t;G.L=[];return 1}return-1}
 /* v0.8.34 dynamic resolution: slow frames -> render fewer pixels (sharpness only, effects stay); fast again -> back up */
 {let fs=0,fn=0,fl=0,t0=0,good=0,bad=0,lockT=0,upT=-1e9,wt=20000;/* wt: wait before going sharper again; doubles when that did not hold */const st=[1,1,.85,.72,.6,.5];let k=0,lg=0,sl=0,sls=0,em=0,b0=0,bn=0,nog=0;/* b0 = frame time before the picture was made coarser; at the last step, when that saved less than 15 %, the pixels are not what is slow: sharp again, next try after 3 min *//* v0.9.9929: frames of 250 ms and more count when there are at least three in a window (one alone is a hiccup) *//* step 1 = shadow glow off, same resolution */

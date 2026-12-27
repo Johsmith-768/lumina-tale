@@ -1,0 +1,4 @@
+LUMINA-AB v0.9.9960 | 360x748@3 | gfx2 | volcano fight rk | Qualcomm  Adreno (TM) 616
+base 55.7/0 56.0/0 54.5/0 58.2/0 56.7/30 55.0/0 52.0/15 48.7/15
+1.44x 56.2 (55.7) 0 (0) 7.4 | 1x 54.2 (56.0) 45 (0) 6.5 | no effects 54.0 (54.5) 15 (0) 8.3 | HUD off 58.0 (58.2) 0 (0) 6.4
+forget poses: new edge 46.2 (56.7) 0 (30) 13.3 | old edge 33.5 (55.0) 450 (0) 11.9 | 1x (no edge, graphics chip) 39.0 (52.0) 195 (15) 9.6 | all off 56.2 (48.7) 30 (15) 5.8
