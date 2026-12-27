@@ -28,7 +28,7 @@ async def main():
     await A.wait_for_timeout(96000)
     r=await E("()=>[__g.GP.on,__g.GP.res.map(x=>[x[0],Math.round(x[1]),+x[2].toFixed(1),+x[3].toFixed(1),Math.round(x[4])]),document.getElementById('gpP').textContent.includes('เสร็จแล้ว'),!!localStorage.getItem('lumina-gpuprobe')]")
     for row in r[1]:print(row)
-    ck(r[0]==0 and len(r[1])==(await E('()=>__g.GPC.length')) and all(x[1]>0 for x in r[1]),'all setups measured (%d)'%len(r[1]))
+    ck(r[0]==0 and len(r[1])==(await E('()=>__g.GPW.length')) and all(x[1]>0 for x in r[1]),'all setups measured (%d)'%len(r[1]))
     ck(r[2] and r[3],'panel says done + result saved')
     r=await E("()=>{const c=document.createElement('canvas').getContext('2d');c.shadowBlur=4;return [c.shadowBlur,document.body.classList.contains('gpNoHud'),__g.atmo===__g.GPO.atmo,__g.cv.width===Math.round(__g.W*__g.DPR)||__g.cv.width===(__g.W*__g.DPR|0)]}")
     ck(r==[4,False,True,True],'everything restored after the run '+str(r))

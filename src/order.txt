@@ -61,6 +61,7 @@ js/26_mail_newyear.js
 js/26b_wings6.js
 js/26c_gm_return.js
 js/27_flight_frame.js
+js/27d_icon_store.js
 js/27b_gpu_probe.js
 js/27c_perf_rec.js
 js/28_hotbar_hud.js
