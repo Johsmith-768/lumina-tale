@@ -6,14 +6,16 @@ try{FAN.o=JSON.parse(localStorage.getItem('lumina-fan')||'{}')||{}}catch(e){}
 function fanSet(m){if(!['r','l','row'].includes(m)){let c=0;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}m=c?'r':'row'}FAN.on=m==='row'?0:1;FAN.left=m==='l'?1:0;const r=document.documentElement;r.classList.toggle('fan',!!FAN.on);r.classList.toggle('fanL',!!FAN.left);if(me)renderBar()}
 const fanSv=()=>{const k=Object.keys(FAN.o);while(k.length>9)delete FAN.o[k.shift()];try{localStorage.setItem('lumina-fan',JSON.stringify(FAN.o))}catch(e){}};
 /* 8 places for a page from what lies in its slots */
-function fanAuto(pg){const K=[];for(let i=0;i<8;i++){const h=me.hot[pg*9+i];K.push(me.lfk&&i<3?(i?'a':'A'):me.lfk&&i===7?'s':!h?'e':h==='a:atk'?'A':h==='a:tgt'?'T':h==='a:pick'||h.startsWith('c:')?'a':h.startsWith('a:')||h.startsWith('i:')?'s':skCat(h)==='atk'?'a':'s')}
+function fanAuto(pg,nm){const K=[],lfk=nm?null:me.lfk;for(let i=0;i<8;i++){const h=me.hot[pg*9+i];K.push(lfk&&i<3?(i?'a':'A'):lfk&&i===7?'s':!h?'e':h==='a:atk'?'A':h==='a:tgt'?'T':h==='a:pick'||h.startsWith('c:')?'a':h.startsWith('a:')||h.startsWith('i:')?'s':skCat(h)==='atk'?'a':'s')}
  const P=new Array(8).fill(-1);let m=K.indexOf('A');if(m<0)m=K.indexOf('T');if(m<0)m=K.indexOf('a');if(m>=0)P[m]=0;
  const F=[1,2,3,4],B=[5,6,7];if(m<0)F.push(0);const put=(t,X,Y)=>K.forEach((k,i)=>{if(P[i]<0&&k===t){const v=X.length?X.shift():Y.shift();P[i]=v}});
  for(const t of['a','A','T'])put(t,F,B);put('s',B,F);put('e',F,B);return P}
-function fanP(pg){const o=!me.lfk&&FAN.o[me.n],s=o&&o[pg];return typeof s==='string'&&/^[0-7]{8}$/.test(s)&&new Set(s).size===8?[...s].map(Number):fanAuto(pg)}
-const fanPos=pg=>fanP(pg).map(v=>`fp${v} ${v<5?'fr':'fl'}`);
+/* nm = the places without the machine's buttons (skill window) */
+function fanP(pg,nm){const o=(nm||!me.lfk)&&FAN.o[me.n],s=o&&o[pg];return typeof s==='string'&&/^[0-7]{8}$/.test(s)&&new Set(s).size===8?[...s].map(Number):fanAuto(pg,nm)}
+const fanPos=(pg,nm)=>fanP(pg,nm).map(v=>`fp${v} ${v<5?'fr':'fl'}`);
 /* a button was dragged: the places stay as they are now */
-function fanKeep(){if(!FAN.on||me.lfk)return;const pg=me.hpg|0,s=fanP(pg).join('');(FAN.o[me.n]=FAN.o[me.n]||{})[pg]=s;fanSv()}
+const fanHk=k=>FAN.on?`บนปุ่ม · หน้า ${k>=9?2:1}`:`ช่อง ${k%9+1}${k>=9?' · หน้า 2':''}`;
+function fanKeep(p){if(!FAN.on||me.lfk&&p==null)return;const pg=p==null?me.hpg|0:p,s=fanP(pg,1).join('');(FAN.o[me.n]=FAN.o[me.n]||{})[pg]=s;fanSv()}
 /* a button let go in a gap of the fan is not thrown away */
 function fanNear(x,y){if(!FAN.on)return false;for(const b of document.querySelectorAll('#hotrow button')){const r=b.getBoundingClientRect();if(Math.hypot(x-(r.left+r.right)/2,y-(r.top+r.bottom)/2)<r.width/2+26)return true}return false}
 /* 10 times a second: enough SP?, the dark ring while waiting. It is written only when it changes, in 20 steps; the short pause after every blow (under .9 s) is not shown */
