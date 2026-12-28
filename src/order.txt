@@ -150,5 +150,6 @@ js/38zzc_mini_moves.js
 js/38zzd_side_story.js
 js/38zze_finale_look.js
 js/38zzf_clear_view.js
+js/38zzg_place_sound.js
 js/39_start_news.js
 page/tail.html

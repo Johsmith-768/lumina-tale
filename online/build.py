@@ -24,6 +24,8 @@ M='<canvas id="cv">'
 assert s.count(M)==1
 s=s.replace(M,inj+M,1)
 s=s.replace('<title>Lumina Fields Online</title>','<title>Lumina Tale</title>')
+import shutil
+snd=lambda H:shutil.copytree(P+'src/snd',H+'snd',dirs_exist_ok=True)  # v0.99612 background sounds, fetched by the game when a place needs them
 out=sys.argv[3] if len(sys.argv)>3 else P+'online/'+(('stest/index.html' if split else 'test.html') if test else 'index.html')
 if split:
     D=os.path.dirname(os.path.abspath(out))+'/js/';os.makedirs(D,exist_ok=True)
@@ -44,7 +46,8 @@ if split:
       "<script>window.LUMI_PUB=1;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.LUMI_BIP=e});if('serviceWorker'in navigator&&(!navigator.webdriver||window.__swT))addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('sw.js').catch(function(){})},window.__swT||5000)})</script>")
     H=os.path.dirname(os.path.abspath(out))+'/'
     open(H+'sw.js','w').write(open(P+'online/sw.src.js').read().replace('@VER@',v))
+    snd(H)
     if test:
-        import shutil;shutil.copy(P+'online/manifest.webmanifest',H);shutil.copytree(P+'online/icons',H+'icons',dirs_exist_ok=True)
+        shutil.copy(P+'online/manifest.webmanifest',H);shutil.copytree(P+'online/icons',H+'icons',dirs_exist_ok=True)
     s=s.replace('<title>',pre+'<title>',1)
 open(out,'w').write(s);print('wrote',out,len(s))
