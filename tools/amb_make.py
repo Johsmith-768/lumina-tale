@@ -93,6 +93,32 @@ def spread(s,n,gap=2.):  # n moments, never crowded
             d=(t[(i+1)%n]-t[i])%D
             if d<gap:t[(i+1)%n]=(t[(i+1)%n]+.3)%D
     return t
+def drip(s,t,pan,v,wet):  # a drop into still water, in an echoing place
+    f=s.r.uniform(700,1500);q=np.arange(int(.16*SR))/SR;s.put(np.sin(2*np.pi*f*(q+2.2*q*q))*np.exp(-q*34)*np.minimum(1,q/.001),t,pan,v,wet)
+def creak(s,t,pan,v,wet):  # old ice giving way a little
+    n=int(s.r.uniform(.5,1.1)*SR);x=np.zeros(n);k=0.
+    while k<n-2000:q=np.arange(1800)/SR;j=int(k);x[j:j+1800]+=(np.sin(2*np.pi*310*q)+.6*np.sin(2*np.pi*905*q)+.3*np.sin(2*np.pi*2100*q))*np.exp(-q*190)*np.sin(np.pi*k/n);k+=SR/(38+50*(k/n))*s.r.uniform(.8,1.25)
+    s.put(x,t,pan,v,wet)
+def crack(s,t,pan,v,wet):
+    q=np.arange(int(.5*SR))/SR;s.put((np.sin(2*np.pi*(180*q+90*(1-np.exp(-q*30))/30))*np.exp(-q*11)+s.r.normal(size=q.size)*np.exp(-q*160)*.5)*np.minimum(1,q/.0006),t,pan,v,wet)
+def whistle(s,v,f0):  # wind singing in a gap
+    x=s.r.normal(size=N);X=rfft(x);o=irfft(X*np.exp(-((F-f0)/(f0*.055))**2),N)+.5*irfft(X*np.exp(-((F-f0*1.5)/(f0*.03))**2),N);o/=np.sqrt((o*o).mean());g=s.slow(9,.6)**2.5;s.dry+=np.array([o*g,np.roll(o*g,900)])*v*.4;s.wet+=np.array([o*g,np.roll(o*g,-900)])*v*.6
+def sand(s,v,g):s.dry+=s.shaped(band(2600,8500,1)/np.maximum(F,1)**.3)*(.1+.9*g**2.2)*(.7+.3*s.slow(60,.2))*v
+def pebbles(s,t,pan,v,wet):  # a few small stones rolling down
+    d=.02
+    for i in range(s.r.integers(5,11)):f=s.r.uniform(900,2600);q=np.arange(int(.05*SR))/SR;s.put((np.sin(2*np.pi*f*q)+.5*np.sin(2*np.pi*f*1.73*q))*np.exp(-q*140)*np.minimum(1,q/.0006),t,pan+.03*i,v*s.r.uniform(.3,1)*(1-i/14),wet);t+=d;d*=s.r.uniform(1.1,1.5)
+def lava(s,v,n):  # thick slow bubbles
+    for t in s.r.uniform(0,D,n):f=s.r.uniform(110,310);L=s.r.uniform(.12,.3);q=np.arange(int(L*SR))/SR;s.put(np.sin(2*np.pi*f*(q+q*q*1.6/L))*np.sin(np.pi*q/L)**1.5,t,s.r.uniform(-.8,.8),v*s.r.uniform(.3,1),.35)
+def ember(s,v,n):
+    for t in s.r.uniform(0,D,n):q=np.arange(int(.012*SR))/SR;s.put(s.r.normal(size=q.size)*np.exp(-q*s.r.uniform(300,900)),t,s.r.uniform(-.95,.95),v*min(3,s.r.pareto(2.)+.2),.2)
+def vent(s,t,pan,v,L):  # steam
+    n=int(L*SR);x=s.r.normal(size=n);X=rfft(x);f=rfftfreq(n,1/SR);x=irfft(X*band_f(f,900,4200),n);s.put(x/np.abs(x).max()*env(n,L*.25,L*.6),t,pan,v,.5)
+def band_f(f,lo,hi):return 1/(1+(lo/np.maximum(f,1))**4)/(1+(f/hi)**4)
+def whale(s,t,pan,v,wet):
+    for pts,L in(([(0,170),(.3,260),(.7,240),(1,190)],2.6),([(0,240),(.5,360),(1,420)],1.9),([(0,330),(.4,250),(1,150)],3.)):x=gliss([(a,b*s.r.uniform(.94,1.06)) for a,b in pts],L,(1,.35,.14,.05),.008,4.2);s.put(x*env(x.size,.5,.9),t,pan,v,wet);t+=L+s.r.uniform(.4,1.2)
+def stream(s,t,pan,v):  # a string of rising bubbles
+    f=s.r.uniform(380,700)
+    for i in range(s.r.integers(8,18)):q=np.arange(int(.09*SR))/SR;s.put(np.sin(2*np.pi*f*(q+3*q*q))*np.exp(-q*45)*np.minimum(1,q/.003),t,pan,v*s.r.uniform(.4,1),.6);t+=s.r.uniform(.05,.16);f*=s.r.uniform(1.,1.07)
 def main():
     os.makedirs(out,exist_ok=True)
     P=[523.25,587.33,659.26,783.99,880.,1046.5]
@@ -103,4 +129,15 @@ def main():
     s=G(22);g=wind(s,.005,130,520,5,.03);leaves(s,.006,g);water(s,.14,80,600,2400,.2,-.7);crickets(s,.02,6);[frog(s,t,-.7,.02,.55) for t in spread(s,6,4)];owl(s,7,.6,.05,.75);owl(s,26,-.3,.03,.85);s.done(2.,-29,'forest_n')
     s=G(31);g=wind(s,.032,150,850,8,.1);water(s,.42,85,500,2300,.3,.5);[eagle(s,t,p,.02,.8) for t,p in((11,-.5),(29,.6))];[chime(s,P[i]*1.0,t,.03,.35,4.5,.6) for t,i in((4,3),(4.7,5),(16.5,2),(17.4,4),(33,3),(33.6,4),(34.9,5))];s.done(2.4,-27,'peak_d')
     s=G(32);g=wind(s,.03,110,560,5,.04);water(s,.3,70,480,2000,.25,.5);crickets(s,.006,2,4500);[chime(s,P[i]*2.,t,.022,p,5,.7) for t,i,p in((2,0,-.4),(3.2,2,.3),(9.5,4,.5),(15,3,-.5),(15.9,5,.1),(22,1,.4),(27.5,2,-.3),(28.8,4,.2),(36,0,-.1))];s.done(3.,-29,'peak_n')
+    s=G(41);g=wind(s,.03,170,760,7,.05);sand(s,.012,g);[eagle(s,t,p,.017,.75) for t,p in((9,.6),(31,-.5))];[chime(s,f,t,.02,-.7,2.2,.6) for t,f in((3,1244),(3.55,1244),(4.1,1109),(4.7,1244),(20,1244),(20.55,1109),(21.1,1244),(36,1109),(36.6,1244))]
+    for k in range(3):  # cicadas far away in the heat
+        f=s.r.uniform(4700,5600);e=np.clip(s.slow(5,.5)*1.7-.7,0,1);s.wet+=np.outer([.5+.3*(k-1),.5-.3*(k-1)],np.sin(2*np.pi*round(f*D)/D*T)*(.5+.5*np.sin(2*np.pi*round(31*D)/D*T+k))**2*e)*.006
+    s.done(1.,-28,'desert',.8)
+    s=G(42);g=wind(s,.006,120,420,4,.02);water(s,.07,30,500,1500,.12,.6);[drip(s,t,s.r.uniform(-.95,.95),s.r.uniform(.03,.09),.7) for t in spread(s,30,.4)];crickets(s,.006,3,3300);[chime(s,s.r.choice([659.26,739.99,987.77,1174.66,1318.5])*2,t,.013,s.r.uniform(-.8,.8),3.5,.8) for t in spread(s,9,2.5)];[frog(s,t,p,.012,.8) for t,p in((6,.6),(18.5,-.8),(33,.7))];owl(s,24,-.6,.014,.95);s.done(3.2,-29,'mushwood')
+    s=G(43);g=wind(s,.022,190,900,8,.07);whistle(s,.008,620);whistle(s,.0035,930);[creak(s,t,p,.05,.75) for t,p in((7,-.6),(23,.7),(34.5,-.2))];[crack(s,t,p,.05,.85) for t,p in((14,.8),(29,-.8))];[chime(s,s.r.choice([987.77,1174.66,1318.5,1479.98,1975.5])*2,t+j*s.r.uniform(.07,.16),.011,s.r.uniform(-.7,.7),2.4,.75) for t in spread(s,8,3) for j in range(s.r.integers(2,5))];s.done(3.6,-28,'icecastle')
+    s=G(51);g=wind(s,.034,150,1050,11,.1);whistle(s,.005,480);water(s,.12,45,500,1800,.25,-.6)
+    for t,p in((8,-.5),(27,.6)):eagle(s,t,p,.022,.7);eagle(s,t+.62,-p,.007,.9)
+    [pebbles(s,t,p,.05,.6) for t,p in((4,.6),(17.5,-.7),(35,.3))];[chime(s,f,t+j*.24,.014,.45,2.8,.65) for t in(12,22.5,38) for j,f in enumerate((1174.66,1479.98,1760.))];s.done(1.9,-27.5,'canyon')
+    s=G(52);g=wind(s,.006,90,300,5,.03);s.dry+=s.shaped(np.exp(-(np.log(np.maximum(F,1)/52)/.45)**2))*(.45+.55*s.slow(9,.6))*.006;lava(s,.045,170);ember(s,.04,300);[vent(s,t,p,.022,L) for t,p,L in((5,.7,2.6),(16,-.8,3.2),(28,.2,2.2),(36,-.4,2.8))];s.done(1.5,-28,'volcano')
+    s=G(53);b=s.shaped(np.exp(-(np.log(np.maximum(F,1)/170)/.6)**2)+.4*np.exp(-(np.log(np.maximum(F,1)/560)/.45)**2));s.dry+=b*(.4+.6*s.slow(6,.6))*.012;water(s,.16,30,340,1200,0.,0.);[stream(s,t,s.r.uniform(-.9,.9),.035) for t in spread(s,9,2.5)];whale(s,6,-.5,.03,.88);whale(s,26,.6,.02,.94);[chime(s,s.r.choice([880.,1046.5,1174.66,1396.9]),t,.009,s.r.uniform(-.7,.7),4.5,.9) for t in spread(s,6,4)];s.done(4.2,-28,'abyss')
 main()

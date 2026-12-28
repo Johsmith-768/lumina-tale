@@ -1,6 +1,8 @@
 /* ---------- v0.99612 sound of a place: town, forest and mountain top have a quiet background of their own, by day and in the evening ----------
    Files snd/NAME-1.mp3 (made by tools/amb_make.py, nothing recorded). The sound repeats exactly every 40 s and a file holds 41 s, so any 40 s cut out of its middle loops without a seam, whatever silence the mp3 adds in front.
    Loaded only when a place needs it; at most two are kept in memory (16 MB each). No file, no sound: the game never waits for it. */
+/* maps with one background sound and one tune (tune_ID, see 38zzh) for the whole day */
+const PSN1=new Set(['desert','mushwood','icecastle']);
 const PSN={buf:new Map(),bad:{},cur:null,k:0,busy:'',gn:null,dir:'snd/'};
 if(typeof AU.vol.amb!=='number')AU.vol.amb=.75;try{const a=JSON.parse(localStorage.getItem(AK)||'null');if(a&&typeof a.amb==='number')AU.vol.amb=cl(a.amb,0,1)}catch(e){}
 auSave=function(){try{localStorage.setItem(AK,JSON.stringify({bgm:AU.vol.bgm,sfx:AU.vol.sfx,amb:AU.vol.amb,mute:AU.mute}))}catch(e){}};
@@ -10,7 +12,7 @@ function psnVol(){if(PSN.gn&&AU.ctx)PSN.gn.gain.setTargetAtTime(AU.mute?0:AU.vol
 function psnWant(){if(!me||!MAP)return null;const id=MAP.id,off=NGT==='off';
  if(id==='field'){const d=dist(me.x,me.y,TOWN.x,TOWN.y),k=cl((1050-d)/600,0,1);return k>.02?['town_'+(duskK()>.4?'n':'d'),k]:null}
  if(id==='forest')return['forest_'+(!off&&spNight()?'n':'d'),1];
- if(id==='peak')return['peak_'+(pkNight()?'n':'d'),1];return null}
+ if(id==='peak')return['peak_'+(pkNight()?'n':'d'),1];return PSN1.has(id)?[id,1]:null}
 function psnStop(s){const c=PSN.cur;if(!c)return;PSN.cur=null;const t=AU.ctx.currentTime;try{c.g.gain.cancelScheduledValues(t);c.g.gain.setTargetAtTime(0,t,s||.8);c.s.stop(t+(s||.8)*6)}catch(e){}}
 async function psnLoad(n){if(PSN.busy||(PSN.bad[n]|0)>2)return;PSN.busy=n;try{const r=await fetch(PSN.dir+n+'-1.mp3');if(!r.ok)throw Error(r.status);const b=await AU.ctx.decodeAudioData(await r.arrayBuffer());if(!(b.duration>40.6))throw Error('short');PSN.buf.set(n,b);for(const k of[...PSN.buf.keys()])if(PSN.buf.size>2&&k!==n&&!(PSN.cur&&PSN.cur.n===k))PSN.buf.delete(k)}catch(e){PSN.bad[n]=(PSN.bad[n]|0)+1}PSN.busy=''}
 function psnTick(){const c=AU.ctx;if(!c||c.state!=='running')return;const w=!AU.mute&&AU.vol.amb>0?psnWant():null;
