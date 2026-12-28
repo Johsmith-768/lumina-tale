@@ -85,11 +85,11 @@ function tsSpr(k,p){const S=Math.min(3,Math.round(DPS*Z*10)/10),key=k+p,e=TSS.ge
 const tsPut=(k,p)=>{const e=tsSpr(k,p);if(e)g.drawImage(e.c,e.x,e.y,e.w,e.h)};
 function tsLive(k,t){if(!TSL[k])return;const sm=SHM;SHM=2;try{TSL[k](t)}catch(e){}SHM=sm;g.globalAlpha=1}
 /* a building fades while our own character stands behind it */
-function tsFade(n,x,y){const o=me&&me.y<y-3&&me.y>y-106&&Math.abs(me.x-x)<(TSB[n.k].v?66:58)?.42:1,a=TSF[n.k]==null?1:TSF[n.k];return TSF[n.k]=Math.abs(o-a)<.02?o:a+(o-a)*.16}
+function tsFade(n,x,y){const o=me&&me.y<y-3&&me.y>y-106&&Math.abs(me.x-x)<(TSB[n.k].v?66:58)?.28:1,a=TSF[n.k]==null?1:TSF[n.k];return TSF[n.k]=Math.abs(o-a)<.02?o:a+(o-a)*.16}
 function tsPush(Ls,n,t){const B=TSB[n.k],x=n.x+B.d[0],y=n.y+B.d[1],a=tsFade(n,x,y),D=(p,live)=>{g.save();g.translate(x,y);if(a<1){g.globalAlpha=a;tsPut(n.k,p)}else{tsPut(n.k,p);if(live)tsLive(n.k,t)}g.restore()};
  Ls.push([B.f?n.y-1:y,()=>D(0,!B.f),1]);
  if(n.k==='refine')Ls.push([n.y-1,()=>{g.save();g.translate(n.x-36,n.y);g.scale(-1,1);tsPut('anvil',1);g.restore()}]);
- if(B.f)Ls.push([n.y+9,()=>{D(1,1);const y0=n.y;n.y=y0+16;npcTag(n);n.y=y0-34;ncMark(n,t);drawNpcBub(n,t);n.y=y0},1])}
+ if(B.f)Ls.push([n.y+9,()=>{D(1,1);const y0=n.y;cvTag(n);cvSay(n,t,y0-34);n.y=y0-34;ncMark(n,t);n.y=y0},1])}
 /* tap anywhere on a stall or building = talk to its keeper */
 function tsHit(p){if(!MAP||MAP.id!=='field')return null;for(const n of NPCS){const B=TSB[n.k];if(!B)continue;const x=n.x+B.d[0],y=n.y+B.d[1];if(Math.abs(p.x-x)<52&&p.y<y+4&&p.y>y-(B.v?100:104))return n}return null}
 function tsLights(L){for(const n of NPC){const B=TSB[n.k];if(!B)continue;const x=n.x+B.d[0],y=n.y+B.d[1];L.push(n.k==='refine'?[x-29,y-22,100]:[x,y-(B.v?46:60),88])}}
