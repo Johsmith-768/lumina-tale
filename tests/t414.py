@@ -17,6 +17,6 @@ async def m():
         if r==['tune_'+mp,mp,'']:break
       T(mp+': tune and background',r==['tune_'+mp,mp,''],r)
       r=await E("(()=>{const f=(b,L)=>{const r=b.sampleRate,a=Math.round(.4*r),z=Math.round((.4+L)*r),x=b.getChannelData(0);let s=0,q=0,k=0;for(let i=0;i<4000;i++){s+=x[a+i]*x[z+i];q+=x[a+i]**2;k+=x[z+i]**2}return 1-s/Math.sqrt(q*k)};let m=0;for(const B of[PSN.buf,NGM.buf])for(const b of B.values())m+=b.length*b.numberOfChannels*4/1e6;return [f(NGM.buf.get(NGM.cur.n),NGMS[NGM.cur.n]),f(PSN.buf.get(PSN.cur.n),40),m]})()");T(mp+f': loops without a seam ({r[2]:.0f} MB)',r[0]<.05 and r[1]<.05 and r[2]<56,r)
-    await E("(warping=false,warp('dungeon',1300,1300),0)");await A.wait_for_timeout(2500);T('quiet elsewhere, memory given back',await E("!PSN.cur&&!NGM.cur&&PSN.buf.size+NGM.buf.size===0&&AU.want==='dungeon'"))
+    await E("(warping=false,warp('mfactory',1300,1300),0)");await A.wait_for_timeout(2500);T('quiet elsewhere, memory given back',await E("!PSN.cur&&!NGM.cur&&PSN.buf.size+NGM.buf.size===0&&AU.want==='mfactory'"))
     T('no page errors',not e,e[:2]);print(f'{ok}/{n}');await b.close()
 asyncio.run(m())

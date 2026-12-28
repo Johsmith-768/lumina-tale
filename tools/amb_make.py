@@ -119,6 +119,24 @@ def whale(s,t,pan,v,wet):
 def stream(s,t,pan,v):  # a string of rising bubbles
     f=s.r.uniform(380,700)
     for i in range(s.r.integers(8,18)):q=np.arange(int(.09*SR))/SR;s.put(np.sin(2*np.pi*f*(q+3*q*q))*np.exp(-q*45)*np.minimum(1,q/.003),t,pan,v*s.r.uniform(.4,1),.6);t+=s.r.uniform(.05,.16);f*=s.r.uniform(1.,1.07)
+def trickle(s,t,pan,v,L):  # sand running down a wall
+    n=int(L*SR);x=s.r.normal(size=n)*(.4+.6*np.abs(np.interp(np.arange(n),np.linspace(0,n,int(L*9)+2),s.r.normal(size=int(L*9)+2))));X=rfft(x);f=rfftfreq(n,1/SR);x=irfft(X*band_f(f,2200,7000),n);s.put(x/np.abs(x).max()*env(n,.4,L*.6),t,pan,v,.45)
+def grind(s,t,pan,v,L):  # one great stone moving on another, far off
+    n=int(L*SR);x=s.r.normal(size=n);X=rfft(x);f=rfftfreq(n,1/SR);x=irfft(X*band_f(f,130,620),n)*(.5+.5*np.abs(np.interp(np.arange(n),np.linspace(0,n,int(L*17)+2),s.r.normal(size=int(L*17)+2))));s.put(x/np.abs(x).max()*env(n,.5,.9),t,pan,v,.9)
+def chain(s,t,pan,v):
+    for i in range(s.r.integers(4,9)):q=np.arange(int(.12*SR))/SR;f=s.r.uniform(1700,3600);s.put((np.sin(2*np.pi*f*q)+.6*np.sin(2*np.pi*f*1.53*q))*np.exp(-q*48)*np.minimum(1,q/.0008),t,pan,v*s.r.uniform(.4,1),.8);t+=s.r.uniform(.05,.2)
+def toll(s,t,pan,v,f):  # great bell a long way off
+    q=np.arange(int(8*SR))/SR;s.put(sum(a*np.sin(2*np.pi*f*r*q+i)*np.exp(-q*k) for i,(r,a,k) in enumerate([(.5,.4,.35),(1,1,.5),(1.19,.6,.7),(1.5,.35,.9),(2,.4,1.2),(2.67,.2,2),(4.1,.08,3.4)]))*np.minimum(1,q/.006)*np.clip((8-q)/1.5,0,1),t,pan,v,.9)
+def shoot(s,t,pan,v):  # a falling star: a shower of tiny bells going down
+    f=5200.
+    for i in range(22):q=np.arange(int(.5*SR))/SR;s.put(np.sin(2*np.pi*f*q)*np.exp(-q*9)*np.minimum(1,q/.002),t,pan+.03*i,v*np.sin(np.pi*(i+1)/23),.8);t+=.045;f*=.945
+def gears(s,v,per,f,pan):  # a machine that never stopped: one soft clack every so often, exactly on time
+    per=D/round(D/per);t=s.r.uniform(0,per);i=0
+    while t<D:q=np.arange(int(.09*SR))/SR;g=f*(1 if i%2 else 1.19);s.put((np.sin(2*np.pi*g*q)+.5*np.sin(2*np.pi*g*2.76*q)+.2*np.sin(2*np.pi*g*5.4*q))*np.exp(-q*70)*np.minimum(1,q/.0008),t,pan,v*(1 if i%2 else .7),.45);t+=per;i+=1
+def flap(s,t,pan,v):  # a flag in the wind
+    for i in range(s.r.integers(5,12)):L=s.r.uniform(.06,.13);n=int(L*SR);x=s.r.normal(size=n);X=rfft(x);f=rfftfreq(n,1/SR);x=irfft(X*band_f(f,170,900),n);s.put(x/np.abs(x).max()*env(n,.02,L*.7),t,pan,v*s.r.uniform(.4,1),.3);t+=s.r.uniform(.1,.24)
+def fardrum(s,t,pan,v):
+    for d,g in((0,1),(.42,.5),(.63,.7),(1.05,1)):q=np.arange(int(.6*SR))/SR;s.put((np.sin(2*np.pi*(120*q+50*(1-np.exp(-q*25))/25))*np.exp(-q*8)+.3*np.sin(2*np.pi*265*q)*np.exp(-q*20))*np.minimum(1,q/.004),t+d,pan,v*g,.85)
 def main():
     os.makedirs(out,exist_ok=True)
     P=[523.25,587.33,659.26,783.99,880.,1046.5]
@@ -140,4 +158,17 @@ def main():
     [pebbles(s,t,p,.05,.6) for t,p in((4,.6),(17.5,-.7),(35,.3))];[chime(s,f,t+j*.24,.014,.45,2.8,.65) for t in(12,22.5,38) for j,f in enumerate((1174.66,1479.98,1760.))];s.done(1.9,-27.5,'canyon')
     s=G(52);g=wind(s,.006,90,300,5,.03);s.dry+=s.shaped(np.exp(-(np.log(np.maximum(F,1)/52)/.45)**2))*(.45+.55*s.slow(9,.6))*.006;lava(s,.045,170);ember(s,.04,300);[vent(s,t,p,.022,L) for t,p,L in((5,.7,2.6),(16,-.8,3.2),(28,.2,2.2),(36,-.4,2.8))];s.done(1.5,-28,'volcano')
     s=G(53);b=s.shaped(np.exp(-(np.log(np.maximum(F,1)/170)/.6)**2)+.4*np.exp(-(np.log(np.maximum(F,1)/560)/.45)**2));s.dry+=b*(.4+.6*s.slow(6,.6))*.012;water(s,.16,30,340,1200,0.,0.);[stream(s,t,s.r.uniform(-.9,.9),.035) for t in spread(s,9,2.5)];whale(s,6,-.5,.03,.88);whale(s,26,.6,.02,.94);[chime(s,s.r.choice([880.,1046.5,1174.66,1396.9]),t,.009,s.r.uniform(-.7,.7),4.5,.9) for t in spread(s,6,4)];s.done(4.2,-28,'abyss')
+    s=G(61);g=wind(s,.012,150,520,4,.02);whistle(s,.004,390);[trickle(s,t,p,.02,L) for t,p,L in((2,-.7,4),(13,.6,3),(24,-.3,5),(34,.8,3.5))];[grind(s,t,p,.03,2.6) for t,p in((9,.5),(29,-.6))];[drip(s,t,s.r.uniform(-.9,.9),.03,.85) for t in spread(s,7,3)];ember(s,.016,150);chain(s,19,.7,.01);chain(s,37,-.6,.008);s.done(3.4,-28,'dungeon')
+    s=G(62);g=wind(s,.014,170,560,5,.03);whistle(s,.004,440);toll(s,3,.4,.05,220.);toll(s,21,.4,.04,220.);ember(s,.012,190);[creak(s,t,p,.022,.85) for t,p in((12,-.7),(31,.6))]
+    for t,p,f in((9,-.6,440.),(16.5,.6,523.25),(27,-.4,493.88),(35,.5,440.)):  # breath of a choir that is not there
+        n=int(3.4*SR);q=np.arange(n)/SR;s.put(sum(a*np.sin(2*np.pi*f*r*q+.3*np.sin(2*np.pi*4.7*q)) for r,a in((1,1),(2,.3),(3,.1)))*env(n,1.4,1.7),t,p,.014,.97)
+    s.done(4.6,-28.5,'cathedral')
+    s=G(63);g=wind(s,.012,240,780,5,.03);[shoot(s,t,p,.012) for t,p in((5,-.6),(18,.1),(31,-.2))];[chime(s,s.r.choice([1318.5,1661.2,1975.5,2217.5,2637.]),t+j*s.r.uniform(.12,.3),.013,s.r.uniform(-.8,.8),4,.8) for t in spread(s,9,2.8) for j in range(s.r.integers(1,4))]
+    for f,p in((329.63,-.5),(493.88,.5),(659.26,0.)):s.wet+=np.outer([.7-.4*p,.7+.4*p],np.sin(2*np.pi*round(f*D)/D*T)*s.slow(5,.6)**2)*.007
+    s.done(4.8,-29,'starfall')
+    s=G(64);g=wind(s,.006,140,420,4,.02)
+    for f,a in((120,1),(180,.5),(240,.45),(360,.25),(480,.1)):s.dry+=np.sin(2*np.pi*f*T)*a*(.7+.3*s.slow(8,.6))*.0011
+    gears(s,.02,.5,900,-.6);gears(s,.014,.8,1350,.55);gears(s,.03,2.,420,.1);[vent(s,t,p,.022,L) for t,p,L in((6,.7,1.6),(17,-.7,2.2),(25.5,.3,1.3),(35,-.4,1.9))];[anvil(s,t,p,.012,.9) for t,p in((11,.8),(30,-.8))];[creak(s,t,p,.02,.7) for t,p in((21,-.5),(38,.5))];s.done(1.7,-28.5,'mfactory')
+    s=G(65);g=wind(s,.026,170,820,8,.07);whistle(s,.005,520);ember(s,.02,230);[flap(s,t,p,.03) for t,p in((3,-.7),(12,.7),(22,-.7),(32,.7))];toll(s,16,-.4,.022,262.);chain(s,27,.5,.008);s.done(2.4,-28.5,'tower')
+    s=G(66);g=wind(s,.02,160,640,7,.05);ember(s,.024,260);[flap(s,t,p,.04) for t,p in((1.5,-.8),(7,.8),(13,-.8),(20,.8),(26,-.8),(33,.8),(37.5,0.))];[fardrum(s,t,p,.05) for t,p in((4,.5),(6.1,.5),(23,-.5),(25.1,-.5))];s.done(1.6,-28.5,'arena')
 main()

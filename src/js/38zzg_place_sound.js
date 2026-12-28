@@ -2,7 +2,7 @@
    Files snd/NAME-1.mp3 (made by tools/amb_make.py, nothing recorded). The sound repeats exactly every 40 s and a file holds 41 s, so any 40 s cut out of its middle loops without a seam, whatever silence the mp3 adds in front.
    Loaded only when a place needs it; at most two are kept in memory (16 MB each). No file, no sound: the game never waits for it. */
 /* maps with one background sound and one tune (tune_ID, see 38zzh) for the whole day */
-const PSN1=new Set(['desert','mushwood','icecastle']);
+const PSN1=new Set(['desert','mushwood','icecastle','canyon','volcano','abyss']);
 const PSN={buf:new Map(),bad:{},cur:null,k:0,busy:'',gn:null,dir:'snd/'};
 if(typeof AU.vol.amb!=='number')AU.vol.amb=.75;try{const a=JSON.parse(localStorage.getItem(AK)||'null');if(a&&typeof a.amb==='number')AU.vol.amb=cl(a.amb,0,1)}catch(e){}
 auSave=function(){try{localStorage.setItem(AK,JSON.stringify({bgm:AU.vol.bgm,sfx:AU.vol.sfx,amb:AU.vol.amb,mute:AU.mute}))}catch(e){}};
