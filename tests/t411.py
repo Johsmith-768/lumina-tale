@@ -9,7 +9,7 @@ async def m():
     def T(t,c,x=''):
       nonlocal ok,n;n+=1;ok+=bool(c);print('OK  ' if c else 'FAIL',t,'' if c else x)
     ctx=await b.new_context(viewport={'width':360,'height':748},device_scale_factor=1,locale='th-TH');await ctx.add_init_script(path='/tmp/fake3.js')
-    A=await page(ctx,e,'A',sv('l','kn',60,'main',[],900,42));A.on('request',lambda r:'snd/' in r.url and rq.append(r.url.split('/')[-1]));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
+    A=await page(ctx,e,'A',sv('l','kn',60,'main',[],900,42));A.on('request',lambda r:'snd/' in r.url and 'night_' not in r.url and rq.append(r.url.split('/')[-1]));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
     await E("(me.tut=9,window.__duskT=0,window.__pkN=0,me.x=me.tx=1600,me.y=me.ty=1700,0)")
     async def cur(w,s=9):
       for _ in range(s*4):
