@@ -48,7 +48,7 @@ function pkDraw(o,x,y,t,mine){const k=o.name||'?';let S=PKS.get(k);const f=(o.f|
 /* v0.9.976 menu on one page under headings (owner picked plan 3, wishlist 32). นั่ง and เก็บของ are hotbar buttons only (keys X and G still work). [act, icon, label, key] */
 const MNG=()=>[['ใช้บ่อย',[['inv','🎒','ไอเทม','I'],['skill','⚔️','สกิล','K'],['stat','💪','สเตตัส','Q'],['mail','📬','จดหมาย']]],
  ['🧍 ตัวละคร',[['pet','🐾','สัตว์เลี้ยง'],['star','⭐','ดาว'],['lf','🤖','จักรกล'],['album','🃏','สมุดการ์ด'],['ach','🏅','ความสำเร็จ'],lnS()&&['ln','🏮','ตะเกียง']]],
- ['🗺️ ผจญภัย',[['sq','🌙','ตามหาลูมินา'],['jr','📖','บันทึก'],['prl','🌌','บทนำ'],['ny','🎆','ปฏิทิน'],['view','🌿','ชมวิว']]],
+ ['🗺️ ผจญภัย',[['map','🧭','แผนที่','N'],['sq','🌙','ตามหาลูมินา'],['jr','📖','บันทึก'],['prl','🌌','บทนำ'],['ny','🎆','ปฏิทิน'],['view','🌿','ชมวิว']]],
  ['👥 สังคม',[['chat','💬','แชท','Enter'],['friend','🤝','เพื่อน'],['guild','🏰','กิลด์'],['vend','🛒',me.vd?'ร้านของฉัน':'เปิดร้าน']]],
  ['⚙️ ระบบ',[['sound','🔧','ตั้งค่า','M'],['bak','💾','สำรองเซฟ'],['fs','⛶',isFS()?'ออกเต็มจอ':'เต็มจอ'],['log','📜','ประวัติ','L'],['leave','🚪','ออกห้อง'],cloud.gm&&['mod','🛠️','เจ้าของเกม'],me.gm&&['gm','🧰','GM']]]];
 const MNB={skill:'<span class="badge" data-badge="skp" hidden></span>',stat:'<span class="badge" data-badge="free" hidden></span>',mail:'<b class="mlc badge" hidden></b>',ny:'<b class="badge" data-badge="ny" hidden>1</b>'};

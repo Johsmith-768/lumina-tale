@@ -26,7 +26,7 @@ async def m():
       c=await E("(()=>{const n=NPC.find(n=>n.k==='%s');return[n.x,n.y]})()"%k);await go(c[0]-10,c[1]+90);await E("(mobs.clear(),0)");await tap(c[0]+dx,c[1]+dy);a=await E("me.npc?me.npc.k:dlgNpc?dlgNpc.k:''");await W(2200);o=await E("!$('#dlg').hidden");T('tap %s opens it'%k,a==k and o)
     await go(1790,1660);await W(1200);T('vault fades with us behind',await E("TSF.stor")<.5);await go(1790,1760);await W(1200);T('vault solid again',await E("TSF.stor")==1)
     T('stalls baked',await E("TSS.size")>=8)
-    await go(1600,1710);await A.click('#mm');await W(500);T('town map',await E("$('#mm').width")==720);await A.screenshot(path='/tmp/o/t342_map.png');await A.click('#mm');await W(500);T('small map again',await E("$('#mm').width")==270)
+    await go(1600,1710);await A.evaluate("()=>{if(!document.querySelector('#mm').classList.contains('big'))__g.WM.pass=1;document.querySelector('#mm').click();__g.WM.pass=0}");await W(500);T('town map',await E("$('#mm').width")==720);await A.screenshot(path='/tmp/o/t342_map.png');await A.evaluate("()=>{if(!document.querySelector('#mm').classList.contains('big'))__g.WM.pass=1;document.querySelector('#mm').click();__g.WM.pass=0}");await W(500);T('small map again',await E("$('#mm').width")==270)
     await E("(setMap('forest'),0)");await W(1500);T('town pictures stay (3 MB, v0.9.9948), stalls kept',0<await E("TSP.size")<=260 and 8<=await E("TSS.size")<=24);T('no stalls elsewhere',await E("tsHit({x:1432,y:1380})===null"))
     T('no page errors',not errs);print(errs[:3]);print('%d/%d'%(ok,n));await b.close()
 asyncio.run(m())

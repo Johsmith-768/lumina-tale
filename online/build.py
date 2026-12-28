@@ -25,7 +25,7 @@ assert s.count(M)==1
 s=s.replace(M,inj+M,1)
 s=s.replace('<title>Lumina Fields Online</title>','<title>Lumina Tale</title>')
 import shutil
-snd=lambda H:shutil.copytree(P+'src/snd',H+'snd',dirs_exist_ok=True)  # v0.99612 background sounds, fetched by the game when a place needs them
+snd=lambda H:[shutil.copytree(P+'src/'+f,H+f,dirs_exist_ok=True) for f in('snd','map')]  # v0.99612 background sounds, fetched by the game when a place needs them
 out=sys.argv[3] if len(sys.argv)>3 else P+'online/'+(('stest/index.html' if split else 'test.html') if test else 'index.html')
 if split:
     D=os.path.dirname(os.path.abspath(out))+'/js/';os.makedirs(D,exist_ok=True)
