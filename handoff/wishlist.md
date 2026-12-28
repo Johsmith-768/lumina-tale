@@ -2,12 +2,7 @@
 
 Owner said "เก็บไว้ก่อน/เก็บไว้ในรายการ" — wait for the owner to pick. Add new items before item "6. Collision" or at the end.
 
-1. Secret story "Shadow World / โลกเงาลูมินา" (kept for later).
-   - Unlock: ch.8 done + Lv80 → Lumi odd line 1/30 → 3 shadow shards (Corpse King, Leviathan, Astra) → weaponless 60s under the first tree in Nilwan forest → real 00:00–00:59 at campfire statue SQS, unarmed, holding key → gate (later 18:00–06:00).
-   - Contents: shadow rest stop (ghost NPCs), shadow field (Elia citizens, passive), Shadow Lumi counts real kills, 15-min limit, drops = memory shards.
-   - Mobs: shadow hunter, faceless, two-tailed cat, bell bearer, wind-up doll, ownerless shadow (mini-boss, hit only under lamp light).
-   - Round 2: shadow Elia, boss "past you", ending forgive / not forgive. Lumina = "did wrong out of love" (recommended, owner undecided).
-   - Mockups: mockups/shadow_world.jpg, shadow_gate.jpg, shadow_mobs.jpg (+ shadow_mobs_draft.js).
+1. (story idea, kept in the project zip only)
 2. [DONE v0.9.932 — party help + shout done v0.9.937, lightning-aura skin NOT done yet] Hunter monster "อสนีกาฬ" (black storm predator, lightning aura).
    - Mark (any one; Lv50+, outside town, 1-in-8 roll, 2h cooldown): 300 kills in 1h / refine +9 or hero item / top damage on world boss.
    - Hunt: 10s warning (thunder, blue edge, ⚡ over head) → banner, 3:00 timer, distance bar; follows across maps; party can help. Pounce wind-up 0.5s.
