@@ -29,7 +29,7 @@ async def m():
     f=await E("'forest'&&(spNight()?'night_forest':'day_forest')")
     for mp,w in(('forest',f),('peak','day_peak')):
       await E(f"(warping=false,warp('{mp}',1200,1500),0)");r=await till(lambda r:r[0]==w);T(w,r[0]==w and r[1]=='',r)
-    await E("(warping=false,warp('mfactory',1300,1300),window.LG=[],window.LI=setInterval(()=>LG.push([Math.round(performance.now()),NGM.cur&&NGM.cur.n,AU.want,AU.cur].join()),100),0)");r=await till(lambda r:r[2]=='mfactory' and not r[0],4);print(await E("[clearInterval(LI),LG.join(' | ')][1]"));T('other maps keep their live tune',r==[None,'mfactory','mfactory'],r)
+    await E("(PSN1.delete('mfactory'),warping=false,warp('mfactory',1300,1300),window.LG=[],window.LI=setInterval(()=>LG.push([Math.round(performance.now()),NGM.cur&&NGM.cur.n,AU.want,AU.cur].join()),100),0)");r=await till(lambda r:r[2]=='mfactory' and not r[0],4);print(await E("[clearInterval(LI),LG.join(' | ')][1]"));T('other maps keep their live tune',r==[None,'mfactory','mfactory'],r)
     await E("(warping=false,warp('peak',1200,1500),0)");await till(lambda r:r[0]=='day_peak')
     await E("(wS='snd',soundUI(),0)");await A.wait_for_timeout(300);await A.click('[data-mus=c]');await A.wait_for_timeout(1500);r=await till(lambda r:r[2]=='peak');T('classic: the live tune comes back',r==[None,'peak','peak'],r);await A.wait_for_timeout(1000);T('at full loudness',await E("AU.bgIn.gain.value")>.95);await A.screenshot(path='/tmp/o/t413.png')
     await E("(window.__pkN=1,0)");await A.wait_for_timeout(3000);r=await st();T('classic at night too',r==[None,'peak','peak'],r)

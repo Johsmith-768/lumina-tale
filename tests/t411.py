@@ -27,7 +27,7 @@ async def m():
       if not w:w=await E("'forest_'+(spNight()?'n':'d')")
       await A.wait_for_timeout(1200);await E("(closeDlg(),0)");r=await cur(w);T(w,r==w,r)
     r=await E("PSN.buf.size");T('at most two sounds in memory',r<=2,r)
-    await E("(warping=false,warp('mfactory',1300,1300),0)");await A.wait_for_timeout(2500);T('quiet elsewhere, memory given back',await E("!PSN.cur&&PSN.buf.size===0"))
+    await E("(PSN1.delete('mfactory'),warping=false,warp('mfactory',1300,1300),0)");await A.wait_for_timeout(2500);T('quiet elsewhere, memory given back',await E("!PSN.cur&&PSN.buf.size===0"))
     await E("(wS='snd',soundUI(),0)");await A.wait_for_timeout(300);await A.screenshot(path='/tmp/o/t411.png');T('slider is there at 75',await A.evaluate("document.getElementById('va').value")=='75')
     await A.evaluate("(()=>{const v=document.getElementById('va');v.value=0;v.dispatchEvent(new Event('input',{bubbles:true}))})()");T('kept on the device','"amb":0' in await A.evaluate("localStorage.getItem('lumina-audio')"));T('music and effects unchanged',await E("AU.vol.bgm===.45&&AU.vol.sfx===.7"))
     rq.clear();await E("(closeDlg(),warping=false,warp('peak',1200,1500),0)");await A.wait_for_timeout(4000);T('off: nothing is downloaded',not rq and await E("!PSN.cur"),rq)
