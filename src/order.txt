@@ -148,5 +148,6 @@ js/38zza_fan.js
 js/38zzb_update.js
 js/38zzc_mini_moves.js
 js/38zzd_side_story.js
+js/38zze_finale_look.js
 js/39_start_news.js
 page/tail.html
