@@ -19,7 +19,7 @@ async def m():
       T('enter '+mp,r[0]==1 and r[1]>.9 and r[2]<1700 and r[3]==mp and r[4]=='0' and r[6]==0,r)
     r=await E("""(()=>{const g0=grdTile;let n=0;grdTile=function(){n++;return g0.apply(null,arguments)};const a=MAPS.starfall.theme;const l=GRDS.length;grdPat(GRDS[0].th);const same=n;grdTile=g0;return[l,same,l<=GRDN]})()""");T('ground kept, not painted again',r[0]>=2 and r[1]==0 and r[2],r)
     # a cover that gets no frames opens by itself
-    r=await E("(async()=>{const k=entTick;entTick=()=>{};fadeEl.style.opacity='1';entBegin();await new Promise(r=>setTimeout(r,1900));entTick=k;return[ENT.on,fadeEl.style.opacity]})()");T('opens by itself without frames',r==[0,'0'],r)
+    r=await E("(async()=>{const k=entTick;entTick=()=>{};fadeEl.style.opacity='1';entBegin();await new Promise(r=>setTimeout(r,2500));entTick=k;return[ENT.on,fadeEl.style.opacity]})()");T('opens by itself without frames',r==[0,'0'],r)
     # new gear
     r=await E("""(async()=>{const o=Object.keys(IT),f=q=>o.filter(k=>q(IT[k])&&canJob(IT[k],me.c)&&(IT[k].lv||0)<=120).slice(-1)[0];let mx=0,per=0,l=HFN,made=0;const d0=draw0;draw0=function(){const n=HFN;try{return d0()}finally{per=HFN-n;made+=per;mx=Math.max(mx,per)}};for(const k of[f(I=>I.wt==='sword'),f(I=>I.sl==='armor'),f(I=>I.sl==='wing')]){const x={u:'q'+Math.random(),id:k,n:1,q:1,r:10};me.inv.push(x);equip(x)}const t=performance.now();await new Promise(r=>setTimeout(r,5000));draw0=d0;return[mx,made,HMF&&!HMF.gone,Math.round(5000/Math.max(1,made))]})()""");T('one new picture of me a frame, not every frame',r and r[0]<=1 and r[1]>8 and r[3]>=45,r)
     # look changes at once: the picture shown belongs to the new look

@@ -29,6 +29,7 @@ js/19_mob_art.js
 js/20_dragon_wings_rainbow.js
 js/21_tower_daily_gm.js
 js/21b_hunt.js
+js/21c_overlap.js
 js/22_scenery.js
 js/22b_scenery_life.js
 js/22c_garden.js

@@ -295,7 +295,7 @@ function wingPlayer(o,x,y,t,draw,hi){const k=WEV[o.ey],mv=!!o.mv,f=o.f||1,key=o.
  st.ln+=((mv?.1*f:0)-st.ln)*Math.min(1,dt*4);st.am+=((mv?.45:1)-st.am)*Math.min(1,dt*3);
  const sit=!!o.sit,wb=Math.sin(st.ph-.9),fy=sit?4:21+st.am*(2.6*Math.sin(t/820)+.8*Math.sin(t/1370+1.3))+(1-.5*fe)*wb,ln=st.ln*1.4+.015*wb*fe+.02*(1-fe)*Math.sin(t/1100);if(!sit&&!o.dead){o.__flyT=t;o.__flyM=fe;o.__flyB=wb}
  g.save();g.translate(x,y);const ss=1-(fy-21)*.03;g.fillStyle='rgba(0,0,0,.13)';g.beginPath();g.ellipse(0,0,10*ss,3.4*ss,0,0,7);g.fill();if(!o.dead){if(o.ar>=7)groundAura(o.ar,t);if(CLS[o.c]&&CLS[o.c].t3){const J=CJ[o.c]||CJ.nv;g.save();g.globalAlpha=.22+.12*Math.sin(t/300);g.fillStyle=J.tr;el(0,0,22,8);g.restore()}}
- g.translate(0,-fy);g.save();g.translate(0,-24);g.rotate(ln);g.translate(0,24);drawWings(k,{mv,f,fl:st.fl,bs:st.bs},t,hi);g.restore();
+ g.translate(0,-fy);g.save();g.translate(0,-24);g.rotate(ln);g.translate(0,24);{const wa=o.lnk&&o.lnk.__wa!=null?o.lnk.__wa/(o.lnk.__ba||1):1;if(wa<1)g.globalAlpha*=wa}drawWings(k,{mv,f,fl:st.fl,bs:st.bs},t,hi);g.restore();
  const om=o.mv,ow=o.wk;o.mv=false;o.wk=0;o.__ln=ln;o.__fy=fy;g.translate(-x,-y);const ns=NOSH,wf=WFLY;NOSH=1;WFLY=1;try{draw()}finally{NOSH=ns;WFLY=wf;o.mv=om;o.wk=ow;o.__ln=0;o.__fy=0}g.restore()}
 
 /* ===== v0.8.18: unique rainbow monsters ===== */
