@@ -19,7 +19,7 @@ function applySup(kind,v,d){if(!me)return;if(kind==='res'){if(me.dead){me.dead=f
 function party(kind,v,d,fx){fx=fx||(kind==='heal'?'heal':'b_'+kind);applySup(kind,v,d);pushFx(fx,me.x,me.y,0,0,kind==='heal'?v:0);
  for(const[k,o]of others){const p=o.p;if(p.dead||dist(+p.x,+p.y,me.x,me.y)>420||inArena(o.rx,o.ry))continue;Q(sups,[++ss,k.slice(0,6),kind,v,d],12);pushFx(fx,o.rx,o.ry,0,0,kind==='heal'?v:0)}}
 function exec(id,m,l){CPK=(me&&me.cp===id&&COPY3.includes(id)&&!(me.sk&&me.sk[id])?.7:1)*skmK(id);try{return exec0(id,m,l)}finally{CPK=1}}
-function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m?m.ry-T.r:0;me.atkA=t;if(m)me.f=m.rx<me.x?-1:1;
+function exec0(id,m,l){const t=now(),D=der(me),T=m?MT[m.t]:null,tx=m?m.rx:0,ty=m?m.ry-T.r:0;me.atkA=t;if(m)me.f=m.rx<me.x?-1:1;{const W=fkW(id);if(W){W.x(m,l);return}}
  switch(id){
   case'ctm':{const d=pd(m,Math.min(1200,150+45*l+Math.floor(weight(me)/1000)*100));pushFx('ctm',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
  case'mam':{const c=100*l;if(me.z<c){toast('เงินไม่พอใช้ ทุบถุงทอง');break}me.z-=c;const d=pd(m,150+50*l);pushFx('mam',me.x,me.y-28,tx,ty,d);dealt(m,d);break}
@@ -99,7 +99,7 @@ const GZ=[];
 function aoeSpot(id){const s=SKL[id],R=GAOE[id].r,rng=s.rng||330,tg=me.at?mobs.get(me.at):null;let best=null,bs=0;const ms=[...mobs.values()].filter(m=>!m.dying&&dist(m.rx,m.ry,me.x,me.y)<rng+R);
  for(const c of ms){if(dist(c.rx,c.ry,me.x,me.y)>rng)continue;let n=0;for(const m of ms)if(dist(m.rx,m.ry,c.rx,c.ry)<=R+MT[m.t].r*.5)n+=MT[m.t].boss?2:1;if(tg&&dist(tg.rx,tg.ry,c.rx,c.ry)<=R)n+=.5;if(n>bs){bs=n;best=c}}
  if(!best)return null;let sx=0,sy=0,k=0;for(const m of ms)if(dist(m.rx,m.ry,best.rx,best.ry)<=R){sx+=m.rx;sy+=m.ry;k++}let x=sx/k,y=sy/k;if(dist(x,y,me.x,me.y)>rng){x=best.rx;y=best.ry}let n=0;for(const m of ms)if(dist(m.rx,m.ry,x,y)<=R+MT[m.t].r*.5)n++;return{x,y,n}}
-function begin(id,m,pt){const s=SKL[id],l=L(me,id),t=now();me.h3=null;me._wh=me.hid>t;if(id!=='grm'&&id!=='hide')me.hid=0;me.sp-=SV(s.sp,l);me.acd=t+Math.round((s.acd||500)*(1-.01*skmN(id)));if(GAOE[id]&&!pt&&m)pt={x:m.rx,y:m.ry};if(pt)me.f=pt.x<me.x?-1:1;const ct=Math.round(SV(s.cast,l)*castK(der(me)));
+function begin(id,m,pt){const s=SKL[id],l=L(me,id),t=now();me.h3=null;me._wh=me.hid>t;if(id!=='grm'&&id!=='hide')me.hid=0;me.sp-=SV(s.sp,l);me.acd=t+Math.round(fkAcd(id)*(1-.01*skmN(id)));if(GAOE[id]&&!pt&&m)pt={x:m.rx,y:m.ry};if(pt)me.f=pt.x<me.x?-1:1;const ct=Math.round(fkCast(id,l)*castK(der(me)));
  if(ct>0){me.cast={id,mid:m?m.id:0,t0:t,end:t+ct};if(pt&&GAOE[id]){me.cast.gx=pt.x;me.cast.gy=pt.y}sfx('cast')}else if(pt&&GAOE[id])execG(id,pt.x,pt.y,l);else exec(id,m,l)}
 function castAt(id,x,y){if(!me||me.dead||!GAOE[id])return;const s=SKL[id],l=L(me,id),t=now();if(!l||me.cast||overW())return;if(stunned(t)){toast('ขยับไม่ได้!');return}if(me.sp<SV(s.sp,l)){toast('SP ไม่พอ — นั่งพักหรือกินยาฟ้า');return}if(!skReq(id))return;if(t<me.acd)return;
  const r=s.rng||330,d=dist(x,y,me.x,me.y);if(d>r){x=me.x+(x-me.x)*r/d;y=me.y+(y-me.y)*r/d}me.melee=0;me.pend='';me.sit=false;me.tx=me.x;me.ty=me.y;begin(id,null,{x,y})}

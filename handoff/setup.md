@@ -45,3 +45,6 @@ Artifact, files, source layout, i18n, debug server, tests. (Moved out of HANDOFF
 - `cp tests/h.py tests/fuzz.py tools/fake3.js tools/add*.py /tmp/ && mkdir -p /tmp/srv && cp tools/mkdbg.py /tmp/srv/` then build i18n output (/tmp/i18n/out.html), `cd /tmp/srv && python3 mkdbg.py && for f in adddrop addui adddm addcz addns; do python3 /tmp/$f.py; done; bash tools/up.sh` (check paths inside mkdbg.py / up.sh first).
 - Tests: `cp tests/t2*.py /tmp && cd /tmp && python3 t293.py`. Fuzz: `timeout 280 python3 -u fuzz.py SEED 100` → "page errors: 0".
 - Proxy eval in tests: `A.evaluate("s=>__g['(('+s+'))']", expr)` avoids quote problems; the test page runs in English, so compare flags, not Thai names.
+
+## Fresh container in short (29 ธ.ค. 2026)
+Unzip to /home/claude/src/proj (paths are fixed), then: `mkdir -p /tmp/srv /tmp/i18n /tmp/o; cp tools/up.sh tools/add*.py tools/fake3.js tools/bt.sh tests/*.py tests/*.js /tmp/; cp tools/mkdbg.py tools/mock.js tools/lobby.js /tmp/srv/` and `bash tools/bld.sh`. bt.sh = English + dist.html + online build + debug page. acorn lives in /opt/npm-tools.

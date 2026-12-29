@@ -93,7 +93,7 @@ function playFx(e,o){let[,k,x1,y1,x2,y2,dmg,c]=e;if(k==='h3'){h3Play(x1,y1,x2,y2
   if(!o){if(E&&E.k>1.01){tag='แพ้ทาง!';tc='#7dffb0'}else if(E&&E.k<.99){tag='ต้านทาน';tc='#b8c0d0'}
    dAvg=dAvg?dAvg*.92+dmg*.08:dmg;big*=cl(.92+.28*Math.log2(dmg/dAvg),.85,1.6);if(crit&&dmg>dAvg*2.5)shake=Math.max(shake,3);feelHit(dmg,crit,delay);comboAdd(x2,y2,dmg,delay)}else big*=.8;
   num(x2,y2-10,fmtD(dmg),col,big,delay,{b:crit?1:0,tag,tc})};
- if(o&&k!=='n')o.atkA=t;if(FXN[k0]&&who)who.shout={s:FXN[k0],t};
+ if(o&&k!=='n')o.atkA=t;if(FXN[k0]&&who)who.shout={s:fkShout(k0,c)||FXN[k0],t};
  const _F=MFX[k0]||MFX[k];if(_F){vQual=GFX===0?0:Math.min((o||GFX<2||CROWD)?1:2,vPerf>40?0:vPerf>24?1:2);let r=null;try{r=_F(x1,y1,x2,y2,c,t,dmg)}finally{vQual=2}if(r!=null)shownum(r)}
  else if(k==='sw'&&(c&2)&&dmg>0){addFx('slash',x2,y2,0,0,220);addFx('slash',x2+7,y2-5,0,0,220,{t0:t+130});if(o)setTimeout(()=>{o.atkA=now()},130);
   if(!(o&&!DNO.o)){const cr=!!(c&1),cc=cr?'#ffde3b':'#fff',h1=Math.floor(dmg/2),h2=dmg-h1,sc=o?.75:.95;if(!o&&lastEK&&t-lastEK.t<400)lastEK=null;
