@@ -1,0 +1,27 @@
+/* v0.99625 the bonus line in the wear tab and its sheet: what all pieces give together, and where each bonus comes from.
+   Sums are taken from eqBonus() (gear, cards, sets, pet, album, stars, lantern, NPC card, tower) plus refining, so they match der(). */
+let bvOn=false,bvK='';
+const BVN={atk:'ATK',atkP:'ATK',def:'DEF',mdef:'MDEF',matkP:'MATK',hp:'MaxHP',hpP:'MaxHP',sp:'MaxSP',crit:'คริติคอล',szs:'แรงใส่ตัวเล็ก',szm:'แรงใส่ตัวกลาง',szl:'แรงใส่ตัวใหญ่',elw:'แรงใส่ธาตุน้ำ',elf:'แรงใส่ธาตุไฟ',ele:'แรงใส่ธาตุดิน',ela:'แรงใส่ธาตุลม',elu:'แรงใส่ธาตุอันเดด',eln:'แรงใส่ไร้ธาตุ',r_formless:'แรงใส่ไร้รูปร่าง',r_undead:'แรงใส่อันเดด',r_brute:'แรงใส่สัตว์',r_plant:'แรงใส่พืช',r_insect:'แรงใส่แมลง',r_demon:'แรงใส่ปีศาจ',r_dragon:'แรงใส่มังกร',aef:'ดาเมจธาตุไฟ',aew:'ดาเมจธาตุน้ำ',hlP:'ดาเมจธาตุแสง',luas:'ตีเร็วขึ้น',lusw:'ปล่อยผีเสื้ออรุณ',kh:'HP เมื่อฆ่ามอน',ks:'SP เมื่อฆ่ามอน',sdr:'ดูด SP',acF:'ร่ายศรเพลิงเอง',acC:'ร่ายศรน้ำแข็งเอง',acL:'ร่ายศรสายฟ้าเอง',acM:'ร่าย Meteor เอง',acN:'โดนตีร่าย Frost Nova',dr_brute:'กันดาเมจสัตว์',dr_dragon:'กันดาเมจมังกร',dr_undead:'กันดาเมจอันเดด',dr_demon:'กันดาเมจปีศาจ',de_f:'กันธาตุไฟ',de_w:'กันธาตุน้ำ',de_u:'กันธาตุอันเดด',ludr:'กันดาเมจทุกแบบ',hrcv:'ได้รับฮีลเพิ่ม',msb:'พรแห่งจันทรา',lubl:'พรลูมินา'};
+const BVF={prz:'uprism',ucl:'ucloak',pgl:'uglass',msb:1,lubl:1};/* effects that are on or off: no number */
+const BVG=[['สเตตัส',LIMK],['โจมตี',['atk','atkP','matkP','crit','hit','szs','szm','szl',/^r_/,/^el/,/^ae/,'hlP','luas']],['ป้องกัน',['def','mdef','hp','hpP','sp','flee','ludr',/^dr_/,/^de_/,/^res_/]],['พิเศษ',[/./]]];
+const bvPc=new Set();/* keys shown with % */
+const bvNm=k=>BVN[k]||(BVF[k]&&IT[BVF[k]]?IT[BVF[k]].n:((STK2.find(e=>e[0]===k)||[k,k])[1]).replace(/ %$/,'')),bvVal=(k,v)=>BVF[k]?'✓':(v>0?'+':'')+v.toLocaleString()+(bvPc.has(k)?'%':'');
+/* → {L:[key,value,item id or sign,text], T:{key:sum}} */
+function bvSrc(){const L=[],K=[...new Set([...STK2.map(e=>e[0]),...BK])],T={},eb=eqBonus(me);if(!bvPc.size){for(const[k,n]of STK2)if(/%/.test(n))bvPc.add(k);bvPc.add('eln')}
+ const add=(o,m,s,t)=>{for(const k of K)if(typeof o[k]==='number'&&o[k]){const v=m<1?Math.round(o[k]*m):o[k];if(v){L.push([k,v,s,t]);T[k]=(T[k]||0)+v}}};
+ for(const x of eqItems(me)){const I=IT[x.id];if(!I)continue;add(I,1,x.id,I.n);const n={};for(const c of x.c||[])if(IT[c]){n[c]=(n[c]||0)+1;add(IT[c],CDIM[Math.min(3,n[c]-1)],c,IT[c].n)}}
+ for(const S of SETS){const n=setCnt(me,S);for(const[q,o]of S.t)if(n>=q)add(o,1,'✨',`${S.n} (${q} ชิ้น)`)}
+ for(const k of K){const d=(+eb[k]||0)-(T[k]||0);if(d)add({[k]:d},1,'🐾','สัตว์เลี้ยง สมุดการ์ด และอื่น ๆ')}
+ for(const x of eqItems(me)){const I=IT[x.id],r=x.r|0;if(!I||!r||I.sl==='skin')continue;const t=`ตีบวก +${r} ${I.n}`;if(I.sl==='weapon'){add({atk:r*7},1,x.id,t);if(rfMg(x.id))add({matkP:r},1,x.id,t)}else add({def:r},1,x.id,t)}
+ for(const k in T)if(!T[k])delete T[k];return{L,T}}
+function bvTop(T){const m=isSpellC(me.c),W={str:3,agi:3,vit:3,int:3,dex:3,luk:3,crit:2.2,atkP:m?.3:3,matkP:m?3:.3,hpP:2,cst:2,szl:1.2,szm:1.2,szs:.8,ls:4};return Object.keys(T).filter(k=>W[k]&&T[k]>0).sort((a,b)=>T[b]*W[b]-T[a]*W[a])}
+function bvLine(){const{T}=bvSrc(),n=Object.keys(T).length;if(!n)return'';let L=bvTop(T);if(!L.length)L=Object.keys(T);return`<button class="bv1" data-bvo="1"><em>✨</em><span class="l">${L.slice(0,6).map(k=>`<span>${esc(bvNm(k))} <b>${bvVal(k,T[k])}</b></span>`).join('')}</span><i>ดูทั้งหมด ${n} ▾</i></button>`}
+function bvSheet(){const{L,T}=bvSrc(),used=new Set();let h='';if(!T[bvK])bvK='';
+ const ic=s=>IT[s]?`<span class="ico r-${rar(s)}"><img src="${iconURL(s)}" alt="" draggable="false"></span>`:`<em>${s}</em>`,det=()=>`<div class="bv5">${L.filter(q=>q[0]===bvK).sort((a,b)=>b[1]-a[1]).map(q=>`<div>${ic(q[2])}<span>${esc(q[3])}</span><b>${bvVal(q[0],q[1])}</b></div>`).join('')}</div>`,on=k=>bvK===k?' on':'';
+ for(const[g,Q]of BVG){const l=[];for(const q of Q)for(const k of typeof q==='string'?[q]:Object.keys(T))if(T[k]&&!used.has(k)&&(typeof q==='string'||q.test(k))){used.add(k);l.push(k)}if(!l.length)continue;h+=`<div class="bv3">${g}</div>`;
+  if(Q===LIMK){h+=`<div class="bv7">${Q.map(k=>`<button class="${T[k]?'':'z'}${on(k)}" ${T[k]?`data-bvk="${k}"`:'disabled'}><small>${k.toUpperCase()}</small>${T[k]?bvVal(k,T[k]):'–'}</button>`).join('')}</div>${Q.includes(bvK)?det():''}`;continue}
+  h+='<div class="bv4">';for(let i=0;i<l.length;i+=2){const p=l.slice(i,i+2);h+=p.map(k=>`<button class="${on(k)}" data-bvk="${k}"><span>${esc(bvNm(k))}</span><b class="${T[k]<0?'dn':''}">${bvVal(k,T[k])}</b></button>`).join('');if(p.includes(bvK))h+=det()}h+='</div>'}
+ const S=SETS.map(S=>[S,setCnt(me,S)]).filter(q=>q[1]>1).map(([S,n])=>{const x=S.t.find(q=>n<q[0]);return`<div>✨ <b>${esc(S.n)}</b> ${n}/${S.t[S.t.length-1][0]} <span>${x?`ครบ ${x[0]} ชิ้นได้ ${setTxt(x[1])}`:'ครบแล้ว'}</span></div>`}).join('');
+ return`<div class="kdet bvs"><div class="shh"><button class="shx" data-bvx="1" aria-label="ปิด">✕</button></div><div class="bv2">โบนัสที่ได้ตอนนี้<small>รวมของที่ใส่ การ์ด เซ็ต และสัตว์เลี้ยง · แตะเพื่อดูที่มา</small></div>${h}${S?`<div class="bv3">เซ็ต</div><div class="bv6">${S}</div>`:''}</div>`}
+function bvClick(d){if(dlgKind!=='inv')return false;if(d.bvo){bvOn=true;bvK='';bgSl='';invSel='';blSel=-1;blEd=null;invUI();return true}if(d.bvx){bvOn=false;invUI();return true}
+ if(d.bvk){const a=$('#dB .bvs'),y=a?a.scrollTop:0;bvK=bvK===d.bvk?'':d.bvk;invUI();const b=$('#dB .bvs');if(b)b.scrollTop=y;return true}return false}

@@ -75,6 +75,7 @@ js/31b_smith.js
 js/31c_forks.js
 js/31d_limit.js
 js/31e_bag.js
+js/31f_bonus.js
 js/32_input_pets_vending.js
 js/32b_petpen.js
 js/32c_petol.js
