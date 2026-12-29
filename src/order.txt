@@ -73,6 +73,7 @@ js/30_hotkey_exp.js
 js/31_dialogs_quests_trade.js
 js/31b_smith.js
 js/31c_forks.js
+js/31d_limit.js
 js/32_input_pets_vending.js
 js/32b_petpen.js
 js/32c_petol.js

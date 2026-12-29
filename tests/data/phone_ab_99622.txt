@@ -1,0 +1,11 @@
+LUMINA-AB v0.99622 | 360x748@3 | gfx2 | field walk | Qualcomm  Adreno (TM) 616
+base 56.3/0 59.3/0 59.6/0 59.0/0 59.6/0 59.6/0 59.6/0 59.6/0 59.6/0
+ยืนนิ่ง | fps 57.9 (56.3) | long/min 0 (0) | draw 5.1
+เปิดตัวบันทึก | fps 59.6 (59.3) | long/min 0 (0) | draw 5.5
+หยุดวาดแผนที่ | fps 59.6 (59.6) | long/min 0 (0) | draw 5.3
+ซ่อน HUD | fps 58.6 (59.0) | long/min 0 (0) | draw 6.0
+ไม่มีป้ายชื่อ | fps 59.6 (59.6) | long/min 0 (0) | draw 5.4
+ไม่มีแสงบวก | fps 59.6 (59.6) | long/min 0 (0) | draw 5.4
+ไม่มีบรรยากาศ | fps 59.3 (59.6) | long/min 0 (0) | draw 5.6
+ความละเอียด 1x | fps 59.3 (59.6) | long/min 0 (0) | draw 5.1
+ปิดทั้งหมด | fps 59.6 (59.6) | long/min 0 (0) | draw 5.3

@@ -325,22 +325,10 @@ function skillUI(){const tabs=me.c==='nv'?['nv']:isThird(me.c)?[me.c,CLS[me.c].p
 
 function statUI_jb(){const jb=jobBonus(me),t=Object.entries(jb).filter(([,v])=>v).map(([k,v])=>`${k.toUpperCase()} +${v}`).join(' · '),nx=nextJb(me);return`<b>Job Bonus:</b> ${t||'ยังไม่มี'}${nx?` <span style="opacity:.75">(ถัดไป Job ${nx.lv}: ${nx.s.toUpperCase()} +1)</span>`:me.c==='nv'?' <span style="opacity:.75">(เริ่มได้เมื่อเปลี่ยนอาชีพ)</span>':''}`}
 function statBonusInfo(D){const s=D.s,bow=D.wt==='bow',main=bow?'DEX':'STR',mv=bow?s.dex:s.str,nx=(Math.floor(mv/10)+1)*10,gain=(nx/10)**2-(mv/10|0)**2;
- return`<p class="note" style="margin:6px 0 0">${statUI_jb()}<br>${st99Info()}<br><b>เวลาร่าย:</b> เร็วขึ้น ${Math.round((1-castK(D))*100)}% จาก DEX ${s.dex} (DEX 150 = ร่ายทันที)<br><b>โบนัสเลขกลม:</b> ATK +${statAtk(s,bow)} จาก ${main} ทุก 10 แต้ม (ยกกำลังสอง) และ ${bow?'STR':'DEX'}/LUK ทุก 5 แต้ม${mv<200?` · ${main} ถึง ${nx} ได้ ATK อีก +${gain}`:''}</p>`}
+ return`<p class="note" style="margin:6px 0 0">${statUI_jb()}<br><b>เวลาร่าย:</b> เร็วขึ้น ${Math.round((1-castK(D))*100)}% จาก DEX ${s.dex} (DEX 150 = ร่ายทันที)<br><b>โบนัสเลขกลม:</b> ATK +${statAtk(s,bow)} จาก ${main} ทุก 10 แต้ม (ยกกำลังสอง) และ ${bow?'STR':'DEX'}/LUK ทุก 5 แต้ม${mv<200?` · ${main} ถึง ${nx} ได้ ATK อีก +${gain}`:''}</p>`}
 let STP={};
 function stSpent(){let t=0;for(const k in STP){const v=me.st[k];for(let i=0;i<STP[k];i++)t+=stCost(v+i)}return t}
 function stAdd(k){const p=STP[k]|0,v=me.st[k]+p,c=stCost(v);if(v>=99||me.free-stSpent()<c)return false;STP[k]=p+1;return true}
-function statUI(){const S=['str','agi','vit','int','dex','luk'];if(dlgKind!=='stat')STP={};if(stSpent()>me.free)STP={};
- const D=der(me),sp=stSpent(),left=me.free-sp,st0=me.st;me.st={...st0};for(const k in STP)me.st[k]+=STP[k];const D1=der(me);me.st=st0;
- const L1=S.map(k=>{const v=me.st[k],p=STP[k]|0,bn=D.s[k]-v,c=stCost(v+p),can=v+p<99&&left>=c;return`<div class="r"><span class="k">${k.toUpperCase()}${v>=99?' ⭐':''}<small>ใช้ ${c}</small></span><span class="v">${v}${bn?`<u> +${bn}</u>`:''}</span><span class="p">${p?'+'+p:''}</span><button class="sb m" data-stm="${k}" ${p?'':'disabled'} aria-label="ลด ${k.toUpperCase()}">−</button><button class="sb" data-stp="${k}" ${can?'':'disabled'} aria-label="เพิ่ม ${k.toUpperCase()}">+</button></div>`}).join('');
- const dv=(a,b,f)=>{const x=f?f(a):a,y=f?f(b):b;return x===y?'':(+b>+a?'+':'')+(f?'':'')};
- const R=[['ATK',D.atk,D1.atk],['MATK',D.matk,D1.matk],['HIT',D.hit,D1.hit],['FLEE',D.flee,D1.flee,v=>v+(v===D1.flee&&D1.xf?` (+${D1.xf})`:'')],['CRIT',D.crit,D1.crit,v=>v.toFixed(1)+'%'],['DEF',D.def,D1.def],['MDEF',D.mdef,D1.mdef],['MaxHP',D.mhp,D1.mhp],['MaxSP',D.msp,D1.msp],['ตี/วิ',1000/D.delay,1000/D1.delay,v=>v.toFixed(2)+(v>=3.99?' (เต็ม)':'')],['ร่ายเร็ว',(1-castK(D))*100,(1-castK(D1))*100,v=>Math.round(v)+'%'],['น้ำหนัก',D.maxw,D1.maxw]];
- const L2=R.map(([n,a,b2,f])=>{const fa=f?f(a):a,fb=f?f(b2):b2,d=b2-a;let dl='';if(fa!==fb&&d>0)dl=f?'+'+(n==='CRIT'?d.toFixed(1)+'%':n==='ตี/วิ'?d.toFixed(2):Math.round(d)+'%'):'+'+Math.round(d);return`<div class="r d"><span>${n}</span><b>${fa}${dl?`<u>${dl}</u>`:''}</b></div>`}).join('');
- const plan=Object.entries(STP).filter(([,p])=>p).map(([k,p])=>`${k.toUpperCase()} +${p}`).join(' · ');
- const b=(me.lv<=30?`<p class="note stw0">STR ตีแรง · AGI ตีไวและหลบ · VIT เลือดเยอะ · INT เวทแรง · DEX แม่นและยิงแรง · LUK คริ</p>`:'')+`<div class="two"><div class="cl"><h6>ค่าสถานะ${sp?' (วางแผน)':''}</h6>${L1}</div><div class="cl"><h6>ค่าที่ได้${sp?' (พรีวิว)':''}</h6>${L2}<div class="r d"><span>ระยะตี</span><b>${D.rng}</b></div><div class="r d"><span>ธาตุอาวุธ</span><b>${EL[D.el]}</b></div></div></div>
- <div class="stinfo">${statBonusInfo(D)}</div><button class="kgo ghost wide" data-gui="1">${me.gd?gemI(me.gd)+'กิลด์ '+esc(me.gd.n):'กิลด์'}</button>
- <div class="stbar"><div class="plan">${sp?`วางแผน ${plan} = ใช้ <b>${sp}</b> แต้ม`:'แตะ + เพื่อวางแผน · กดค้างเพื่อเพิ่มรัว · ยังไม่เสียแต้มจนกดยืนยัน'}</div><div class="rfrow"><button class="kgo ghost" data-stclr="1" ${sp?'':'disabled'}>ล้าง</button><button class="kgo fire" data-stok="1" style="flex:1" ${sp?'':'disabled'}>ยืนยัน${sp?` (${sp} แต้ม)`:''}</button></div></div>`;
- const sv=$('#dlg').scrollTop,keep=dlgKind==='stat';
- openDlg('สเตตัส',`<div class="kaf stw">${meHead('สเตตัส',`${CLS[me.c].n} · Lv ${me.lv}`,`<span class="spb">แต้มเหลือ <b>${me.free}</b>${sp?` → <b class="o">${left}</b>`:''}</span>`)}<div class="kb">${b}</div></div>`,null,'stat');mePor();$('#dlg').scrollTop=keep?sv:0}
 let stRep=null;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-stp]');if(!b||dlgKind!=='stat'||b.disabled)return;const k=b.dataset.stp;clearTimeout(stRep&&stRep.t);clearInterval(stRep&&stRep.i);stRep={k,n:0};stRep.t=setTimeout(()=>{stRep.i=setInterval(()=>{if(dlgKind!=='stat'||!stAdd(k)){clearInterval(stRep.i);return}stRep.n++;statUI()},85)},380)});
 for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(!stRep)return;clearTimeout(stRep.t);clearInterval(stRep.i);if(!stRep.n)stRep=null;else setTimeout(()=>{stRep=null},60)});
@@ -432,6 +420,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.etgo){if(me.lv<90)return;me.etSel=cl(+d.etgo|0,1,etMaxStart());closeDlg();warp('etower',700+R()*60-30,1180)}
  else if(trClick(d))return;
  else if(fkClick(d,b))return;
+ else if(limClick(d))return;
  else if(d.mute)toggleMute();
  else if(d.gfx!=null){setGfx(+d.gfx);soundUI()}
   else if(d.ngt){setNight(d.ngt);soundUI()}
@@ -471,7 +460,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.stp){if(stRep&&stRep.n)return;stRep=null;if(stAdd(d.stp))statUI()}
  else if(d.stm){const k=d.stm;if(STP[k]){STP[k]--;if(!STP[k])delete STP[k]}statUI()}
  else if(d.stclr){STP={};statUI()}
- else if(d.stok){let n=0;for(const k in STP)for(let i=0;i<STP[k];i++){const c=stCost(me.st[k]);if(me.free>=c&&me.st[k]<99){me.free-=c;me.st[k]++;n++}}STP={};if(n){save();renderBar();toast('อัปสเตตัสแล้ว');tutEv('stat')}statUI()}
+ else if(d.stok){let n=0;const was={...me.st};for(const k in STP)for(let i=0;i<STP[k];i++){const c=stCost(me.st[k]);if(me.free>=c&&me.st[k]<99){me.free-=c;me.st[k]++;n++}}STP={};if(n){renderBar();toast('อัปสเตตัสแล้ว');limAuto(was);save();tutEv('stat')}statUI()}
  else if(d.up){const id=d.up,s=SKL[id],l=L(me,id);if(me.skp>0&&l<s.max&&reqOk(s)&&!s.free&&canLearn(s)){me.sk[id]=l+1;me.skp--;if(!l&&!s.pas)hotAdd(id);if(id==='basic'&&l+1===2)toast('ใช้อีโมตได้แล้ว! ลอง /gg ในแชท');if(id==='basic'&&l+1===3)toast('นั่งพักได้แล้ว!');if(FK[id]&&l+1>=s.max&&!fkOf(id))toast(`⑂ ${s.n} เต็มแล้ว เลือกทางแยกได้ที่แถบบนสุดของหน้าสกิล`);renderBar();save();skillUI();if(id==='basic')tutEv('skill')}}
  else if(d.mst){const id=d.mst,s=SKL[id];if(me.skp>0&&skmOk(s,id,me.sk)&&skmN(id)<SKM_MAX){me.skm=me.skm||{};me.skm[id]=skmN(id)+1;me.skp--;sfx('buff',.6);toast(`★ ชำนาญ ${s.n} ${me.skm[id]}/${SKM_MAX}: ดาเมจ +${me.skm[id]*2}% · คูลดาวน์ −${me.skm[id]}%`);renderBar();save();skillUI()}}
  else if(d.main){me.ms=d.main;save();toast(`ตั้ง ${SKL[d.main].n} เป็นเวทหลักแล้ว: แตะมอนเพื่อร่าย`);skillUI();renderBar()}

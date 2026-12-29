@@ -100,10 +100,8 @@ function jobBonus(p){const key=p.c+':'+p.jlv;if(p._jbk===key)return p._jb;const 
 const nextJb=p=>{if(p.c==='nv')return null;const st=jbStep(p.c),L2=JB[p.c]||[],n=Math.floor(p.jlv/st);return n<L2.length?{lv:(n+1)*st,s:L2[n]}:null};
 function eff(p,eb){const s={...p.st},jb=jobBonus(p),ic=act(p,'ic'),bl=act(p,'bless');eb=eb||{};for(const k of['str','agi','vit','int','dex','luk'])s[k]+=(eb[k]||0)+jb[k];s.dex+=L(p,'owl')+ic+bl;s.agi+=ic+act(p,'agi');s.str+=bl;s.int+=bl;return s}
 const statAtk=(s,bow)=>bow?(s.dex/10|0)**2+(s.str/5|0)+(s.luk/5|0):(s.str/10|0)**2+(s.dex/5|0)+(s.luk/5|0);
-/* v0.9.49 base-stat 99 bonuses (base points only, gear/buffs don't count) */
-const S99=[['str','💪','ATK +5% · ตีปกติ 10% ทุบเกราะ (มอนรับดาเมจ +20% จากทุกคน 5 วิ)'],['agi','🍃','FLEE +10 · เดินเร็วขึ้น 5%'],['vit','🛡️','MaxHP +5% · ต้านมึนและพิษ +20%'],['int','🔮','MATK +5% · SP ฟื้นเร็วขึ้น 20%'],['dex','🎯','HIT +20 · ร่ายเร็วขึ้นอีก 10%'],['luk','🍀','CRIT +5 · คริแรงขึ้น (x1.4 → x1.5) · ดรอปไอเทมดีขึ้น 10%']];
-const x99=p=>{const t=p&&p.st||{};return{str:t.str>=99,agi:t.agi>=99,vit:t.vit>=99,int:t.int>=99,dex:t.dex>=99,luk:t.luk>=99}};
-function st99Info(){const X=x99(me);return`<b>⭐ โบนัสขีดสุด (ค่าพื้นฐาน 99):</b><br>${S99.map(([k,ic,d])=>`<span style="${X[k]?'color:#b07800;font-weight:700':'opacity:.6'}">${X[k]?'⭐':'☆'} ${k.toUpperCase()} ${ic} ${d}</span>`).join('<br>')}`}
+/* bonuses of a stat at 99: which ones count is decided in 31d_limit.js */
+const x99=p=>limX(p);
 function der(p){const X9=x99(p),eb=p._eb||(p._eb=eqBonus(p)),s=eff(p,eb),c=CLS[p.c]||CLS.nv,lv=p.lv,W=wep(p),WI=W&&IT[W.id],wt=WI?WI.wt:'none',bow=wt==='bow';
  const dm=(wt==='sword'&&act(p,'thq')?.7:1)*(act(p,'adrn')?.7:1)*(1-(eb.luas||0)/100)*Math.max(.4,1-(eb.twas||0)/100),JX=jyDer(p,(1400-s.agi*14-s.dex*4)*dm),draw=(1400-s.agi*14-s.dex*4)*dm*(JX?JX[0]:1),xf=draw<250?Math.min(s.agi,Math.floor((250-draw)/(14*dm))):0;
  const watk=WI?WI.atk+(W.r|0)*7:0,adef=eqItems(p).reduce((a,x)=>a+(IT[x.id].sl!=='weapon'&&IT[x.id].sl!=='skin'?(x.r|0):0),0);
