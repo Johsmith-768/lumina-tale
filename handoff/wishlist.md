@@ -232,3 +232,4 @@ Owner said "เก็บไว้ก่อน/เก็บไว้ในรา�
 
 
 - 28 ธ.ค. BUILT in v0.99618: round 1 = map page with 3 heights, clouds, guide arrow, arrival lines of the townspeople. Next offered: round 2 a viewpoint of the hole at ป่านิลวัน.
+- 29 Dec 08:27 owner: builds feel empty ("อัพแล้วก็จบ", means skills + stats + gear). Draft doc "ร่างระบบบิ้วอาชีพ" (link in private notes) : skill forks (24 skills, 2 ways each, 3 per line), stat pairs (6, both >=60), weapon inscriptions (8). NOT approved, NOT in the game. Facts: 149 skill points, 8 of 9 lines need 105-140 to max all; 1295 stat points at Lv 99 = two stats at 99.
