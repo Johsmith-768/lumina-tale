@@ -18,7 +18,7 @@ async def m():
       E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q);r=await E("[PW.err||'',PW.q.length,Object.keys(iconU).length,PORC.size,ICS.n]");await A.click('#bEnter');await A.click('[data-sx=lcode]');await A.fill('#lbCode','main');await A.click('[data-sx=lcodego]');await A.wait_for_timeout(2500);return E,r
     E,r=await enter(9000);T('character list: icons and both portraits made, no error',r[0]==''and r[1]==0 and r[2]>=6 and r[3]>=2,r)
     T('icons are drawn by the processor',await E("icon('red').getContext('2d').getContextAttributes().willReadFrequently===true"))
-    k0=await E("PORC.size");await E("(window.DC_=0,window.dc0=drawChar0,me.tut=9,0)");await E("(invUI(),0)");await A.wait_for_timeout(400);k1=await E("PORC.size");T('opening the bag draws no new portrait',k1==k0,[k0,k1])
+    k0=await E("PORC.size");await E("(window.DC_=0,window.dc0=drawChar0,me.tut=9,bgTab='wear',0)");await E("(invUI(),0)");await A.wait_for_timeout(400);k1=await E("PORC.size");T('opening the bag draws no new portrait',k1==k0,[k0,k1])
     r=await A.evaluate("()=>{const c=document.querySelector('#ivPor'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>60)n++;return n}");T('the portrait is there',r>20000,r);await A.screenshot(path='/tmp/t398_bag.png')
     await E("(closeDlg(),me.hr=(me.hr+1)%HAIR.length,invUI(),0)");await A.wait_for_timeout(500);r=await A.evaluate("()=>{const c=document.querySelector('#ivPor'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>60)n++;return n}");T('a new look is drawn after the window opened',r>20000,r)
     u=await E("iconU.red");await A.wait_for_timeout(4500);T('kept: queue empty',await E("ICS.q.length===0"))

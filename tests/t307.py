@@ -21,10 +21,10 @@ async def m():
     # glasses drawn on the face with wings on
     r=await EA("(()=>{const og=g,D=o=>{const c=document.createElement('canvas');c.width=c.height=300;g=c.getContext('2d');g.translate(150,260);g.scale(2.4,2.4);try{drawChar0('kn',Object.assign({f:1,hair:'#c86b2a',hs:1,wk:0,atkA:-1e9,hv:'cap'},o),0)}finally{g=og}return c.getContext('2d').getImageData(0,0,300,300).data};const a=D({ey:'ws'}),b=D({ey:'ws',gy:'sg'}),c=D({ey:'sg'});let ab=0,bc=0;for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-b[i])+Math.abs(a[i+3]-b[i+3])>40)ab++;if(Math.abs(c[i]-b[i])+Math.abs(c[i+3]-b[i+3])>40)bc++}return[ab,bc]})()");chk(r[0]>40 and r[1]<10,f'glasses show under wings, same as without wings {r}')
     # window
-    await EA("(me.ln={s:5,t:Date.now(),n:'เอ',cd:0,off:0,u:0},me._eb=null,invTab='use',invSel='',invUI(),0)");await W(700);await A.screenshot(path='/tmp/t307_a.png')
+    await EA("(me.ln={s:5,t:Date.now(),n:'เอ',cd:0,off:0,u:0},me._eb=null,bgTab='wear',invSel='',invUI(),0)");await W(700);await A.screenshot(path='/tmp/t307_a.png')
     r=await A.evaluate("()=>{const x=document.querySelector('#dB .xsl'),c=[...x.children],h=document.querySelector('#dB .pcol .pc').offsetHeight;return{n:c.length,H:x.offsetHeight,h,ov:c.some(e=>e.scrollWidth>e.clientWidth+1),t:c.map(e=>e.innerText.replace(/\\s+/g,' ').trim()),im:!!x.querySelector('.xi')}}");chk(r['n']==3 and r['H']<=r['h']+6 and not r['ov'] and r['im'],f'one row of 3 cells, as low as a normal cell {r}')
-    await A.click('#dB .xsl .xw');await W(300);chk(await A.evaluate("()=>!!document.querySelector('#dB .isheet [data-iuneq=wing]')"),'tap the wings → sheet with take off');await A.click('#dB [data-iuneq=wing]');await W(300)
-    r=await EA("[me.eq.wing,lookEv(me),lookGy(me)]");chk(r==[None,'sg',''],f'wings off, glasses stay {r}');await A.click('#dB .xsl .xw');await W(200);chk(await EA("invTab==='eq'"),'tap the empty wing slot → equipment tab')
+    await A.click('#dB .xsl .xw');await W(300);chk(await A.evaluate("()=>!!document.querySelector('#dB [data-iuneq=wing]')"),'tap the wings → sheet with take off');await A.click('#dB [data-iuneq=wing]');await W(300)
+    r=await EA("[me.eq.wing,lookEv(me),lookGy(me)]");chk(r==[None,'sg',''],f'wings off, glasses stay {r}');chk(await EA("bgSl==='wing'"),'tap the empty wing slot → what fits there')
     # lantern
     hp0=await EA("der(me).mhp");await A.click('#dB .xsl .xh');await W(400);await A.screenshot(path='/tmp/t307_b.png');await A.click('#dB [data-lneq]');await W(300)
     r=await EA("[me.hlp,der(me).mhp,lnSave(der(me))]");chk(r==['',hp0,False],f'taken out: HP bonus stays, no life-save {r}')

@@ -1,0 +1,9 @@
+LUMINA-PERF v0.99623 2:56 | 360x748@3 | cpu8 | ram8 | Qualcomm  Adreno (TM) 616 | Chrome 159 | gfx2 | fps60 | 20>27
+all {"fps":57.3,"p99":41,"lg":35,"mx":107.8,"c":{"การ์ดจอ/อื่น":30,"สคริปต์ DIV#dB.onclick@1593077":1,"วัตถุ":4}}
+field|ft 9s fps51.6 p99 44 lg/m 26.6 mx 90 draw 8.8 rest 10.6 parts 0.9/2.1/4.6/1/0.1/0.1 q100 lock0 mob40 pl0 {"วัตถุ":4}
+field|ui 133s fps57.4 p99 42 lg/m 12.2 mx 108 draw 3.9 rest 13.5 parts 0.4/0.8/1.6/0.4/0.5/0.1 q100 lock0 mob40 pl0 {"การ์ดจอ/อื่น":26,"สคริปต์ DIV#dB.onclick@1593077":1}
+field|in 5s fps57.8 p99 41 lg/m 12 mx 56 draw 7.3 rest 10 q100
+field|no 29s fps58.8 p99 31 lg/m 6.3 mx 72 draw 5.9 rest 11.1 q100
+win {"stat":[87,15],"?":[0,0],"job":[19,2],"gmt":[21,7],"mail":[4,3],"lstat":[1,0]}
+sharp [[0,100,0]]
+min 58,58,56

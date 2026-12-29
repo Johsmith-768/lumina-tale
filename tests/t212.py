@@ -17,7 +17,7 @@ async def main():
     await A.wait_for_timeout(1500)
     r=await B.evaluate("()=>{const o=[...__g.others.values()].find(o=>o.p&&o.p.n==='Johstar');return o&&o.p.skn}");print('B sees',r);ck(r=='dragon','other player sees the skin')
     # inventory UI
-    await E("()=>__g.invUI()");await A.wait_for_timeout(400)
+    await E("()=>{__g.bgTab='wear';__g.invUI()}");await A.wait_for_timeout(400)
     r=await E("()=>{const b=document.querySelector('#dB .pch .skc');const h=document.querySelector('#dB .pch .skh');return [!!b,b&&!b.disabled,!!h]}");ck(r==[True,True,True],'skin cell + hide button under portrait')
     await A.screenshot(path='/tmp/skn/inv_skin.png')
     await A.click('#dB .pch .skc');await A.wait_for_timeout(300)
@@ -36,7 +36,7 @@ async def main():
     for k in ['sk_sol','sk_seraph']:
       await E(f"()=>{{const me=__g.me,x=me.inv.find(v=>v.id==='{k}');__g.equip(x)}}");await A.wait_for_timeout(500)
       await A.screenshot(path=f'/tmp/skn/field_{k}.png',clip={'x':95,'y':280,'width':200,'height':220})
-    await E("()=>__g.invUI()");await A.wait_for_timeout(500);await A.screenshot(path='/tmp/skn/inv_skin2.png')
+    await E("()=>{__g.bgTab='wear';__g.invUI()}");await A.wait_for_timeout(500);await A.screenshot(path='/tmp/skn/inv_skin2.png')
     # icon renders
     r=await E("()=>{const d=document.createElement('div');d.innerHTML=__g.ico({id:'sk_sol',q:1,u:'z'},'');const im=d.querySelector('img');return im&&im.src.length}");ck(r and r>500,'skin icon renders')
     # remove item while equipped clears slot

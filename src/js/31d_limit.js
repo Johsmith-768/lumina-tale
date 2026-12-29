@@ -1,6 +1,6 @@
 /* ===== v0.99623 "พลังขีดสุด": the bonus of a stat at 99 counts base + job + gear (buffs do not), with base 80 or more; two of the six work at a time, and the right two give a pair power. All on the stat page.
    me.lim = the chosen stats (max 2) · limOn(p) = those that count right now · x99 (04) asks limOn, so der().x9 keeps its meaning; x9.pair = the pair power.
-   Choosing: an empty place can be filled anywhere, switching one off only in town (or where the map has none). A base stat that reaches 99 fills an empty place by itself, as before v0.99623.
+   Choosing: an empty place can be filled anywhere, switching one off only in town. A base stat that reaches 99 fills an empty place by itself, as before v0.99623.
    Pair powers: dodge (31d limDodge, used in basic), quick (basic), stand (hurtMe), flow (begin), kind (applySup, hurtMe), eye (provK, dealt). None of them raises damage in the arena.
    A normal hit on a monster gives back .5 % of MaxSP, 3 at most. Numbers in LIMN, measured with tests/t420_balance.py. ===== */
 const LIMN={base:80,dodge:1.5,dodgeCd:1000,quick:10,stand:20,standT:5000,standCd:60000,flow:.8,flowCd:.9,flowT:3000,kind:.1,kindT:10000,eye:1.25,spP:.005,spX:3};
@@ -17,7 +17,7 @@ function limOk(p,k,add){const b=(p.st[k]|0)+(add|0);if(b<LIMN.base)return false;
 const limFix=s=>{const A=Array.isArray(s.lim)?s.lim:LIMK.filter(k=>s.st&&s.st[k]>=99);s.lim=[...new Set(A.filter(k=>LIMK.includes(k)))].slice(0,2)};
 function limOn(p){if(!p||!p.st)return[];if(!Array.isArray(p.lim))return LIMK.filter(k=>p.st[k]>=99)/* bots */;return p.lim.filter(k=>limOk(p,k))}
 function limX(p){const X={str:false,agi:false,vit:false,int:false,dex:false,luk:false,pair:''},L=limOn(p);for(const k of L)X[k]=true;if(L.length===2){const P=limPairOf(L[0],L[1]);if(P)X.pair=P.k}return X}
-const limTown=()=>!TOWN||inTown(me.x,me.y);
+const limTown=()=>!!TOWN&&inTown(me.x,me.y);
 /* a base stat that has just reached 99 takes a free place by itself */
 function limAuto(was){const got=[];for(const k of LIMK)if(me.st[k]>=99&&(was[k]|0)<99){const on=limOn(me);if(!on.includes(k)&&on.length<2){me.lim=on.concat(k);got.push(k)}}if(got.length)limSay()}
 function limSay(){const L=limOn(me),P=L.length===2&&limPairOf(L[0],L[1]);toast(P?`${P.e} เปิดพลังคู่ ${P.n} แล้ว`:`⭐ เปิดพลัง ${L.map(k=>k.toUpperCase()).join(' + ')} แล้ว`);sfx('buff',.7)}

@@ -53,13 +53,13 @@ async def m():
     r=await EA("(()=>{me.jlv=20;me.jexp=0;const D=[];for(const k of['','job']){me.nc.e=k;me.jexp=0;gainExp(10,1000);D.push(me.jexp)}return D})()");chk(r==[1000,1050],f'job exp {r}')
     r=await EA("(()=>{const D=[];for(const k of['','heal']){me.nc.e=k;me._eb=null;me.dead=true;respawn();D.push(+(me.hp/der(me).mhp).toFixed(2))}return D})()");chk(r==[.5,1],f'revive HP {r}')
     # storage anywhere
-    await wear('stor');await EA("(warp('desert',700,700),0)");await W(900);await EA("(invUI(),0)");await W(200);await A.click('#dB .xsl .xn');await W(300);await A.screenshot(path='/tmp/t308_list.png');await A.click('[data-ncc=stor]');await W(700);r=await EA("[dlgKind,kv,dlgNpc&&dlgNpc.rm,ncLeft()]");chk(r==['stor','stor',1,2],f"Lumi's storage opens in the desert {r}");await A.screenshot(path='/tmp/t308_stor.png')
+    await wear('stor');await EA("(warp('desert',700,700),0)");await W(900);await EA("((bgTab='wear',invUI()),0)");await W(200);await A.click('#dB .xsl .xn');await W(300);await A.screenshot(path='/tmp/t308_list.png');await A.click('[data-ncc=stor]');await W(700);r=await EA("[dlgKind,kv,dlgNpc&&dlgNpc.rm,ncLeft()]");chk(r==['stor','stor',1,2],f"Lumi's storage opens in the desert {r}");await A.screenshot(path='/tmp/t308_stor.png')
     await EA("(me.x+=400,me.tx=me.x,0)");await W(400);chk(await EA("dlgKind==='stor'"),'stays open while walking')
     await EA("(kv='hub',storUI(dlgNpc),0)");chk(await EA("dlgKind===''"),'back closes it: no warp or bank from afar')
     r=await EA("(()=>{ncStor();ncStor();closeDlg();ncStor();return[ncLeft(),dlgKind]})()");chk(r==[0,''],f'three a day {r}');chk(await EA("(me.nc.d='x',ncLeft())")==3,'new day → 3 again')
     await EA("(warp('field',1600,1600),0)");await W(700)
     # slot
-    await EA("(me.nc.e='heal',me._eb=null,invUI(),0)");await W(300);r=await A.inner_text('#dB .xsl .xn');chk('ป้าพยาบาล' in r and await A.evaluate("()=>document.querySelector('#dB .xsl').offsetHeight<=44"),f'slot shows the card {r!r}');await A.screenshot(path='/tmp/t308_inv.png')
+    await EA("(me.nc.e='heal',me._eb=null,(bgTab='wear',invUI()),0)");await W(300);r=await A.inner_text('#dB .xsl .xn');chk('ป้าพยาบาล' in r and await A.evaluate("()=>document.querySelector('#dB .xsl').offsetHeight<=44"),f'slot shows the card {r!r}');await A.screenshot(path='/tmp/t308_inv.png')
     await A.click('#dB .xsl .xn');await W(200);await A.click('[data-ncc="view:shop"]');await W(300);await A.click('[data-ncc="eq:shop"]');await W(200);chk(await EA("me.nc.e==='shop'"),'change card from the list')
     # save
     r=await EA("(()=>{const m=migrate(JSON.parse(JSON.stringify(ser())));const x=JSON.parse(JSON.stringify(ser()));x.nc={e:'guild',h:{zz:1,heal:'1'},q:{shop:{s:99,k:-4},heal:{s:1},job:5}};const y=migrate(x).nc;x.nc='boo';const z=migrate(x).nc;delete x.nc;return[m.nc.e,Object.keys(m.nc.h).length,(delete y.g,delete y.hd,y),z,migrate(x).nc.e]})()");chk(r[0]=='shop' and r[1]==6 and r[2]['e']=='' and r[2]['h']=={'heal':1} and r[2]['q']=={'shop':{'s':3,'k':0}} and r[3]['h']=={} and r[4]=='',f'saves, broken ones too {r[2]}')

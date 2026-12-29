@@ -9,7 +9,7 @@ async def main():
     P=await page2(ctx,errs,'A',json.dumps(d));await P.wait_for_timeout(2500);await P.evaluate("()=>{for(const e of document.querySelectorAll('[id^=tut]'))e.remove()}")
     W=lambda:P.evaluate("()=>[__g.me.eq.weapon,__g.me.eq.shield]")
     print('btn before sets:',await P.evaluate("()=>{const b=document.getElementById('wsB');return b?!b.hidden:'none'}"))
-    await P.evaluate("()=>document.querySelector('[data-act=inv]').click()");await P.wait_for_timeout(200);await P.click('[data-itab=eq]');await P.wait_for_timeout(200)
+    await P.evaluate("()=>document.querySelector('[data-act=inv]').click()");await P.wait_for_timeout(200);await P.click('[data-bgt=wear]');await P.wait_for_timeout(200)
     await P.click('[data-wssave=a]');await P.wait_for_timeout(200)
     await P.evaluate("()=>{__g.equip(__g.me.inv.find(x=>x.u==='ik'))}");await P.wait_for_timeout(100)
     await P.evaluate("()=>invUI()");await P.wait_for_timeout(200);await P.click('[data-wssave=b]');await P.wait_for_timeout(200)
