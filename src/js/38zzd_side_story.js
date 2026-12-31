@@ -80,12 +80,13 @@ const SSC=[
    ['','คุณเดินออกมา คนขายขนมปังยื่นขนมปังให้ลูมิหนึ่งก้อน เหมือนทุกเช้า'],
    ['baker','กินอะไรมาหรือยัง หนู'],
    ['stor','ยังเลยค่ะ!']]}];
+SSC.bark={n:SSC[2].n,b:[['','เบิร์กวางถ้วยชา แล้วลุกขึ้นยืน']].concat(SSC[2].b.slice(1))};/* asked at his own place */
 Object.assign(IT,ITJ.side_story);
 const SSN='ความลับที่ทุกคนรู้',ssOn=()=>!!me&&sqDone()&&(me.sx|0)<5&&!(me.tut&&me.tut<=5),ssX=()=>me.sx|0;
 const SS3={quest:[0,2,'เปลือกไม้แดง'],refine:[1,3,'ผงสนิมทอง'],shop:[2,4,'น้ำมันดอกไม้']},ssN=()=>{const b=me.sg|0;return(b&1)+(b>>1&1)+(b>>2&1)};
 const ssWho=k=>k==='berk'?'เบิร์ก':k==='envoy'?'ทูตถือสมุดบัญชี':k==='baker'?'คนขายขนมปัง':k==='shop'?'คนขายยา':ncName(k);
 /* is somebody of this story waiting for me? */
-const ssHas=k=>{if(!ssOn()||!MAP||MAP.id!=='field')return false;const x=ssX();return k==='stor'?x===0||x===4:k==='hair'?x===1||x===3:x===2&&!!SS3[k]&&!((me.sg|0)>>SS3[k][0]&1)};
+const ssHas=k=>{if(k==='berk')k='quest';if(!ssOn()||!MAP||MAP.id!=='field')return false;const x=ssX();return k==='stor'?x===0||x===4:k==='hair'?x===1||x===3:x===2&&!!SS3[k]&&!((me.sg|0)>>SS3[k][0]&1)};
 const ssText=()=>['คุยกับลูมิ (คลังของ)','แวะไปที่ร้านช่างทำผม',`ขอของสามอย่าง (${ssN()}/3)`,'เอาของไปให้ช่างทำผม','คุยกับลูมิ (คลังของ)'][ssX()]||'';
 const ssLine=()=>ssOn()?`<span class="qt sqh" data-sqo="1">🌙 เรื่องเสริม: ${esc(ssText())}</span>`:'';
 /* Lumi's roots show their colour while the story runs */
@@ -101,10 +102,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const P=SSP;if(!P||dlgKind!=='ss')return;if(d.ss==='go')ssStep();else if(d.ss[0]==='c'&&P.ch){const o=P.ch[+d.ss.slice(1)];if(o){P.q=o[1].concat(P.q);ssStep()}}else if(d.ss==='end'){const f=P.end,n=P.n,re=P.re;SSP=null;if(re){sqUI();return}if(f)f(n);else closeDlg()}});
 const ssSet=(x,m)=>{me.sx=x;sfx('buff');if(m)toast('🌙 '+m);renderBar();save(true)};
 /* true = the story took the talk */
-function ssTalk(n){const k=ncKey(n);if(!ssHas(k))return false;const x=ssX(),bye=()=>closeDlg();
+function ssTalk(n){const bk=ncKey(n)==='berk',k=bk?'quest':ncKey(n);if(!ssHas(k))return false;const x=ssX(),bye=()=>closeDlg();
  if(k==='stor'){if(x===0)ssPlay(0,n,()=>{ssSet(1,'แวะไปที่ร้านช่างทำผม');bye()});else ssPlay(7,n,()=>{ssEnd();bye()});return true}
  if(k==='hair'){if(x===1)ssPlay(1,n,()=>{me.sg=0;ssSet(2,'ไปขอของจากเบิร์ก ลุงช่างตีบวก และร้านยา');bye()});else ssPlay(6,n,()=>{ssSet(4,'ไปคุยกับลูมิ');bye()});return true}
- const s=SS3[k];ssPlay(s[1],n,()=>{if((me.sg|0)>>s[0]&1){bye();return}me.sg=(me.sg|0)|1<<s[0];const c=ssN();logAdd(`<span class="j">🌙 ได้${s[2]} (${c}/3)</span>`);if(c>=3)ssSet(3,'ครบแล้ว! เอาไปให้ช่างทำผม');else ssSet(2,`ได้${s[2]}`);if(c===2)ssPlay(5,null,()=>bye());else bye()});return true}
+ const s=SS3[k];ssPlay(bk?'bark':s[1],n,()=>{if((me.sg|0)>>s[0]&1){bye();return}me.sg=(me.sg|0)|1<<s[0];const c=ssN();logAdd(`<span class="j">🌙 ได้${s[2]} (${c}/3)</span>`);if(c>=3)ssSet(3,'ครบแล้ว! เอาไปให้ช่างทำผม');else ssSet(2,`ได้${s[2]}`);if(c===2)ssPlay(5,null,()=>bye());else bye()});return true}
 function ssEnd(){if((me.sx|0)>=5)return;me.sx=5;addItem('lumi_stache',1);sfx('mvp');addFx('ring',me.x,me.y,0,0,900,{r:90,c:'#ffe9a0'});for(let j=0;j<20;j++)addFx('pt',me.x,me.y-50,(R()-.5)*200,-R()*220,1100,{c:j%2?'#ffd86a':'#fff6d0'});logAdd(`<span class="j">🌙 จบเรื่องเสริม ${SSN} · ได้หนวดปลอมของลูมิ</span>`);toast('🌙 ได้หนวดปลอมของลูมิ!');try{jrAdd('f','จบเรื่องเสริม '+SSN,'กฎข้อแรกของเมือง',1)}catch(e){}renderBar();save(true)}
 /* in Lumi's window: she is needed for the storage all the time, so the story is only offered */
 const ssBox=()=>!ssHas('stor')?'':`<div style="border:2px solid #e8b830;border-radius:14px;background:#fffaf0;padding:10px 12px;margin:6px 0"><div style="font-weight:800;color:#8a5a10;margin-bottom:6px">🌙 เรื่องเสริม · ${SSN}</div><div class="ia"><button data-sst="1" class="pri">คุยกับลูมิ</button></div></div>`;

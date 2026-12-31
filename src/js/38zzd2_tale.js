@@ -1,6 +1,6 @@
 /* ===== v0.99627 a tale from the salon's old picture book (level 20+, in the salon's window, once with a keepsake, then again from the story page).
    The salon's own window tells the beginning and the end (SSC.tale0 / tale1, played by the small-story player of 38zzd); the pages of the book fill the screen: #tal.
-   TLS = the pages: {p: picture} · [1 = the salon speaks | 0 = what is seen, line] · {c: [[choice, line after it]]}. Pictures: data/tale1.json, 720x1200 webp, lowest edge #0c0822 like the prologue. me.tal: bit 0 = this tale is known. ===== */
+   TLS = the pages: {p: picture} · [1 = the salon speaks | 0 = what is seen, line] · {c: [[choice, line after it]]}. Pictures: data/tale1.json, 720x1200 webp, lowest edge #0c0822 like the prologue. me.tal: bit 0 = this tale is known (bit 1: 38zzd3). ===== */
 const TLI=/*@json:data/tale1.json*/{},TLN='นิทานนกกระเรียน',TLLV=20;
 const TLS=[{p:0},[1,'นานมาแล้ว มีชายตัดฟืนคนหนึ่ง เจอนกกระเรียนติดบ่วงอยู่กลางหิมะ'],[1,'เขาไม่ได้ถามว่าเป็นนกของใคร แค่ก้มลงแก้เชือกให้'],[1,'แล้วเขาก็แต่งกลอนให้มันฟังหนึ่งบท นกบินหนีไปเลย'],
  {c:[['กลอนเพราะขนาดนั้นเลยเหรอ','แย่ขนาดนั้นต่างหาก'],['สงสารนก','ทุกคนพูดแบบนี้หมด ไม่มีใครสงสารเขาเลย']]},
@@ -24,9 +24,9 @@ function tlClose(){const o=document.getElementById('tal');if(o)o.remove();remove
 function tlKey(e){if(!TLP||e.key==='Tab')return;e.stopImmediatePropagation();if(e.key==='Escape'){tlClose();e.preventDefault()}else if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&!e.repeat){const a=document.activeElement;if(a&&a.closest&&a.closest('#tal button'))a.click();else if(!TLP.ch)tlStep();e.preventDefault()}}
 /* the words must not cover the people: on a low screen, or with several answers, the picture moves up */
 function tlFit(){const c=document.querySelector('#tal .c');if(!c)return;const w=c.clientWidth,need=c.clientHeight-c.querySelector('.t').offsetHeight+46,y=Math.max(-.2*w,Math.min(0,need-1.44*w));for(const m of c.querySelectorAll('img'))m.style.transform=`translateY(${y.toFixed(1)}px)`}
-/* end = what comes after the last page */
-function taleOpen(end){if(document.getElementById('tal'))return;closeDlg();const o=document.createElement('div');o.id='tal';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',TLN);
- o.innerHTML=`<div class="c">${TLI.map(q=>`<img alt="" draggable="false" src="data:image/webp;base64,${q}">`).join('')}<div class="t"><p aria-live="polite"></p><div class="b"></div></div><button type="button" class="x">ปิด</button></div>`;TLP={q:TLS.slice(),end,t:0,ch:null,pic:0};
+/* end = what comes after the last page; T = another tale {n name, I pictures, S pages} */
+function taleOpen(end,T){T=T||{n:TLN,I:TLI,S:TLS};if(document.getElementById('tal'))return;closeDlg();const o=document.createElement('div');o.id='tal';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',T.n);
+ o.innerHTML=`<div class="c">${T.I.map(q=>`<img alt="" draggable="false" src="data:image/webp;base64,${q}">`).join('')}<div class="t"><p aria-live="polite"></p><div class="b"></div></div><button type="button" class="x">ปิด</button></div>`;TLP={q:T.S.slice(),end,t:0,ch:null,pic:0};
  o.addEventListener('click',e=>{e.stopPropagation();const P=TLP,b=e.target.closest('button');if(!P)return;if(b&&b.classList.contains('x')){sfx('ui',.5);tlClose();return}if(P.ch){if(!b)return;const a=P.ch[+b.dataset.tlc];if(!a)return;P.ch=null;P.q.unshift([1,a[1]]);P.t=0}tlStep()});
  for(const ev of['pointerdown','pointerup','touchstart','touchend','mousedown','wheel'])o.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
  addEventListener('keydown',tlKey,true);addEventListener('resize',tlFit);document.body.appendChild(o);tlStep();o.focus({preventScroll:true})}
