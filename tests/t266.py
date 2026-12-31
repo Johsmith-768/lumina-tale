@@ -20,7 +20,7 @@ async def main():
     print(r)
     ck(r['cm']==[[['sk_bmoon',0.01]],[['sk_bmoon',0.04]]],'Corpse Monarch drops Blood Moon Shogun')
     ck(r['lv']==[[['sk_void',0.01]],[['sk_void',0.04]]],'Leviathan drops Void Star Emperor')
-    ck(r['as']==[[['sk_neon',0.01]],[['sk_neon',0.04]]],'Astra drops Cyber Neon')
+    ck(r['as']==[[['sk_neon',0.01],['sk_rbr',0.01]],[['sk_neon',0.04],['sk_rbr',0.04],['sk_rbb',0.02]]],'Astra drops Cyber Neon')
     ck(r['core'] is None or r['core']==[[],[]],'reactor core has no skin drop')
     r=await E("()=>{let n=0;for(const T of __g.MT)for(const d of (T.dr||[]))if(['sk_bmoon','sk_neon','sk_void'].includes(d[0]))n++;return n}")
     ck(r==3,'each new skin drops from exactly one boss (%d)'%r)

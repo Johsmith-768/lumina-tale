@@ -1,0 +1,18 @@
+import sys,base64;sys.path.insert(0,'/tmp')
+import h
+from h import *
+D='/home/claude/src/proj/handoff/drafts/'
+s=open('/tmp/srv/dbg.html').read();assert "const CSK='#ffdcbf'" in s;s=__import__('re').sub(r'const poLn=','let poLn=',s);s=s.replace("const CSK='#ffdcbf'","let CSK='#ffdcbf'").replace("col===CSK?'#f0b198'","col==='#ffdcbf'?'#f0b198'")
+assert 'if(fly){const fm' in s;s=s.replace('if(fly){const fm','if(fly&&SK&&SK.fleg)SK.fleg(o,t);else if(fly){const fm');a='g.translate(0,sit-bob);';assert s.count(a)==1;s=s.replace(a,'g.translate(0,sit-bob-(SK&&SK.lift||0));');k=s.rindex("sxFit();renderSlots();");open('/tmp/srv/robo.html','w').write(s[:k]+"{"+open(D+"robo3_draft.js").read()+"\n"+open(D+"robo4_draft.js").read()+"\n"+open(D+"robo5_draft.js").read()+"}\n"+s[k:]);page.__globals__['U']='http://localhost:8765/robo.html'
+T="""const bg=(x,X,Y,w,h,a,b,r)=>{const q=x.createLinearGradient(0,Y,0,Y+h);q.addColorStop(0,a);q.addColorStop(1,b);x.fillStyle=q;x.beginPath();x.roundRect(X,Y,w,h,r||34);x.fill()},tx=(x,s,X,Y,z,c,w)=>{x.font=`${w||600} ${z}px Mitr`;x.textAlign='center';x.fillStyle=c;x.fillText(s,X,Y)},cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},L=[['moA','ก  กระบังใบมีด','#2a3350','#6a3a4c'],['moB','ข  เนตรคู่','#22384a','#4a4a6c']],night=(x,X,Y,w,h,a,b)=>{bg(x,X,Y,w,h,a,b);x.save();x.beginPath();x.roundRect(X,Y,w,h,34);x.clip();for(let i=0;i<9;i++){x.fillStyle=`rgba(${i%3?'255,90,90':'110,220,255'},${.05+.03*(i%3)})`;x.beginPath();const p=X+w*(i/8)-60;x.moveTo(p+h*.35,Y);x.lineTo(p+h*.35+14+i%4*12,Y);x.lineTo(p+14+i%4*12,Y+h);x.lineTo(p,Y+h);x.fill()}x.restore()};"""
+BIG="()=>{"+T+"""const c=cv(1400,2120),x=c.getContext('2d');x.fillStyle='#10121f';x.fillRect(0,0,1400,2120);tx(x,'หุ่นรบสีแดง แบบทันสมัย',700,82,58,'#ffffff');window.__hand=[19.5,-11];
+const S=(X,Y,w)=>{x.fillStyle='rgba(90,225,255,.16)';x.beginPath();x.ellipse(X,Y,w,w*.15,0,0,7);x.fill()};
+night(x,28,118,1344,980,'#26304e','#74384a');x.save();x.beginPath();x.roundRect(28,118,1344,980,34);x.clip();S(700,1030,240);__ro(c,'moA','kn',700,1050,8.2,5200,{});x.restore();
+L.forEach(([k,n,a,b],i)=>{const X=28+i*680;night(x,X,1124,664,968,a,b);x.save();x.beginPath();x.roundRect(X,1124,664,968,34);x.clip();S(X+332,1950,190);__ro(c,k,'kn',X+320,1950,9.6,1400,{ey:''});x.restore();tx(x,n,X+332,2056,46,'#ffffff')});window.__hand=0;return c.toDataURL()}"""
+USE="()=>{"+T+"""const c=cv(1400,1080),x=c.getContext('2d');x.fillStyle='#10121f';x.fillRect(0,0,1400,1080);tx(x,'ในท่าต่างๆ',700,72,50,'#ffffff');L.forEach(([k,n,a,b],j)=>{const Y=104+j*482;bg(x,24,Y,1352,466,['#9cc4e8','#8fc4b8'][j],['#e8e4dc','#e6ead8'][j]);[[{ey:'',wt:'sword'},'ยืน'],[{ey:'',wt:'sword',mv:true,wk:1.1},'เดิน'],[{ey:'',wt:'sword',atkA:1400},'ฟัน'],[{wt:'sword'},'บินด้วยปีก']].forEach(([o,l],i)=>{const X=[170,440,720,1090][i];x.save();x.beginPath();x.rect(24,Y,1352,466);x.clip();__ro(c,k,'kn',X,Y+386,3.5,1500,o);x.restore();tx(x,l,X,Y+444,30,'#1d1f3c',500)})});return c.toDataURL()}"""
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':390,'height':780},locale='th-TH');await ctx.add_init_script("localStorage.setItem('lumina-gfx','2')");A=await page(ctx,e,'x',sv('คุณ','kn',60,'main',[],1000,50));await A.wait_for_timeout(1000);await A.evaluate("Promise.all(['600 20px Mitr','500 20px Mitr'].map(f=>document.fonts.load(f,'ก')))")
+    for n,J in(('robo-modern',BIG),('robo-modern-poses',USE)):open(f'/home/claude/src/proj/private/mock/{n}.png','wb').write(base64.b64decode((await A.evaluate(J)).split(',')[1]))
+    print(e[:3]);await b.close()
+asyncio.run(main())

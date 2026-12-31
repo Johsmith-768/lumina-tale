@@ -15,6 +15,8 @@ def icPart(f):
     b=open(D+'/src/'+f,'rb').read()
     if '27_flight' in f:
         k=b.index(b'const RAR=');b=b[:k]
+    if '13_draw' in f:# v0.99646: two hooks for the robot suits do not change any item picture
+        b=b.replace("let CSK='#ffdcbf',RBK='';/* both change only while a robot suit is drawn (25v) */".encode(),b"const CSK='#ffdcbf';").replace(b"if(!RBK){g.save();g.beginPath();g.arc(6,-19,3,0,7);cF(CSK,3,-22,9,-16);g.restore()}",b"g.save();g.beginPath();g.arc(6,-19,3,0,7);cF(CSK,3,-22,9,-16);g.restore();")
     return b
 s=s.replace('@ICH@',hashlib.md5(b''.join(icPart(f) for f in ICF)).hexdigest()[:10])
 if '--check' in sys.argv:

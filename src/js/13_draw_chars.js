@@ -3,7 +3,7 @@ let HTL=0;/* see hStore (16) */const hT=(p,c)=>{if(!(HTL>1))return p;c=c||6.2831
 const lookHv=p=>{const u=p.eq&&p.eq.head,x=u&&p.inv.find(y=>y.u===u);return x&&IT[x.id]&&IT[x.id].hv||''};
 const DEFW={nv:'dagger',sw:'sword',mg:'staff',ar:'bow',ac:'mace',kn:'sword',wz:'staff',ht:'bow',pr:'mace',rk:'sword',wl:'staff',rg:'bow',ab:'mace',th:'dagger',as:'katar',gx:'katar',ro:'dagger',sc:'dagger',mc:'mace',bs:'mace',mt:'mace'};const ROBE={mg:1,ac:1,wz:1,pr:1};
 /* ---------- characters v2: outlined + shaded, one distinct outfit per job ---------- */
-const CSK='#ffdcbf';
+let CSK='#ffdcbf',RBK='';/* both change only while a robot suit is drawn (25v) */
 function cP(x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
 function cF(col,x0,y0,x1,y1){shade(col,x0,y0,x1,y1,1.1)}
 function cGlow(x,y,r,rgb,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${rgb},${a||.7})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
@@ -335,7 +335,7 @@ const AST={
 
 Object.assign(WSX,{lg_great:t=>AST.great(t),lg_staff:t=>AST.staff(t),lg_scep:t=>AST.scepter(t),lg_katar:t=>AST.katar(t),lg_dag:t=>AST.dagger(t),lg_ham:t=>AST.hammer(t),lg_bow:t=>{}});
 const isSig=id=>!!(WSX[id]||WSB[id]||typeof WSP!=='undefined'&&WSP[id]),wsOf=p=>{const w=p&&wep(p);return w&&isSig(w.id)?w.id:''};
-function cWeapon0(wt,o,t,c){const a=t-(o.atkA||0)<240?(t-o.atkA)/240:0,PZ=CPZ;if(PZ&&PZ.nh){g.save();g.beginPath();g.arc(6,-19,3,0,7);cF(CSK,3,-22,9,-16);g.restore();if(PZ.aura&&GFX>0){g.save();g.translate(7+PZ.wx,-24+PZ.wy);cGlow(0,wt==='bow'?0:-16,24,PZ.aura,(.38+.14*Math.sin(t/300))*(PZ.auq||1));g.restore()}}g.save();g.translate(7+(PZ&&PZ.wx||0),-24+(PZ&&PZ.wy||0));if(PZ&&PZ.bw)g.rotate(PZ.bw);
+function cWeapon0(wt,o,t,c){const a=t-(o.atkA||0)<240?(t-o.atkA)/240:0,PZ=CPZ;if(PZ&&PZ.nh){if(!RBK){g.save();g.beginPath();g.arc(6,-19,3,0,7);cF(CSK,3,-22,9,-16);g.restore()}if(PZ.aura&&GFX>0){g.save();g.translate(7+PZ.wx,-24+PZ.wy);cGlow(0,wt==='bow'?0:-16,24,PZ.aura,(.38+.14*Math.sin(t/300))*(PZ.auq||1));g.restore()}}g.save();g.translate(7+(PZ&&PZ.wx||0),-24+(PZ&&PZ.wy||0));if(PZ&&PZ.bw)g.rotate(PZ.bw);
  const SG=o.ws&&WSX[o.ws];if(wt==='none'){}else if(wt==='bow'&&o.ws==='lg_bow'){if(o.wr>=7&&GFX>0)glowOn(o.wr,t,11);AST.bow(t,o);glowOff()}else if(wt==='bow'&&o.ws&&WSB[o.ws]){if(o.wr>=7&&GFX>0)glowOn(o.wr,t,11);sgBow(t,o,...WSB[o.ws]);glowOff()}else if(wt==='bow'){const rg=c==='rg';g.strokeStyle=OL;g.lineWidth=4.4;g.beginPath();g.arc(2,0,14,-1.25,1.25);g.stroke();g.strokeStyle=o.ws&&WSP[o.ws]?WSP[o.ws]:rg?'#3a2a1a':c==='ht'?'#5a3a1b':'#8a5a2b';g.lineWidth=2.6;if(o.wr>=7&&GFX>0)glowOn(o.wr,t,11);g.stroke();glowOff();g.strokeStyle='#eee';g.lineWidth=.9;const pull=CPZ&&CPZ.pull!=null?CPZ.pull:a?Math.sin(a*Math.PI)*-7:0;g.beginPath();g.moveTo(2+Math.cos(-1.25)*14,Math.sin(-1.25)*14);g.lineTo(pull,0);g.lineTo(2+Math.cos(1.25)*14,Math.sin(1.25)*14);g.stroke();if(rg){cGlow(2+Math.cos(-1.25)*14,Math.sin(-1.25)*14,4,'126,224,240',.7);cGlow(2+Math.cos(1.25)*14,Math.sin(1.25)*14,4,'126,224,240',.7)}}
  else{const base=wt==='staff'?.2:wt==='mace'?poMace(c):.55;g.rotate(PZ&&PZ.ww!=null?PZ.ww:a?-0.9+a*2.6:base+Math.sin(t/hT(600))*.04);const we=o.we,EP=WEP[we],fe=false;if(o.wr>=7&&GFX>0)glowOn(o.wr,t,11);
   if(a>.15&&a<.85&&!jyJob(c)){g.save();g.globalAlpha=.35*(1-Math.abs(a-.5)*2);g.strokeStyle=fe?'#ffb46a':'#fff';g.lineWidth=5;g.beginPath();g.arc(0,0,wt==='dagger'?22:30,-2.4,-1.2);g.stroke();g.restore()}
