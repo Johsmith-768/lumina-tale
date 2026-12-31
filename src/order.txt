@@ -168,5 +168,6 @@ js/38zzi_world_map.js
 js/38zzj_new_ach.js
 js/38zzk_land_keepers.js
 js/38zzl_ahead.js
+js/38zzm_town_ahead.js
 js/39_start_news.js
 page/tail.html

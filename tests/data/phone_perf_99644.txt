@@ -1,0 +1,6 @@
+LUMINA-PERF v0.99644 2:28 | fps60 | opened in the dungeon, warped to the town after 4 s
+field|in 4s fps36.8 p99 129 lg/m 200.7 mx 152 parts 1.1/2.7/11.6/1/0.2/0.3 {"วัตถุ":12,"การ์ดจอ/อื่น":1}
+field|ui 37s fps53.9 p99 67 lg/m 58.8 mx 196 {"การ์ดจอ/อื่น":13,"วัตถุ":4,"สคริปต์ icFill":8,"เตรียมภาพ":9,"dB.onclick":2}
+dungeon|in 4s fps53.2 p99 43 lg/m 29.8 mx 180
+field|no 102s fps57.4 p99 37 lg/m 15.3 mx 142
+worst 867,853,field|cv,วัตถุ,5 ; 196,39,field|ui,icFill,18 ; 180,5,dungeon|in ; 166,143,field|cv,วัตถุ,5 ; 152,143,field|in,วัตถุ,6 ; 146,121,field|cv,วัตถุ,6 ; 137,126,field|ui,เตรียมภาพ,27 ; 136,120,field|cv,วัตถุ,6 ; 136,113,field|no,เตรียมภาพ,44 ; 133,125,field|cv,วัตถุ,6 ; 133,121,field|cv,วัตถุ,6
