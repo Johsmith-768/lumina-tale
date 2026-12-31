@@ -82,13 +82,15 @@ function bAI(m,T,t,pl){const ph=bPh(m);if(!m.bp){m.bp=1;m.bc={a:t+2500,b:t+4500,
   if(t>m.bc.a){m.bc.a=t+9000*k;const a0=bAng(m,v)-.75;for(let i=0;i<4;i++)bossEvent('beam',m.x,m.y,50,1300+i*260,m.t,a0+i*.5,700,m.id)}
   if(t>m.bc.c){m.bc.c=t+11000*k;for(let i=0;i<8;i++){const a=i/8*6.283;bossEvent('star',m.x+Math.cos(a)*300,m.y+Math.sin(a)*300*.42,85,1600,m.t,0,0,m.id)}}
   if(m.shd&&![...m.shd].some(id=>mobs.has(id))){m.shd=null;bossEvent('shade',m.x,m.y,0,0,m.t,0,0,m.id);bStag(m,3000)}
-  if(ph>=3&&t>(m.dkT||0)){m.dkT=t+30000;bossEvent('dark',m.x,m.y,0,20000,m.t,0,0,m.id)}}}
+  if(ph>=3&&t>(m.dkT||0)){m.dkT=t+30000;bossEvent('dark',m.x,m.y,0,20000,m.t,0,0,m.id)}}
+ else if(TKA[T.bk])TKA[T.bk](m,t,k,ph,v,pick)}
 function bWraiths(m){for(let i=0;i<3;i++){const a=i*2.09+R();spawnMob(BWRA,cl(m.x+Math.cos(a)*140,60,WS-60),cl(m.y+Math.sin(a)*60,60,WS-60),-2)}}
 function bCharge(m,at,a,L,sp,stag){m.chg={at,x:cl(m.x+Math.cos(a)*L,60,WS-60),y:cl(m.y+Math.sin(a)*L*.42,60,WS-60),sp,stag}}
 /* Skeleton King: the first lethal hit leaves him at 1 HP for 8 s next to a bone pile; smash it → he dies for real, else he rises with 35% HP */
 function bRez(m){const T=MT[m.t];if(T.bk!=='skel'||!isHost())return false;if(m.rezU){m.hp=1;return true}if(m.rez)return false;
  m.rez=1;m.hp=1;m.rezU=now()+8000;const s=R()<.5?-1:1,c=spawnMob(BPILE,cl(m.x+s*110,60,WS-60),m.y+30,-2);m.pile=c.id;bossEvent('rez',m.x,m.y,1,8000,m.t,0,0,m.id);return true}
-function bPhase(m,T,p,t){if(T.bk==='corpse'){if(p===2)bWraiths(m);else m.bc.a=t+1200;return}
+function bPhase(m,T,p,t){if(TKA[T.bk]){const mn=T.mn!=null?T.mn:20;if(p===2){for(let i=0;i<3;i++){const a=i*2.09;spawnMob(mn,m.x+Math.cos(a)*130,m.y+Math.sin(a)*70,-2)}sys(`${T.n} เรียก${MT[mn].n}มาช่วย!`)}else m.bc.a=t+1500;return}
+ if(T.bk==='corpse'){if(p===2)bWraiths(m);else m.bc.a=t+1200;return}
  if(T.bk==='adragon'||T.bk==='levi'){if(p===3){m.bc.a=t+1200;if(T.bk==='adragon')bTxtAt(m.id,'🔥 มังกรโบราณคลั่ง!','#ff7a4a')}return}
  if(T.bk==='fking'){if(p===3){const ids=[];for(const s of[-1,1]){const c=spawnMob(BEGG,cl(m.x+s*170,60,WS-60),m.y+40,-2);ids.push(c.id)}bTxtAt(m.id,'🥚 ไข่มังกร! ทำลายก่อนฟัก','#ffb070');
    bLater(m,15000,()=>{const mn=T.mn!=null?T.mn:20;for(const id of ids){const e=mobs.get(id);if(!e)continue;mobs.delete(id);for(let i=0;i<2;i++)spawnMob(mn,e.x+(R()-.5)*80,e.y+(R()-.5)*40,-2)}})}return}
@@ -116,7 +118,7 @@ function bCtl(e){const k=String(e[1]);if(k!=='stag'&&k!=='arm'&&k!=='ph'&&k!=='r
  else if(k==='rez'){const v=+e[4]|0;if(v===1){S.rez=t+d;bTxtAt(mid,'💀 ทุบกองกระดูกก่อนมันฟื้น!','#d6c8ff');sfx('drum')}else{S.rez=0;if(v===2){bTxtAt(mid,'ฟื้นคืนชีพ!','#ff8a8a');const m=mobs.get(mid);if(m)VFX('motes',m.rx,m.ry,0,0,1200,{r:90,n:30,shape:'spark',rgb:'200,170,255',up:-80})}}}
  else{const p=cl(+e[4]|0,1,3);S.ph=p;if(T.mk){if(me&&dist(me.x,me.y,+e[2],+e[3])<700){bBanner('★ '+T.n,MNTX[T.mk]||'','#ffd27a',1);sfx('drum',.6)}return true}const txt=bPhTxt(T,p);if(txt&&me&&dist(me.x,me.y,+e[2],+e[3])<1100){bBanner(T.n,txt,p>=3?'#ff6a5a':'#ffd27a');shake=Math.max(shake,7)}}
  return true}
-function bPhTxt(T,p){if(T.bk==='corpse')return p===2?'วิญญาณไล่ล่า! วิ่งหนีหรือรวมกันตี':'โกรธแล้ว! คำสาปสองคน';
+function bPhTxt(T,p){if(TKX[T.bk])return TKX[T.bk][p===2?0:1];if(T.bk==='corpse')return p===2?'วิญญาณไล่ล่า! วิ่งหนีหรือรวมกันตี':'โกรธแล้ว! คำสาปสองคน';
  if(T.bk==='adragon')return p===2?'ฝนอุกกาบาต! กระจายตัว':'โกรธแล้ว! พ่นไฟถี่ขึ้น';if(T.bk==='levi')return p===2?'น้ำวน! เดินสวนออกจากกลาง':'โกรธแล้ว! คลื่นถี่ขึ้น';
  if(T.bk==='fking')return p===2?'บินขึ้นแล้วกระแทก! อยู่ห่างจุดลง':'โกรธแล้ว! ไข่มังกรใกล้ฟัก';if(T.bk==='astral')return p===2?'ร่างเงา! ตีร่างเงาเพื่อทำลายเกราะ':'โกรธแล้ว! ลานมืดสนิท';if(T.bk==='skel')return p===2?'กระดูกแหลมพุ่งจากพื้น! หลบเป็นแนว':'โกรธแล้ว! ฟันหน้า-หลัง และจะฟื้นคืนชีพ 1 ครั้ง';
  if(T.bk==='knight')return p===2?'ฟันวงแหวน! ยืนชิดตัวจึงปลอดภัย':'โกรธแล้ว! พุ่งแทงสองครั้ง';if(T.bk==='queen')return p===2?'คลื่นน้ำแข็งเป็นจังหวะ! หลบเข้า-ออกให้ทัน':'โกรธแล้ว! เสาน้ำแข็ง 3 แนว';if(T.bk==='golem')return p===2?'สวมเกราะหิน! ทำลายแกนหินเรืองเพื่อทำลายเกราะ':'โกรธแล้ว! กระทืบพื้นสองชั้น';if(T.bk==='snow')return p===2?'กลิ้งพุ่งชน! หลบแล้วรีบตีตอนมันมึน':'โกรธแล้ว! ปาหิมะ 3 ลูก';return ''}
@@ -138,8 +140,8 @@ function bFire(v,t){const B=BZK[v.k],T=MT[v.bt];if(!B||!T)return;const near=me&&
  else if(v.k==='roll'){VFX('dust',v.x,v.y+6,0,0,800,{r:90,n:12});bfx.push({k:'trail',x:v.x,y:v.y,a:v.a,L:v.L,t0:t,d:900});sfxAt('hit',v.x,v.y,1)}
  else if(v.k==='blizz'){addFx('ring',v.x,v.y,0,0,700,{r:v.r,c:'#e8f8ff'});VFX('motes',v.x,v.y,0,0,1500,{r:v.r,n:40,shape:'spark',rgb:'235,248,255',up:-50});VFX('shards',v.x,v.y,0,0,900,{r:v.r*.8,n:14,rgb:'210,240,255',sz:5,grav:1,lift:20});sfxAt('ice',v.x,v.y,1)}
  else if(v.k==='sweep'){bfx.push({k:'arc',x:v.x,y:v.y,a:v.a,L:v.L,h:v.r*Math.PI/180,t0:t,d:420});sfxAt('hit',v.x,v.y,1)}
- else if(v.k==='bspike'||v.k==='pillar'){const ice=v.k==='pillar';for(let u=40;u<v.L;u+=55){const x=v.x+Math.cos(v.a)*u,y=v.y+Math.sin(v.a)*u*.42;bfx.push({k:'spk',x,y,t0:t+u*.6,d:700,ice})}sfxAt(ice?'ice':'hit',v.x,v.y,1);if(near)shake=Math.max(shake,5)}
- else if(v.k==='thrust'){bfx.push({k:'trail',x:v.x,y:v.y,a:v.a,L:v.L,t0:t,d:600,c:'170,215,255'});sfxAt('hit',v.x,v.y,1)}
+ else if(v.k==='bspike'||v.k==='pillar'||v.k==='gwall'){const ice=v.k==='pillar';for(let u=40;u<v.L;u+=55){const x=v.x+Math.cos(v.a)*u,y=v.y+Math.sin(v.a)*u*.42;bfx.push({k:'spk',x,y,t0:t+u*.6,d:700,ice})}sfxAt(ice?'ice':'hit',v.x,v.y,1);if(near)shake=Math.max(shake,5)}
+ else if(v.k==='thrust'||v.k==='anchor'){bfx.push({k:'trail',x:v.x,y:v.y,a:v.a,L:v.L,t0:t,d:600,c:v.k==='anchor'?'255,170,90':'170,215,255'});if(v.k==='anchor'){VFX('dust',v.x+Math.cos(v.a)*v.L*.8,v.y+Math.sin(v.a)*v.L*.34,0,0,800,{r:80,n:10});if(near)shake=Math.max(shake,6)}sfxAt('hit',v.x,v.y,1)}
  else if(v.k==='rslash'){addFx('ring',v.x,v.y,0,0,600,{r:v.L,c:'#cfe8ff'});addFx('ring',v.x,v.y,0,0,450,{r:v.L*.7,c:'#ffffff'});sfxAt('hit',v.x,v.y,1);if(near)shake=Math.max(shake,6)}
  else if(v.k==='drain'){addFx('ring',v.x,v.y,0,0,700,{r:v.r,c:'#c69cff'});VFX('motes',v.x,v.y,0,0,1200,{r:v.r,n:30,shape:'spark',rgb:'200,150,255',up:-30});sfxAt('hit',v.x,v.y,.8);bTxtAt(v.mid,T.mk?'ดูดเลือดคืน!':'ดูดเลือด +3%','#c69cff')}
  else if(v.k==='fcone'||v.k==='tail'){bfx.push({k:'arc',x:v.x,y:v.y,a:v.a,L:v.L,h:v.r*Math.PI/180,t0:t,d:520,c:v.k==='fcone'?'255,150,60':'255,200,140'});if(v.k==='fcone')VFX('cone',v.x,v.y-40,v.x+Math.cos(v.a)*v.L,v.y-40+Math.sin(v.a)*v.L*.42,520,{pal:'fire',r:v.L,spread:v.r*Math.PI/90,n:22});sfxAt('fire',v.x,v.y,1)}

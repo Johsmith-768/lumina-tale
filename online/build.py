@@ -49,5 +49,8 @@ if split:
     snd(H)
     if test:
         shutil.copy(P+'online/manifest.webmanifest',H);shutil.copytree(P+'online/icons',H+'icons',dirs_exist_ok=True)
+    # v0.99632 picture and text when the link is shared (tools/share_shot.py)
+    H1='https://johsmith-768.github.io/lumina-tale/';DS='เกมผจญภัยออนไลน์บนมือถือ เล่นฟรีในเบราว์เซอร์ ไม่ต้องติดตั้ง ชวนเพื่อนออกตามหาเรื่องราวที่สูญหาย'
+    pre+=f'<meta name="description" content="{DS}"><meta property="og:type" content="website"><meta property="og:site_name" content="Lumina Tale"><meta property="og:title" content="Lumina Tale · เรื่องราวที่สูญหาย"><meta property="og:description" content="{DS}"><meta property="og:url" content="{H1}"><meta property="og:locale" content="th_TH"><meta property="og:image" content="{H1}icons/share-1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
     s=s.replace('<title>',pre+'<title>',1)
 open(out,'w').write(s);print('wrote',out,len(s))

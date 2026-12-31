@@ -36,10 +36,33 @@ function sover(t,ph){const b=Math.sin(ph)*2.2,s=Math.sin(ph),pu=.5+.5*Math.sin(p
   /* crown = five towers */gd([[-15,-13],[-17,-24],[-11,-19],[-9,-33],[-4,-22],[0,-42],[4,-22],[9,-33],[11,-19],[17,-24],[15,-13],[0,-9]],-10,-40,12,-10);for(const[x,y]of[[-9,-34],[0,-43.4],[9,-34]])S(x,y,x?4:6,'#fffbe0',ph*.2);for(const[x,c]of[[-8,'#ff7a9a'],[0,'#7ae0ff'],[8,'#ff7a9a']]){E(x,-15.4+Math.abs(x)*.14,2.5,2.8);F(c,'#3a1a6a',x,-18,x,-12)}});
  g.restore();dots(ph,8,42,0,110,'220,190,255')}
 Object.assign(NMOB,{twgate:(t,ph)=>at(0,0,0,.84,.84,()=>gate(t,ph)),twfurn:(t,ph)=>at(0,0,0,.84,.84,()=>furn(t,ph)),twstar:(t,ph)=>at(0,0,0,.86,.86,()=>sover(t,ph))});for(const k of['twgate','twfurn','twstar']){GHK.add(k);XHAT[k]=null}}
+/* ---------- v0.99632 the three new keepers have moves of their own (until then all four used the knight's) ----------
+   gate: two walls of stone with a safe lane between them · sand under the feet · the ring that is safe close to it, from the third phase followed by a stomp
+   furnace: the anchor hammer leaves a burning lane · pulls everybody towards its fire, then blows · fire in front, from the third phase behind too
+   sovereign: a cross of light, then the cross between · stars in a row after a player · moon phases: ring, middle, ring */
+Object.assign(BZK,{gwall:{s:'l',m:1.7,c:'235,170,90'},anchor:{s:'l',m:2,c:'255,120,50'}});
+const TKX={twgate:['ประตูหมุน! ยืนชิดตัวจึงรอด','โกรธแล้ว! หมุนเสร็จกระทืบต่อ'],twfurn:['เตาเดือด! พื้นลุกเป็นวง หาช่องว่าง','โกรธแล้ว! พ่นไฟหน้าและหลัง'],twstar:['จันทร์เปลี่ยนดวง! สลับเข้าออกให้ทัน','โกรธแล้ว! ดาวไล่ล่าสองคน']};
+const TKA={
+ twgate(m,t,k,ph,v,pick){
+  if(t>m.bc.a){m.bc.a=t+7500*k;const a=bAng(m,v),o=78;bTxtAt(m.id,'🚪 กำแพงคู่! ยืนตรงกลาง','#ffd9a0');for(const s of[-1,1])bossEvent('gwall',m.x-Math.sin(a)*o*s,m.y+Math.cos(a)*o*s*.42,46,1500,m.t,a,520,m.id)}
+  if(t>m.bc.c){m.bc.c=t+10000*k;for(let i=0;i<3;i++){const w=pick();bossEvent('sand',cl(w.x+(i?(R()-.5)*260:0),60,WS-60),cl(w.y+(i?(R()-.5)*110:0),60,WS-60),80,1400+i*200,m.t,0,0,m.id)}}
+  if(ph>=2&&t>m.bc.b){m.bc.b=t+12000*k;m.bc.a=Math.max(m.bc.a,t+(ph>=3?4200:2600));bossEvent('quake',m.x,m.y,95,1600,m.t,0,320,m.id);if(ph>=3)bLater(m,1700,()=>{bossEvent('stomp',m.x,m.y,150,1300,m.t,0,0,m.id);bLater(m,1350,()=>bStag(m,2200))})}},
+ twfurn(m,t,k,ph,v,pick){
+  if(t>m.bc.a){m.bc.a=t+7000*k;const a=bAng(m,v),L=cl(Math.hypot(v.x-m.x,(v.y-m.y)/.42)+90,260,520);bTxtAt(m.id,'⚓ ค้อนสมอ! พื้นตามรอยจะลุก','#ffb070');bossEvent('anchor',m.x,m.y,50,1300,m.t,a,L,m.id);for(let i=1;i<=3;i++)bossEvent('lava',cl(m.x+Math.cos(a)*L*i/3.2,60,WS-60),cl(m.y+Math.sin(a)*L*i/3.2*.42,60,WS-60),62,1900+i*130,m.t,0,0,m.id);
+   if(ph>=3)bLater(m,2700,()=>{const b=bAng(m,pick());for(const o of[0,Math.PI])bossEvent('fcone',m.x,m.y,30,1300,m.t,b+o,330,m.id)})}
+  if(t>m.bc.c){m.bc.c=t+15000*k;m.bc.a=Math.max(m.bc.a,t+4600);bossEvent('pull',m.x,m.y,0,2600,m.t,0,0,m.id);bossEvent('slam',m.x,m.y,165,2700,m.t,0,0,m.id);bLater(m,2750,()=>bStag(m,1800))}
+  if(ph>=2&&t>m.bc.b){m.bc.b=t+13000*k;const g0=R()*8|0;for(let i=0;i<8;i++){if(i===g0||i===(g0+1)%8)continue;const a=i/8*6.283;bossEvent('lava',cl(m.x+Math.cos(a)*225,60,WS-60),cl(m.y+Math.sin(a)*225*.42,60,WS-60),88,1500+i*60,m.t,0,0,m.id)}}},
+ twstar(m,t,k,ph,v,pick){
+  if(t>m.bc.a){m.bc.a=t+8500*k;const a=bAng(m,v);bTxtAt(m.id,'✨ กางเขนแสง! ก้าวเข้าช่องว่าง','#ffe9b0');const X=q=>{for(let i=0;i<4;i++)bossEvent('beam',m.x,m.y,42,1300,m.t,a+i*1.5708+q*.7854,560,m.id)};X(0);bLater(m,1350,()=>X(1))}
+  if(t>m.bc.c){m.bc.c=t+10000*k;const go=w0=>{for(let i=0;i<5;i++)bLater(m,i*420,()=>{const w=pick2(w0,pick);bossEvent('star',cl(w.x,60,WS-60),cl(w.y,60,WS-60),78,1150,m.t,0,0,m.id)})};go(v.p);if(ph>=3)go(pick().p)}
+  if(ph>=2&&t>m.bc.b){m.bc.b=t+15000*k;m.bc.a=Math.max(m.bc.a,t+5200);bossEvent('waver',m.x,m.y,130,1500,m.t,0,360,m.id);bLater(m,1300,()=>bossEvent('star',m.x,m.y,170,1400,m.t,0,0,m.id));bLater(m,2700,()=>bossEvent('waver',m.x,m.y,130,1300,m.t,0,360,m.id));bLater(m,4100,()=>bStag(m,1800))}}};
+/* where that player is now (or anybody near, when he has left) */
+const pick2=(p,pick)=>livePos2().find(a=>a.p===p)||pick();
+const livePos2=()=>{const L=[];if(me&&!me.dead)L.push({x:me.x,y:me.y,p:my6()});for(const[k,o]of others)if(!o.p.dead)L.push({x:+o.p.x,y:+o.p.y,p:k.slice(0,6)});return L};
 const twK=(o)=>{MT.push(Object.assign({},MT[TWB],o));return MT.length-1};
-const TWB1=twK({n:'ผู้เฝ้าประตูหอคอย',lv:40,hp:20000,atk:145,exp:14000,jx:11000,el:'e',dv:'twgate',h:104,bx:22,rc:'formless',sa:null,dr:[['blue',1],['scape',.15],['fboots',.1],['smithc',.4],['c_twgate',.04]],mvp:[['blue',1],['frostblade',.08],['lbow',.08]]}),
- TWB3=twK({n:'แม่ทัพหอคอยเพลิง',lv:95,hp:240000,atk:560,exp:150000,jx:120000,el:'f',dv:'twfurn',h:112,bx:26,rc:'formless',dr:[['blue',1],['darmor',.08],['dboots',.08],['fcape',.1],['smithc',.7],['c_twfurn',.04]],mvp:[['blue',1],['dring',.08],['dhelm',.08],['dsword',.06],['istaff',.06],['dbow',.06]]}),
- TWB4=twK({n:'จอมราชันหอคอยดารา',lv:125,hp:650000,atk:850,exp:420000,jx:330000,el:'h',dv:'twstar',h:130,bx:26,rc:'formless',dr:[['blue',1],['starmor',.06],['stcape',.07],['stboots',.07],['smithc',1],['c_twstar',.04]],mvp:[['blue',1],['stamulet',.07],['stsword',.05],['ststaff',.05],['stbow',.05],['stcrown',.03]]});
+const TWB1=twK({n:'ผู้เฝ้าประตูหอคอย',lv:40,hp:20000,atk:145,exp:14000,jx:11000,el:'e',dv:'twgate',bk:'twgate',h:104,bx:22,rc:'formless',sa:null,dr:[['blue',1],['scape',.15],['fboots',.1],['smithc',.4],['c_twgate',.04]],mvp:[['blue',1],['frostblade',.08],['lbow',.08]]}),
+ TWB3=twK({n:'แม่ทัพหอคอยเพลิง',lv:95,hp:240000,atk:560,exp:150000,jx:120000,el:'f',dv:'twfurn',bk:'twfurn',h:112,bx:26,rc:'formless',dr:[['blue',1],['darmor',.08],['dboots',.08],['fcape',.1],['smithc',.7],['c_twfurn',.04]],mvp:[['blue',1],['dring',.08],['dhelm',.08],['dsword',.06],['istaff',.06],['dbow',.06]]}),
+ TWB4=twK({n:'จอมราชันหอคอยดารา',lv:125,hp:650000,atk:850,exp:420000,jx:330000,el:'h',dv:'twstar',bk:'twstar',h:130,bx:26,rc:'formless',dr:[['blue',1],['starmor',.06],['stcape',.07],['stboots',.07],['smithc',1],['c_twstar',.04]],mvp:[['blue',1],['stamulet',.07],['stsword',.05],['ststaff',.05],['stbow',.05],['stcrown',.03]]});
 ALBC=null;cardMob=null; /* the album and the card pictures look the new keepers up again */
 const TWT=[
 {id:'tower',lv:30,n:'ทรายและสุสาน',c:'#c8923a',b:TWB1,F:[['ทรายเดือด',[[8,3],[10,3]]],['สุสานหลอน',[[11,3],[12,4]]],['ฝูงวิญญาณ',[[13,4],[48,2]]],['สวนเห็ดราตรี',[[158,3],[159,2],[160,2]]],['ผู้เฝ้าประตู',[[TWB1,1],[13,2]]]],
