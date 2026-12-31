@@ -13,7 +13,7 @@ $('#chatIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Ente
 function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-W/2)/Z+cam.x,y:(e.clientY-r.top-H/2)/Z+cam.y}}
 let hold=false;
 cvOn('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=toWorld(e);hold=true;me.sweep=0;
- for(const n of NPCS)if(dist(p.x,p.y,n.x,n.y-26)<34){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}
+ for(const n of NPCS)if(dist(p.x,p.y,n.x,n.y-26)<34||wfHit(p,n)){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}
  if(TGR&&me.at&&mobs.get(me.at)&&mobs.get(me.at).t===TGR.ti&&p.x>=TGR.x0&&p.x<=TGR.x1&&p.y>=TGR.y0&&p.y<=TGR.y1){hold=false;mobInfo(TGR.ti);return}
  /* v0.99628: a tap on the body of a monster is for the monster, also with loot, a friend or me beside it, unless that is nearer to the finger */
  let best=null,bd=1e9,bo0=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,m.ry-T.r*(T.boss?2:1));if(d<T.r*(T.boss?2.2:1)+30&&d<bd){bd=d;best=m;bo0=d<=T.r*(T.boss?1.6:1)+8?d:1e9}}
