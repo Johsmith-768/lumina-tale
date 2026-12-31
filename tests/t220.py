@@ -12,7 +12,7 @@ async def main():
     A=await page2(ctx,errs,'A',sv('Johstar','kn',90,'roomGT',[],1000,jlv=50))
     await A.wait_for_timeout(1500);E=A.evaluate
     await E("()=>{__g.me.gm=1;__g.me.tut=0;window.__nyForce=null;localStorage.removeItem('lumina-nyprev');__g.gmUI()}");await A.wait_for_timeout(300)
-    n=await E("()=>document.querySelectorAll('[data-gma^=sk_]').length");ck(n==4,'all 4 skins listed automatically')
+    n=await E("()=>document.querySelectorAll('[data-gma^=sk_]').length");ck(n==17,'all skins listed automatically')
     el=await A.query_selector('[data-gma=nyprev]');await el.scroll_into_view_if_needed();await A.wait_for_timeout(200)
     bb=await el.bounding_box();await A.screenshot(path='/tmp/skn/gm28.png',clip={'x':0,'y':max(0,bb['y']-150),'width':390,'height':300})
     await A.click('[data-gma=nyprev]');await A.wait_for_timeout(200)
