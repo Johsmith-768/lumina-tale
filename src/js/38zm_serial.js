@@ -5,7 +5,7 @@ const SN={on:null,st:{},pr:new Map(),t:0,busy:0,full:0},SNR=/^LT[A-Z0-9]{6}$/;
 const snOn=()=>SN.on===1,snT=s=>'LT-'+s.slice(2),lgV=()=>tlOn()?snOn()?2:1:0;
 const snVal=x=>{const I=x&&IT[x.id];return!!I&&I.k==='eq'&&!I.nt&&((x.r|0)>=7||(Array.isArray(x.c)&&x.c.length>0)||rar(x.id)==='boss')};
 const snA=x=>snOn()&&x.sn?[x.sn]:[],snX=s=>typeof s==='string'&&SNR.test(s)?{sn:s}:{},snL=j=>{try{return JSON.parse(j).map(a=>a[5]).filter(s=>typeof s==='string'&&SNR.test(s))}catch(e){return[]}};
-async function snInit(){if(SN.on!==null||SN.ini||TL.on===null)return;if(!tlOn()){SN.on=0;return}SN.ini=1;try{await TL.api.get('uniq/LT000000');SN.on=1;NPCL.mkt[2]='ฝากขายไว้กับฉันสิ ไม่ต้องเฝ้าร้านเอง'}catch(e){if(/PERMISSION|denied|invalid_arg/i.test(String(e&&(e.code||e.message)||e))||(SN.tr=(SN.tr|0)+1)>8)SN.on=0}finally{SN.ini=0}}
+async function snInit(){if(SN.on!==null||SN.ini||TL.on===null)return;if(!tlOn()){SN.on=0;return}SN.ini=1;try{await TL.api.get('uniq/LT000000');SN.on=1;NPCL.mkt[2]='ฝากขายไว้กับข้าสิ ไม่ต้องเฝ้าร้านเอง'}catch(e){if(/PERMISSION|denied|invalid_arg/i.test(String(e&&(e.code||e.message)||e))||(SN.tr=(SN.tr|0)+1)>8)SN.on=0}finally{SN.ini=0}}
 /* may this piece leave my hands? '' = yes */
 function snWhy(x){if(!snOn()||(!snVal(x)&&!x.sn))return'';if(!x.sn)return SN.full>now()?'วันนี้ออกเลขประจำตัวครบ 100 ชิ้นแล้ว ลองใหม่พรุ่งนี้':'กำลังออกเลขประจำตัวให้ของชิ้นนี้ รอสักครู่แล้วลองใหม่';const s=SN.st[x.sn];return s==='ok'?'':s==='bad'?'เลขของชิ้นนี้เป็นของคนอื่นหรือซ้ำกัน แลกหรือขายไม่ได้':'กำลังตรวจเลขประจำตัว รอสักครู่แล้วลองใหม่'}
 const snAll=()=>[...me.inv,...STOR.inv],snKeep=x=>{if(me.inv.includes(x)){save(true);return true}if(STOR.inv.includes(x)){storSave();return true}return false};
