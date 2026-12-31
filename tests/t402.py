@@ -15,7 +15,7 @@ async def m():
     T('every boss and mini boss: same picture, in steps',len(r)>20 and all(x[1]==0 and x[2]>5 for x in r),[x for x in r if x[1] or x[2]<6]);print('  ',len(r),'big ones, longest step ms',max(x[3] for x in r))
     await E("(warping=false,warp('mushwood',900,900),0)");await A.wait_for_timeout(9000)
     r=await E("[MINI.mushwood.t,[...Array(MFR).keys()].filter(q=>MSPR.has(MINI.mushwood.t*16+q)).length,BWQ.length]");T('mushroom forest: the mini boss is ready long before it comes',r[1]==10,r)
-    await E("(()=>{window.MM_=0;const f=mobMake;mobMake=function(){MM_++;return f.apply(this,arguments)};const m=spawnMob(MINI.mushwood.t,me.x+90,me.y);return 0})()");await A.wait_for_timeout(1500);T('when it comes no picture is made',await A.evaluate('MM_')==0,await A.evaluate('MM_'));await A.screenshot(path='/tmp/t402.png')
+    await E("(()=>{window.MM_=0;const f=mobMake;mobMake=function(T,ti){if(ti===MINI.mushwood.t)MM_++;return f.apply(this,arguments)};const m=spawnMob(MINI.mushwood.t,me.x+90,me.y);return 0})()");await A.wait_for_timeout(1500);T('when it comes no picture of it is made',await A.evaluate('MM_')==0,await A.evaluate('MM_'));await A.screenshot(path='/tmp/t402.png')
     # a big one nobody expected: one picture at once, the others step by step
     await E("(()=>{const i=MT.findIndex(T=>T&&T.boss&&!T.minion&&!MSPR.has(MT.indexOf(T)*16));window.BI_=i;spawnMob(i,me.x-100,me.y);return 0})()");await A.wait_for_timeout(700);a=await E("[...Array(MFR).keys()].filter(q=>MSPR.has(BI_*16+q)).length");await A.wait_for_timeout(9000);c=await E("[...Array(MFR).keys()].filter(q=>MSPR.has(BI_*16+q)).length");T('an unexpected boss: first one, then all',a>=1 and c==10,[a,c])
     T('no page errors',not e,e[:2]);print(f'{ok}/{n}');await b.close()

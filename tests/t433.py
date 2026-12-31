@@ -66,7 +66,7 @@ async def main():
       T(lang+' grave face differs from the smile',await E("ssFace('berk')!==ssFace('berk2')&&ssFace('berk2').length>2000&&ssPicUrl('envoy').length>9000&&!BKST"))
       if lang=='en':T('no Thai left',not(q:=[t for t in txt if re.search('[ก-๙]',t)]),q[:3])
       else:
-        T('trees stay clear of the hole',await E("(genWorld(MAPS.forest),deco.filter(d=>dist(d.x,d.y,2300,1205)<150).length)")==0);await E("(genWorld(MAP),0)")
+        T('trees stay clear of the hole',await E("(genWorld(MAPS.forest),deco.filter(d=>hcIn(d.x,d.y,10)).length)")==0);await E("(genWorld(MAP),0)")
         T('bad values are cleaned',await E("(s=>{const a=Object.assign(JSON.parse(JSON.stringify(ser())),{rop:4095,fin:6});migrate(a);return a.rop+','+a.fin})()")=='0,0')
         T('saved',await E("[ser().rop,ser().fin].join()")=='4094,7',await E("ser().rop"));await E("(save(true),0)");await A.reload();await W(600);T('kept after a reload',await A.evaluate("()=>{const s=JSON.parse(localStorage.getItem('lumina-online-v2')).slots[0];return s.rop+','+s.fin}")=='4094,7')
         a=' '.join(txt);f='/home/claude/src/proj/private/tale1_words.txt';L=open(f).read().split() if os.path.exists(f) else [];T('checked against the private word list',not(q:=[w for w in L if w in a]),q)
