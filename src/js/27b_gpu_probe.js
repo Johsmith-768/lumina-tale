@@ -24,7 +24,7 @@ const GPF=[['ความละเอียด 1.44x',{lr:1.44}],['ความ�
 function gpFight(){const D=der(me),t=now();me.hp=D.mhp;me.sp=D.msp;let m=me.at&&mobs.get(me.at);if(!m||m.dead){m=nearestMob(900);if(m)me.at=m.id}if(!m)return false;if(t-(GP.ct||0)>900&&!me.cast&&!me.pend){GP.ct=t;const L=me.hot.slice(0,8).filter(h=>SKL[h]&&skCat(h)==='atk');if(L.length)try{useSk(L[GP.ci=((GP.ci||0)+1)%L.length])}catch(e){}}return true}
 /* cl: all kept poses are thrown away every second, so the cost of making them shows */
 function gpWalk(){if(!me||me.dead||!GP.p0)return;if(GP.cfg&&GP.cfg.cl&&now()-(GP.cl||0)>1000){GP.cl=now();for(const[k,F]of HFS)hDrop(HFS,k,F);HFB=0;HLD.clear();HMF=null}if(GP.ft&&gpFight())return;const[x,y]=GP.p0;if(GP.cfg&&GP.cfg.st){me.tx=me.x;me.ty=me.y;return}if(me.at)me.at=null;const a=Math.hypot(me.x-x,me.y-y)<60?0:Math.atan2(me.y-y,me.x-x)+.8;me.tx=cl(x+Math.cos(a)*230,80,WS-80);me.ty=cl(y+Math.sin(a)*230,80,WS-80)}
-const gpText=()=>'LUMINA-AB v'+VER+' | '+innerWidth+'x'+innerHeight+'@'+devicePixelRatio+' | gfx'+GFX+' | '+(MAP?MAP.id:'')+(GP.ft?' fight '+me.c:' walk')+' | '+smoGpu()+'\nbase '+GP.base.map((b,i)=>b.toFixed(1)+'/'+(GP.bst[i]||0).toFixed(0)).join(' ')+'\n'+GP.res.map(r=>[r[0],'fps '+r[1].toFixed(1)+' ('+r[2].toFixed(1)+')','long/min '+r[7].toFixed(0)+' ('+r[8].toFixed(0)+')','draw '+r[4].toFixed(1)].join(' | ')).join('\n');
+const gpText=()=>'LUMINA-AB v'+VER+' | '+innerWidth+'x'+innerHeight+'@'+devicePixelRatio+' | gfx'+GFX+' | '+(MAP?MAP.id:'')+(GP.ft?' fight '+me.c:' walk')+' | '+smoGpu()+' | shelf '+Math.round(HFB/1048576)+'/'+Math.round(HFMAX/1048576)+' MB '+HFS.size+' mem '+(navigator.deviceMemory||'?')+' '+(me&&me.eq.wing?'wings':'no wings')+' '+(me&&der(me).wt||'')+'\nnew/min '+(GP.bn||[]).join(' ')+'\nbase '+GP.base.map((b,i)=>b.toFixed(1)+'/'+(GP.bst[i]||0).toFixed(0)).join(' ')+'\n'+GP.res.map(r=>[r[0],'fps '+r[1].toFixed(1)+' ('+r[2].toFixed(1)+')','long/min '+r[7].toFixed(0)+' ('+r[8].toFixed(0)+')','draw '+r[4].toFixed(1),'new '+(r[9]||0).toFixed(0)].join(' | ')).join('\n');
 function gpuProbe(ft){if(GP.on||!me)return;GP.ft=ft===1?1:0;const GPC=GP.ft?GPF:GPW,MS=GP.ft?4000:3000;smoSave();GP.sm=[SMOD,SMOON];GP.p0=[me.x,me.y];GP.on=1;GP.ng=NOGLW;NOGLW=0;GP.fc=FPSC;FPSC=0;GP.res=[];GP.base=[];GP.bst=[];GP.lc=0;const CE=document.createElement;document.createElement=function(n){if(n==='canvas')GP.lc=performance.now();return CE.apply(this,arguments)};gpPanel(GP.ft?'กำลังทดสอบ… ตัวละครจะสู้เอง ไม่ต้องแตะจอ (~2 นาที)':'กำลังทดสอบ… ตัวละครจะเดินวนเอง ไม่ต้องแตะจอ (~2 นาที)');
  const seq=[];for(let i=0;i<GPC.length;i++){seq.push([-1,{}]);seq.push([i,GPC[i][1]])}
  let s=-1,t0=0,phase=0,cur=null;
@@ -32,9 +32,9 @@ function gpuProbe(ft){if(GP.on||!me)return;GP.ft=ft===1?1:0;const GPC=GP.ft?GPF:
  const tick=ts=>{if(!GP.on)return;FPSC=0;if(ts-(GP.wt||0)>150){GP.wt=ts;gpWalk()}
   if(s<0||(phase?ts-t0>MS:ts-t0>1000&&(ts-GP.lc>700||ts-t0>6000))){
    if(phase&&cur){const sec=(ts-t0)/1000,fps=GP.fr/sec,dr=GP.dn?GP.dr/GP.dn:0,ok=GP.fr?GP.ok*100/GP.fr:0;
-    const st=GP.st*60/sec;if(cur[0]<0){GP.base.push(fps);GP.bst.push(st)}else{const b=GP.base[GP.base.length-1]||fps;GP.res.push([GPC[cur[0]][0],fps,b,fps-b,dr,ok,GP.lt/sec,st,GP.bst[GP.bst.length-1]||0])}gpPanel()}
+    const st=GP.st*60/sec;if(cur[0]<0){GP.base.push(fps);(GP.bn=GP.base.length<2?[]:GP.bn).push(Math.round((HFN-GP.hn)*60/sec));GP.bst.push(st)}else{const b=GP.base[GP.base.length-1]||fps;GP.res.push([GPC[cur[0]][0],fps,b,fps-b,dr,ok,GP.lt/sec,st,GP.bst[GP.bst.length-1]||0,(HFN-GP.hn)*60/sec])}gpPanel()}
    if(phase||s<0){s++;phase=0;if(s>=seq.length){fin();return}cur=seq[s];GP.cfg=cur[1];gpSet(GP.cfg)}else phase=1;
-   t0=ts;GP.st=GP.fr=GP.ok=GP.dr=GP.dn=GP.lt=0;GP.last=ts}
+   t0=ts;GP.hn=HFN;GP.st=GP.fr=GP.ok=GP.dr=GP.dn=GP.lt=0;GP.last=ts}
   else{const d=ts-GP.last;GP.last=ts;if(phase){GP.fr++;if(d<20)GP.ok++;if(d>40)GP.st++}}
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}
