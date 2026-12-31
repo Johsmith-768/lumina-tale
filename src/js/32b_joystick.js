@@ -11,9 +11,9 @@ document.body.append(JOYR,JOYN);
 function joyDown(e){if(!JOYON||!me||me.dead||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;if(JS&&JS.on)return;JS={id:e.pointerId,x:e.clientX,y:e.clientY,on:false,dx:0,dy:0};
  try{if(!localStorage.getItem('lumina-joytip')){localStorage.setItem('lumina-joytip','1');setTimeout(()=>toast('เคล็ดลับ: แตะพื้นแล้วลาก = เดินแบบอนาล็อก (ปิดได้ใน ☰ → ตั้งค่า)'),500)}}catch(_){}}
 function joyMove(e){if(!JS||e.pointerId!==JS.id||!me)return false;const dx=e.clientX-JS.x,dy=e.clientY-JS.y,L=Math.hypot(dx,dy);
- if(!JS.on){if(L<12)return false;JS.on=true;hold=false;JOYR.style.left=JS.x+'px';JOYR.style.top=JS.y+'px';JOYR.style.display=JOYN.style.display='block';
-  if(me.cast){me.cast=null;toast('ยกเลิกการร่าย')}me.at=0;me.lk=0;me.npc=null;me.pick=0;me.pend='';me.mvCmd=0;me.melee=0;me.sweep=0}
+ if(!JS.on){if(L<(JS.hit?26:12))return false;/* v0.99628: a finger that slips a little on a monster still means the monster */JS.on=true;hold=false;JOYR.style.left=JS.x+'px';JOYR.style.top=JS.y+'px';JOYR.style.display=JOYN.style.display='block';
+  if(me.cast){me.cast=null;toast('ยกเลิกการร่าย')}/* v0.99628: the target stays, only the attack waits (like walking with the keys) */if(me.at)me.lk=1;me.npc=null;me.pick=0;me.pend='';me.mvCmd=0;me.melee=0;me.sweep=0}
  if(L>0){JS.dx=dx/L;JS.dy=dy/L}const k=L>48?48/L:1;JOYN.style.left=(JS.x+dx*k)+'px';JOYN.style.top=(JS.y+dy*k)+'px';return true}
-function joyUp(e){if(!JS||(e&&e.pointerId!==JS.id))return;if(JS.on&&me){me.tx=me.x;me.ty=me.y;if(JS.tg&&mobs.has(JS.tg)){me.at=JS.tg;me.lk=0}}JS=null;JOYR.style.display=JOYN.style.display='none'}
+function joyUp(e){if(!JS||(e&&e.pointerId!==JS.id))return;if(JS.on&&me){me.tx=me.x;me.ty=me.y;if(JS.tg&&mobs.has(JS.tg)&&me.at===JS.tg)me.lk=0}JS=null;JOYR.style.display=JOYN.style.display='none'}
 // a monster tapped with another finger while steering becomes the target once the joystick is released
-function joyTick(){if(JS&&JS.on&&me&&!me.dead){if(me.at){JS.tg=me.at;me.at=0}me.tx=me.x+JS.dx*80;me.ty=me.y+JS.dy*80}}
+function joyTick(){if(JS&&JS.on&&me&&!me.dead){if(me.at&&!me.lk){JS.tg=me.at;me.lk=1}me.tx=me.x+JS.dx*80;me.ty=me.y+JS.dy*80}}

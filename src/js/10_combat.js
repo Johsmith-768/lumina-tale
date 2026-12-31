@@ -191,7 +191,7 @@ function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me
  if(m&&!me.cast&&!(me.lk&&!me.pend)){const T=MT[m.t],ps=me.pend?SKL[me.pend]:null,rng=(ps&&ps.rng?ps.rng:D.rng)+T.r,d=dist(me.x,me.y,m.rx,m.ry);
   if(isCaster()&&!me.pend&&!me.melee&&me.ast&&me.ast.rc&&t>=me.acd){const ms=mainSpell();if(ms){if(me.sp>=SV(SKL[ms].sp,L(me,ms)))me.pend=ms;else if(t>(me.rcW||0)){me.rcW=t+8000;toast('SP ไม่พอร่ายต่อ — นั่งพักหรือกินยาฟ้า')}}}
   if(isCaster()&&!me.pend&&!me.melee){if(!me.mvCmd){me.tx=me.x;me.ty=me.y}me.f=m.rx<me.x?-1:1}
-  else if(d>rng){me.tx=m.rx;me.ty=m.ry}else{me.tx=me.x;me.ty=me.y;me.f=m.rx<me.x?-1:1;
+  else if(d>rng){if(!(JS&&JS.on)){me.tx=m.rx;me.ty=m.ry}}else{me.tx=me.x;me.ty=me.y;me.f=m.rx<me.x?-1:1;
    if(me.pend){if(t>=me.acd){const id=me.pend;me.pend='';if(me.sp>=SV(SKL[id].sp,L(me,id))){if(skReq(id))begin(id,m)}else toast('SP ไม่พอ')}}
    else if(t>=me.na&&t>=me.acd&&!overW()){basic(m);me.na=t+D.delay}}}
  if(me.pick){const it=gi.find(q=>q.k===me.pick);if(!it){me.pick=0;if(me.sweep)sweepNext()}else if(dist(me.x,me.y,it.x,it.y)<28){me.pick=0;me.tx=me.x;me.ty=me.y;if(!pickUp(it))(me.lsk||(me.lsk=new Set())).add(it.k);if(me.sweep)sweepNext()}else{me.tx=it.x;me.ty=it.y}}else if(me.sweep)me.sweep=0;

@@ -59,7 +59,7 @@
 
  /* ---------- user ---------- */
  const user={id:async()=>(await authReady).uid,
-  isOwner:async()=>{await authReady;if(ownerUid===null){try{const s=await rtdb.ref('config/owner').once('value');ownerUid=s.val()||''}catch(e){ownerUid=''}}return!!ownerUid&&ownerUid===authUser.uid},
+  isOwner:async()=>{await authReady;if(ownerUid===null){try{const s=await rtdb.ref('config/owner').once('value');ownerUid=s.val()||''}catch(e){throw e}}return!!ownerUid&&ownerUid===authUser.uid},
   can:async()=>true};
 
  /* ---------- db (documents) ---------- */

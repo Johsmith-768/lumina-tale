@@ -29,7 +29,7 @@ function slowSave(){if(GFX>0)gfxTo(0);toast('🐢 เครื่องวาด
 /* ---------- hair salon ---------- */
 let hairSel=null;
 function hairUI(n,msg){if(!hairSel)hairSel={hr:me.hr|0,hs:me.hs|0};const free=!me.hairFree,eo=hairEyeOnly(),cost=free||eo||ncHair()?0:3000;
- openDlg(n.n,`<p>"มาแปลงโฉมกันจ้า! ${free?'ครั้งแรกทำฟรี':ncHair()?'วันนี้ทำให้ฟรีหนึ่งครั้ง เพราะเราเป็นเพื่อนกัน':'ครั้งละ 3,000 z'}"</p><div style="display:flex;justify-content:center"><canvas id="hairPv" width="240" height="250" style="width:120px;height:125px"></canvas></div>
+ openDlg(n.n,`<p>"มาแปลงโฉมกันจ้า! ${free?'ครั้งแรกทำฟรี':ncHair()?'วันนี้ทำให้ฟรีหนึ่งครั้ง เพราะเราเป็นเพื่อนกัน':'ครั้งละ 3,000 z'}"</p>${tlBox()}<div style="display:flex;justify-content:center"><canvas id="hairPv" width="240" height="250" style="width:120px;height:125px"></canvas></div>
   <p class="note" style="margin:6px 0 4px">สีผม</p><div class="hairs">${HAIR.map((c,i)=>`<button data-hhr="${i}" class="${i===hairSel.hr?'on':''}" style="background:${c}" aria-label="สีผม ${i+1}"></button>`).join('')}</div>
   <p class="note" style="margin:8px 0 4px">ทรงผม</p><div class="sxStyles" style="display:flex;gap:6px">${['สั้น','ยาว','หางม้า','ชี้ฟู','มวย'].map((t,i)=>`<button data-hhs="${i}" class="${i===hairSel.hs%5?'on':''}" style="flex:1;min-height:32px;padding:0">${t}</button>`).join('')}</div>
   <p class="note" style="margin:8px 0 4px">ทรงตา · ฟรี</p><div class="sxStyles" style="display:flex;gap:6px">${EYN.map((t,i)=>`<button data-hes="${i}" class="${i===(hairSel.hs/5|0)?'on':''}" style="flex:1;min-height:32px;padding:0">${t}</button>`).join('')}</div>

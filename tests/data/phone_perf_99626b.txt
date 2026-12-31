@@ -1,0 +1,2 @@
+LUMINA-PERF v0.99626 0:25 (31 ธ.ค. 06:31) field only
+all fps59.1 p99 32 lg 2 mx 92.4 ; field|no 24s fps59.1 p99 31 lg/m 2.6 mx 92 draw 6.6 q100 mob41 ; min 59

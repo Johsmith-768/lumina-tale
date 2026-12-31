@@ -189,6 +189,7 @@ function drawIcon(I,id,S){S=S||2;const c=document.createElement('canvas');c.widt
  case'pot':{g.beginPath();g.moveTo(-4,-9);g.lineTo(-4,-4);g.bezierCurveTo(-14,-1,-14,14,0,14);g.bezierCurveTo(14,14,14,-1,4,-4);g.lineTo(4,-9);g.closePath();g.fillStyle='rgba(235,245,255,.55)';g.fill();g.lineWidth=1.3;g.strokeStyle=OL;g.stroke();g.save();g.clip();g.beginPath();g.rect(-14,0,28,16);shade(col,-10,0,10,14,0);g.restore();g.fillStyle='rgba(255,255,255,.6)';el(-5,4,2,4);el(-1,-6,1,2);rrp(-5.5,-14,11,6,2);shade('#a8743c',-5,-14,5,-8,1.1);break}
  case'wing':iconWing(I,V,col);break;
  case'gem':case'fang':iconEtc(I,V,col);break;
+ case'thread':{for(const[w,k]of[[4.6,'#3a4a78'],[2.8,'#dfe8ff'],[1,'#fff']]){g.beginPath();g.moveTo(-14,9);g.bezierCurveTo(-6,16,4,12,3,3);g.bezierCurveTo(2,-7,-11,-5,-8,3);g.bezierCurveTo(-5,11,10,5,14,-11);g.lineWidth=w;g.strokeStyle=k;g.stroke()}g.fillStyle='#fff';for(const[x,y,r]of[[8,-13,4.4],[-12,-7,3]]){g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()}break}
  case'dagger':case'sword':iconBlade(I,Object.assign({L:I.ic==='dagger'?17:25,W:6},V),I.c||'#e6ecf4');break;
  case'staff':iconStaff(I,V,I.c||'#ff8a3d');break;
  case'bow':iconBow(I,Object.assign({v:'simple'},V),I.c||'#8a5a2b');break;

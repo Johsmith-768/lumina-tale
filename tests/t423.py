@@ -31,11 +31,11 @@ async def main():
     await E("(me.hot=['ars'],me.sk.ars=10,0)");
     T('hot skill with a cast → casting is on the list',await E("!SKL.ars.cast||hWcast()"))
     J=await E("(()=>{const o=meO(now());WFLY=1;const a=hWlist(me.c,o).map(q=>q[0]);WFLY=0;const b=hWlist(me.c,o).map(q=>q[0]);WFLY=0;return[a,b]})()");T('winged: flying, not walking','f' in J[0] and 'w' not in J[0]);T('no wings: walking','w' in J[1] and 'f' not in J[1])
-    await E("(HWS=0,0)");k=0
+    await E("(mobs.clear=()=>{},0)");await W(300);k=0
     for i in range(80):
         await W(500)
         if await E("HWJ.length>0&&HWI>=HWJ.length"):k=1;break
-    T('standing quietly: the whole list gets done',k,await E("[HWI,HWJ.length]"));T('shelf not over its limit',await E("HFB<=HFMAX"))
+    T('near monsters: the whole list gets done',k,await E("[HWI,HWJ.length]"));T('shelf not over its limit',await E("HFB<=HFMAX"))
     r=await E("(()=>{const n=HFN,o0=me.atkA,t=now();for(let i=0;i<15;i++){me.atkA=t-15-i*30;g.save();HMT=0;const o=meO(t);o.h3P=null;drawPlayer(o,me.x,me.y,t,true);g.restore()}me.atkA=0;return HFN-n})()");T('first blow: nothing left to draw',r<=2,r)
     T('no signature mark left behind',await E("SIGT.size<=2"));T('no page errors',not e,e[:2]);print(f'{ok}/{ok+bad}');await b.close()
 asyncio.run(main())
