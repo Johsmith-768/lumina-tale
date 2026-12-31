@@ -1,0 +1,24 @@
+LUMINA-PERF v0.99643 8:56 | 360x748@3 | cpu8 | ram8 | Qualcomm  Adreno (TM) 616 | Chrome 159 | gfx2 | fps60 | 28>40
+all {"fps":57.2,"p99":37,"lg":134,"mx":267.7,"c":{"เตรียมภาพ":33,"พื้น:จัดลำดับ":6,"การ์ดจอ/อื่น":59,"ลอจิก":4,"พื้น:ผืนดิน":4,"วัตถุ":5,"พื้น:ของบนพื้น":1,"สคริปต์ IdleRequestCallback@1413899":3,"สคริปต์ DIV#bar.onclick@1517619":1,"สคริปต์ DOMWebSocket.onmessage":1,"พื้น:วงเตือน":4,"พื้น:ดอกไม้":1,"สคริปต์ icFill":10,"UI":1,"สคริปต์ setTimeout":1}}
+dungeon|in 4s fps43.7 p99 72 lg/m 82.8 mx 101 draw 10 rest 12.9 parts 1/1.4/2.6/2.1/0.1/2.7 q100 lock0 mob18 pl0 {"การ์ดจอ/อื่น":4,"เตรียมภาพ":2}
+field|no 13s fps52.4 p99 60 lg/m 71.2 mx 103 draw 9.9 rest 9.2 parts 0.9/2.5/2.6/0.8/0.1/2.9 q87.4 lock0 mob38 pl0 {"เตรียมภาพ":12,"การ์ดจอ/อื่น":3}
+forest|ui 10s fps54.8 p99 72 lg/m 74.5 mx 114 draw 5.2 rest 13.1 parts 0.6/1.1/1.7/1/0.7/0.1 q92.1 lock0 mob22 pl0 {"การ์ดจอ/อื่น":2,"สคริปต์ icFill":10,"UI":1}
+field|in 10s fps49.4 p99 55 lg/m 49.1 mx 268 draw 10.3 rest 10 parts 1/2/4/0.8/0.2/2.2 q100 lock0 mob38 pl0 {"เตรียมภาพ":2,"พื้น:จัดลำดับ":1,"การ์ดจอ/อื่น":4,"ลอจิก":1}
+dungeon|ui 3s fps56.3 p99 58 lg/m 52.2 mx 140 draw 3.5 rest 14.3 parts 0.5/0.5/1/0.8/0.5/0.1 q100 lock0 mob19 pl0 {"การ์ดจอ/อื่น":3}
+forest|in 4s fps51.2 p99 42 lg/m 29.4 mx 82 draw 10 rest 9.5 parts 0.8/2.1/3.2/1.2/0.1/2.5 q72 lock0 mob19 pl0 {"การ์ดจอ/อื่น":1,"พื้น:ของบนพื้น":1}
+forest|ft 16s fps52.9 p99 43 lg/m 25.5 mx 78 draw 8.8 rest 10.1 parts 1/2.2/3.2/1.6/0.3/0.3 q95.2 lock0 mob21 pl0 {"ลอจิก":2,"การ์ดจอ/อื่น":4,"วัตถุ":1}
+desert|no 7s fps57.2 p99 49 lg/m 26.4 mx 85 draw 7.3 rest 10.1 parts 0.9/1.4/2.1/0.5/0/2.4 q100 lock0 mob18 pl0 {"การ์ดจอ/อื่น":2,"วัตถุ":1}
+icecastle|ft 20s fps58.4 p99 35 lg/m 18.4 mx 66 draw 6.5 rest 10.7 parts 1/1.3/2.7/0.7/0.2/0.5 q100 lock0 mob19 pl0 {"การ์ดจอ/อื่น":4,"พื้น:จัดลำดับ":1,"สคริปต์ setTimeout":1}
+forest|no 308s fps57.8 p99 34 lg/m 7.6 mx 133 draw 8.2 rest 9.1 parts 0.7/2.1/3.3/1.8/0.1/0.2 q95.3 lock0 mob22 pl0 {"พื้น:จัดลำดับ":4,"การ์ดจอ/อื่น":25,"สคริปต์ IdleRequestCallback@1413899":3,"สคริปต์ DIV#bar.onclick@1517619":1,"สคริปต์ DOMWebSocket.onmessage":1,"พื้น:วงเตือน":4,"พื้น:ดอกไม้":1}
+dungeon|ft 23s fps57.7 p99 36 lg/m 5.2 mx 62 draw 6.7 rest 10.6 parts 0.9/1/2.2/1.7/0.2/0.6 q100 lock0 mob17 pl0 {"การ์ดจอ/อื่น":1,"วัตถุ":1}
+icecastle|in 5s fps57.8 p99 36 lg/m 0 mx 50 draw 8.2 rest 9.1 parts 0.8/1.4/3.1/0.5/0/2.2 q100 lock0 mob19 pl0 {}
+dungeon|no 72s fps59.5 p99 22 lg/m 2.5 mx 95 draw 5.1 rest 11.7 parts 0.9/0.9/1.7/1.3/0/0.1 q100 lock0 mob19 pl0 {"การ์ดจอ/อื่น":3}
+icecastle|no 24s fps59.5 p99 25 lg/m 2.5 mx 51 draw 5.6 rest 11.2 parts 0.9/1.3/2.7/0.5/0/0.1 q100 lock0 mob19 pl0 {"วัตถุ":1}
+desert|in 5s fps59.1 p99 28 lg/m 0 mx 39 draw 6.8 rest 10.1 parts 0.9/1.6/1.6/0.4/0/2.3 q100 lock0 mob18 pl0 {}
+worst 268,14,field|in,การ์ดจอ/อื่น,402 ; 264,245,forest|cv,เตรียมภาพ,11 ; 221,211,icecastle|cv,พื้น:ผืนดิน,352 ; 179,65,dungeon|cv,การ์ดจอ/อื่น,433 ; 160,151,forest|cv,พื้น:ผืนดิน,11 ; 140,10,dungeon|ui,การ์ดจอ/อื่น,535 ; 133,12,forest|no,การ์ดจอ/อื่น,248 ; 126,9,forest|no,สคริปต์ DIV#bar.onclick@1517619,231 ; 124,116,dungeon|cv,เตรียมภาพ,434 ; 116,107,dungeon|cv,พื้น:ผืนดิน,433 ; 114,7,forest|ui,สคริปต์ icFill,231 ; 112,14,forest|no,การ์ดจอ/อื่น,256
+gpu [{"t":1798304079298,"v":"0.9.9945","m":"starfall","x":2570,"y":2570,"gfx":2,"dpr":1,"ms":66,"s":[0.8,23.5,41.6,0.4,0],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 59 > 10 > back"},{"t":1798304394460,"v":"0.9.9945","m":"starfall","x":2298,"y":2570,"gfx":2,"dpr":1,"ms":67,"s":[0.9,22.2,43.2,0.5,0],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 82 > 10 > back"},{"t":1798304523365,"v":"0.9.9945","m":"starfall","x":842,"y":2309,"gfx":2,"dpr":1,"ms":58,"s":[1.2,30.9,23.7,1,1],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"light 51 > 11 > back"},{"t":1798304642611,"v":"0.9.9945","m":"starfall","x":884,"y":2519,"gfx":2,"dpr":1,"ms":47,"s":[1.1,20,25.8,0.5,0],"c":{"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"?"},{"t":1798545566823,"v":"0.99625","m":"starfall","x":1104,"y":801,"gfx":2,"dpr":2,"ms":49,"s":[1.8,1,45.4,0.6,0],"c":{"f1":[0,0,0.5,0.1],"fill":0,"pat":0,"cpu":0,"gpu":0},"g":"Qualcomm  Adreno (TM) 616","r":"chip ok","w":"จัดลำดับ 0"}]
+win {"wolf":[3,1],"?":[0,0],"inv":[6,12],"rim":[2,0],"stor":[3,4],"finn":[2,1],"gmt":[2,2]}
+sharp [[0,100,0],[6,72,1],[66,100,0],[248,72,1],[256,100,0]]
+pose chip 0/0 3.75/42
+snd {"s":{"day_forest":[2,2900,254,399],"forest_d":[2,1928,54,385],"wolf":[0,0,758,51],"night_forest":[1,3149,30,540],"forest_n":[1,483,56,362],"tune_icecastle":[1,975,53,436],"icecastle":[1,1997,32,393],"day_town":[1,889,67,413],"town_d":[1,1953,33,380],"tune_desert":[1,1084,118,398],"desert":[1,1939,22,388],"tune_dungeon":[1,1088,23,501],"dungeon":[1,1939,46,400]},"e":{},"mb":54}
+min 56,59,59,57,55,56,56,57,59

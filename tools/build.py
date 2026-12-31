@@ -9,8 +9,14 @@ s=''.join(open(D+'/src/'+f,newline='').read() for f in O)
 s=re.sub(r'/\*@json:([\w/.-]+)\*/\{\}',lambda m:json.dumps(json.load(open(D+'/src/'+m.group(1),encoding='utf-8')),ensure_ascii=False,separators=(',',':')),s)
 # @ICH@ = a number for the item pictures: changes only when a file that draws them (or an item table) changes, so phones keep the pictures over releases
 import hashlib
-ICF=['js/13_draw_chars.js','js/23_item_icons.js','js/25h_plain_looks.js','js/25i_credit.js','js/25t_gear_art.js','js/27_flight_frame.js','js/31b_smith.js','js/38zp_mats.js','data/items.json']
-s=s.replace('@ICH@',hashlib.md5(b''.join(open(D+'/src/'+f,'rb').read() for f in ICF)).hexdigest()[:10])
+ICF=['js/13_draw_chars.js','js/23_item_icons.js','js/25h_plain_looks.js','js/25i_credit.js','js/25t_gear_art.js','js/27_flight_frame.js','js/31b_smith.js','js/38zp_mats.js']
+# v0.99644: of the frame file only its first part draws gear; items need no place here, every kept picture carries a number of its item (icSig)
+def icPart(f):
+    b=open(D+'/src/'+f,'rb').read()
+    if '27_flight' in f:
+        k=b.index(b'const RAR=');b=b[:k]
+    return b
+s=s.replace('@ICH@',hashlib.md5(b''.join(icPart(f) for f in ICF)).hexdigest()[:10])
 if '--check' in sys.argv:
     ok=open(D+'/index.html',newline='').read()==s;print('same' if ok else 'DIFFERENT');sys.exit(0 if ok else 1)
 open(D+'/index.html','w',newline='').write(s);print('built index.html',len(s.encode()),'bytes from',len(O),'files')
