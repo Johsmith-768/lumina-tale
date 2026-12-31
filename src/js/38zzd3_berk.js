@@ -1,6 +1,6 @@
 /* ===== v0.99636 Berk's vegetable patch, on the grass behind the adventurer guild (field map, north of the fence). He sits on a log beside the greatsword that carries his beans.
    Level 12+: he tells its story once with a keepsake (a full-screen tale, player of 38zzd2), then again from his window or the story page. me.tal bit 1 (value 2) = known.
-   data/tale2.json: p = the two pictures, s = [town picture, w, h, x, y from his feet]. While the salon's small story needs red bark, he gives it himself too (ssHas / ssTalk). ===== */
+   data/tale2.json: p = the two pictures. While the salon's small story needs red bark, he gives it himself too (ssHas / ssTalk). ===== */
 const BKD=/*@json:data/tale2.json*/{},BKN='ดาบที่กลายเป็นที่ค้ำต้นถั่ว',BKLV=12;
 const BKT={n:BKN,I:BKD.p,S:[{p:0},[1,'สมัยก่อน แค่เห็นเงาดาบเล่มนี้ ศัตรูทั้งกองทัพก็วิ่งหนีกระเจิงแล้ว'],[1,'แต่ดูตอนนี้สิ มีผีเสื้อมาเกาะที่ด้ามดาบด้วย ฮ่าๆๆ'],[1,'เจ้าคงคิดว่าข้าแก่จนเลอะเลือนไปแล้วใช่ไหม ที่เอาอาวุธคู่กายมาทำแบบนี้'],
  {c:[['ข้าว่ามันเหมาะกับเจ้าดีนะ','ฮ่าๆ เจ้าพูดถูกใจข้ามาก! มันเกิดมาเพื่อค้ำจุนชีวิต ไม่ใช่เพื่อทำลายชีวิต!'],['ถ้ามีศัตรูบุกมา เจ้าจะทำยังไง','ข้าก็แค่ถอนมันขึ้นมาจากดิน แต่ข้าอยากให้ถั่วพวกนี้ได้โตจนแก่เฒ่า โดยที่ข้าไม่ต้องแตะด้ามดาบอีกเลย']]},
@@ -8,14 +8,37 @@ const BKT={n:BKN,I:BKD.p,S:[{p:0},[1,'สมัยก่อน แค่เห�
  {p:0},[1,'ทั้งชีวิตของข้ามีแต่เสียงตะโกน เสียงเหล็กกระทบกัน ข้าเคยคิดว่าชัยชนะคือทุกสิ่งทุกอย่าง'],[1,'แต่พอมาอยู่ที่นี่ ได้ตื่นเช้ามารดน้ำผัก วาดแผนที่เงียบๆ ตอนบ่าย และกินซุปถั่วร้อนๆ ตอนเย็น'],[1,'ชีวิตง่ายๆ แค่นี้แหละ คือชัยชนะที่ยิ่งใหญ่ที่สุดในชีวิตข้าแล้ว'],
  [0,'เขายื่นปากกาขนนกเปื้อนดินมาให้'],[1,'เอ้า รับไปสิ นักเดินทาง วันไหนเหนื่อยกับการต่อสู้แล้ว แวะมานั่งจิบชาข้างแปลงผักของข้าได้เสมอนะ']]};
 const bkKnown=()=>!!me&&!!((me.tal|0)&2),bkNew=()=>!!me&&!bkKnown()&&me.lv>=BKLV&&!(me.tut&&me.tut<=5);
-NPC.push({n:'เบิร์ก',k:'berk',x:1800,y:1140,c:'kn',hair:'#d8d8de',hs:7,mo:'sb',wt:'none',skn:'job0'});
+NPC.push({n:'เบิร์ก',k:'berk',x:1800,y:1140,c:'kn',hair:'#eceef6',hs:0,wt:'none',skn:'n_berk'});
 NPCL.berk=['ข้าแค่เลี้ยวผิด… เมื่อสิบปีก่อน','ถั่วปีนี้ฝักงามดีนะ','นั่งก่อนสิ ชายังร้อนอยู่'];TMI.berk='🌱';
-/* the picture is one image; trees and bushes of the map keep clear of it */
-const BKI=new Image();BKI.src='data:image/webp;base64,'+BKD.s[0];
+/* ---- the figure: the same as every townsman (look n_berk), always smiling, a cup of tea in his hand; sword, beans and log in the same line style ---- */
+SKN.n_berk={ir:'#4a78a8',p:{b:'#f6efe2',b2:'#7a5236',tr:'#e8c05a',lg:'#4a4a72',bt:'#5a3a28',sl:'#f6efe2'},back(){},
+ torso(t){const s=nSw(t);nF('#4a4a72',-8.6,-14,[-9.4,-5.6],[-1,-6],[0,-11],[1,-6],[9.4,-5.6],[8.6,-14]);nBody('#f6efe2',9.4,-13);nL('rgba(120,90,70,.5)',.5,[[0,-33,0,-20]]);
+  for(const k of[-1,1])nF('#8a5e3e',k*9,-32.6,[k*4.6,-33.4,k*3.2,-29],[k*2.6,-14],[k*4.2,-10.6],[k*10.2,-12]);for(const k of[-1,1])nL('#e8c89a',.55,[[k*3.5,-29,k*3.3,-13]]);
+  nBelt('#5a3622',9.7,-17,'#f0c04a');nF('#b04a42',-5.6,-33.6,[0,-30.4,5.6,-33.6],[5.2,-30],[0,-27.2,-5.2,-30]);nF('#c85a4e',3,-30.6,[6.4,-27,5,-23],[2.8,-25.4,1.6,-29]);nArm('#f6efe2','#d8c4a4',1)},
+ head(t){/* beard, moustache, brows, swept hair */
+  {g.fillStyle='#ffdcc2';g.beginPath();g.ellipse(-1.5,-41,3.9,4.7,0,0,7);g.fill();g.beginPath();g.ellipse(5.9,-41,3.5,4.7,0,0,7);g.fill();g.lineCap='round';g.lineWidth=1.3;g.strokeStyle='#3a2430';for(const x of[-1.6,5.8]){g.beginPath();g.moveTo(x-2.4,-39.4);g.quadraticCurveTo(x,-43,x+2.4,-39.4);g.stroke()}}
+  g.fillStyle='rgba(240,110,100,.35)';el(-4.6,-37.4,1.9,1.1);el(9,-37.4,1.4,1);
+  nL('rgba(150,90,70,.6)',.5,[[-6.6,-41.4,-5.2,-40.6],[-6.6,-39.6,-5.3,-39.6]]);
+  nF('#f4f5fb',-9.6,-41,[-11.4,-32,-7,-28],[-6,-24.6],[-3.6,-25.8],[-1.4,-21.4],[1.2,-23.6],[4,-21],[5.8,-24.6],[8.8,-24.4],[9.4,-28],[12.2,-32.4,11.2,-41],[9.6,-36.2,7,-35],[2,-33.4,-3.4,-34.8],[-7.4,-36,-9.6,-41]);
+  nL('rgba(130,134,170,.6)',.5,[[-6,-34,-5.2,-27.6],[-2,-32.4,-1.2,-24],[2.6,-32.2,3.4,-23.6],[6.6,-33.6,7,-27]]);
+  nP(.6,-33.6,[2.6,-32.4,4.8,-33.6],[2.8,-30.4,.6,-33.6]);g.fillStyle='#a8434a';g.fill();
+  nF('#ffffff',2.4,-36.6,[-.8,-38.6,-3.2,-36],[-5.4,-34.4,-7,-35.4],[-5.4,-31.4,-1.6,-32.4],[.8,-33,2.4,-34.4],[4,-33,6.4,-32.6],[9.4,-32,10.6,-35.8],[9,-34.6,7.4,-36],[5.4,-38.6,2.4,-36.6]);
+  for(const[a,b,k]of[[-1.9,-43.7,1],[6.3,-43.7,-1]])nF('#ffffff',a-3.6,b+(k>0?1.4:.6),[a,b-3.6,a+3.6,b+(k>0?.6:1.4)],[a+3,b+1.9],[a,b-.8,a-3,b+1.9]);
+  /* tea */g.save();g.translate(9,-25.6);nF('#ffffff',-4.4,-4.4,[4.4,-4.4],[4.2,2.4,1.8,3.6],[-1.8,3.6],[-4.2,2.4,-4.4,-4.4]);nL('#5a86d0',1,[[-4,-1.6,4,-1.6]]);g.strokeStyle='#2a2438';g.lineWidth=1.9;g.beginPath();g.arc(4.8,-.9,2.1,-1.4,1.5);g.stroke();g.strokeStyle='#fff';g.lineWidth=.9;g.stroke();g.fillStyle='#9a6238';el(0,-4.4,3.7,1);g.restore()}};
+const bkLeaf=(x,y,a,l,w,c)=>{g.save();g.translate(x,y);g.rotate(a);nF(c||'#7cc452',0,0,[w,-l*.4,0,-l],[-w,-l*.4,0,0]);nL('rgba(235,255,190,.75)',.5,[[0,-1,0,-l*.8]]);g.restore()};
+/* the sword in the soil, its point at 0,0 */
+const bkSword=()=>{nF('#8a5a3c',-34,1,[-30,-7,-4,-7],[24,-7.4,31,0],[30,7,0,7.6],[-32,7.4,-34,1]);nL('rgba(50,24,16,.35)',1,[[-27,1.4,26,1],[-20,4.6,18,4.6]]);
+ for(const x of[-25,22]){for(let i=0;i<5;i++)bkLeaf(x,1,-1.1+i*.55,9,4.4,i%2?'#8ed25e':'#a8e074')}nF('#ff9a48',-15.4,0,[-12.6,-2,-9.8,0],[-11,4.4,-12.6,6.6],[-14.2,4.4,-15.4,0]);for(const a of[-.5,0,.5])bkLeaf(-12.6,-1,a,6,1.8);
+ g.save();g.rotate(-.06);nF('#dfe6f2',-5.6,-62,[5.6,-62],[5,-10],[0,0],[-5,-10]);nF('#a9b4cc',-1.5,-60,[1.5,-60],[1.2,-8],[0,-4],[-1.2,-8]);g.fillStyle='rgba(255,255,255,.85)';g.fillRect(-4.6,-60,1.1,46);nF('#f0c04a',-14.6,-67.4,[-9,-63.4,0,-64.6],[9,-63.4,14.6,-67.4],[13,-60.4,6,-60],[-6,-60],[-13,-60.4,-14.6,-67.4]);cP(-2,-79,4,13,1.4);cF('#7a4c30',-2,-79,2,-66);nL('#e8c89a',.8,[[-2,-69,2,-70.6],[-2,-72,2,-73.6],[-2,-75,2,-76.6]]);nC('#f0c04a',0,-81,3.6);nC('#c8404c',0,-81,1.6);nC('#c8404c',0,-63,1.6);
+ /* the vine: behind-free single line, leaves, pods, flowers */const p=[[2,0]];for(let i=1;i<=8;i++)p.push([(i%2?9.6:-9.6),-i*7.6+3.6,(i%2?6.4:-6.4),-i*7.6]);const L=()=>{g.beginPath();g.moveTo(...p[0]);for(let i=1;i<p.length;i++)g.quadraticCurveTo(...p[i])};g.lineCap=g.lineJoin='round';L();g.lineWidth=3;g.strokeStyle='#1f4a30';g.stroke();L();g.lineWidth=1.5;g.strokeStyle='#8ed25e';g.stroke();
+ for(let i=1;i<=8;i++){const s=i%2?1:-1,y=-i*7.6;bkLeaf(s*6,y,s*(1.05+(i%3)*.2),10.6,4.6,i%3?'#7cc452':'#9ad868');if(i===2||i===5||i===7)for(const d of[0,3]){nP(s*(7+d),y+1,[s*(11+d),y+5,s*(8.4+d),y+13],[s*(5+d),y+7,s*(7+d),y+1]);g.fillStyle='#b4ea7a';g.fill();g.lineWidth=.7;g.strokeStyle='#2a5a30';g.stroke()}if(i===3||i===6||i===8){for(const[c,q]of[['#6a4a8a',.55],['#f6e8ff',0]]){g.fillStyle=c;for(let k=0;k<5;k++){const a=k*1.257;g.beginPath();g.arc(s*8+Math.cos(a)*2.2,y-2+Math.sin(a)*2.2,1.8+q,0,7);g.fill()}}g.fillStyle='#ffd65e';el(s*8,y-2,1.3,1.3)}}g.restore()};
+const bkLog=()=>{cP(-20,-13,40,13,5);cF('#9a6a44',-20,-13,20,0);nL('rgba(60,30,18,.4)',.7,[[-11,-9,16,-9],[-9,-4,14,-4.4]]);g.save();g.translate(-18,-6.5);g.beginPath();g.ellipse(0,0,3.6,6.6,0,0,7);cF('#e8c08c',-4,-7,4,7);g.strokeStyle='rgba(120,70,40,.7)';g.lineWidth=.6;g.beginPath();g.ellipse(0,0,1.8,3.6,0,0,7);g.stroke();g.restore()};
+const bkMan=t=>{const O={f:1,wk:0,mv:false,sit:true,hair:'#eceef6',hs:0,skn:'n_berk',wt:'none',atkA:-1e9,x:0},ns=NOSH;NOSH=1;g.save();bkLog();g.translate(1,-10);g.scale(1.12,1.12);drawChar0('kn',O,t);for(const x of[-5.4,4.6]){cP(x-2.6,-4,5.4,8.6,1.8);cF('#4a4a72',x-2.6,-4,x+2.8,5);cP(x-3.2,3,7,6.4,2);cF('#5a3a28',x-3,3,x+4,9);nL('#c89a6a',.8,[[x-2.8,4.4,x+3.4,4.4]])}g.restore();NOSH=ns};
+const bkAll=()=>{g.fillStyle='rgba(20,24,40,.24)';el(-46,3,36,7);el(1,1,23,6);g.save();g.translate(-46,0);bkSword();g.restore();bkMan(900)};
+/* drawn once and kept (tsBake); trees and bushes of the map keep clear of it */
 {const N=NPC[NPC.length-1],G0=genWorld;genWorld=function(M){G0(M);if(M.id!=='field')return;const out=d=>!(d.x>N.x-135&&d.x<N.x+75&&d.y>N.y-70&&d.y<N.y+110);for(const L of[deco,flw])for(let i=L.length-1;i>=0;i--)if(!out(L[i]))L.splice(i,1)};
- const D0=drawNpcBody;drawNpcBody=function(n,t){if(n.k!=='berk'){D0(n,t);return}g.fillStyle='rgba(30,30,50,.22)';el(BKD.s[3]+BKD.s[1]/2,1,BKD.s[1]/2+3,7);if(BKI.complete&&BKI.naturalWidth)g.drawImage(BKI,BKD.s[3],BKD.s[4],BKD.s[1],BKD.s[2]);
-  if(GFX>0){g.save();g.lineCap='round';for(let i=0;i<2;i++){const p=((t/2600+i*.5)%1),x=11+Math.sin(p*7+i*2)*1.6;g.globalAlpha=.55*Math.sin(p*Math.PI);g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(x,-33-p*13);g.quadraticCurveTo(x+2.4,-36-p*13,x,-39-p*13);g.stroke()}g.restore()}};
- const P0=winPor;winPor=function(n){if(!n||n.k!=='berk'){P0(n);return}const cv=$('#nwPor');if(!cv)return;const go=()=>{const z=BKI.naturalWidth/BKD.s[1];cv.getContext('2d').drawImage(BKI,(-24-BKD.s[3])*z,(-63-BKD.s[4])*z,48*z,48*z,0,0,186,186)};if(BKI.complete&&BKI.naturalWidth)go();else BKI.addEventListener('load',go,{once:true})}}
+ const D0=drawNpcBody;drawNpcBody=function(n,t){if(n.k!=='berk'){D0(n,t);return}const e=tsBake('berk',-90,-92,128,106,bkAll);if(!e)return;tsImg(e,0,0);
+  if(GFX>0){g.save();g.lineCap='round';for(let i=0;i<2;i++){const p=((t/2600+i*.5)%1),x=11.5+Math.sin(p*7+i*2)*1.4;g.globalAlpha=.55*Math.sin(p*Math.PI);g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();g.moveTo(x,-33-p*13);g.quadraticCurveTo(x+2.4,-36-p*13,x,-39-p*13);g.stroke()}g.restore()}};}
 /* keepsake: a feather pen with earth on it */
 MATI.berk_quill=()=>{g.save();g.rotate(.62);const P=(p,f,w)=>{g.beginPath();p.forEach((a,i)=>i?(a.length>2?g.quadraticCurveTo(...a):g.lineTo(...a)):g.moveTo(...a));g.closePath();g.fillStyle=f;g.fill();if(w){g.lineWidth=w;g.lineJoin='round';g.strokeStyle='#2a3350';g.stroke()}};
  P([[-1.3,17],[-1.6,4],[1.6,4],[1.3,17],[0,21]],'#e8c88a',1.3);P([[0,7],[-9,3,-8,-7],[-7,-17,1,-22],[8,-14,7.4,-5],[7,3,0,7]],'#f4f7ff',1.6);P([[0,6],[6,2,6.4,-5],[7,-13,1.4,-20]],'#b9c8ea');P([[-7.6,-3],[-5,-4.4],[-8,-7.4]],'#2a3350');

@@ -119,7 +119,7 @@ function ssRootFr(n,tt,S,q){const c=rcv(Math.ceil(112*S),Math.ceil(148*S)),y=c.g
 const ssSay=n=>me&&(me.sx|0)>=5&&MAP&&MAP.id==='field'&&n.k!=='stor'&&R()<.16?'วันนี้แดดดีนะ':'';
 /* ---- pictures of the old book: 800 x 880 units, painted at .65 when first shown ---- */
 let ssPic=null;function ssPics(){if(ssPic)return ssPic;const LN='#1b2233',W0=800,H0=880,K=9,KR=6.5,QS=.65,GY=760;
-const LOOK={berk:{c:'kn',hair:'#d8d8de',hs:7,wt:'none',mo:'sb',skn:'job0'},baker:{c:'mr',hair:'#a86a3a',hs:10,wt:'none'},envoy:{c:'mr',hair:'#aeb4c4',hs:5,wt:'none'}};
+const LOOK={berk:{c:'kn',hair:'#eceef6',hs:0,wt:'none',skn:'n_berk'},baker:{c:'mr',hair:'#a86a3a',hs:10,wt:'none'},envoy:{c:'mr',hair:'#aeb4c4',hs:5,wt:'none'}};
 /* clothes of the two who have no house in town */
 const pt=(x,P,f,w)=>{x.beginPath();P.forEach((p,i)=>i?(p.length>2?x.quadraticCurveTo(...p):x.lineTo(...p)):x.moveTo(...p));x.closePath();x.fillStyle=f;x.fill();if(w!==0){x.lineWidth=w||1.3;x.strokeStyle=LN;x.lineJoin='round';x.stroke()}};
 const EXT={baker:x=>{pt(x,[[-5,-30],[11,-30],[13,-8],[4,-5,-6,-8]],'#fffaf0');pt(x,[[-3,-20],[9,-20],[9,-13],[3,-11,-3,-13]],'#f0e2c8',.8);pt(x,[[-13,-55],[-20,-66,-8,-69],[0,-77,9,-70],[21,-68,15,-55],[1,-51,-13,-55]],'#ffffff');pt(x,[[-13,-57],[1,-53,15,-57],[15,-52],[1,-48,-13,-52]],'#ffe3b0',.9)},
