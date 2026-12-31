@@ -9,6 +9,7 @@ js/02_data.js
 js/03_data_extra.js
 js/04_inventory.js
 js/05_state_maps_save.js
+js/05b_cloud.js
 js/06_gm_bots.js
 js/07_audio_ui.js
 js/08_vfx.js

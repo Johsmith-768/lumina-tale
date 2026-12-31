@@ -95,7 +95,7 @@ const SNK='lumina-snap';
 function snapAll(){try{const a=JSON.parse(localStorage.getItem(SNK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.code==='string'):[]}catch(e){return[]}}
 const snapKey=d=>String(d.fid||'')+'|'+String(d.n||'');
 function snapTake(d,force){if(!d||d.gm||!valid(d))return false;const t=Date.now(),k=snapKey(d);let a=snapAll();const mine=a.filter(x=>x.k===k),last=mine[mine.length-1];
- if(!force&&last&&t-last.t<600000)return false;if(last&&(d.lv|0)<(last.lv|0))return false;let code;try{code=bakEnc(d)}catch(e){return false}
+ if(!force&&last&&t-last.t<600000)return false;if(force!==2&&last&&(d.lv|0)<(last.lv|0))return false;let code;try{code=bakEnc(d)}catch(e){return false}
  a.push({k,n:clip(String(d.n||'?'),16),lv:d.lv|0,z:d.z|0,c:d.c,t,code});const per={};a=a.reverse().filter(x=>((per[x.k]=(per[x.k]|0)+1)<=3)).reverse().slice(-12);
  for(let i=0;i<4;i++){try{localStorage.setItem(SNK,JSON.stringify(a));return true}catch(e){a.shift()}}return false}
 function snapHtml(inGame){const a=snapAll();if(!a.length)return'';return`<h4>จุดสำรองอัตโนมัติ</h4><p class="tip">เกมเก็บให้เองทุก 10 นาทีที่เล่น ตัวละ 3 จุด อยู่ในเครื่องนี้</p>${a.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="sn"><div><b>${esc(x.n)} · Lv ${x.lv}</b><small>${esc(ago(x.t))} · ${(x.z|0).toLocaleString()} z</small></div>${inGame?'':`<button type="button" class="sec" data-bk="snap" data-si="${i}">กู้จุดนี้</button>`}</div>`).join('')}`}
@@ -109,13 +109,6 @@ async function cloudSave(d,force){if(!cloud.db||cloud.ro||!me||KICKED)return;con
 async function gmAsk(user,ms){let r=null;try{r=await Promise.race([Promise.resolve(user.isOwner()),new Promise(f=>setTimeout(()=>f(null),ms))])}catch(e){}
  if(typeof r==='boolean'){const was=!!cloud.gm;cloud.gm=r;if(was!==r&&cloud.ready){if(!me)renderSlots();else{hudT=0;if(r)toast('🛠️ เครื่องมือเจ้าของเกมพร้อมแล้ว')}}return}
  cloud.gmN=(cloud.gmN|0)+1;if(cloud.gmN<40)setTimeout(()=>gmAsk(user,12000),Math.min(30000,2000*cloud.gmN))}
-async function cloudLoad(){const late=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
- const pair=await Promise.race([Promise.all([dbP,userP]),late(8000)]);const db=pair&&pair[0],user=pair&&pair[1];
- if(db&&user){let id=null;try{id=await Promise.race([user.id(),late(5000)])}catch(e){}
-  if(id){try{const w=await user.can('data.write');if(w===false)cloud.ro=true}catch(e){}await gmAsk(user,5000);
-   try{const snap=await Promise.race([db.collection('data/users/'+id).get(),late(8000)]);
-    if(snap){cloud.db=db;cloud.uid=id;for(const d of snap.docs){if(d.id==='gm'){const v=d.data();if(v&&v.gm&&(+v.ts||0)>(gmSave?+gmSave.ts||0:0)){gmSave=v;try{localStorage.setItem(GMK,JSON.stringify(v))}catch(e){}}continue}if(d.id==='dead'){const v=d.data();if(v&&Array.isArray(v.l)){for(const f of v.l)if(typeof f==='string'&&!DEAD.includes(f))DEAD.push(f);try{localStorage.setItem(DEADK,JSON.stringify(DEAD.slice(-200)))}catch(e){}}continue}if(d.id==='stor'){const v=d.data();if(v&&(+v.ts||0)>STOR.ts){STOR=storClean(v);try{localStorage.setItem(STK,JSON.stringify(STOR))}catch(e){}}continue}const m=/^s(\d{1,2})$/.exec(d.id);if(!m||+m[1]>=NSLOT)continue;const v=d.data(),i=+m[1];if(v&&(+v.ts||0)>(slots[i]?+slots[i].ts||0:0))slots[i]=v}writeLocal()}}catch(e){}}}
- cloud.ready=true;banWatch();if(!valid(slots[selSlot])){const i=slots.findIndex(valid);if(i>=0)selSlot=i}renderSlots()}
 const HOTDEF=['i:red','i:orange','i:blue'];
 const ZMAX=2e9,QMAX=30000;let SANE=[];
 function skCap(s){const c=s.c;if(c==='nv')return 9;const t=isThird(c)?3:isSecond(c)?2:1;return 49*(t-1)+Math.max(0,(s.jlv|0)-1)+2}
