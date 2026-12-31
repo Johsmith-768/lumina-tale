@@ -22,7 +22,8 @@ async def main():
       T(m+': one cover, at most 1.2 s after the first frame (and one frame)',len(R)==1 and R[0]['ms']<(1900 if r==4 else 1500),R)
       T(m+': every big one has a picture',R[0]['first']==0 or r>1,R)
     await c.send('Emulation.setCPUThrottlingRate',{'rate':1})
-    T('icons of the bag are ready',not await E("icAhead()"));T('asking makes nothing',await E("(()=>{const x=me.inv[me.inv.length-1].id;delete iconU[x];const r=icAhead();return r===true&&!iconU[x]})()"))
+    await W(7000)# v0.99647: the rest is made while standing still
+    print('   left',await E("me.inv.filter(x=>x&&IT[x.id]&&!iconU[x.id]).length"));T('icons of the bag are ready',not await E("icAhead()"));T('asking makes nothing',await E("(()=>{const x=me.inv[me.inv.length-1].id;delete iconU[x];const r=icAhead();return r===true&&!iconU[x]})()"))
     await E("(invUI(),0)");await W(1200);T('the bag shows them all',await A.evaluate("()=>document.querySelectorAll('#dlg img[src*=\"#ic=\"]').length")==0);await E("(closeDlg(),0)")
     T('a big one far away waits while you walk',await E("(()=>{me.mv=1;const j=['b',-5,1,0],r=bigFar(j);return r})()"));T('one near you does not',await E("(()=>{const m=[...mobs.values()][0];if(!m)return true;const q=[m.rx,m.ry];m.rx=me.x+300;m.ry=me.y;const r=bigFar(['b',m.t,1,0]);[m.rx,m.ry]=q;return !r})()"))
     await E("(me.mv=0,me.at=0,me.tx=me.x,me.ty=me.y,0)");await W(3000);T('and when you stand still',await E("(()=>{me.mv=0;me.at=0;ENT.e=1;const m=[...mobs.values()][0];return !m||!bigFar(['b',m.t,1,0])})()"));

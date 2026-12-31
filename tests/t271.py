@@ -37,7 +37,7 @@ async def main():
       out.push([id,G.lookHv(me),!!G.HMZ[G.lookHv(me)],G.HVS.includes(G.lookHv(me))])}return out}""")
     ck(len(r)>=10 and all(x[2] and x[3] for x in r),'%d full helmets: own look + network key'%len(r))
     # ---- t242 stat-99 bonuses
-    r=await E("""()=>{const G=__g,me=G.me,st0=Object.assign({},me.st);me.st={str:98,agi:1,vit:1,int:1,dex:1,luk:1};me._eb=null;const a=G.der(me);me.st.str=99;me._eb=null;const b=G.der(me);me.st=st0;me._eb=null;return [a.atk,b.atk,G.x99({st:{str:99}}).str]}""")
+    r=await E("""()=>{const G=__g,me=G.me,st0=Object.assign({},me.st);me.st={str:98,agi:1,vit:1,int:1,dex:1,luk:1};me._eb=null;const a=G.der(me);me.st.str=99;const l0=me.lim;me.lim=[];G.limAuto({str:98});me._eb=null;const b=G.der(me);me.st=st0;me.lim=l0;me._eb=null;return [a.atk,b.atk,G.x99({st:{str:99}}).str]}""")
     ck(r[1]>r[0]*1.04 and r[2],'STR 99 gives the +5% ATK bonus '+str(r))
     # ---- t247 LUK 99 drop chance ×1.1
     r=await E("""()=>{const G=__g,me=G.me,st0=Object.assign({},me.st);let got=0,got99=0;const sv=G.dropItem;__g['(window.__dc=0,dropItem=function(){window.__dc++},1)'];const T={dr:[['red',.2]]};
