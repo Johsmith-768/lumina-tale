@@ -8,7 +8,7 @@ exec(head+'''
     for P in(A,B):await till(lambda:E(P,'GU.on===1&&SN.on===1&&G2.on===1'),20)
     chk(await E(A,'G2.on')==1 and await E(B,'G2.on')==1,'round 2 is in use')
     await wr('guilds/g1',{'info':{'n':'จันทร์','k':'จันทร์','cr':'shield|6|9|half|moon|8','ld':'uA','t':now()-30*D,'op':True},'x':950,'m':{'uA':mem(4,'อารี'),'uB':mem(1,'บีม'),'uX':mem(1,'เงา')}});await wr('glist/g1',{'n':'จันทร์','cr':'shield|6|9|half|moon|8','c':3,'t':now(),'ld':'อารี','op':True});await wr('gname/จันทร์','g1')
-    for P,u in((A,'uA'),(B,'uB')):await wr('guser/'+u,{'g':'g1'});await E(P,"(GU.g='g1',guWatch(),0)")
+    for P,u in((A,'uA'),(B,'uB')):await wr('guser/'+u,{'g':'g1'});await E(P,"(GU.s.g='g1',me.gx='g1',guPick(),0)")
     chk(await till(lambda:E(A,'!!guMe()')) and await till(lambda:E(B,'guR()===1')),'both in the guild')
     op=lambda P,t:E(P,"(guildUI(),GU.tab='%s',GU.ed=0,guildUI(),0)"%t);idle=lambda P:till(lambda:E(P,"!G2.busy&&!G2.ld&&!(me.gsp||[]).length"),15)
     async def tap(P,s):

@@ -1,5 +1,5 @@
 /* ---------- player ---------- */
-function newChar(n,hr,code){return Object.assign(newChar0(n,hr,code),{tut:1})}
+function newChar(n,hr,code){return Object.assign(newChar0(n,hr,code),{tut:1,gx:'-'})}
 function newChar0(n,hr,code){const w={u:uid(),id:'dagger',q:1,r:0,c:[]},a={u:uid(),id:'cotton',q:1,r:0,c:[]};return{n,c:'nv',lv:1,exp:0,jlv:1,jexp:0,skp:0,sk:{aid:1},hot:['aid','i:red'],hr,st:{str:5,agi:5,vit:5,int:5,dex:5,luk:5},free:3,z:100,inv:[w,a,{u:uid(),id:'red',q:5},{u:uid(),id:'bfly',q:1}],eq:{weapon:w.u,armor:a.u},code,ts:Date.now()}}
 const SESS={id:uid(),t0:0};let KICKED=false;
 function sessClaim(){SESS.t0=Date.now();try{localStorage.setItem('lumina-sess',JSON.stringify({id:SESS.id,t0:SESS.t0}))}catch(e){}}
