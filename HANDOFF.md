@@ -61,7 +61,7 @@ The owner writes Thai → **always reply in Thai**.
 - **Owner phone log 0.99617 (28 ธ.ค.):** sounds fine (0 failed, avg 55 FPS); the hold on new things is over.
 - Artifact files since v0.99612: index.html (dist.html) + snd/*.mp3 (from src/snd; a republish keeps them, send them again only when one changes). A changed sound gets a new number in its file name (town_d-2.mp3) and in 38zzg.
 - Version numbering (owner 20 ธ.ค.): after v0.9.92 the next releases are v0.9.921, v0.9.922, v0.9.923 … (one step per "ทำเลย"). VER is display-only (string compare in tests still works: '0.9.921'>'0.9.92'). Script names tools/apply_09921.py etc.
-- Live: v0.99639, artifact version `1798707022-71d3`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, tests/, HANDOFF.md, handoff/).
+- Live: v0.99640, artifact version `1798709721-c05c`. GitHub Johsmith-768/lumina-tale (push on every "ทำเลย"; repo holds online index.html, src/, tools/, tests/, HANDOFF.md, handoff/).
 - Firebase: database.rules.json of v0.9.9917 was published by the owner on 25 Dec 2026; guild on the real database waits for the owner's check (wishlist 37b).
 - **Version numbers (owner, 24 ธ.ค.):** the version after 0.9.991 is **0.9.9910**, then 0.9.9911, 0.9.9912 … (+1 on the last number). Do not go to 0.9.992 or 1.0 unless the owner says so.
 - Source of truth = `src/` (page/*.html, js/*.js, data/*.json, order.txt). Patches: tools/apply_09XX.py via tools/srcpatch.py (`rep(old,new,n)`, `done()` rebuilds index.html). Never restore src from a snapshot after adding files.

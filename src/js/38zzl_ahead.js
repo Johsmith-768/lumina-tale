@@ -29,3 +29,15 @@ const pahGate=()=>{let b=null,bd=900;for(const p of MAP.portals||[]){const d=dis
 function pahMobs(){if(MSPR.size>=230||ENT.on||MAP.tower)return;const to=pahGate();if(!to||BWS.has('G'+to))return;BWS.add('G'+to);const S=new Set();for(const b of MAPS[to].bands||[])for(const q of b.t||[])if(MT[q[0]]&&!mobBig(MT[q[0]]))S.add(q[0]);const A=[...S].map(ti=>['b',ti,0,0]);BWQ.splice(BWQ.length&&BGJ?1:0,0,...A);/* one of each kind first, before what is left of this map */for(let q=1;q<MFR;q++)for(const ti of S)BWQ.push(['b',ti,q,0])}
 /* leaving: what is ready goes along, also when it is not everything */
 {const S0=dcSwap;dcSwap=function(){const N=PAHN;PAHN=null;if(N&&N.D&&N.to===MAP.id&&GRDN>2&&N.key===dcKey(N.to,N.X)){const i=DCO.findIndex(o=>o.id===N.to);if(i<0)DCO.push({id:N.to,k:N.key,D:N.D});else if(DCO[i].k===N.key)DCO[i].D=Object.assign(N.D,DCO[i].D);else DCO[i]={id:N.to,k:N.key,D:N.D}}S0()}}
+/* ===== v0.99640 who draws a new pose of the character: the processor (way 0, since v0.9.9960) or the graphics chip (way 1)?
+   The owner's phone answered differently at different times: 27 Dec processor 0 long frames a minute, chip 450; 29 and 31 Dec (three logs) processor 315-686, chip 0-45. So the game watches: after a frame that made a pose, was one of the next three longer than 40 ms?
+   10 samples by the processor with 30 % long ones -> 12 samples by the chip; the better way stays, is watched on, and is remembered on this device per class. */
+const HPW={key:'',w:0,s:[[0,0],[0,0]],try:0,lock:0,left:0,mx:0,last:0};
+const hpRate=w=>HPW.s[w][0]?HPW.s[w][1]/HPW.s[w][0]:0,poseTxt=()=>`pose ${HGPU?'chip':'cpu'} ${HPW.s.map(q=>q[1]+'/'+q[0]).join(' ')}`;
+function hpSet(w,keep){HPW.w=w;HGPU=w;HPW.left=0;if(keep)try{localStorage.setItem('lumina-pose',JSON.stringify({c:me.c,w}))}catch(e){}}
+function pahPose(dt){if(!me)return;const P=HPW,made=HPM;HPM=0;if(P.key!==me.c){P.key=me.c;P.s=[[0,0],[0,0]];P.try=P.lock=0;let w=0;try{const o=JSON.parse(localStorage.getItem('lumina-pose')||'null');if(o&&o.c===me.c&&o.w===1)w=1}catch(e){}hpSet(w)}
+ if(GP.on&&GP.cfg&&GP.cfg.cl){HGPU=0;P.left=0;return}if(HGPU!==P.w)HGPU=P.w;if(ENT.on||document.hidden||dt>600){P.left=0;return}
+ if(P.left>0){P.mx=Math.max(P.mx,dt);if(--P.left===0){const q=P.s[P.w];q[0]++;if(P.mx>40)q[1]++;if(q[0]>=60){q[0]/=2;q[1]/=2}hpThink()}}if(made&&P.left<=0){P.left=3;P.mx=0}}
+function hpThink(){const P=HPW,[a,b]=P.s,q=P.s[P.w];if(now()<P.lock)return;if(P.w===0){if(a[0]>=10&&hpRate(0)>=.3&&b[0]<12){P.try=1;hpSet(1)}return}
+ if(q[0]<12)return;if(a[0]<1){if(hpRate(1)>=.3){/* remembered, but bad today */hpSet(0,1)}return}if(hpRate(1)<=hpRate(0)*.75){if(P.try){P.try=0;hpSet(1,1)}}else{P.try=0;P.lock=now()+300000;P.s=[[0,0],[0,0]];hpSet(0,1)}}
+{const W0=propWarm;propWarm=function(){const t=performance.now(),d=t-HPW.last;HPW.last=t;try{pahPose(d)}catch(e){}W0()}}

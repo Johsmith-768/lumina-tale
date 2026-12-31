@@ -1,0 +1,5 @@
+LUMINA-AB v0.99638 | 360x748@3 | gfx2 | volcano fight gx | Qualcomm Adreno (TM) 616 | shelf 13/42 MB 84 mem 8 wings katar  (31 Dec 2026 16:15)
+new/min 60 30 0 0 0 210 240 195
+base 56.2/60 58.4/30 58.9/0 59.2/0 58.2/0 52.9/120 50.9/195 50.9/180
+1.44x 56.9 (56.2) 60 (60) 5.7 new 75 | 1x 54.9 (58.4) 60 (30) 6.5 new 90 | no effects 56.9 (58.9) 30 (0) 5.1 new 15 | no HUD 59.4 (59.2) 0 (0) 5.9 new 0
+forget poses: new edge 26.6 (58.2) 686 (0) 24.7 new 895 | old edge 56.4 (52.9) 0 (120) 7.1 new 899 | 1x 29.2 (50.9) 659 (195) 21.6 new 734 | all off 56.2 (50.9) 15 (180) 5.9 new 120

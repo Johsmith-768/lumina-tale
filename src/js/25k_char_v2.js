@@ -72,7 +72,7 @@ const cpuCx=new WeakMap(),isCpu=q=>{let v=cpuCx.get(q);if(v===undefined){v=0;try
 /* v0.9.9960 the edge below scale 4, by numbers. Phone tests: at 1x (where no edge is made) a fight had 30-60 long frames a minute, from 1.2x up 100-250, however many pixels: every new pose sent three layers to and fro on the graphics chip about 20 times.
    Now the body is drawn by the processor and its alpha is read once: hardened (a^8, so soft glows get no edge), widened by q to the sides, then up and down, as the layers did it. Same picture */
 const EDL=new Uint8Array(256);for(let i=0;i<256;i++){let v=i;for(let k=0;k<7;k++)v=Math.round(v*i/255);EDL[i]=v}
-let EDO=0;/* 1 = the old way with layers, for the test in the owner's menu */
+let HGPU=0,HPM=0;/* HGPU 1 = poses are drawn by the graphics chip (chosen by pahPose, 38zzl); HPM = one was made in this frame */let EDO=0;/* 1 = the old way with layers, for the test in the owner's menu */
 const EDB={n:0,h:null,v:null,im:null};
 function edgeNum(a,b,bx,by,w,h,q){const s=a.getImageData(bx,by,w,h).data,n=w*h;if(EDB.n<n){EDB.n=n;EDB.h=new Uint8Array(n);EDB.v=new Uint8Array(n)}if(!EDB.im||EDB.im.width!==w||EDB.im.height!==h)EDB.im=b.createImageData(w,h);
  const H=EDB.h,V=EDB.v,I=new Uint32Array(EDB.im.data.buffer),mix=(m,l,r)=>{const x=255-m;return 255-Math.round(x*x*(255-l)*(255-r)/16581375)};
@@ -84,7 +84,7 @@ const drawCharBase=drawChar0;
 drawChar0=function(c,o,t){const t0=V2T;V2T=t||0;if(V2||SHM||!(GFX>0)){try{return drawCharBase(c,o,t)}finally{V2T=t0}}
  const og=g,M=og.getTransform(),S=Math.hypot(M.a,M.b);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of[[-75,-142],[75,-142],[-75,42],[75,42]]){const X=M.a*x+M.c*y+M.e,Y=M.b*x+M.d*y+M.f;x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
  x0=Math.floor(x0);y0=Math.floor(y0);const w=Math.ceil(x1-x0),h=Math.ceil(y1-y0);if(!(S>=.8)||w>1500||h>1800){try{return drawCharBase(c,o,t)}finally{V2T=t0}}
- const cp=S<4&&!EDO||isCpu(og)?'c':S>=4?'p':'g',kx=w>320||h>400?'x':'',A=cv2C(cp+'A'+kx,w,h),a=A.x,oe=EMLG,ex=EMX,ey=EMY;
+ const cp=S<4&&!EDO&&!HGPU||isCpu(og)?'c':S>=4?'p':'g',kx=w>320||h>400?'x':'',A=cv2C(cp+'A'+kx,w,h),a=A.x,oe=EMLG,ex=EMX,ey=EMY;
  a.save();a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,w+1,h+1);a.setTransform(M.a,M.b,M.c,M.d,M.e-x0,M.f-y0);
  if(og===main){EMLG=a;EMX=x0;EMY=y0}else if(og===EMLG){EMLG=a;EMX=ex+x0;EMY=ey+y0}
  const fq=CV2Q=[];g=a;V2=1;let bad=null;try{drawCharBase(c,o,t)}catch(e){bad=e}finally{V2=0;CV2Q=null;V2T=t0;g=og;EMLG=oe;EMX=ex;EMY=ey}

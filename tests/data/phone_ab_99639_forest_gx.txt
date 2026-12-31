@@ -1,0 +1,11 @@
+LUMINA-AB v0.99639 | 360x748@3 | gfx2 | forest fight gx | Qualcomm  Adreno (TM) 616 | shelf 24/42 MB 158 mem 8 wings katar
+new/min 210 0 0 0 0 420 209 195
+base 45.5/240 58.2/0 59.7/0 58.2/0 58.7/0 44.2/360 51.7/194 52.0/180
+ความละเอียด 1.44x | fps 54.0 (45.5) | long/min 75 (240) | draw 7.9 | new 45
+ความละเอียด 1x | fps 56.7 (58.2) | long/min 0 (0) | draw 7.5 | new 0
+ไม่มีเอฟเฟกต์ | fps 58.7 (59.7) | long/min 0 (0) | draw 7.0 | new 0
+ซ่อน HUD | fps 58.7 (58.2) | long/min 15 (0) | draw 7.1 | new 0
+ลืมท่า ขอบใหม่ | fps 41.3 (58.7) | long/min 373 (0) | draw 14.6 | new 612
+ลืมท่า ขอบเดิม | fps 52.5 (44.2) | long/min 45 (360) | draw 8.9 | new 734
+ลืมท่า 1x | fps 21.5 (51.7) | long/min 555 (194) | draw 28.9 | new 614
+ปิดทั้งหมด | fps 54.7 (52.0) | long/min 60 (180) | draw 8.2 | new 180
