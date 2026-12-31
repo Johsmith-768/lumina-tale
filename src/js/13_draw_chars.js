@@ -380,7 +380,7 @@ function poseOf0(o,t,wt,c){if(!t)return null;const P={};
 let PCOFF=0,PCB=2,PCBY=0;try{PCOFF=localStorage.getItem('lumina-nopc')==='1'?1:0}catch(e){}
 const PC=new Map(),PCMAX=40*1024*1024,PCWF=8,PCIF=12,PCIP=640*Math.PI*2,PCK='\u0001pc';
 function pcLook(c,o){return c+'|'+(o.hair||'')+'|'+(o.hs|0)+'|'+(o.hv||'')+'|'+(o.hrf|0)+'|'+(o.wt||'')+'|'+(o.ws||'')+'|'+(o.wr|0)+'|'+(o.we||'')+'|'+(o.sd||'')+'|'+(o.ar|0)+'|'+(o.ey||'')+'|'+(o.gy||'')+'|'+(o.mo||'')+'|'+(o.skn||'')+'|'+(o.skh?1:0)+'|'+(Array.isArray(o.ax)?o.ax.join(','):'')+'|'+GFX+'|'+RIMON}
-function pcState(c,o,t){if(PCOFF||g!==main||o.dead||o.sit||o.castP!=null||o.__w||WFLY||(WEV[o.ey]))return null;
+function pcState(c,o,t){if(PCOFF||g!==main||o.dead||o.sit||o.castP!=null||o.__w||WFLY||(WEV[o.ey]))return null;if(me&&(o.name||o.n)===me.n&&!window.__nojob&&GFX>0)return null;/* v0.99648 mine come from the shelf that is filled in steps (38zzn) */
  if(o.atkA&&t-o.atkA<460)return null;if(o.chT&&t-o.chT<1050)return null;if(o.huT&&t-o.huT<400)return null;if(o.emo&&o.et&&t-o.et<3000)return null;if(chLv(o)>=7)return null;
  if(o.mv){const p=(((+o.wk||0)%6.2832)+6.2832)%6.2832;return{w:1,i:Math.min(PCWF-1,p/6.2832*PCWF|0),st:0}}
  let st=1;if(o.ws&&isSig(o.ws)&&wt0(c,o)!=='none'){const k=sigKey(o);if(SIGT.has(k)){const q=(t-SIGT.get(k)-600)/350;if(q>0&&q<1)return null;st=q>=1?1:0}}

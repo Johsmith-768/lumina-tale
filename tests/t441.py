@@ -25,6 +25,9 @@ async def main():
     r=await E(r"""(()=>{const c=document.createElement('canvas');c.width=420;c.height=420;const x=c.getContext('2d',{willReadFrequently:true}),og=g,R={};g=x;try{for(const k of['neon','void','rbR','rbB','neon','void','rbR','rbB']){const t0=performance.now();for(let i=0;i<40;i++){x.setTransform(3,0,0,3,210,330);drawChar0('kn',{f:1,wk:i*.3,mv:true,hair:'#345',hs:1,name:'y',wt:'sword',skn:k,sd:k[0]==='r'?'O5':'k5',atkA:-1e9},4e6+i*16)}R[k]=+((performance.now()-t0)/40).toFixed(2)}}finally{g=og}return R})()""");print('   ms a picture',r);T('a picture costs less than 1.7 times the older skins',max(r['rbR'],r['rbB'])<1.7*max(r['neon'],r['void']),r)
     await E("(warp('field',1560,1720),0)");await A.wait_for_timeout(3500);await A.screenshot(path='/tmp/o/rbgame.png')
     await A.evaluate("()=>{const G=__g;G.me.mv=1;G.me.tx=1700;G.me.ty=1780}");await A.wait_for_timeout(1500)
+    for i in range(25):# v0.99648 the shelf is filled in steps; first until nothing is left
+      await A.wait_for_timeout(2000)
+      if await E('HWJ.length>0&&HWI>=HWJ.length&&!PJ.J'):break
     n0=await E("HFN");await A.wait_for_timeout(9000);n1=await E("HFN");await A.wait_for_timeout(5000);n2=await E("HFN");print('   pictures made',n0,n1,n2);T('standing still, the kept pictures are used again',n2-n1<8,[n0,n1,n2])
     T('no page errors',not e,e[:2]);print(f'{ok}/{ok+bad}');await b.close()
 asyncio.run(main())
