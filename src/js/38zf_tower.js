@@ -41,6 +41,7 @@ Object.assign(NMOB,{twgate:(t,ph)=>at(0,0,0,.84,.84,()=>gate(t,ph)),twfurn:(t,ph
    furnace: the anchor hammer leaves a burning lane · pulls everybody towards its fire, then blows · fire in front, from the third phase behind too
    sovereign: a cross of light, then the cross between · stars in a row after a player · moon phases: ring, middle, ring */
 Object.assign(BZK,{gwall:{s:'l',m:1.7,c:'235,170,90'},anchor:{s:'l',m:2,c:'255,120,50'}});
+const TKP={},BFX2={};/* phase starts and looks of blows added later (38zzk) */
 const TKX={twgate:['ประตูหมุน! ยืนชิดตัวจึงรอด','โกรธแล้ว! หมุนเสร็จกระทืบต่อ'],twfurn:['เตาเดือด! พื้นลุกเป็นวง หาช่องว่าง','โกรธแล้ว! พ่นไฟหน้าและหลัง'],twstar:['จันทร์เปลี่ยนดวง! สลับเข้าออกให้ทัน','โกรธแล้ว! ดาวไล่ล่าสองคน']};
 const TKA={
  twgate(m,t,k,ph,v,pick){

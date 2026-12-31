@@ -9,7 +9,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':360,'height':748},device_scale_factor=2,locale='th-TH')
     A=await page(ctx,e,'x',sv('t','rk',120,'main',[],9000,50,{'basic':9}));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q);W=A.wait_for_timeout
-    await E("(me.tut=9,me.gm=1,me.god=1,GFX=2,warping=false,0)");r=await E("MT.filter(T=>TKA[T.bk]).map(T=>[T.bk,T.lv])");T('three keepers, own moves',sorted(x[0] for x in r)==['twfurn','twgate','twstar'],r);T('the first keeper of old stays',await E("MT[TWB].bk==='knight'"))
+    await E("(me.tut=9,me.gm=1,me.god=1,GFX=2,warping=false,0)");r=await E("MT.filter(T=>TKA[T.bk]&&T.bk.startsWith('tw')).map(T=>[T.bk,T.lv])");T('three keepers, own moves',sorted(x[0] for x in r)==['twfurn','twgate','twstar'],r);T('the first keeper of old stays',await E("MT[TWB].bk==='knight'"))
     import os;os.makedirs('/tmp/o',exist_ok=True)
     for bk,mp in(('twgate','tower'),('twfurn','tower3'),('twstar','tower4')):
       await E(f"(closeDlg(),warping=false,setMap('{mp}'),TW={{r:'t',f:0,s:9,t:now()+1e9}},me.x=me.tx=700,me.y=me.ty=760,mobs.clear(),lev.length=0,0)");await W(500)

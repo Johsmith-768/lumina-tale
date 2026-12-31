@@ -166,3 +166,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99630 (31 ธ.ค.): katar swings 128 -> 48 pictures, made ahead, no live drawing while walking into a swing; shelf 36 MB on 4 GB phones; A/B log with shelf and new pictures. t427 6/6, t425 16/16, t426 24/24, t423 20/20, t421 38/38, fuzz 0 errors. Artifact 1798679007-23cf.
 - v0.99631 (31 ธ.ค.): fight sounds, 89 clips in one 356 KB file, new/classic setting. t428 15/15, t411 19/19, t413 18/18, t349 148, t425-t427, fuzz 0 errors. Artifact 1798679735-50d6.
 - v0.99632 (31 ธ.ค.): tower keepers fight in their own way, 12 new achievements, link preview picture. t429 10/10, t344 43/43, t345 13/13, t313 11/11, t204, t211, t428, fuzz 0 errors. Artifact 1798681059-aba5.
+- v0.99633 (31 ธ.ค.): big bosses for forest 30, desert 38, mushwood 48, canyon 72 with own moves, cards, a calm end. t430 22/22, t429 10/10, t345 13/13, t313 11/11, t416, t428, fuzz 2x 0 errors. Artifact 1798682716-2067.
