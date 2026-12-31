@@ -25,12 +25,12 @@ function showChat(peer,pr){{const by=(others.get(peer)||{}).by||(lobOthers.get(p
  if(em){if(o){o.emo=em;o.et=now()}logAdd(`<span class="c">* <b>${nm}</b>${far} ${esc(em)}</span>`)}else{const msg=clip(pr.ch[1],70);if(o){o.bub=msg;o.bt=now()}logAdd(`<span class="c"><b>${nm}</b>${far}: ${esc(msg)}</span>`)}}
 function lobTick(){if(!lob||!me)return;const t=now();if(t<lobT&&cs===lobCs)return;lobT=t+1000;lobCs=cs;const D=der(me);
  lob.presence({jt:me.jt,n:me.n,c:me.c,lv:me.lv,jl:me.jlv,map:MAP.id,hp:Math.ceil(me.hp),mhp:D.mhp,dead:me.dead?1:0,gm:me.gm?1:0,gd:me.gd?me.gd.id:'',ah:AH.s===2?1:0,ch:myChat}).catch(()=>{})}
-const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7';document.body.appendChild(fadeEl);
+const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7;display:flex;align-items:center;justify-content:center;color:#c9d4f2;font-size:15px';document.body.appendChild(fadeEl);
 /* v0.9.9933 ENT.on = the cover is closed and pictures are being made as fast as possible (bWarmTick, propWarm); need = jobs of monsters near you still waiting */
-const ENT={on:0,t0:0,n:0,need:0};
-function entBegin(){glyWarm();ENT.on=1;ENT.t0=performance.now();ENT.n=0;ENT.need=0;const k=ENT.t0;setTimeout(()=>{if(ENT.on&&ENT.t0===k)entEnd()},2200)/* no frames (hidden tab): open anyway */}
-function entEnd(){ENT.on=0;PW.q.length=0;fadeEl.style.transition='opacity .25s';fadeEl.style.opacity='0'}
-function entTick(){if(!ENT.on)return;const d=performance.now()-ENT.t0;ENT.n++;if(d>(PW.q.some(q=>!'inP'.includes(q[0]))?1800:MAP&&MAP.peak&&!PKM.O?1400:ENT.need>0?1200:800)||(!PW.q.some(q=>!'inP'.includes(q[0]))&&d>200&&ENT.n>2&&ENT.need<=0&&!PWQ.length&&!(MAP&&MAP.peak&&!PKM.O)))entEnd()}
+const ENT={on:0,t0:0,n:0,need:0,op:0,l:0,k:0};/* v0.99641 op = the game was just opened: nothing is kept yet, so the cover waits longer; l = last frame; k = which cover */
+function entBegin(op){glyWarm();ENT.on=1;ENT.op=op?1:0;ENT.t0=ENT.l=performance.now();ENT.n=0;ENT.need=0;const k=++ENT.k,W=()=>{if(!ENT.on||ENT.k!==k)return;if(performance.now()-ENT.l>2100)entEnd();else setTimeout(W,400)};setTimeout(W,2200)/* no frames (hidden tab): open anyway */;fadeEl.textContent=op?'กำลังเปิดฉาก…':''}
+function entEnd(){ENT.on=0;ENT.op=0;PW.q.length=0;fadeEl.style.transition='opacity .25s';fadeEl.style.opacity='0'}
+function entTick(){if(!ENT.on)return;const T=performance.now();ENT.l=T;ENT.n++;if(ENT.n===1)ENT.t0=T;/* v0.99641: the first frame of a map (ground, light) took 0.94 s on the owner's phone and used up the whole time, so the cover opened after one frame with nothing made. The time counts from its end */const d=T-ENT.t0,near=ENT.op&&(ENT.n<3||BWQ.some(j=>j[0]!=='b'));if(d>(ENT.op?2600:PW.q.some(q=>!'inP'.includes(q[0]))?1800:MAP&&MAP.peak&&!PKM.O?1400:ENT.need>0?1200:800)||(!PW.q.some(q=>!'inP'.includes(q[0]))&&d>200&&ENT.n>2&&!near&&ENT.need<=0&&!PWQ.length&&!(MAP&&MAP.peak&&!PKM.O)))entEnd()}
 async function warp(id,x,y){if(warping||!MAPS[id]||!me)return;if(me.lfk&&!me.dead){if(now()>lfWarnT){lfWarnT=now()+2500;toast('ลงจากจักรกลก่อนถึงจะวาร์ปได้')}return}if(me.vd)vendClose();warping=true;fadeEl.style.transition='opacity .15s';fadeEl.style.opacity='1';
  const old=rm;rm=null;others.clear();hostPeer=myPeer;joinTok++;if(old)Promise.resolve().then(()=>old.leave()).catch(()=>{});
  await new Promise(r=>setTimeout(r,180));
