@@ -18,7 +18,9 @@ function pjRun(until){const J=PJ.J;if(!J)return true;const a=J.a,L=J.ops,n=L?L.l
  if(J.st===2){edgeNum(a,B.x,bx,by,bw,bh,Math.max(1,Math.round(Math.max(.9,.85*S)*.8)));a.save();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-over';a.drawImage(B.c,0,0,bw,bh,bx,by,bw,bh);a.restore();pjFl(a);J.st=3;if(performance.now()>until-1.5)return false}
  PJ.J=null;PJ.n++;J.done(q=>{q.save();q.setTransform(1,0,0,1,0,0);q.drawImage(J.A.c,0,0,w,h,x0,y0,w,h);q.restore();const og=g;g=q;try{for(const[f,z,T]of J.fq){q.save();q.setTransform(T.a,T.b,T.c,T.d,T.e+x0,T.f+y0);try{f(...z)}finally{q.restore()}}}finally{g=og}},J.em);return true}
 /* 4 ms a frame; less in a frame that is already full */
-function pjTick(){if(!PJ.J)return;if(!me||ENT.on){PJ.J=null;return}const a=performance.now();try{pjRun(a+(a-PF.f0>11?2:4))}catch(e){PJ.J=null}const d=performance.now()-a;if(d>PJ.mx)PJ.mx=d}
+/* the townspeople before you get to the town: their first pictures, then the rest; when my own list is done */
+let NPA=0;function pjTown(){const t=now();if(!pjOn()||t<NPA||!MAP||MAP.id==='field'||MAP.tower||GRDN<=2||me.dead||t-mapT0<3000||PWQ.length||mobs.size&&HWI<HWJ.length)return;for(const i of[0,1,2,3,4,5,6])for(const n of NPC){const E=npcSprite(n);if(!E.fr[i]&&!(n.skn==='lumi'&&ssRoot())){NPA=t+60;pjNpc(n,i,E);return}}NPA=t+5000}
+function pjTick(){if(!PJ.J)pjTown();if(!PJ.J)return;if(!me||ENT.on){PJ.J=null;return}const a=performance.now();try{pjRun(a+(a-PF.f0>11?2:4))}catch(e){PJ.J=null}const d=performance.now()-a;if(d>PJ.mx)PJ.mx=d}
 /* a townsperson's frame: true = being made */
 function pjNpc(n,i,E){if(!pjOn()||SPB>=9||n.skn==='lumi'&&ssRoot()||!(E.S>=.8&&E.S<4))return false;const k='n'+n.k+i+E.key;if(PJ.J)return true;const S=E.S,W=Math.ceil(112*S),H=Math.ceil(148*S),rp=RIMON;RIMON=NORIM?0:1;
  try{return!!pjMake(k,n.c,{f:1,wk:0,mv:false,hair:n.hair,hs:n.hs|0,skn:n.skn,wt:n.wt,atkA:-1e9,x:0,hv:n.hv,mo:n.mo},i<NPCF?NPCT[i]:4220,S,W,H,56*S,124*S,put=>{const c=rcv(W,H);put(c.getContext('2d'));const tc=trimCv(c);E.fr[i]={c:tc.c,x:tc.x/S-56,y:tc.y/S-124,w:tc.w/S,h:tc.h/S}})}finally{RIMON=rp}}

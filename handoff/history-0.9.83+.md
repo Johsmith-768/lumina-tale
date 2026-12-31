@@ -182,3 +182,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99646 (1 Jan 2027) two robot suits (sk_rbr, sk_rbb) and the forked shield (fangsh) from Astra; 25v_robot_suits.js; t441 11/11, t437 34/34, t438 49/49, t433 79/79, t440 8/8, fuzz 0 page errors
 - v0.99647 (1 Jan 2027) bag icons are made while you stand still (icIdle); tests t271, t258, t439 put right; t439 14/14, t271 14/14, t258 5/5, t441 11/11, fuzz 0 page errors
 - v0.99648 (1 Jan 2027) poses of me and the townspeople painted 4 ms a frame (38zzn_pose_jobs.js); icFill in two turns; t442 5/5, t439 14/14, t437 34/34, t438 49/49, t433 79/79, t425 16/16, fuzz 0 page errors
+- v0.99649 (1 Jan 2027) swings and hits made in steps, townspeople made elsewhere, cover frames of at most 60 ms; t443 5/5, t442 5/5, t423 20/20, t425 16/16, t438 49/49, t437 34/34, t433 79/79, fuzz 0 page errors
