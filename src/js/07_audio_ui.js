@@ -59,7 +59,7 @@ function sfx(k,vol){const c=AU.ctx;if(!c||AU.mute||!AU.vol.sfx||c.state!=='runni
  case'refFail':tone(90,T,.4,{type:'square',v:.12*v,lp:400});noise(T,.35,{f:400,v:.28*v});break;
  case'ui':tone(1200,T,.03,{v:.035*v});break;
  case'potion':tone(300,T,.12,{to:600,v:.12*v});tone(500,T+.1,.1,{to:900,v:.08*v});break;
- case'equip':noise(T,.08,{f:3000,q:3,v:.15*v});tone(600,T,.06,{type:'square',v:.04*v,lp:2000});break;
+ case'block':case'equip':noise(T,.08,{f:3000,q:3,v:.15*v});tone(600,T,.06,{type:'square',v:.04*v,lp:2000});break;
  case'mvp':[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,T+i*.12,i===6?.9:.15,{type:'square',v:.06*v,lp:4000}));break}}
 const LVSND={};
 function sfxAt(k,x,y,v){if(!me)return;const d=dist(me.x,me.y,x,y);if(d>750)return;sfx(k,(v||1)*(1-d/950))}

@@ -14,7 +14,7 @@ function h3Fx(w,x1,y1,x2,y2,c,mine){const t=now(),gy=y2+26,cr=c&1;
  else{addFx('slash',x2,y2,0,0,260);VFX('shards',x2,y2,0,0,420,{r:40,n:8,rgb:'255,240,200',sz:3,lift:16})}}
 // remote + local display of hit 3 (pushFx kind 'h3'; c: 1 crit, 2 double, bits 2-4 weapon, 32 stun)
 function h3Play(x1,y1,x2,y2,dmg,c,o){const w=H3K[(c>>2)&7]||'none',t=now(),who=o||me;if(who){who.atkA=t;who.h3P={k:w,t}}
- h3Fx(w,x1,y1,x2,y2,c,!o);fxSound(w==='bow'?'ar':w==='mace'||w==='sword'?'bash':'sw',x1,y1,x2,y2,dmg,c,o);
+ h3Fx(w,x1,y1,x2,y2,c,!o);fxSound(fsOn()?'h3':w==='bow'?'ar':w==='mace'||w==='sword'?'bash':'sw',x1,y1,x2,y2,dmg,c,o);
  if(o&&!DNO.o)return;const dl=w==='bow'?230:w==='staff'?200:w==='katar'?150:80;
  if(dmg<0){num(x2,y2-10,'Miss','#8fd3ff',o?.75:.9,dl);return}if(!(dmg>0))return;
  if(!o){dAvg=dAvg?dAvg*.92+dmg*.08:dmg;comboAdd(x2,y2,dmg,dl);feelHit(dmg,c&1,dl);if(c&1)shake=Math.max(shake,3)}
