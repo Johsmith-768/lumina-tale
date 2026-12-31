@@ -52,7 +52,7 @@ const SSC=[
    ['refine','ไม่เคยเห็น'],
    ['heal','ไม่เคยเห็นจ้ะ'],
    ['job','ข้าสอนคนมาทั้งเมือง ไม่มีคนแบบนั้น'],
-   ['berk','สิ่งที่เมืองนี้อยากได้ เมืองนี้มีอยู่แล้ว เชิญท่านกลับไปเถอะ'],
+   ['berk2','สิ่งที่เมืองนี้อยากได้ เมืองนี้มีอยู่แล้ว เชิญท่านกลับไปเถอะ'],
    ['envoy','แล้วคนนั้นเล่า'],
    ['','เขาชี้ไปที่ลูมิ'],
    {c:[['นั่นลูมิ คนเฝ้าคลังของ',[['','ชาวเมืองทุกคนพูดพร้อมกัน "ลูมิ คนเฝ้าคลังของ"']]],['ก้าวไปยืนบังลูมิ',[['','เบิร์กก้าวมายืนข้างๆ แล้วป้าพยาบาล แล้วคนอื่นๆ จนมองไม่เห็นเคาน์เตอร์ "ลูมิ คนเฝ้าคลังของ"']]]]},
@@ -84,7 +84,7 @@ SSC.bark={n:SSC[2].n,b:[['','เบิร์กวางถ้วยชา แ�
 Object.assign(IT,ITJ.side_story);
 const SSN='ความลับที่ทุกคนรู้',ssOn=()=>!!me&&sqDone()&&(me.sx|0)<5&&!(me.tut&&me.tut<=5),ssX=()=>me.sx|0;
 const SS3={quest:[0,2,'เปลือกไม้แดง'],refine:[1,3,'ผงสนิมทอง'],shop:[2,4,'น้ำมันดอกไม้']},ssN=()=>{const b=me.sg|0;return(b&1)+(b>>1&1)+(b>>2&1)};
-const ssWho=k=>k==='berk'?'เบิร์ก':k==='envoy'?'ทูตถือสมุดบัญชี':k==='baker'?'คนขายขนมปัง':k==='shop'?'คนขายยา':ncName(k);
+const ssWho=k=>k==='berk'||k==='berk2'?'เบิร์ก':k==='envoy'?'ทูตถือสมุดบัญชี':k==='baker'?'คนขายขนมปัง':k==='shop'?'คนขายยา':ncName(k);
 /* is somebody of this story waiting for me? */
 const ssHas=k=>{if(k==='berk')k='quest';if(!ssOn()||!MAP||MAP.id!=='field')return false;const x=ssX();return k==='stor'?x===0||x===4:k==='hair'?x===1||x===3:x===2&&!!SS3[k]&&!((me.sg|0)>>SS3[k][0]&1)};
 const ssText=()=>['คุยกับลูมิ (คลังของ)','แวะไปที่ร้านช่างทำผม',`ขอของสามอย่าง (${ssN()}/3)`,'เอาของไปให้ช่างทำผม','คุยกับลูมิ (คลังของ)'][ssX()]||'';
@@ -155,10 +155,10 @@ O.dyed=()=>{const c=cv(),x=c.getContext('2d');bg(x,['#ffb98a','#ffd9ae','#fff2d6
 const gold=(()=>{let m=null;return()=>{if(m)return m;const B0=fr('stor',GOLD);m=document.createElement('canvas');m.width=B0.width;m.height=B0.height;const y=m.getContext('2d');y.drawImage(B0,0,0);y.globalCompositeOperation='destination-in';const q=y.createRadialGradient(55*KR,64*KR,0,55*KR,64*KR,17*KR);q.addColorStop(.62,'#000');q.addColorStop(.86,'rgba(0,0,0,0)');y.fillStyle=q;y.fillRect(0,0,m.width,m.height);return m}})();
 O.root0=()=>{const c=cv(),x=c.getContext('2d');bg(x,['#5fb0ee','#bfe4ff','#fff0d8'],'#e8cfa0','#c9a874');glow(x,400,470,340,'255,226,130',.6);put(x,fr('stor',RED),400,800,1.1);put(x,gold(),400,800,1.1);for(let i=0;i<6;i++)star(x,400+Math.cos(i*1.1-2.7)*170,250+Math.sin(i*1.1-2.7)*70,9+(i%3)*6);bub(x,400,90,'ฮัม… ฮัม… ฮืม…',20);return c};
 O.sun=()=>{const c=cv(),x=c.getContext('2d');bg(x,['#8a98b8','#b8c4d8','#d8dce4'],'#d8c39a','#b8986a');for(const[a,b,w]of[[150,70,150],[420,40,190],[680,80,150]]){x.fillStyle='#6f7c9a';x.beginPath();x.ellipse(a,b+12,w,48,0,0,7);x.fill();x.fillStyle='#98a4bf';x.beginPath();x.ellipse(a-14,b-4,w*.86,38,0,0,7);x.fill()}aura(x,400,490,1.05);put(x,fr('stor',RED,1),400,800,1.1);put(x,fr('refine',null,1),120,850,.84);put(x,fr('heal',null,1),690,850,.84,1);bub(x,190,190,'วันนี้แดดดีนะ',-60);bub(x,612,176,'แดดดีจริงๆ',70);return c};
-O.envoy=()=>{const c=cv(),x=c.getContext('2d');bg(x,['#8fa0c4','#c4cde0','#ece4d8'],'#d6c39c','#b29468');put(x,fr('stor',RED),668,742,.62);put(x,gold(),668,742,.62);put(x,fr('refine'),110,800,.66);put(x,fr('heal'),560,770,.6);put(x,fr('berk'),226,776,.68);put(x,fr('envoy'),400,858,.94);bub(x,400,66,'ข้าตามหาหญิงผู้หนึ่ง',0);return c};
+O.envoy=()=>{const c=cv(),x=c.getContext('2d');bg(x,['#8fa0c4','#c4cde0','#ece4d8'],'#d6c39c','#b29468');put(x,fr('stor',RED),668,742,.62);put(x,gold(),668,742,.62);put(x,fr('refine'),110,800,.66);put(x,fr('heal'),560,770,.6);BKST=1;try{put(x,fr('berk'),226,776,.68)}finally{BKST=0};put(x,fr('envoy'),400,858,.94);bub(x,400,66,'ข้าตามหาหญิงผู้หนึ่ง',0);return c};
 
 return ssPic={O,fr}}
 const ssImg={},ssFc={};
 function ssPicUrl(k){if(ssImg[k])return ssImg[k];try{return ssImg[k]=ssPics().O[k]().toDataURL('image/jpeg',.9)}catch(e){return''}}
 /* a face for the one who speaks */
-function ssFace(k){if(ssFc[k])return ssFc[k];try{const f=ssPics().fr(k,k==='stor'?'#8a4232':null),c=document.createElement('canvas');c.width=c.height=132;const x=c.getContext('2d'),e=k==='envoy'||k==='baker'?1.34:1;x.fillStyle=k==='envoy'?'#c4cad8':'#e4f0ff';x.fillRect(0,0,132,132);const w=36*e*6.5;x.drawImage(f,(57.5*6.5)-w/2,((e>1?58:66)-0)*6.5+(18-18*e)*0-(e>1?7*6.5:4*6.5),w,w,0,0,132,132);return ssFc[k]=c.toDataURL()}catch(e){return''}}
+function ssFace(k){if(ssFc[k])return ssFc[k];try{BKST=k==='berk2'?1:0;const f=ssPics().fr(k==='berk2'?'berk':k,k==='stor'?'#8a4232':null),c=document.createElement('canvas');c.width=c.height=132;const x=c.getContext('2d'),e=k==='envoy'||k==='baker'?1.34:1;x.fillStyle=k==='envoy'?'#c4cad8':'#e4f0ff';x.fillRect(0,0,132,132);const w=36*e*6.5;x.drawImage(f,(57.5*6.5)-w/2,((e>1?58:66)-0)*6.5+(18-18*e)*0-(e>1?7*6.5:4*6.5),w,w,0,0,132,132);return ssFc[k]=c.toDataURL()}catch(e){return''}finally{BKST=0}}

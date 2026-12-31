@@ -156,6 +156,7 @@ js/38zzc_mini_moves.js
 js/38zzd_side_story.js
 js/38zzd2_tale.js
 js/38zzd3_berk.js
+js/38zzd4_two_tales.js
 js/38zze_finale_look.js
 js/38zzf_clear_view.js
 js/38zzg_place_sound.js

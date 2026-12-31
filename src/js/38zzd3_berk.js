@@ -1,8 +1,8 @@
 /* ===== v0.99636 Berk's vegetable patch, on the grass behind the adventurer guild (field map, north of the fence). He sits on a log beside the greatsword that carries his beans.
    Level 12+: he tells its story once with a keepsake (a full-screen tale, player of 38zzd2), then again from his window or the story page. me.tal bit 1 (value 2) = known.
-   data/tale2.json: p = the two pictures. While the salon's small story needs red bark, he gives it himself too (ssHas / ssTalk). ===== */
-const BKD=/*@json:data/tale2.json*/{},BKN='ดาบที่กลายเป็นที่ค้ำต้นถั่ว',BKLV=12;
-const BKT={n:BKN,I:BKD.p,S:[{p:0},[1,'สมัยก่อน แค่เห็นเงาดาบเล่มนี้ ศัตรูทั้งกองทัพก็วิ่งหนีกระเจิงแล้ว'],[1,'แต่ดูตอนนี้สิ มีผีเสื้อมาเกาะที่ด้ามดาบด้วย ฮ่าๆๆ'],[1,'เจ้าคงคิดว่าข้าแก่จนเลอะเลือนไปแล้วใช่ไหม ที่เอาอาวุธคู่กายมาทำแบบนี้'],
+ While the salon's small story needs red bark, he gives it himself too (ssHas / ssTalk). ===== */
+const BKN='ดาบที่กลายเป็นที่ค้ำต้นถั่ว',BKLV=12;
+const BKT={n:BKN,I:['berk1','berk2'],S:[{p:0},[1,'สมัยก่อน แค่เห็นเงาดาบเล่มนี้ ศัตรูทั้งกองทัพก็วิ่งหนีกระเจิงแล้ว'],[1,'แต่ดูตอนนี้สิ มีผีเสื้อมาเกาะที่ด้ามดาบด้วย ฮ่าๆๆ'],[1,'เจ้าคงคิดว่าข้าแก่จนเลอะเลือนไปแล้วใช่ไหม ที่เอาอาวุธคู่กายมาทำแบบนี้'],
  {c:[['ข้าว่ามันเหมาะกับเจ้าดีนะ','ฮ่าๆ เจ้าพูดถูกใจข้ามาก! มันเกิดมาเพื่อค้ำจุนชีวิต ไม่ใช่เพื่อทำลายชีวิต!'],['ถ้ามีศัตรูบุกมา เจ้าจะทำยังไง','ข้าก็แค่ถอนมันขึ้นมาจากดิน แต่ข้าอยากให้ถั่วพวกนี้ได้โตจนแก่เฒ่า โดยที่ข้าไม่ต้องแตะด้ามดาบอีกเลย']]},
  {p:1},[1,'วันแรกที่ข้ามาถึง ข้าแบกดาบเล่มนี้เข้าไปในคลังของ แม่หนูคนหนึ่งเงยหน้ามาถามข้าว่า'],[0,'“เดินทางมาเหนื่อยไหมคะ ฝากอาวุธไว้ก่อนก็ได้นะคะ”'],[1,'ไม่เคยมีใครถามข้าแบบนั้นเลย ข้าก็เลยวางมันลง'],[1,'พอข้าเริ่มปลูกถั่ว แม่หนูก็เอาดาบมาคืน บอกว่าถั่วต้องมีหลักให้เกาะนะคะ'],[1,'แปลกดีนะ แม่หนูคลังของยังพูดเหมือนวันแรกที่ข้ามาถึงเป๊ะเลย'],
  {p:0},[1,'ทั้งชีวิตของข้ามีแต่เสียงตะโกน เสียงเหล็กกระทบกัน ข้าเคยคิดว่าชัยชนะคือทุกสิ่งทุกอย่าง'],[1,'แต่พอมาอยู่ที่นี่ ได้ตื่นเช้ามารดน้ำผัก วาดแผนที่เงียบๆ ตอนบ่าย และกินซุปถั่วร้อนๆ ตอนเย็น'],[1,'ชีวิตง่ายๆ แค่นี้แหละ คือชัยชนะที่ยิ่งใหญ่ที่สุดในชีวิตข้าแล้ว'],
@@ -10,21 +10,22 @@ const BKT={n:BKN,I:BKD.p,S:[{p:0},[1,'สมัยก่อน แค่เห�
 const bkKnown=()=>!!me&&!!((me.tal|0)&2),bkNew=()=>!!me&&!bkKnown()&&me.lv>=BKLV&&!(me.tut&&me.tut<=5);
 NPC.push({n:'เบิร์ก',k:'berk',x:1800,y:1140,c:'kn',hair:'#eceef6',hs:0,wt:'none',skn:'n_berk'});
 NPCL.berk=['ข้าแค่เลี้ยวผิด… เมื่อสิบปีก่อน','ถั่วปีนี้ฝักงามดีนะ','นั่งก่อนสิ ชายังร้อนอยู่'];TMI.berk='🌱';
+let BKST=0;
 /* ---- the figure: the same as every townsman (look n_berk), always smiling, a cup of tea in his hand; sword, beans and log in the same line style ---- */
 SKN.n_berk={ir:'#4a78a8',p:{b:'#f6efe2',b2:'#7a5236',tr:'#e8c05a',lg:'#4a4a72',bt:'#5a3a28',sl:'#f6efe2'},back(){},
  torso(t){const s=nSw(t);nF('#4a4a72',-8.6,-14,[-9.4,-5.6],[-1,-6],[0,-11],[1,-6],[9.4,-5.6],[8.6,-14]);nBody('#f6efe2',9.4,-13);nL('rgba(120,90,70,.5)',.5,[[0,-33,0,-20]]);
   for(const k of[-1,1])nF('#8a5e3e',k*9,-32.6,[k*4.6,-33.4,k*3.2,-29],[k*2.6,-14],[k*4.2,-10.6],[k*10.2,-12]);for(const k of[-1,1])nL('#e8c89a',.55,[[k*3.5,-29,k*3.3,-13]]);
   nBelt('#5a3622',9.7,-17,'#f0c04a');nF('#b04a42',-5.6,-33.6,[0,-30.4,5.6,-33.6],[5.2,-30],[0,-27.2,-5.2,-30]);nF('#c85a4e',3,-30.6,[6.4,-27,5,-23],[2.8,-25.4,1.6,-29]);nArm('#f6efe2','#d8c4a4',1)},
- head(t){/* beard, moustache, brows, swept hair */
-  {g.fillStyle='#ffdcc2';g.beginPath();g.ellipse(-1.5,-41,3.9,4.7,0,0,7);g.fill();g.beginPath();g.ellipse(5.9,-41,3.5,4.7,0,0,7);g.fill();g.lineCap='round';g.lineWidth=1.3;g.strokeStyle='#3a2430';for(const x of[-1.6,5.8]){g.beginPath();g.moveTo(x-2.4,-39.4);g.quadraticCurveTo(x,-43,x+2.4,-39.4);g.stroke()}}
+ head(t){/* beard, moustache, brows, swept hair; BKST = the grave face without tea (the envoy scene) */
+  if(!BKST){g.fillStyle='#ffdcc2';g.beginPath();g.ellipse(-1.5,-41,3.9,4.7,0,0,7);g.fill();g.beginPath();g.ellipse(5.9,-41,3.5,4.7,0,0,7);g.fill();g.lineCap='round';g.lineWidth=1.3;g.strokeStyle='#3a2430';for(const x of[-1.6,5.8]){g.beginPath();g.moveTo(x-2.4,-39.4);g.quadraticCurveTo(x,-43,x+2.4,-39.4);g.stroke()}}
   g.fillStyle='rgba(240,110,100,.35)';el(-4.6,-37.4,1.9,1.1);el(9,-37.4,1.4,1);
   nL('rgba(150,90,70,.6)',.5,[[-6.6,-41.4,-5.2,-40.6],[-6.6,-39.6,-5.3,-39.6]]);
   nF('#f4f5fb',-9.6,-41,[-11.4,-32,-7,-28],[-6,-24.6],[-3.6,-25.8],[-1.4,-21.4],[1.2,-23.6],[4,-21],[5.8,-24.6],[8.8,-24.4],[9.4,-28],[12.2,-32.4,11.2,-41],[9.6,-36.2,7,-35],[2,-33.4,-3.4,-34.8],[-7.4,-36,-9.6,-41]);
   nL('rgba(130,134,170,.6)',.5,[[-6,-34,-5.2,-27.6],[-2,-32.4,-1.2,-24],[2.6,-32.2,3.4,-23.6],[6.6,-33.6,7,-27]]);
-  nP(.6,-33.6,[2.6,-32.4,4.8,-33.6],[2.8,-30.4,.6,-33.6]);g.fillStyle='#a8434a';g.fill();
+  if(!BKST)nP(.6,-33.6,[2.6,-32.4,4.8,-33.6],[2.8,-30.4,.6,-33.6]);if(!BKST){g.fillStyle='#a8434a';g.fill()}
   nF('#ffffff',2.4,-36.6,[-.8,-38.6,-3.2,-36],[-5.4,-34.4,-7,-35.4],[-5.4,-31.4,-1.6,-32.4],[.8,-33,2.4,-34.4],[4,-33,6.4,-32.6],[9.4,-32,10.6,-35.8],[9,-34.6,7.4,-36],[5.4,-38.6,2.4,-36.6]);
-  for(const[a,b,k]of[[-1.9,-43.7,1],[6.3,-43.7,-1]])nF('#ffffff',a-3.6,b+(k>0?1.4:.6),[a,b-3.6,a+3.6,b+(k>0?.6:1.4)],[a+3,b+1.9],[a,b-.8,a-3,b+1.9]);
-  /* tea */g.save();g.translate(9,-25.6);nF('#ffffff',-4.4,-4.4,[4.4,-4.4],[4.2,2.4,1.8,3.6],[-1.8,3.6],[-4.2,2.4,-4.4,-4.4]);nL('#5a86d0',1,[[-4,-1.6,4,-1.6]]);g.strokeStyle='#2a2438';g.lineWidth=1.9;g.beginPath();g.arc(4.8,-.9,2.1,-1.4,1.5);g.stroke();g.strokeStyle='#fff';g.lineWidth=.9;g.stroke();g.fillStyle='#9a6238';el(0,-4.4,3.7,1);g.restore()}};
+  for(const[a,b,k]of[[-1.9,-43.7,1],[6.3,-43.7,-1]])if(BKST)nF('#ffffff',a-3.8,b-k*1.5,[a,b-2.2-k*.4,a+3.8,b+k*1.5],[a+3.2,b+2.3+k*1.2],[a,b+.8,a-3.2,b+1.9-k*1.1]);else nF('#ffffff',a-3.6,b+(k>0?1.4:.6),[a,b-3.6,a+3.6,b+(k>0?.6:1.4)],[a+3,b+1.9],[a,b-.8,a-3,b+1.9]);
+  /* tea */if(BKST)return;g.save();g.translate(9,-25.6);nF('#ffffff',-4.4,-4.4,[4.4,-4.4],[4.2,2.4,1.8,3.6],[-1.8,3.6],[-4.2,2.4,-4.4,-4.4]);nL('#5a86d0',1,[[-4,-1.6,4,-1.6]]);g.strokeStyle='#2a2438';g.lineWidth=1.9;g.beginPath();g.arc(4.8,-.9,2.1,-1.4,1.5);g.stroke();g.strokeStyle='#fff';g.lineWidth=.9;g.stroke();g.fillStyle='#9a6238';el(0,-4.4,3.7,1);g.restore()}};
 const bkLeaf=(x,y,a,l,w,c)=>{g.save();g.translate(x,y);g.rotate(a);nF(c||'#7cc452',0,0,[w,-l*.4,0,-l],[-w,-l*.4,0,0]);nL('rgba(235,255,190,.75)',.5,[[0,-1,0,-l*.8]]);g.restore()};
 /* the sword in the soil, its point at 0,0 */
 const bkSword=()=>{nF('#8a5a3c',-34,1,[-30,-7,-4,-7],[24,-7.4,31,0],[30,7,0,7.6],[-32,7.4,-34,1]);nL('rgba(50,24,16,.35)',1,[[-27,1.4,26,1],[-20,4.6,18,4.6]]);
