@@ -19,7 +19,7 @@ function npcMem(n){const L=[],t=now(),pet=me.pet,bs=Array.isArray(me.jbs)?me.jbs
  if(k==='arena'&&(me.pvk|0)>0)L.push(`ชนะในลานมาแล้ว ${me.pvk|0} ครั้ง ไม่เบาเลยนะ`);
  return L}
 const npcSayMem0=npcSay;
-npcSay=function(n,t){try{if(me&&R()<.4&&t-NPCB>=3800&&t-mapT0>=2500){const L=npcMem(n);if(L.length){NPCB=t;n._b=L[(R()*L.length)|0];n._bt=t;return}}}catch(e){}return npcSayMem0(n,t)};
+npcSay=function(n,t){try{if(me&&!n.fk&&R()<.4&&t-NPCB>=3800&&t-mapT0>=2500){const L=npcMem(n);if(L.length){NPCB=t;n._b=L[(R()*L.length)|0];n._bt=t;return}}}catch(e){}return npcSayMem0(n,t)};
 const NTKG=[['วันนี้ลมเย็นสบายดีนะ','นั่นสิ เหมาะกับออกไปล่าเลย'],['ได้ยินไหม มีรูปปั้นใหม่กลางด่านพักแล้ว','ไปดูมาแล้ว สวยมากเลยล่ะ'],['ช่วงนี้มอนในป่าดุขึ้นนะ','งั้นต้องซื้อยาติดตัวไว้เยอะๆ'],
  ['เมื่อคืนฝันว่าเห็นผีเสื้อแสงจันทร์','ว่ากันว่ามันออกมาเฉพาะกลางคืนนะ'],['ขาดเงินอีกนิดจะได้ดาบใหม่แล้ว','อย่าลืมเก็บไว้ตีบวกด้วยล่ะ'],['เด็กสมัยนี้ตีบวกกันเก่งจัง','สมัยข้า +5 ก็ดีใจแล้ว'],
  ['เคยไปสวนผีเสื้อกลางป่าไหม','ไปแล้ว นั่งพักแป๊บเดียวหายเหนื่อยเลย'],['อยากไปเที่ยวโอเอซิสจัง','ทะเลทรายร้อนนะ พกยาฟ้าไปด้วย']];
@@ -32,7 +32,7 @@ function ntTopics(){const P=NTKG.slice(),bs=Array.isArray(me.jbs)?me.jbs:[];
  return P}
 const NTK={nx:0,b:null};
 function ntTick(){if(!me||!MAP||me.dead||!Array.isArray(NPCS)||NPCS.length<2)return;const t=now();if(NTK.b&&t>=NTK.b.at){const{n,s}=NTK.b;NTK.b=null;n._b=s;n._bt=t;n._hop=t;NPCB=t;return}
- if(NTK.b||t<NTK.nx||t-mapT0<4000)return;NTK.nx=t+25000+R()*20000;const near=NPCS.filter(n=>n&&n.x!=null&&dist(me.x,me.y,n.x,n.y)<520);const pr=[];
+ if(NTK.b||t<NTK.nx||t-mapT0<4000)return;NTK.nx=t+25000+R()*20000;const near=NPCS.filter(n=>n&&!n.fk&&n.x!=null&&dist(me.x,me.y,n.x,n.y)<520);const pr=[];
  for(let i=0;i<near.length;i++)for(let j=i+1;j<near.length;j++)if(dist(near[i].x,near[i].y,near[j].x,near[j].y)<230&&!(near[i]._b&&t-near[i]._bt<3600)&&!(near[j]._b&&t-near[j]._bt<3600))pr.push([near[i],near[j]]);if(!pr.length){NTK.nx=t+3000;return}
  let[a,b]=pr[(R()*pr.length)|0];if(R()<.5)[a,b]=[b,a];const T=ntTopics(),c=T[(R()*T.length)|0];a._f=b.x<a.x?-1:1;b._f=a.x<b.x?-1:1;a._b=c[0];a._bt=t;a._hop=t;NPCB=t;NTK.b={n:b,s:c[1],at:t+2600}}
 setInterval(ntTick,500);

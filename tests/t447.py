@@ -13,7 +13,7 @@ async def main():
     A=await page(ctx,e,'x',sv('คุณ','kn',60,'main',[],1000,50));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
     await E("(me.tut=9,me.god=1,0)");await A.wait_for_timeout(6000)
     T('square: corner is safe, outside is not',await E("inTown(2030,2030)&&inTown(1170,1170)&&!inTown(2050,1600)&&!inTown(1600,2045)"))
-    T('every keeper of the village stands inside',await E("NPC.filter(n=>n.k!=='berk'&&!inTown(n.x,n.y)).map(n=>n.k).join()")=='')
+    T('every keeper of the village stands inside',await E("NPC.filter(n=>n.k!=='berk'&&!n.fk&&!inTown(n.x,n.y)).map(n=>n.k).join()")=='')
     T('market plots inside',await E("TPLT.every(q=>inTown(q[0],q[1]))"))
     r=await E("(()=>{let n=0,near=0;for(let i=0;i<3000;i++){const s=pickSpawn(i%3,[]);if(inTown(s.x,s.y))n++;if(inSq(TOWN,s.x,s.y,119))near++}return[n,near]})()");T('3000 births: none in the village, none within 120 of the fence',r[0]==0 and r[1]==0,r)
     r=await E("(()=>{const m=[...mobs.values()].find(m=>!MT[m.t].boss);if(!m)return'no mob';const out=[];for(const[x,y]of[[1600,1500],[2030,2030],[1180,1600],[1600,2020]]){m.x=m.rx=x;m.y=m.ry=y;m.tg=null;hostTick(.016);out.push(inTown(m.x,m.y))}return out.join()})()");T('a monster inside is put outside',r=='false,false,false,false',r)

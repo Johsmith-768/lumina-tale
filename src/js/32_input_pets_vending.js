@@ -13,14 +13,14 @@ $('#chatIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Ente
 function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-W/2)/Z+cam.x,y:(e.clientY-r.top-H/2)/Z+cam.y}}
 let hold=false;
 cvOn('pointerdown',e=>{if(!me||me.dead)return;joyDown(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=toWorld(e);hold=true;me.sweep=0;
- for(const n of NPCS)if(dist(p.x,p.y,n.x,n.y-26)<34||wfHit(p,n)){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}
+ for(const n of NPCS)if(!n.fk&&(dist(p.x,p.y,n.x,n.y-26)<34||wfHit(p,n))){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}
  if(TGR&&me.at&&mobs.get(me.at)&&mobs.get(me.at).t===TGR.ti&&p.x>=TGR.x0&&p.x<=TGR.x1&&p.y>=TGR.y0&&p.y<=TGR.y1){hold=false;mobInfo(TGR.ti);return}
  /* v0.99628: a tap on the body of a monster is for the monster, also with loot, a friend or me beside it, unless that is nearer to the finger */
  let best=null,bd=1e9,bo0=1e9;for(const m of mobs.values()){const T=MT[m.t],d=dist(p.x,p.y,m.rx,m.ry-T.r*(T.boss?2:1));if(d<T.r*(T.boss?2.2:1)+30&&d<bd){bd=d;best=m;bo0=d<=T.r*(T.boss?1.6:1)+8?d:1e9}}
  if(dist(p.x,p.y,me.x,me.y-26)<Math.min(20,bo0)&&!me.at&&!me.cast){hold=false;toggleSit();return}
  {let bo=null,bd3=Math.min(30,bo0);for(const[k,o]of others){const d=dist(p.x,p.y,o.rx,o.ry-26);if(d<bd3){bd3=d;bo=k}}if(bo){hold=false;playerUI(bo);return}}
  {let bi=null,bd2=Math.min(24,bo0);for(const it of gi){const d=dist(p.x,p.y,it.x,it.y-10);if(d<bd2){bd2=d;bi=it}}if(bi){me.pick=bi.k;me.at=0;me.pend='';me.npc=null;hold=false;return}}
- {const n=tsHit(p)||stHit(p);if(n){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}}
+ {const n=tsHit(p)||fokHit(p)||stHit(p);if(n){me.npc=n;me.at=0;me.pend='';me.pick=0;hold=false;return}}
  if(best){if(JS&&JS.id===e.pointerId&&!JS.on)JS.hit=1;if(me.at!==best.id)me.pend='';me.at=best.id;me.lk=0;me.melee=0;me.npc=null;me.pick=0;hold=false;if(isCaster()){const ms=mainSpell();if(ms){if(!me.cast)useSk(ms)}else if(now()>(me.msWarn||0)){me.msWarn=now()+6000;toast('อัปเวทโจมตีก่อน แล้วตั้ง "เวทหลัก" ในหน้าสกิล')}}return}
  if(JS&&JS.on&&JS.id!==e.pointerId)return;if(me.cast){me.cast=null;toast('ยกเลิกการร่าย')}{const tn=now();if(me.at&&me.lk&&tn-(me.gt||0)<380){me.at=0;me.lk=0;toast('ปลดล็อกเป้าแล้ว')}else if(me.at)me.lk=1;me.gt=tn}me.pend='';me.npc=null;me.pick=0;me.mvCmd=0;me.melee=0;me.tx=p.x;me.ty=p.y;addFx('click',p.x,p.y,0,0,450)});
 cvOn('pointermove',e=>{if(joyMove(e))return;if(!hold||!me||me.dead||me.cast)return;const p=toWorld(e);me.tx=p.x;me.ty=p.y});

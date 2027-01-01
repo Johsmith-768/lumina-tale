@@ -13,10 +13,10 @@ drawDeco=function(d){const t=now(),a=SWAY[d.k],al=d._al==null?1:d._al;let sk=0;i
 const cvOv=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
 let CVQ=null;function cvW(s,f){if(!CVQ)CVQ=document.createElement('canvas').getContext('2d');CVQ.font=f;return CVQ.measureText(s).width}
 const cvSt=n=>tsOn(n)&&TSB[n.k].f?16:0;
-function cvPlaces(){let k=MAP.id+TXK+'|'+(document.fonts&&document.fonts.status);for(const n of NPCS)k+=n.k+(n.x|0)+','+(n.y|0)+n.n.length;if(CVW.lk===k)return CVW.P;CVW.lk=k;
- const R=new Map(),ob=[],tg=[];for(const n of NPCS){ob.push([[n.x-19,n.y-70,n.x+19,n.y+2],3,n]);if(tsOn(n)){const B=TSB[n.k],x=n.x+B.d[0],y=n.y+B.d[1];ob.push([[x-54,y-100,x+54,y+2],.8,n])}}
+function cvPlaces(){let k=MAP.id+TXK+'|'+(document.fonts&&document.fonts.status);for(const n of NPCS)if(!n.fk)k+=n.k+(n.x|0)+','+(n.y|0)+n.n.length;if(CVW.lk===k)return CVW.P;CVW.lk=k;
+ const R=new Map(),ob=[],tg=[];for(const n of NPCS){if(n.fk)continue;ob.push([[n.x-19,n.y-70,n.x+19,n.y+2],3,n]);if(tsOn(n)){const B=TSB[n.k],x=n.x+B.d[0],y=n.y+B.d[1];ob.push([[x-54,y-100,x+54,y+2],.8,n])}}
  if(MAP.id==='field'){const w=cvW(TPST.n,'500 12px Mitr')/2+7;tg.push([SQS.x-w*TXK,SQS.y+31,SQS.x+w*TXK,SQS.y+31+19*TXK])}
- for(const n of[...NPCS].sort((a,b)=>a.y-b.y)){const w=(cvW(n.n,'500 12px Mitr')/2+7)*TXK,h=19*TXK,y0=n.y+7+cvSt(n);let best=1e18,p=[0,0],r=null;
+ for(const n of NPCS.filter(n=>!n.fk).sort((a,b)=>a.y-b.y)){const w=(cvW(n.n,'500 12px Mitr')/2+7)*TXK,h=19*TXK,y0=n.y+7+cvSt(n);let best=1e18,p=[0,0],r=null;
   for(const dy of[0,6,12,18,24])for(const dx of[0,-10,10,-20,20,-32,32,-44,44]){const q=[n.x+dx-w,y0+dy,n.x+dx+w,y0+dy+h];let c=Math.abs(dx)*5+dy*7;for(const o of ob)if(o[2]!==n)c+=cvOv(q,o[0])*o[1];const Q=[q[0]-3,q[1]-2,q[2]+3,q[3]+2];for(const o of tg)c+=cvOv(Q,o)*8;if(c<best){best=c;p=[dx,dy];r=q}}
   tg.push(r);R.set(n,{dx:p[0],dy:p[1],r})}
  return CVW.P=R}

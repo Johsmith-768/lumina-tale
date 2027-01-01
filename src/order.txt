@@ -173,5 +173,6 @@ js/38zzl_ahead.js
 js/38zzm_town_ahead.js
 js/38zzn_pose_jobs.js
 js/38zzo_village.js
+js/38zzp_folk.js
 js/39_start_news.js
 page/tail.html
