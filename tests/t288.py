@@ -31,7 +31,7 @@ async def main():
     await A.evaluate("([x,y])=>{const m=__g.me;m.x=x;m.y=y+90;m.tx=m.x;m.ty=m.y}",[x,y]);await A.wait_for_timeout(800)
     await E("(NTK.nx=0,NTK.b=null,0)");await A.wait_for_timeout(4600)
     a=await E(f"NPCS[{i}]._b||''");c=await E(f"NPCS[{j}]._b||''");print('A',a,'B',c)
-    seen=await A.evaluate("""async()=>{const T=__g['(ntTopics())'];const S=[];__g['((NTK.nx=0,NTK.b=null,0))'];for(let k=0;k<60;k++){const N=__g['(NPCS)'];N.forEach((n,i)=>{if(n._b&&!S.some(s=>s[0]===i&&s[1]===n._b))S.push([i,n._b])});for(const[x,y]of T){const a=S.find(s=>s[1]===x),b=S.find(s=>s[1]===y);if(a&&b&&a[0]!==b[0])return [x,y]}await new Promise(r=>setTimeout(r,300))}return null}""")
+    seen=await A.evaluate("""async()=>{const T=__g['(ntTopics())'];const S=[];__g['((NTK.nx=0,NTK.b=null,0))'];for(let k=0;k<60;k++){const N=__g['(NPCS)'];N.forEach((n,i)=>{if(n._b&&!S.some(s=>s[0]===i&&s[1]===n._b))S.push([i,n._b])});for(let[x,y]of T){x=x.replace(/ ?§[sq]/g,'');y=y.replace(/ ?§[sq]/g,'');const a=S.find(s=>s[1].startsWith(x)),b=S.find(s=>s[1].startsWith(y));if(a&&b&&a[0]!==b[0])return [x,y]}await new Promise(r=>setTimeout(r,300))}return null}""")
     print('conversation',seen)
     chk('two NPCs hold a two-line conversation',bool(seen))
     await A.screenshot(path='/tmp/t288a.png')
