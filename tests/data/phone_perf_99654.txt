@@ -1,0 +1,5 @@
+LUMINA-PERF v0.99654 2:16 (owner's phone, 1 Jan 2027 about 15:56-15:59, DUSK in the village, Christmas over: no tree, no Santa; screenshots: quest mark of the broker under the roof)
+all fps53.7 p99 36 lg13 mx92.8 {"object":2,"gpu/other":9,"hud":1,"WebSocket":1}
+field|ft 6s fps53.6 p99 36 lg/m 20.8 mx 68 draw 9.5 rest 9.2 parts 1.1/2.3/3.6/2.1/0.2/0.1 q72
+field|no 129s fps53.7 p99 36 lg/m 4.7 mx 78 draw 9.2 rest 9.4 parts 0.9/1.9/4/2/0.1/0.1 q84.8
+sharp [[0,72,1],[77,100,0]]

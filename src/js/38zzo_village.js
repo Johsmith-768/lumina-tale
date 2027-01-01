@@ -70,11 +70,12 @@ const lanes=[[[0,-462],[0,-250],[2,-100],[0,120],[-2,300],[0,462],60],[[-462,0],
 const lane=(k,c,o,Q)=>{g.fillStyle=c;for(const q of Q||lanes){const w=q[q.length-1],P=q.slice(0,-1),r=rnd(w*7+P.length);for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/7);for(let j=0;j<=n;j++){const t=j/n,R=w/2+k+(r()-.5)*(o||5);el(x0+(x1-x0)*t,y0+(y1-y0)*t,R,R)}}}};
 const nL2=(x,y,r)=>{const c=['#4f9e40','#8fd860','#5cae48'][r()*3|0],s=.7+r()*.6;nL(c,1.5,[[x,y,x-2*s,y-6*s],[x+2,y,x+3.6*s,y-7*s]])};
 
+const table=()=>{sh(22,6);two(()=>{box('#8a5a38',-2,-54,4,54,1);for(const s of[-1,1])box('#a0683e',s*19-4,-14,8,14,2);g.beginPath();g.ellipse(0,-14,14,6,0,0,7);cF('#d89a5c',-14,-20,14,-8);nF('#fff2dc',-28,-46,[-16,-62,0,-64],[16,-62,28,-46],[14,-41,0,-46],[-14,-41,-28,-46]);on(()=>nL('#e88a7a',2.2,[[-13,-45,-8,-58,0,-63],[13,-45,8,-58,0,-63]]))})};
 /* ---- standing things: one kind = one picture; the number is its size in the world ---- */
 const post=()=>two(()=>{box('#a87443',-4.6,-27,9.2,30,2.6);on(()=>{g.fillStyle='#dcb27a';el(0,-26,4,2.2)})}),
  fh=v=>{two(()=>{for(const y of[-22,-11])box('#b98652',-40,y,80,5,2)});for(const x of[-38,-12.7,12.7])two(()=>{box('#a87443',x-3.6,-31,7.2,34,2.4);on(()=>{g.fillStyle='#d9ac74';el(x,-30.4,3.4,1.8)})});on(()=>{const r=rnd(v*31+7);for(let i=0;i<2;i++){const x=-34+r()*68;g.fillStyle='#5aa648';el(x,1,8+r()*6,5);g.fillStyle='#78c455';el(x-2,-1,5,3.4);g.fillStyle=['#ffffff','#ff9ac0','#ffd84a'][(i+v)%3];for(let k=0;k<3;k++)el(x-6+k*5.5,-2-r()*4,2,1.8)}})},
  fv=()=>{for(const y of[-30,0]){two(()=>{box('#c99a62',-1.7,y-42,3.4,30,1);box('#a87443',-4.6,y-27,9.2,23,2.6);on(()=>{g.fillStyle='#dcb27a';el(0,y-26,4,2.2)})})}},
- K={inn:[innV,.9],hall:[hallV,.86],mill:[mill,.95],blade:[blade,.95],cot:[v=>cot([44,40,42][v],{c:[0,'#c9963f','#cfa048'][v]}),.98],barn:[barn,.92],hay:[hay,.9],well:[well,.95],line:[line,.9],bench:[bench,.9],hen:[v=>hen(['#fffaf0','#d98a4a','#f4d9a0'][v]),1],sheep:[()=>sheep(1),1],fh:[fh,1],fv:[fv,1],post:[post,1],gate:[()=>gate(50),1],side:[()=>two(()=>{box('#8f5e36',-5,-62,10,66,3);box('#c48e58',-8,-66,16,7,2)}),1]};
+ K={inn:[innV,.9],hall:[hallV,.86],mill:[mill,.95],blade:[blade,.95],cot:[v=>cot([44,40,42][v],{c:[0,'#c9963f','#cfa048'][v]}),.98],barn:[barn,.92],hay:[hay,.9],well:[well,.95],line:[line,.9],bench:[bench,.9],table:[table,1.05],hen:[v=>hen(['#fffaf0','#d98a4a','#f4d9a0'][v]),1],sheep:[()=>sheep(1),1],fh:[fh,1],fv:[fv,1],post:[post,1],gate:[()=>gate(50),1],side:[()=>two(()=>{box('#8f5e36',-5,-62,10,66,3);box('#c48e58',-8,-66,16,7,2)}),1]};
 for(const k in K)arenaKit['v_'+k]=v=>{const[f,s]=K[k],q=1.3*s;g.save();g.scale(q,q);const M=g.getTransform(),W=VWN[k+(v||0)]=[];vlWinSink=(x,y,w,h)=>{const N=g.getTransform(),u=N.a/M.a;W.push([(N.a*x+N.e-M.e)/M.a*s,(N.d*(y-h/2)+N.f-M.f)/M.a*s,w*u*s,h*u*s])};try{f(v||0)}finally{vlWinSink=null;g.restore()}};
 {const W0=win;win=(x,y,w,h,a)=>{W0(x,y,w,h,a);if(SHM===2&&vlWinSink)vlWinSink(x,y,w,h)}}
 /* ---- flat things [x0,y0,w,h,px per unit,paint] ---- */
@@ -119,6 +120,7 @@ function vlProps(){const A=(k,x,y,o)=>TP.push(Object.assign({k,x:1600+x,y:1600+y
  for(const[x,y]of[[-388,328],[-352,314],[-274,318],[-620,-430],[-330,600]])A('dummy',x,y);
  for(const[x,y]of[[44,-330],[46,420],[-150,-34],[150,-34],[-236,42],[236,42],[-420,-34],[420,-34],[-229,-238],[262,-240],[-236,262],[236,262]])A('lamp',x,y,{lt:1});
  for(const[x,y]of[[330,1540],[330,1700],[700,1540],[1050,1540]])TP.push({k:'lamp',x,y,lt:1});
+ /* where the Christmas tree stands in December: a place to sit for the rest of the year */A('v_table',352,166,{xm:1});A('v_bench',398,158,{xm:1});A('v_bench',398,204,{xm:1});A('barrel',316,160,{xm:1});
  A('wagon',-120,540,{c:'#e9c46a'});A('sign',-76,-500,{t:'ป่านิลวัน ↑',d:-1});A('sign',-482,72,{t:'⚔ ลานประลอง ←',d:-1});A('sign',500,66,{t:'ทะเลทราย →',d:1})}
 /* a house gets thin while our own character stands behind it */
 function vlFade(p){const[w,h]=p.fd,o=me&&me.y<p.y-3&&me.y>p.y-h&&Math.abs(me.x-p.x)<w?.34:1,a=p._a==null?1:p._a;return p._a=Math.abs(o-a)<.02?o:a+(o-a)*.16}
@@ -134,6 +136,16 @@ const vlHid=p=>p.lv==='inn'?[44,-38]:p.lv==='hall'?[50,-44]:p.lv==='mill'?[48,-5
 function vlGlow(p){const k=p.k.slice(2)+(p.v||0),Q=vlHid(p),W=VWN[k]&&VWN[k].filter(w=>!Q||Math.abs(w[0]-Q[0])>17+w[2]/2||w[1]<Q[1]);if(!W||!W.length)return null;let e=VWS[k];if(e)return e;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y,w]of W){const r=w*1.5+8;x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)}const K=1.5,c=rcv((x1-x0)*K,(y1-y0)*K),q=c.getContext('2d');q.setTransform(K,0,0,K,-x0*K,-y0*K);q.globalCompositeOperation='lighter';
  for(const[x,y,w,h]of W){const r=w*1.5+8,G=q.createRadialGradient(x,y,1,x,y,r);G.addColorStop(0,'rgba(255,190,90,.5)');G.addColorStop(1,'rgba(255,170,70,0)');q.fillStyle=G;q.fillRect(x-r,y-r,r*2,r*2);q.fillStyle='rgba(255,190,84,.6)';q.beginPath();q.roundRect(x-w/2,y-h/2,w,h,2);q.fill()}return VWS[k]={c:gcv(c),x:x0,y:y0,w:x1-x0,h:y1-y0}}
 function vlNight(dk,vis){for(const p of TP)if(p.lv&&vis(p.x,p.y)){const e=vlGlow(p);if(!e)continue;g.globalAlpha=dk*(p._a==null?1:p._a);g.drawImage(e.c,p.x+e.x,p.y+e.y,e.w,e.h)}else if(p.k==='lamp'&&vis(p.x,p.y)){g.globalAlpha=.8*dk;g.drawImage(TPG,p.x-20,p.y-76,40,40)}g.globalAlpha=1}
+/* v0.99656 all lamps of the village in one small picture (a quarter of a pixel for a unit, light is soft anyway): about fifteen big glows over each other became one layer. Those farther out are drawn one by one */
+let VLM=null;const VLMR=780;
+function vlLights(al,t,vis){if(!MAP||MAP.id!=='field'){g.globalAlpha=al;for(const[a,b,r]of tpLights())if(vis(a,b))g.drawImage(TPG,a-r,b-r,r*2,r*2);return}
+ if(!VLM||VLM.n!==TP.length){const K=.25,c=rcv(VLMR*2*K,VLMR*2*K),q=c.getContext('2d'),out=[];q.setTransform(K,0,0,K,VLMR*K,VLMR*K);q.globalCompositeOperation='lighter';q.globalAlpha=.5;for(const[a,b,r]of tpLights()){const x=a-1600,y=b-1600;if(Math.abs(x)+r>VLMR||Math.abs(y)+r>VLMR)out.push([a,b,r]);else q.drawImage(TPG,x-r,y-r,r*2,r*2)}VLM={n:TP.length,c:gcv(c),out}}
+ const k=Math.min(1,al*2*(1+.035*Math.sin(t/170)+.02*Math.sin(t/61)));g.globalAlpha=k;
+ /* only the part on the screen */const K=.25,x0=Math.max(1600-VLMR,cam.x-W/Z/2-24),y0=Math.max(1600-VLMR,cam.y-H/Z/2-24),x1=Math.min(1600+VLMR,cam.x+W/Z/2+24),y1=Math.min(1600+VLMR,cam.y+H/Z/2+24);if(x1>x0&&y1>y0)g.drawImage(VLM.c,(x0-1600+VLMR)*K,(y0-1600+VLMR)*K,(x1-x0)*K,(y1-y0)*K,x0,y0,x1-x0,y1-y0);
+ g.globalAlpha=al;for(const[a,b,r]of VLM.out)if(vis(a,b))g.drawImage(TPG,a-r,b-r,r*2,r*2)}
+/* marks over the heads (! and ?): drawn last, so neither the roof of a stall nor the night lies over them; over a stall they sit at the top of the roof */
+const VQM=[];function vlMark(roof,s,x,y,p){VQM.push([s,x,roof?y-38:y,p])}
+function vlMarks(){for(const q of VQM)emote(...q);VQM.length=0}
 /* ---- ground ---- */
 const VGC=[];
 function vlBake(i){const[x,y,w,h,K,f]=vlPieces[i],c=rcv(Math.ceil(w*K),Math.ceil(h*K)),og=g,sm=SHM;g=c.getContext('2d');g.setTransform(K,0,0,K,-x*K,-y*K);try{f()}catch(e){}g=og;SHM=sm;return VGC[i]=gcv(c)}

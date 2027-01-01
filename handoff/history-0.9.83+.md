@@ -189,3 +189,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99653 (1 Jan 2027) country village instead of the round outpost: square safe zone, inn, windmill, farms, stream, lit windows at dusk, innkeeper and wife by turns; monsters keep away from the fence. 38zzo_village.js. t447 39/39, frame time as before.
 - v0.99654 (1 Jan 2027) six people of the village with a daily round by the clock: farmer, boy, girl, flower granny, letter carrier, musician; talk by day and by night. 38zzp_folk.js. t448 21/21.
 - v0.99655 (1 Jan 2027) windows: portraits of townspeople painted once in small steps, ahead of time, and kept; quest monster pictures in steps. 38zzq_portraits.js, tools/bench_win.py. t449 41/41.
+- v0.99656 (1 Jan 2027) quest marks over the roofs and the night, lamps of the village in one picture, a place to sit where the Christmas tree stood. t450 8/8.
