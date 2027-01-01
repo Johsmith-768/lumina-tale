@@ -48,7 +48,7 @@ const fmtQ=q=>q<10000?String(q):Math.floor(q/1000)+'k';
 const iconC={},iconU={};const icon=id=>iconC[id]||(iconC[id]=drawIcon(IT[id],id));const icMake=id=>iconU[id]||(iconU[id]=wmIcon(icon(id)).toDataURL(),icKeep(id),iconU[id]);
 /* v0.9.9946: opening a bag tab made 50+ icons at once (1.4 s on the owner's phone). The first few of a moment are made at once, the rest stand empty and are filled in 9 ms steps; quiet moments make the bag's icons ahead */
 const ICQ={t:0,ms:0,w:0},IC0="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E#ic=";
-const iconURL=id=>{if(iconU[id]||window.__icnow)return icMake(id);const n=performance.now();if(n-ICQ.t>40){ICQ.t=n;ICQ.ms=0}if(ICQ.ms<5){const u=icMake(id);ICQ.ms+=performance.now()-n;ICQ.t=performance.now();return u}if(!ICQ.w){ICQ.w=1;setTimeout(icFill,0)}return IC0+encodeURIComponent(id)};
+const iconURL=id=>{if(iconU[id]||window.__icnow)return icMake(id);const n=performance.now();if(n-ICQ.t>40){ICQ.t=n;ICQ.ms=0}if(ICQ.ms<(LZ.now?0:5)){const u=icMake(id);ICQ.ms+=performance.now()-n;ICQ.t=performance.now();return u}if(!ICQ.w){ICQ.w=1;setTimeout(icFill,0)}return IC0+encodeURIComponent(id)};
 /* v0.99644 the bag's icons (after an update all have to be drawn again) are made behind the cover of a map change; true = something is left. ms = time for this frame, 0 = only ask */
 function icAhead(ms){if(!me)return false;const a=performance.now();for(const x of me.inv)if(x&&IT[x.id]&&!iconU[x.id]){if(!ms||performance.now()-a>=ms)return true;icMake(x.id)}return false}
 /* v0.99647 what the cover had no time for: one icon every quarter of a second while you stand still with nothing else to make, so opening the bag finds them ready */

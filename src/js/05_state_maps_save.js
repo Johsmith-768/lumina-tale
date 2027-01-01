@@ -161,7 +161,7 @@ const kMats=()=>me.inv.filter(x=>IT[x.id]&&IT[x.id].k==='etc'&&!isEq(x)&&!x.lk&&
 function kList(){let xs=kSide==='bag'?me.inv.filter(x=>!isEq(x)):STOR.inv.slice();if(kCat!=='all')xs=xs.filter(x=>IT[x.id]&&IT[x.id].k===kCat);
  const q=kQ.trim().toLowerCase();if(q)xs=xs.filter(x=>inm(x).toLowerCase().includes(q)||String(IT[x.id].n).toLowerCase().includes(q));
  if(kSort==='name')xs.sort((a,b)=>inm(a).localeCompare(inm(b)));else if(kSort==='qty')xs.sort((a,b)=>b.q-a.q);else xs.reverse();return xs}
-function kGrid(){const xs=kList();let h=xs.map(x=>`<button class="kc${x.u===kSel?' sel':''}${kMany?kMany.has(x.u)?' pick':kManyOk(x)?'':' lock':''}" data-ksel="${esc(x.u)}">${ico(x,'sm')}${kMany&&kManyOk(x)?'<i class="ck">✓</i>':''}</button>`).join('');const n=Math.max(12,Math.ceil(xs.length/6)*6);for(let i=xs.length;i<n;i++)h+='<span class="kc emp"></span>';
+function kGrid(){const xs=kList();const L=xs.map(x=>()=>`<button class="kc${x.u===kSel?' sel':''}${kMany?kMany.has(x.u)?' pick':kManyOk(x)?'':' lock':''}" data-ksel="${esc(x.u)}">${ico(x,'sm')}${kMany&&kManyOk(x)?'<i class="ck">✓</i>':''}</button>`);const n=Math.max(12,Math.ceil(xs.length/6)*6);for(let i=xs.length;i<n;i++)L.push(()=>'<span class="kc emp"></span>');let h=lzGrid('kGrid',L,$('#dlg').hidden||dlgKind!=='stor'?0:$('#dlg').scrollTop);
  return(xs.length?'':`<p class="note" style="grid-column:1/-1;text-align:center;margin:4px 0">${kQ||kCat!=='all'?'ไม่พบไอเทมที่ค้นหา':kSide==='bag'?'ไม่มีของที่ฝากได้ (ของที่สวมอยู่ต้องถอดก่อน)':'คลังยังว่างอยู่'}</p>`)+h}
 function kCur(){return kSel?(kSide==='bag'?me.inv.find(x=>x.u===kSel&&!isEq(x)):STOR.inv.find(x=>x.u===kSel)):null}
 function kDet(){const x=kMany?null:kCur();if(!x)return kManyBar();const I=IT[x.id];kN=cl(kN|0,1,x.q);

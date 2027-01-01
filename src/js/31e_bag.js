@@ -12,7 +12,17 @@ function bgList(){let L=me.inv.filter(x=>IT[x.id]&&!isEq(x));if(invTab!=='all')L
  const KO={use:0,eq:1,card:2,etc:3},RO={card:0,boss:1,rare:2,good:3,common:4},sv=x=>(IT[x.id].s||IT[x.id].b||0)*x.q;
  if(invSort==='rar')L.sort((a,b)=>RO[rar(a.id)]-RO[rar(b.id)]);else if(invSort==='price')L.sort((a,b)=>sv(b)-sv(a));else if(invSort==='new')L.reverse();else L.sort((a,b)=>KO[bgKind(a)]-KO[bgKind(b)]||(IT[a.id].sl||'').localeCompare(IT[b.id].sl||'')||a.id.localeCompare(b.id));return L}
 const bgCell=(x,B,at)=>`<button class="kc${invSel===x.u?' sel':''}" ${at||`data-bgi="${x.u}"`} aria-label="${esc(inm(x))}">${ico(x)}${B.has(x.u)?'<i class="up">▲</i>':BGN.has(x.u)?'<i class="nw">ใหม่</i>':''}</button>`;
-function bgGrid(){const L=bgList(),B=bgBest();for(const x of L)BGSH.add(x.u);return L.map(x=>bgCell(x,B)).join('')||`<p class="note" style="grid-column:1/-1;text-align:center;margin:14px 0">${bgQ?'ไม่พบไอเทมที่ค้นหา':'ไม่มีของในหมวดนี้'}</p>`}
+/* ---------- v0.99651 a grid of six columns: what is on the screen first, the rest a few squares a frame ----------
+   Every tap in the bag built every square again (200 things: 0.15-0.3 s on the phone). L = one function per square, sv = how far the window is scrolled.
+   Two empty blocks keep the place of what is still missing, above and below, with the same height to the pixel, so nothing moves and the scroll bar is right from the start. */
+const LZ={now:0};/* now = squares are being built: pictures that are not there yet all wait for icFill */const lzGap=(c,n)=>{const r=Math.ceil(n/6);return n>0?`<i class="${c}" data-n="${n}" style="display:block;grid-column:1/-1;height:0;padding-top:calc((100% - 30px)*${r}/6 + ${(r-1)*6}px)"></i>`:''};
+function lzGrid(id,L,sv){const n=L.length,uz=typeof UZ==='number'&&UZ>0?UZ:1,rh=(Math.min(460,innerWidth/uz)-58)/6+6,a=Math.min(Math.max(0,Math.floor((sv-230)/rh)-1)*6,Math.max(0,Math.floor((n-1)/6)*6)),b=Math.min(n,Math.max(a+12,(Math.ceil((sv+innerHeight*.84/uz-150)/rh)+1)*6));
+ const J=LZ[id]={L,a,b};if(a>0||b<n)requestAnimationFrame(()=>lzPump(id,J));LZ.now=1;try{return lzGap('lzt',a)+L.slice(a,b).map(f=>f()).join('')+lzGap('lzb',n-b)}finally{LZ.now=0}}
+function lzPump(id,J){const G=document.getElementById(id);if(!G||LZ[id]!==J||$('#dlg').hidden)return;const t=performance.now(),n=J.L.length,dn=J.b<n,e=G.querySelector(dn?':scope>.lzb':':scope>.lzt');if(!e)return;let h='',k=0;LZ.now=1;try{
+ if(dn){do{h+=J.L[J.b++]();k++}while(J.b<n&&(k%6||k<24&&performance.now()-t<4));e.insertAdjacentHTML('beforebegin',h);e.outerHTML=lzGap('lzb',n-J.b)}
+ else{let s='';do{s='';for(let i=0;i<6;i++)s=J.L[--J.a]()+s;h=s+h;k+=6}while(J.a>0&&k<24&&performance.now()-t<4);e.insertAdjacentHTML('afterend',h);e.outerHTML=lzGap('lzt',J.a)}}finally{LZ.now=0}
+ if(J.a>0||J.b<n)requestAnimationFrame(()=>lzPump(id,J))}
+function bgGrid(sv){const L=bgList(),B=bgBest();for(const x of L)BGSH.add(x.u);return lzGrid('bgGrid',L.map(x=>()=>bgCell(x,B)),sv||0)||`<p class="note" style="grid-column:1/-1;text-align:center;margin:14px 0">${bgQ?'ไม่พบไอเทมที่ค้นหา':'ไม่มีของในหมวดนี้'}</p>`}
 const bgLock=x=>`<button class="s" data-ilk="${x.u}">${x.lk?'🔓':'🔒'}<small>${x.lk?'ปลดล็อก':'ล็อก'}</small></button>`,bgDrop=x=>`<button class="s" data-idrop="${x.u}" ${x.lk?'disabled':''}>🗑️<small>ทำลาย</small></button>`;
 function bgSheet(x){const I=IT[x.id];let m='';
  if(I.k==='use')m=`<button class="m" data-iuse="${x.id}">ใช้</button><button class="s" data-ihot="${x.id}">⌨️<small>${me.hot.includes('i:'+x.id)?'เอาออก':'ช่องลัด'}</small></button>`;
@@ -33,7 +43,7 @@ function bgWear(){const D=der(me);
 function invUI(msg){const fresh=dlgKind!=='inv';if(fresh){for(const u of BGSH)BGN.delete(u);BGSH.clear();bgSl='';bgQ='';blSel=-1;blEd=null;bvOn=false}if(!BGK.some(q=>q[0]===invTab))invTab='all';const W=weight(me),mw=der(me).maxw,p=W/mw,bag=bgTab==='bag',n=me.inv.filter(x=>IT[x.id]&&!isEq(x));
  let b=`<div class="kseg"><button data-bgt="bag" class="${bag?'on':''}">🎒 ${LANG==='en'?'Items':'ของ'} (${n.length})</button><button data-bgt="wear" class="${bag?'':'on'}">🧍 สวมใส่</button></div>`,s='';
  if(bag){const x=invSel&&n.find(q=>q.u===invSel);if(!x)invSel='';const ct={all:n.length};for(const q of n){const k=bgKind(q);ct[k]=(ct[k]|0)+1}
-  b+=`<div class="b2w">น้ำหนัก<span class="tr"><i style="width:${Math.min(100,p*100)}%;background:${p>=.9?'#d8433a':p>=.5?'#e9a91c':'#2fae4e'}"></i></span><b>${W.toLocaleString()}/${mw.toLocaleString()}</b>${p>=.9?'<b class="no">ตีไม่ได้</b>':p>=.5?'<b class="wn">ไม่ฟื้นเอง</b>':''}</div><div class="ksr"><input id="bgQ" type="search" placeholder="🔍 ค้นหาไอเทม…" value="${esc(bgQ)}" autocomplete="off"><button data-bgs="1">เรียง: ${BGS[invSort]||BGS.type} ▾</button></div><div class="kch bgk">${BGK.map(([k,t])=>`<button data-itab="${k}" class="${invTab===k?'on':''}">${t}<u>${ct[k]|0}</u></button>`).join('')}</div><div class="kgrid bgg" id="bgGrid">${bgGrid()}</div>`;if(x)s=bgSheet(x)}
+  b+=`<div class="b2w">น้ำหนัก<span class="tr"><i style="width:${Math.min(100,p*100)}%;background:${p>=.9?'#d8433a':p>=.5?'#e9a91c':'#2fae4e'}"></i></span><b>${W.toLocaleString()}/${mw.toLocaleString()}</b>${p>=.9?'<b class="no">ตีไม่ได้</b>':p>=.5?'<b class="wn">ไม่ฟื้นเอง</b>':''}</div><div class="ksr"><input id="bgQ" type="search" placeholder="🔍 ค้นหาไอเทม…" value="${esc(bgQ)}" autocomplete="off"><button data-bgs="1">เรียง: ${BGS[invSort]||BGS.type} ▾</button></div><div class="kch bgk">${BGK.map(([k,t])=>`<button data-itab="${k}" class="${invTab===k?'on':''}">${t}<u>${ct[k]|0}</u></button>`).join('')}</div><div class="kgrid bgg" id="bgGrid">${bgGrid(!fresh&&invUI.k===bgTab+invTab?$('#dlg').scrollTop:0)}</div>`;if(x)s=bgSheet(x)}
  else{b+=bgWear();s=bvOn?bvSheet():blSel>=0?blSheet():bgSl?bgPlace(bgBest()):''}
  const key=bgTab+invTab,sv=!fresh&&invUI.k===key?$('#dlg').scrollTop:0;invUI.k=key;
  openDlg('กระเป๋า',`<div class="kaf bg2">${meHead('กระเป๋า','',`<span class="spb">💰 <b>${me.z.toLocaleString()}</b></span>`)}${msg?`<div class="kmsg">${esc(msg)}</div>`:''}<div class="kb">${b}${s}</div></div>`,null,'inv');mePor();if(!bag)ivPort();$('#dlg').scrollTop=sv}
@@ -58,14 +68,18 @@ function blUse(i){const b=me.bld&&me.bld[i];if(!b||me.dead||me.cast||me.lfk||me.
  me.st={...b.st};me.free=left;STP={};me.fk=Object.assign({},me.fk,b.fk);for(const k of Object.keys(me.fk))if(!fkMax(me,k))delete me.fk[k];me.lim=b.lim.slice();LMS.n=0;LMS.up=0;LMS.sh=0;me._eb=null;fixHp();renderBar();save(true);sfx('equip');sfx('buff',.7);toast(`${b.e} สลับเป็น ${b.n} แล้ว`);return true}
 function blPut(i,E){const old=me.bld[i],b=Object.assign({e:E.e,n:clip(String(E.n||'').trim(),12)||`บิ้ว ${i+1}`,t:Date.now()},blNow());me.bld[i]=b;save(true);sfx('ui',.6);toast(old?`เก็บทับ ${b.n} แล้ว`:`เก็บบิ้ว ${b.n} แล้ว`)}
 /* ---------- taps ---------- */
+/* v0.99651 looking at another item changes the frame round it and the sheet below, not the whole window; false = the window has to be built */
+function bgPick(){const G=$('#bgGrid'),K=G&&G.parentNode;if(!G||bgTab!=='bag'||$('#dlg').hidden||document.querySelector('#dB .kmsg'))return false;const x=invSel&&me.inv.find(q=>q.u===invSel&&IT[q.id]&&!isEq(q));if(invSel&&!x)return false;const sv=$('#dlg').scrollTop;
+ for(const e of G.querySelectorAll('.kc.sel'))e.classList.remove('sel');if(x){const e=[...G.querySelectorAll('.kc')].find(e=>e.dataset.bgi===invSel);if(e)e.classList.add('sel')}
+ const o=K.querySelector(':scope>.kdet');if(o)o.remove();if(x){K.insertAdjacentHTML('beforeend',bgSheet(x));mcLazy()}$('#dlg').scrollTop=sv;return true}
 function bgClick(d){
  if(d.ilk){const x=invFind(d.ilk);if(x){if(x.lk)delete x.lk;else x.lk=1;sfx('ui',.5);save();toast(x.lk?`🔒 ล็อก ${IT[x.id].n} แล้ว ขาย แลก และทำลายไม่ได้`:`🔓 ปลดล็อก ${IT[x.id].n} แล้ว`)}invUI();return true}
  if(dlgKind!=='inv')return false;
  if(bvClick(d))return true;if(d.bgt||d.isl||d.bln)bvOn=false;
  if(d.bgt){bgTab=d.bgt==='wear'?'wear':'bag';invSel='';bgSl='';blSel=-1;blEd=null;invUI();$('#dlg').scrollTop=0;return true}
- if(d.bgi){invSel=invSel===d.bgi&&bgTab==='bag'?'':d.bgi;dropArm='';invUI();return true}
+ if(d.bgi){invSel=invSel===d.bgi&&bgTab==='bag'?'':d.bgi;dropArm='';if(!bgPick())invUI();return true}
  if(d.isl){const same=bgSl===d.isl;bgSl=same?'':d.isl;invSel='';blSel=-1;blEd=null;invUI();return true}
- if(d.iclose){invSel='';bgSl='';invUI();return true}
+ if(d.iclose){invSel='';bgSl='';if(!bgPick())invUI();return true}
  if(d.bgs){const K=Object.keys(BGS);invSort=K[(K.indexOf(invSort)+1)%K.length];invUI();return true}
  if(d.bgeq){if(bgEquip(d.bgeq,bgSl))invSel='';invUI();return true}
  if(d.wsgo){if(wsCur()!==d.wsgo){if(wsCur()||wsNext()===d.wsgo)wsSwap();else{const G=wsGet(d.wsgo);if(G&&(G.w||G.s)&&!inCombat())wsApply(d.wsgo);else wsSwap()}}if(dlgKind==='inv')invUI();return true}

@@ -184,3 +184,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99648 (1 Jan 2027) poses of me and the townspeople painted 4 ms a frame (38zzn_pose_jobs.js); icFill in two turns; t442 5/5, t439 14/14, t437 34/34, t438 49/49, t433 79/79, t425 16/16, fuzz 0 page errors
 - v0.99649 (1 Jan 2027) swings and hits made in steps, townspeople made elsewhere, cover frames of at most 60 ms; t443 5/5, t442 5/5, t423 20/20, t425 16/16, t438 49/49, t437 34/34, t433 79/79, fuzz 0 page errors
 - v0.99650 (1 Jan 2027) hv in holdDraw, fOutG in 3 ms steps, portraits one a frame; t444 4/4, t443 5/5, t442 5/5, t423 20/20, t425 16/16, t433 79/79, t437 34/34, t438 48/49 (rock edge, slow machine), fuzz 0 page errors
+- v0.99651 (1 Jan 2027) lzGrid, bgPick; t445 10/10, t421 38/38, t422 35/35, t404 17/17, t386 25/25, t439 14/14, t433 79/79, fuzz 0 page errors
