@@ -1,6 +1,7 @@
 /* ===== v0.9.9910 อัศวิน (kn) and จอมอัศวิน (rk): new outfits in three lines. knA/rkA สุริยราชสีห์ = the job's own clothes (CLK), knB/rkB กุหลาบเหล็ก and knC/rkC เกล็ดมรกต = special outfits (sk_knb, sk_knc) that grow with the job (jySkn).
    Hair and face always show. Any hat works on all three (h:1 lets a special outfit show hats): the crown steps aside, arm() is drawn on its own so closed helms keep the front arm. The sun ring, the great rose and the dragon wings step aside for real wings (wing()).
    Draft: handoff/drafts/knight4_draft.js ===== */
+let KNK=null;/* the tools below, used again in 25w */
 {const hi=(w,...P)=>jS('rgba(255,255,255,.75)',w,...P),lo=(w,...P)=>jS('rgba(16,18,46,.34)',w,...P),wing=()=>!!(SKO&&SKO.ey&&WEV[SKO.ey]);
 /* breastplate, two halves with a keel */
 const chest=(c,c2,tr,o)=>{o=o||{};nF(c2,-7.6,-32.6,[-9.4,-27,-7,-20.6],[0,-17.4,7,-20.6],[9.4,-27,7.6,-32.6],[0,-35.6,-7.6,-32.6]);nF(c,-6.9,-32.6,[-8.4,-27,-6.2,-21.2],[-3,-19,0,-18.8],[0,-34],[-4,-34.4,-6.9,-32.6]);nF(c,6.9,-32.6,[8.4,-27,6.2,-21.2],[3,-19,0,-18.8],[0,-34],[4,-34.4,6.9,-32.6]);jS(tr,1.1,-7.4,-32.6,[-9,-27,-6.8,-20.9],[0,-17.8,6.8,-20.9],[9,-27,7.4,-32.6]);jS(tr,1,-5.8,-33.6,[0,-30.4,5.8,-33.6]);hi(.9,-6,-30.4,[-7,-26.6,-5.6,-22.8]);hi(.6,2,-31,[3.6,-28,3.2,-24]);lo(.6,0,-31,[0,-19])};
@@ -18,6 +19,7 @@ const rose=(x,y,r,c,c2)=>{g.save();g.translate(x,y);nC(c,0,0,r);for(let i=0;i<5;
 const thorn=(c,w,n,...P)=>{jS(c,w,...P);let a=[P[0],P[1]];for(let i=2;i<P.length;i++){const q=P[i],c1=q.length===4?[q[0],q[1]]:[(a[0]+q[0])/2,(a[1]+q[1])/2],e=[q[q.length-2],q[q.length-1]];for(let j=1;j<=n;j++){const u=j/(n+1),v=1-u,x=v*v*a[0]+2*v*u*c1[0]+u*u*e[0],y=v*v*a[1]+2*v*u*c1[1]+u*u*e[1],dx=e[0]-a[0],dy=e[1]-a[1],l=Math.hypot(dx,dy)||1,z=j%2?1:-1;nP(x-dx/l*w*.8,y-dy/l*w*.8,[x-dy/l*w*2.3*z,y+dx/l*w*2.3*z],[x+dx/l*w*.8,y+dy/l*w*.8]);g.fillStyle=c;g.fill()}a=e}};
 const scales=(x0,y0,x1,y1,s,c,c2)=>{for(let y=y0,r=0;y<y1;y+=s*.72,r++)for(let x=x0+(r%2)*s*.5;x<x1;x+=s){g.beginPath();g.moveTo(x-s*.5,y-s*.1);g.quadraticCurveTo(x-s*.46,y+s*.6,x,y+s*.78);g.quadraticCurveTo(x+s*.46,y+s*.6,x+s*.5,y-s*.1);g.closePath();g.fillStyle=(r+Math.round(x/s))%3?c:c2;g.fill();g.strokeStyle='rgba(6,34,36,.42)';g.lineWidth=.4;g.stroke();g.strokeStyle='rgba(220,255,236,.4)';g.lineWidth=.35;g.beginPath();g.moveTo(x-s*.3,y+s*.42);g.quadraticCurveTo(x,y+s*.7,x+s*.24,y+s*.46);g.stroke()}};
 const horn=(x,y,a,l,w,c,c2)=>{g.save();g.translate(x,y);g.rotate(a);nF(c,-w,0,[-w*1.1,-l*.6,w*.9,-l],[w*.9,-l*.5,w,0]);for(const u of[.2,.38,.54])jS(c2,.6,-w*(1-u*.4),-l*u,[0,-l*u+1,w*(1-u*.3),-l*u]);hi(.5,-w*.4,-1,[-w*.5,-l*.5,w*.4,-l*.85]);g.restore()};
+KNK={wing,chest,tass,paul,cape,sun,tab,belt,arm,scales,horn};
 Object.assign(SKN,{
 knA:{ir:'#3f74d8',p:{b:'#e8ecf5',b2:'#a8b2ca',tr:'#e8b84a',lg:'#2f4a94',bt:'#cfd6e4',sl:'#dfe5f0'},
  back(t){cape(t,'#2f55b4','18,34,104',3.4,12.5,'#f0c65a',s=>sun(-3+s*.8,-10,2.6,'rgba(255,214,110,.8)',12))},

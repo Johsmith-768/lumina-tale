@@ -12,7 +12,7 @@ async def main():
     A=await page2(ctx,errs,'A',sv('Johstar','kn',90,'roomGMS',[],1000,jlv=50))
     await A.wait_for_timeout(2000)
     await A.evaluate("()=>{__g.me.gm=1;__g.gmUI()}");await A.wait_for_timeout(400)
-    n=await A.evaluate("()=>document.querySelectorAll('[data-gma^=sk_]').length");ck(n==17,'all skin spawn buttons in GM panel (incl. Dawnlight)')
+    n=await A.evaluate("()=>document.querySelectorAll('[data-gma^=sk_]').length");ck(n==19,'all skin spawn buttons in GM panel (incl. Dawnlight)')
     el=await A.query_selector('[data-gma=sk_sol]');await el.scroll_into_view_if_needed();await A.wait_for_timeout(200)
     bb=await el.bounding_box();await A.screenshot(path='/tmp/skn/gm.png',clip={'x':0,'y':max(0,bb['y']-120),'width':390,'height':230})
     for k in ['sk_sol','sk_dragon','sk_seraph']:await A.click(f'[data-gma={k}]');await A.wait_for_timeout(200)
