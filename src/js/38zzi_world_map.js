@@ -41,7 +41,7 @@ function wmPath(a,b){const Q=[a],P={[a]:''};while(Q.length){const k=Q.shift();if
 
 /* ---- the way there: feeds the gold arrow ---- */
 function wmWay(){if(!WM.to||!me||!MAP)return null;if(WM.q!==QNV){WM.to='';return null}const k=WM.to,done=()=>{WM.to='';toast(`🗺️ ถึงแล้ว: ${WMP[k].n}`);sfx('ui',.6);return null};
- if(k==='town'){if(MAP.id!=='field')return sqWay('field');if(!TOWN||dist(me.x,me.y,TOWN.x,TOWN.y)<TOWN.r)return done();return{x:TOWN.x,y:TOWN.y}}
+ if(k==='town'){if(MAP.id!=='field')return sqWay('field');if(!TOWN||inTown(me.x,me.y))return done();return{x:TOWN.x,y:TOWN.y}}
  if(k==='tower'){if(wmHere()==='tower')return done();if(MAP.id!=='field')return sqWay('field');const n=(NPCS||[]).find(n=>n.k==='tower');if(!n)return null;return dist(me.x,me.y,n.x,n.y)<110?done():{x:n.x,y:n.y}}
  if(MAP.id===k)return done();return sqWay(k)}
 const qNavT0=qNavT;qNavT=function(){const q=qNavT0();return wmWay()||q};

@@ -18,7 +18,7 @@ function eliteRoll(m){const T=m&&MT[m.t];if(!T||T.boss||T.mini||T.minion||T.wb||
 /* spawn zones: rings around town, each with its own quota so beginners always have targets */
 /* ---------- maps: each map is its own room; portals link them ---------- */
 const RESPAWN=3000,MAPS={
- field:{id:'field',n:'ทุ่งลูมินา',ws:3200,theme:'grass',seed:11,decoN:760,bg:'#24461f',mm:'#5f9e47',roads:1,town:{x:1600,y:1600,r:400},npc:1,arrive:{x:1600,y:1710},
+ field:{id:'field',n:'ทุ่งลูมินา',ws:3200,theme:'grass',seed:11,decoN:760,bg:'#24461f',mm:'#5f9e47',roads:1,town:{x:1600,y:1600,r:400,h:440},npc:1,arrive:{x:1600,y:1710},
   bands:[{a:480,b:800,q:16,t:[[0,.7],[1,1]]},{a:800,b:1180,q:12,t:[[1,.5],[2,1]]},{a:1180,b:2050,q:10,t:[[2,.45],[3,1]]}],
   boss:{t:4,x:2760,y:500,first:60000,re:180000},
   portals:[{x:1600,y:90,to:'forest',ax:1200,ay:2240,n:'ป่านิลวัน · Lv 14–20'},{x:3110,y:1600,to:'desert',ax:180,ay:1200,n:'ทะเลทรายสุริยา · Lv 19–25'}]},
@@ -69,7 +69,7 @@ const bandAt=()=>0;
 function livePos(){const a=[];if(me&&!me.dead)a.push([me.x,me.y]);for(const o of others.values())if(!o.p.dead)a.push([+o.p.x,+o.p.y]);return a}
 function pickSpawn(b,avoid){const B=BANDS[b]||BANDS[0],C=ctr();let x=0,y=0;
  for(let i=0;i<80;i++){const ang=R()*6.283,r=Math.sqrt(B.a*B.a+R()*(B.b*B.b-B.a*B.a));x=C.x+Math.cos(ang)*r;y=C.y+Math.sin(ang)*r;
-  if(x<120||y<120||x>WS-120||y>WS-120)continue;if(BOSS&&dist(x,y,BOSS.x,BOSS.y)<260)continue;if(MAP.portals.some(p=>dist(x,y,p.x,p.y)<280))continue;if(i<60&&avoid&&avoid.some(p=>dist(x,y,p[0],p[1])<380))continue;break}
+  if(x<120||y<120||x>WS-120||y>WS-120)continue;if(TOWN&&inSq(TOWN,x,y,120))continue;if(BOSS&&dist(x,y,BOSS.x,BOSS.y)<260)continue;if(MAP.portals.some(p=>dist(x,y,p.x,p.y)<280))continue;if(i<60&&avoid&&avoid.some(p=>dist(x,y,p[0],p[1])<380))continue;break}
  const r=R();return{x:cl(x,120,WS-120),y:cl(y,120,WS-120),t:B.t.find(e=>r<e[1])[0]}}
 const kbMush=()=>{const L=(MAPS.mushwood&&MAPS.mushwood.bands||[]).flatMap(b=>b.t.flatMap(e=>(MT[e[0]].dr||[]).map(d=>d[0]))).filter(id=>IT[id]&&IT[id].k==='card');return L.length?L:['-']};
 function adoptMob(m){const T=MT[m.t];if(T.minion||T.mini||T.rar||MAP.tower||m.sm){m.b=-2;m.sx=m.x;m.sy=m.y;m.dx=m.x;m.dy=m.y;return}if(T.boss&&BOSS){m.b=-1;m.sx=BOSS.x;m.sy=BOSS.y;m.dx=m.sx;m.dy=m.sy;return}

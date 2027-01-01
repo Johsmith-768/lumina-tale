@@ -22,7 +22,7 @@ function tuftSprites(th){if(TUFT.th===th&&TUFT.sp)return TUFT.sp;const cols=th==
 function scnTufts(t){if(!scnOn()||!scnGrassy())return;const M=MAP,sp=tuftSprites(M.theme),S=48,WS=M.ws,w=scnWind(t),hw=W/Z/2+40,hh=H/Z/2+40;
  const x0=Math.max(0,Math.floor((cam.x-hw)/S)),x1=Math.min(Math.floor(WS/S),Math.ceil((cam.x+hw)/S)),y0=Math.max(0,Math.floor((cam.y-hh)/S)),y1=Math.min(Math.floor(WS/S),Math.ceil((cam.y+hh)/S));
  for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const r=scH(gx,gy);if(r>.42)continue;const x=gx*S+scH(gy,gx)*S,y=gy*S+scH(gx+7,gy)*S;
-  if(TOWN&&dist(x,y,TOWN.x,TOWN.y)<TOWN.r+30)continue;if(M.roads&&(Math.abs(x-1600)<44||Math.abs(y-1600)<44))continue;if(M.portals.some(p=>Math.abs(p.x-x)<90&&Math.abs(p.y-y)<70))continue;
+  if(TOWN&&(inSq(TOWN,x,y,30)||M.id==='field'&&vlBusy(x,y,4)))continue;if(M.roads&&(Math.abs(x-1600)<44||Math.abs(y-1600)<44))continue;if(M.portals.some(p=>Math.abs(p.x-x)<90&&Math.abs(p.y-y)<70))continue;
   const b=Math.sin(t/700+x*.02+y*.01)*w;g.drawImage(sp[(r*1000|0)%TVAR][Math.round((b+1)/2*(TPH-1))],x-16,y-18,32,20)}}
 /* cloud shadows drift over the ground (one cached soft blob, stretched) */
 let CLD=null;const SCL=[0,1,2,3,4].map(i=>({x:i*900+scH(i,3)*500,y:scH(3,i),r:260+scH(i,9)*220}));

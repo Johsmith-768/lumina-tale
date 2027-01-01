@@ -5,6 +5,7 @@ from h import page,sv
 from playwright.async_api import async_playwright
 KA=dict(wolf='thrust',bear='stomp',worm='dive',gen='sweep',shroom='spore',iwolf='pillar',bishop='doom',arma='roll',salam='fcone',mer='tidal',hunt='thrust',drone='beam')
 KB=dict(bear='quake',worm='sand',gen='arm',iwolf='pillar',arma='roll',salam='lava',mer='whirl',hunt='meteor',drone='meteor')
+Q=lambda k:.7 if k=='field' else .62 # v0.99653 the village is a square: .62 of the field is inside it
 async def m():
   async with async_playwright() as p:
     b=await p.chromium.launch();e=[];ok=n=0
@@ -15,8 +16,8 @@ async def m():
     maps=['field','forest','desert','dungeon','mushwood','icecastle','cathedral','canyon','volcano','abyss','starfall','mfactory'];lv=dict(zip(maps,[18,25,30,32,45,47,60,69,75,95,115,125]))
     await E("(()=>{const f=bossEvent;window.EV_=[];bossEvent=function(...a){EV_.push([a[0],now(),a[4]]);return f.apply(this,a)};window.HU_=[];const h=hurtMe;hurtMe=function(d,T,m){if(m==null&&T&&T.mv)HU_.push(d);me.hp=der(me).mhp};window.hTick=hostTick;return 0})()")
     for mp in maps:
-      await E(f"(warping=false,warp('{mp}',MAPS['{mp}'].ws*.62,MAPS['{mp}'].ws*.62),0)");await A.wait_for_timeout(2200)
-      k=await E(f"(()=>{{const c=MNK[MAP.id];mobs.clear();filled=true;spawnT=BANDS.map(()=>1e12);bossAt=1e12;miniAt=1e12;closeDlg();me.dead=false;me.at=0;me.x=me.tx=WS*.62;me.y=me.ty=WS*.62;me.hp=der(me).mhp;const m=spawnMob(MINI[MAP.id].t,me.x+70,me.y,-2);m.tg=my6();m.hp=mxh(m)*.9;window.MB=m;EV_.length=0;HU_.length=0;return c[0]}})()")
+      await E(f"(warping=false,warp('{mp}',MAPS['{mp}'].ws*{Q(mp)},MAPS['{mp}'].ws*{Q(mp)}),0)");await A.wait_for_timeout(2200)
+      k=await E(f"(()=>{{const c=MNK[MAP.id];mobs.clear();filled=true;spawnT=BANDS.map(()=>1e12);bossAt=1e12;miniAt=1e12;closeDlg();me.dead=false;me.at=0;me.x=me.tx=WS*{Q(mp)};me.y=me.ty=WS*{Q(mp)};me.hp=der(me).mhp;const m=spawnMob(MINI[MAP.id].t,me.x+70,me.y,-2);m.tg=my6();m.hp=mxh(m)*.9;window.MB=m;EV_.length=0;HU_.length=0;return c[0]}})()")
       await A.wait_for_timeout(6200);await A.screenshot(path=f'/tmp/o/mini_{mp}_a.png');r=await A.evaluate("EV_.map(x=>x[0])");w=await A.evaluate("(EV_.find(x=>x[2]>0)||[])[2]")
       ha=await A.evaluate("HU_.slice()");await E("(EV_.length=0,HU_.length=0,me.x=me.tx=MB.x+50,me.y=me.ty=MB.y,MB.tg=my6(),MB.hp=mxh(MB)*.4,0)");await A.wait_for_timeout(2600);await A.screenshot(path=f'/tmp/o/mini_{mp}_b.png');hl=await E("[...mobs.values()].filter(q=>MT[q.t].mmn).length");await A.wait_for_timeout(3800);r2=await A.evaluate("EV_.map(x=>x[0])");hb=await A.evaluate("HU_.slice()")
       want=KB.get(k);need=dict(wolf=2,shroom=3,bishop=3).get(k,0)

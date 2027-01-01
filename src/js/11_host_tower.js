@@ -33,7 +33,7 @@ function hostTick(dt){if(!MAP||!peersSeen||MAP.arena)return;smnTick(now());bSupM
   if(tg){gx=tg.x;gy=tg.y;sp=dist(m.x,m.y,gx,gy)<(T.mg?T.mg.r-40:T.r+26)?0:T.sp*1.35}
   else{if(t>m.wt){const a=R()*6.283,r=R()*170;m.dx=cl(m.sx+Math.cos(a)*r,60,WS-60);m.dy=cl(m.sy+Math.sin(a)*r,60,WS-60);m.wt=t+2500+R()*4000}gx=m.dx;gy=m.dy;sp=T.sp*.5;if(!(m.ps>t)){m.hp=Math.min(mxh(m),m.hp+T.hp*.02*dt);if(m.pt&&m.hp>=mxh(m)){m.pt=null;m.dm=null}}}
   if(T.bk||T.mk){const o=(T.bk?bMove:mMove)(m,T,t,gx,gy,sp);gx=o[0];gy=o[1];sp=o[2]}if(MAP.endless&&etHas('fast'))sp*=1.5;if(m.st===1||m.st===2)sp=0;const dx=gx-m.x,dy=gy-m.y,d=Math.hypot(dx,dy);if(d>2&&sp){const s=Math.min(d,sp*dt);m.x+=dx/d*s;m.y+=dy/d*s}
-  const td=TOWN?dist(m.x,m.y,TOWN.x,TOWN.y):1e9;const tk=TOWN?TOWN.r+(T.boss?BTOWN:24):0;if(td<tk){const k=tk/(td||1);m.x=TOWN.x+(m.x-TOWN.x)*k;m.y=TOWN.y+(m.y-TOWN.y)*k}bfgPush2(m);}}
+  if(TOWN){/* out over the nearest side of the square */const k=T.boss?BTOWN:24;if(inSq(TOWN,m.x,m.y,k)){const a=m.x-TOWN.x,b=m.y-TOWN.y,q=TOWN.h+k;if(Math.abs(a)>Math.abs(b))m.x=TOWN.x+(a<0?-q:q);else m.y=TOWN.y+(b<0?-q:q)}}bfgPush2(m);}}
 
 /* ---------- Trial Tower: 5 floors; the host runs the waves, everyone inside shares the run ---------- */
 let TWF=[{n:'ชั้น 1 · ทรายเดือด',w:[[8,4],[10,3],[9,2]]},{n:'ชั้น 2 · สุสานหลอน',w:[[11,4],[12,4],[13,2]]},{n:'ชั้น 3 · ฝูงวิญญาณ',w:[[13,4],[11,3],[9,2]]},{n:'ชั้น 4 · ลมหนาว',w:[[15,4],[17,3],[16,1]]},{n:'ชั้น 5 · ผู้คุมหอคอย',w:[[TWB,1],[18,2]]}];

@@ -37,7 +37,7 @@ function shOpen(){if(!me||!MAP)return;shCss();if(dlgKind||!$('#dlg').hidden)clos
 function shClose(){if(!SH.on)return;SH.on=0;SH.el.hidden=true;SH.el.innerHTML=''}
 function shBack(){if(SH.sel>=0){SH.sel=-1;shDraw()}else shClose();sfx('ui',.5)}
 /* reading hides the world: only where no monster is near */
-const shCalm=()=>{if(me.dead)return false;if(!TOWN||dist(me.x,me.y,TOWN.x,TOWN.y)>TOWN.r)for(const m of mobs.values())if(!m.dying&&dist(me.x,me.y,m.rx,m.ry)<420)return false;return true};
+const shCalm=()=>{if(me.dead)return false;if(!inTown(me.x,me.y))for(const m of mobs.values())if(!m.dying&&dist(me.x,me.y,m.rx,m.ry)<420)return false;return true};
 function shRead(i){const b=SHB[i];if(!b||!b.ok())return;if(!shCalm()){toast('มีมอนสเตอร์อยู่ใกล้ๆ ไปนั่งอ่านในที่เงียบๆ ก่อนนะ');return}me.shr=(me.shr|0)&~(63<<20)|1<<i|(i+1)<<20;save();taleOpen(()=>{if(SH.on){shDraw();SH.el.focus({preventScroll:true})}},b.T())}
 function shTap(e){e.stopPropagation();const b=e.target.closest('button');if(!b||!me)return;const d=b.dataset;if(d.shx)shBack();else if(d.shr)shRead(+d.shr);else if(d.shb){const i=+d.shb;SH.y=SH.el.scrollTop;if(shNew(i)){me.shr=(me.shr|0)|1<<i;save()}SH.sel=i;shDraw();sfx('ui',.6)}}
 function shKey(e){if(!SH.on||TLP||e.key==='Tab')return;if(e.key==='Escape'){e.preventDefault();shBack()}else if(e.key==='Enter'||e.key===' '){if(e.target.closest&&e.target.closest('#shf button')){e.stopImmediatePropagation();return}e.preventDefault()}e.stopImmediatePropagation()}

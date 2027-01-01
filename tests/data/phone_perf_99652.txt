@@ -1,0 +1,5 @@
+LUMINA-PERF v0.99652 1:41 | 360x748@3 | Adreno 616 | gfx2 | starfall | owner, 1 Jan 2027 13:11
+all fps 58.6 p99 34 lg 22 mx 96.6
+ui 8s 55.7 p99 75 lg/m 70.8 | ft 15s 55.3 p99 51 lg/m 34.9 | in 5s 57.7 | no 73s fps 59.6 p99 23 lg/m 2.5
+worst 97,5,no,DIV#bar.onclick@1541607,87 ; 92,1,in,gpu,5 ; 90,1,ui,gpu,87 ; 82,6,no,gpu,85 ; 80,51,ft,objects,22 ; 80,1,ui,DIV#dB.onclick@1630164,92 ; 78,4,ui,gpu,92 ; 77,13,ft,gpu,31 ; 75,1,ui,setTimeout@1610945,92 ; 68,66,ft,objects,22
+win inv [7,8] gmt [1,1] sharp 27s 72 % 1, 33s 100 | pose chip 7/23 3/8
