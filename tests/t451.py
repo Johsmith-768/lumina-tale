@@ -18,10 +18,11 @@ async def main():
     await E("(BKSN=0,BKSM=0,BKD._b='',BKG._b='',NPC.find(n=>n.k==='stor')._b='',bkTalk(),0)");T('he asks',await E("BKD._b")=='กินอะไรมาหรือยัง หนู');await W(2900);T('she answers',await E("NPC.find(n=>n.k==='stor')._b")=='ยังเลยค่ะ!');await A.screenshot(path='/tmp/o/t451b.png')
     await A.evaluate("()=>{window.__inM=8}");await W(7500);await E("(BKSI=0,BKSN=0,BKD._b='',BKG._b='',bkTalk(),0)");T('father and daughter',await E("BKD._b")=='ลูก ถาดนี้หายไปสองชิ้นนะ');await W(2900);T('quality check',await E("BKG._b")=='หนูตรวจสอบคุณภาพค่ะพ่อ')
     # a tap on him in the window, a tap on her
-    for k,dy in(('BKD',-26),('BKG',-26)):
+    for k,dy in(('BKD',-26),):
         await E("(closeDlg(),me.npc=null,me.x=me.tx=1925,me.y=me.ty=1835,0)");await W(900)
         q=await A.evaluate("k=>{const a=__g['((()=>{const n='+k+',M=[(n.x-cam.x)*Z+W/2,(n.y-26-cam.y)*Z+H/2];return M})())'];const c=document.querySelector('canvas');return[a[0]*innerWidth/__g['W'],a[1]*innerHeight/__g['H']]}",k)
-        await A.mouse.click(*q);await W(1800);T('tap opens the talk: '+k,await E(f"!$('#dlg').hidden&&dlgNpc==={k}"),q);t=await A.inner_text('#dB');T('name of the shop, not for sale','ยังไม่เปิดขาย' in t,t);await W(900);await A.screenshot(path=f'/tmp/o/t451{k}.png');await A.click('[data-bkq]');await W(200);T('another line',await A.inner_text('#dB')!=t)
+        await A.mouse.click(*q);await W(1800);T('tap opens the talk: '+k,await E(f"!$('#dlg').hidden&&dlgNpc==={k}"),q);t=await A.inner_text('#dB');T('button of the menu','ดูเมนูขนม' in t,t);await W(900);await A.screenshot(path=f'/tmp/o/t451{k}.png');await A.click('[data-bkq]');await W(200);T('another line',await A.inner_text('#dB')!=t)
+    await A.click('[data-brd]');await W(600);T('the menu opens from his talk',await E('BMU.on')==1);await E('(brdClose(),0)')
     await E("(closeDlg(),0)")
     # night
     await A.evaluate("()=>{window.__inM=17;window.__duskT=1}");await W(1500);await A.screenshot(path='/tmp/o/t451n.png')

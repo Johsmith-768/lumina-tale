@@ -43,6 +43,6 @@ function shTap(e){e.stopPropagation();const b=e.target.closest('button');if(!b||
 function shKey(e){if(!SH.on||TLP||e.key==='Tab')return;if(e.key==='Escape'){e.preventDefault();shBack()}else if(e.key==='Enter'||e.key===' '){if(e.target.closest&&e.target.closest('#shf button')){e.stopImmediatePropagation();return}e.preventDefault()}e.stopImmediatePropagation()}
 /* true = the whole screen is covered, draw() only thinks. A wound or death closes the book. Now and then one frame is drawn, so that nothing behind grows stale. */
 function shHold(){if(!me){if(SH.on)shClose();return false}if(SH.on){if(me.dead||me.hp<SH.hp-1){shClose();if(TLP)tlClose();toast('โดนโจมตีระหว่างอ่าน ปิดหนังสือก่อนนะ');return false}SH.hp=me.hp}
- if(ENT.on||!SH.on&&!TLP||document.getElementById('tal')&&!SH.on&&Date.now()-TLP.o<700){SH.n=0;return false}lastRaf=now();return++SH.n%60!==0}
+ if(ENT.on||!SH.on&&!TLP&&!BMU.on||document.getElementById('tal')&&!SH.on&&Date.now()-TLP.o<700){SH.n=0;return false}lastRaf=now();return++SH.n%60!==0}
 const shPage=()=>!me?'':`<div class="tlb"><b>📚 ชั้นหนังสือ</b><span>เก็บเรื่องที่ฟังจบแล้ว ${shCount()}/${SHB.length} เล่ม</span><button data-shelf="1">เปิดชั้นหนังสือ</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-shelf]');if(b&&me)shOpen()});
