@@ -18,7 +18,7 @@ async def m():
     try:r=(await c.send('Page.getInstallabilityErrors'))['installabilityErrors'];T('the browser finds it installable',[x['errorId'] for x in r if x['errorId']!='in-incognito']==[],r)
     except Exception as x:print('   installability not asked',str(x)[:80])
     r=await A.evaluate("async()=>{const k=await caches.keys(),c=await caches.open(k[0]);return[k,(await c.keys()).map(x=>x.url.split('/st/')[1])]}");V=r[0][0].split('-')[1]
-    T('one box with page, code, icon',len(r[0])==1 and set(r[1])>={'','js/game-'+V+'.js','manifest.webmanifest','icons/icon-192.png'},r)
+    T('one box with page, code, icon',len(r[0])==1 and set(r[1])>={'','js/game-'+V+'.js','manifest.webmanifest','icons/wolf-192.png'},r)
     await ctx.set_offline(True);await A.reload();await A.wait_for_timeout(4500);T('opens without a line',await A.evaluate("()=>!!document.querySelector('#sxGo')&&!document.querySelector('#start').hidden&&document.querySelector('#sxVer').textContent.includes('%s')"%V));await A.screenshot(path='/tmp/o/t387_off.png')
     await ctx.set_offline(False)
     # a new release: page always from the net; old box goes when the new worker is in

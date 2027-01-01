@@ -5,7 +5,7 @@ const apSave=()=>{try{localStorage.setItem(APK,JSON.stringify({m:Math.round(AP.m
 const apIn=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||matchMedia('(display-mode: standalone)').matches}catch(e){return false}};
 const apIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const apCan=()=>!!window.LUMI_PUB&&!apIn();
-const AP_IC='<img src="icons/icon-192.png" alt="" width="54" height="54">';
+const AP_IC='<img src="icons/wolf-192.png" alt="" width="54" height="54">';
 function apHelp(){let o=document.getElementById('apHelp');if(o)o.remove();o=document.createElement('div');o.id='apHelp';const ios=apIos();
  o.innerHTML=`<div class="apw"><div class="aph">${AP_IC}<b>ติดตั้งเป็นแอป</b></div><ol>${ios?'<li>เปิดหน้านี้ใน <b>Safari</b></li><li>แตะปุ่ม <b>แชร์</b> <span class="apk">⬆</span></li><li>แตะคำว่า <b>เพิ่มไปยังหน้าจอโฮม</b></li>':'<li>แตะเมนู <b>⋮</b> ของเบราว์เซอร์</li><li>แตะคำว่า <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li>'}</ol>${ios?'<p class="apn">⚠️ แอปบน iPhone เก็บเซฟแยกจาก Safari · สำรองเซฟหรือผูกบัญชี Google ไว้ก่อนติดตั้ง</p>':''}<div class="apb">${ios?'<button data-ap="bak">💾 สำรองเซฟ</button>':''}<button data-ap="hx">ปิด</button></div></div>`;document.body.appendChild(o)}
 async function apGo(){const b=window.LUMI_BIP;if(!b){apHelp();return}window.LUMI_BIP=null;try{b.prompt();const r=await b.userChoice;if(r&&r.outcome==='accepted')toast('กำลังติดตั้ง · ดูไอคอนได้ที่หน้าจอหลัก')}catch(e){}apCard()}

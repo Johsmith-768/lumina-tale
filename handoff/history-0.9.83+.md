@@ -191,3 +191,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99655 (1 Jan 2027) windows: portraits of townspeople painted once in small steps, ahead of time, and kept; quest monster pictures in steps. 38zzq_portraits.js, tools/bench_win.py. t449 41/41.
 - v0.99656 (1 Jan 2027) quest marks over the roofs and the night, lamps of the village in one picture, a place to sit where the Christmas tree stood. t450 8/8.
 - v0.99657 (1 Jan 2027) bread shop beside the storage: a man bakes in the window (four things he does), his daughter before the oven, both talk, nothing sold; Christmas tree and Santa moved to the statue square. 38zzr_bakery.js. t451 18/18.
+- v0.99658 (1 Jan 2027) new icon of the game: the three wolves before the moon, round crop safe, small one = one face. tools/icon_shot.py. t387 27/27.
