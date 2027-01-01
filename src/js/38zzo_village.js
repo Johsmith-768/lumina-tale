@@ -31,10 +31,10 @@ SKN.n_innB={ir:'#5a7a4a',p:{b:'#33426f',b2:'#24305a',tr:'#e8c05a',lg:'#f4e6dc',b
   inEyes('#6a8a52',1);nL('#8a6a62',1,[[-3.2,-45,-1,-46.1,1.2,-45.2],[3.8,-45.2,5.8,-46.1,7.8,-44.8]]);nC('#ffffff',-10.2,-36.6,1);nL('#b0484e',.9,[[.8,-34.4,2.6,-33,4.6,-34.4]]);
   g.save();g.translate(8.2,-24.6);g.rotate(-.08);cP(-5.8,-7,11.8,12.4,1.3);cF('#7a3a48',-5.8,-7,6,5.4);cP(-4.6,-5.8,9.4,10,.7);cF('#fffaf0',-4.6,-5.8,4.8,4.2);nL('rgba(90,80,110,.6)',.5,[[-3.2,-3.4,3.2,-3.4],[-3.2,-1.2,3.2,-1.2],[-3.2,1,1.4,1]]);g.restore();inKey(-9.6,-16.4,.25)}};
 
-const VLH=440;let vlGround,vlPieces,vlWinSink=null;const VWN={},VWS={};
+const VLH=440;let VLK,vlGround,vlPieces,vlWinSink=null;const VWN={},VWS={};
 /* where everybody stands, from the statue (1600,1600) */
 {const P={heal:[228,-66],shop:[-190,-89],refine:[-186,192],stor:[223,184],eqshop:[-355,-89],hair:[355,-89],craft:[-355,163],mkt:[362,345],guild:[-84,-240],quest:[194,-248],tower:[386,-244],arena:[-405,52],job:[-318,344],berk:[160,-520]};
- for(const n of NPC)if(P[n.k]){n.x=1600+P[n.k][0];n.y=1600+P[n.k][1]}XSANTA.x=1900;XSANTA.y=1768;XTP.x=1966;XTP.y=1776;
+ for(const n of NPC)if(P[n.k]){n.x=1600+P[n.k][0];n.y=1600+P[n.k][1]}/* v0.99657 in December: the lower right of the square, across from granny's bench */XSANTA.x=1660;XSANTA.y=1818;XTP.x=1704;XTP.y=1806;
  TPLT.forEach((q,i)=>{q[0]=1690+(i&3)*59;q[1]=i<4?1896:1934});LFO.splice(0,4,[-72,-392],[72,-392],[-72,404],[72,404])}
 {const H=VLH,rnd=SCART.rnd;
 const two=f=>{const s=SHM;for(SHM=1;SHM<3;SHM++)f();SHM=s},ln2=(c,w,L)=>{if(SHM!==1)nL(c,w,L)},box=(c,x,y,w,h,r)=>{cP(x,y,w,h,r||0);cF(c,x,y,x+w,y+h)},on=(f)=>{if(SHM!==1)f()};
@@ -65,6 +65,7 @@ const hen=(c,f)=>{g.scale(f||1,1);sh(8,2.6);two(()=>{nF(c,-9,-7,[-12,-15,-7,-13]
 const sheep=f=>{g.scale(f||1,1);sh(18,5);on(()=>nL('#4a3a44',3.4,[[-8,-6,-8,1],[7,-6,7,1]]));two(()=>{nF('#fffdf6',-17,-12,[-21,-20,-13,-23],[-8,-30,0,-26],[9,-30,13,-22],[20,-19,16,-11],[10,-3,0,-5],[-11,-3,-17,-12]);nF('#5a4650',10,-20,[15,-25,21,-21],[24,-14,18,-11],[11,-12,10,-20])});on(()=>{g.fillStyle='#fff';el(17,-18,1.5,1.7);g.fillStyle='#1e1824';el(17.4,-18,.9,1.1)})};
 /* fields of the farmers, lying flat */
 const field=(x,y,w,h,k)=>{g.save();g.translate(x,y);g.fillStyle='rgba(50,70,30,.25)';g.beginPath();g.roundRect(-w/2-4,-h/2-2,w+8,h+9,12);g.fill();g.fillStyle='#a87548';g.beginPath();g.roundRect(-w/2,-h/2,w,h,10);g.fill();const n=Math.floor(h/24);for(let j=0;j<n;j++){const Y=-h/2+14+j*((h-14)/n);g.fillStyle='#8f5f38';g.beginPath();g.roundRect(-w/2+7,Y-2,w-14,11,5);g.fill();g.fillStyle='#bd8a5a';g.fillRect(-w/2+9,Y-3,w-18,2);const r=rnd(j*9+w);for(let X=-w/2+18;X<w/2-10;X+=k==='w'?9:20){if(k==='w'){for(const d of[-3,0,3])nL('#d9a636',1.7,[[X,Y+4,X+d*.6,Y-9,X+d*1.5,Y-17]]);g.fillStyle='#f4cf62';el(X-3,Y-17,2,4);el(X+1,Y-20,2,4.4);el(X+5,Y-16,2,4)}else if(k==='c'){g.fillStyle='#3f8f3a';el(X,Y+1,8.4,6);g.fillStyle='#7cc458';el(X-1,Y-1,6.4,4.6);g.fillStyle='#b8e68a';el(X-.6,Y-1.8,3,2.3)}else{g.fillStyle='#4f9e40';el(X-4,Y-3,4,2.6);el(X+4,Y-3,4,2.6);el(X,Y-7,3,3.6);if((X|0)%3)g.fillStyle=k==='p'?'#f08a2c':'#e0453c';el(X+(k==='p'?5:0),Y+1,k==='p'?6.4:2.8,k==='p'?5:2.8)}}}g.restore()};
+VLK={two,on,box,sh,door,thatch};
 const lanes=[[[0,-462],[0,-250],[2,-100],[0,120],[-2,300],[0,462],60],[[-462,0],[-200,0],[200,2],[462,0],58],[[-268,-226],[-130,-234],[0,-232],[140,-236],[268,-226],[276,-60],[272,120],[264,226],[120,234],[0,232],[-130,236],[-264,226],[-276,110],[-272,-60],[-268,-226],38],
  [[-355,-84],[-355,-10],34],[[355,-84],[355,-10],34],[[-190,-84],[-190,-10],34],[[190,-84],[190,-10],34],[[-355,172],[-345,224],[-250,230],34],[[345,180],[330,222],[250,230],38],[[-190,176],[-190,232],34],[[190,176],[190,232],34],[[330,-256],[262,-222],34],[[130,-262],[130,-234],34],[[345,352],[300,262],[255,226],34],[[-315,300],[-300,262],[-258,226],36],[[-328,-262],[-328,-236],[-262,-226],34],[[-134,-262],[-134,-234],34]];
 const lane=(k,c,o,Q)=>{g.fillStyle=c;for(const q of Q||lanes){const w=q[q.length-1],P=q.slice(0,-1),r=rnd(w*7+P.length);for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/7);for(let j=0;j<=n;j++){const t=j/n,R=w/2+k+(r()-.5)*(o||5);el(x0+(x1-x0)*t,y0+(y1-y0)*t,R,R)}}}};
@@ -104,7 +105,7 @@ const vlBusy=(x,y,k)=>{if(vlWet(x,y)||k&&vlWet(x-k,y)||k&&vlWet(x+k,y))return tr
 /* swept clean of snow: lanes, the square round the statue, market plots, water, fields */
 const vlSwept=(x,y)=>{if(vlBusy(x,y,20))return true;const a=Math.abs(x-1600),b=Math.abs(y-1600);if(a<74||b<62)return true;if(a>VLH||b>VLH)return false;return a<190&&b<175||Math.abs(a-270)<50&&b<260||Math.abs(b-230)<40&&a<310||x>1640&&y>1840&&y<1960||x<1400&&y>1850};
 {const G0=genWorld;genWorld=function(M){G0(M);if(M.id!=='field')return;for(const[L,k]of[[deco,26],[flw,6]])for(let i=L.length-1;i>=0;i--)if(vlBusy(L[i].x,L[i].y,k))L.splice(i,1);
- for(const[k,x,y,s]of[['tree',-228,-352,.8],['tree',-196,306,.66],['tree',78,-362,.8],['tree',236,-352,.9],['tree',418,-334,.8],['bush',410,-170,.8],['tree',-60,-180,.62],['tree',62,-180,.62],['bush',-410,100,.8],['tree',424,110,.7],['bush',-290,60,.8],['bush',290,62,.8],['tree',-420,250,.7],['bush',-424,420,.8]])deco.push({x:1600+x,y:1600+y,k,s,vl:1});deco.sort((a,b)=>a.y-b.y)}}
+ for(const[k,x,y,s]of[['tree',-228,-352,.8],['tree',-196,306,.66],['tree',78,-362,.8],['tree',236,-352,.9],['tree',418,-334,.8],['bush',410,-170,.8],['tree',-60,-180,.62],['tree',62,-180,.62],['bush',-410,100,.8],['bush',-290,60,.8],['bush',290,62,.8],['tree',-420,250,.7],['bush',-424,420,.8]])deco.push({x:1600+x,y:1600+y,k,s,vl:1});deco.sort((a,b)=>a.y-b.y)}}
 {const E0=edgeGen;edgeGen=()=>{E0();if(MAP.id==='field')for(let i=deco.length-1;i>=0;i--)if(vlWet(deco[i].x,deco[i].y))deco.splice(i,1)}}
 /* ---- the props ---- */
 function vlProps(){const A=(k,x,y,o)=>TP.push(Object.assign({k,x:1600+x,y:1600+y},o)),H=VLH;let i=0;
@@ -115,12 +116,12 @@ function vlProps(){const A=(k,x,y,o)=>TP.push(Object.assign({k,x:1600+x,y:1600+y
  A('qboard',126,-264,{fd:[78,110],lit:[0,-70,105]});
  for(const[x,y,v]of[[-624,-262,0],[-570,150,1],[506,300,2],[512,-316,0]])A('v_cot',x,y,{v,fd:[52,92],lv:'cot',lit:[0,-22,80]});A('v_barn',-522,-338,{fd:[64,84]});
  for(const[x,y]of[[-690,-330],[-716,-318],[404,262],[-392,384]])A('v_hay',x,y);A('v_well',-120,372);A('v_line',-395,-180);A('v_line',560,330);
- for(const[x,y]of[[-100,-160],[104,-160],[-98,196],[104,196]])A('v_bench',x,y);
+ for(const[x,y]of[[-100,-160],[104,-160],[-98,196]])A('v_bench',x,y);/* gives way to the Christmas tree */A('v_bench',104,196,{xm:1});
  for(const[x,y,v]of[[-170,318,0],[-196,338,1],[-162,350,2],[-500,250,0],[470,350,1],[500,366,0]])A('v_hen',x,y,{v,mv:1});for(const[x,y]of[[-500,-176],[-676,-150],[-490,-118]])A('v_sheep',x,y,{mv:2});
  for(const[x,y]of[[-388,328],[-352,314],[-274,318],[-620,-430],[-330,600]])A('dummy',x,y);
  for(const[x,y]of[[44,-330],[46,420],[-150,-34],[150,-34],[-236,42],[236,42],[-420,-34],[420,-34],[-229,-238],[262,-240],[-236,262],[236,262]])A('lamp',x,y,{lt:1});
  for(const[x,y]of[[330,1540],[330,1700],[700,1540],[1050,1540]])TP.push({k:'lamp',x,y,lt:1});
- /* where the Christmas tree stands in December: a place to sit for the rest of the year */A('v_table',352,166,{xm:1});A('v_bench',398,158,{xm:1});A('v_bench',398,204,{xm:1});A('barrel',316,160,{xm:1});
+ /* for the guests of the bread shop (38zzr), and a place to sit on the grass by the market */A('v_bench',408,222);A('v_table',300,426);A('v_bench',248,428);
  A('wagon',-120,540,{c:'#e9c46a'});A('sign',-76,-500,{t:'ป่านิลวัน ↑',d:-1});A('sign',-482,72,{t:'⚔ ลานประลอง ←',d:-1});A('sign',500,66,{t:'ทะเลทราย →',d:1})}
 /* a house gets thin while our own character stands behind it */
 function vlFade(p){const[w,h]=p.fd,o=me&&me.y<p.y-3&&me.y>p.y-h&&Math.abs(me.x-p.x)<w?.34:1,a=p._a==null?1:p._a;return p._a=Math.abs(o-a)<.02?o:a+(o-a)*.16}
@@ -157,7 +158,7 @@ campDraw=()=>{const X=1600,Y=1600,x0=cam.x-W/Z/2-X,x1=cam.x+W/Z/2-X,y0=cam.y-H/Z
 /* the flat pieces ahead of time: one in a quiet moment */
 setInterval(()=>{if(!me||!MAP||document.hidden||ENT.on||me.mv||GRDN<=2||now()-mapT0<2500||me.atkA&&now()-me.atkA<1500)return;if(MAP.id!=='field'&&!(MAP.portals||[]).some(p=>p.to==='field'))return;for(let i=0;i<vlPieces.length;i++)if(!VGC[i]){vlBake(i);return}},450);
 /* the character list: props and flat pieces are painted there, one at a time, so the first step into the village has nothing left to paint */
-let VPQ=null;setInterval(()=>{if(me||document.hidden||GRDN<=2||$('#start').hidden||sxScr!=='sel'||CPRE<3)return;if(!VPQ){const T=TP;TP=[];try{vlProps();VPQ=TP.map(p=>()=>tpSprite(p)).concat(()=>tpSprite({k:'v_blade'}),vlPieces.map((_,i)=>()=>VGC[i]||vlBake(i)))}finally{TP=T}}const a=performance.now();while(VPQ.length&&performance.now()-a<3)VPQ.shift()()},90);
+let VPQ=null;setInterval(()=>{if(me||document.hidden||GRDN<=2||$('#start').hidden||sxScr!=='sel'||CPRE<3)return;if(!VPQ){const T=TP;TP=[];try{vlProps();VPQ=TP.map(p=>()=>tpSprite(p)).concat(()=>tpSprite({k:'v_blade'}),[1,2,3].map(v=>()=>tpSprite({k:'v_bwin',v})),vlPieces.map((_,i)=>()=>VGC[i]||vlBake(i)))}finally{TP=T}}const a=performance.now();while(VPQ.length&&performance.now()-a<3)VPQ.shift()()},90);
 /* ---- the two keepers of the inn ---- */
 const INW={n:'ป้าเจ้าของโรงเตี๊ยม',k:'innw',x:1316,y:1364,c:'ac',hair:'#8a6a5c',hs:0,wt:'none',skn:'n_innB'},INM={n:'ลุงเจ้าของโรงเตี๊ยม',k:'innm',x:1316,y:1364,c:'kn',hair:'#8d8a96',hs:0,wt:'none',skn:'n_innA'};
 NPCL.innw=['ยินดีต้อนรับค่ะ เดินทางมาเหนื่อยไหม','ตาแก่เขานอนกลางวันค่ะ ค่ำๆ ค่อยมาเฝ้าประตู','ผ้าห่มเพิ่งตากเสร็จ หอมแดดเลยค่ะ'];NPCL.innm=['ยินดีต้อนรับครับ ข้างในอุ่นนะ','ซุปในหม้อฝีมือภรรยาผมครับ ชิมแล้วจะติดใจ','ดึกแล้ว เดินดีๆ นะครับ'];TMI.innw=TMI.innm='🛏️';

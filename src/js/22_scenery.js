@@ -35,8 +35,8 @@ function tpSprite(p){const key=p.k+'|'+(p.c||'')+'|'+(p.t||'')+'|'+(p.v|0)+'|'+(
  const tc=trimCv(c);return TPC[key]={c:tc.c,x:tc.x/SC-Wd,y:tc.y/SC-Hu,w:tc.w/SC,h:tc.h/SC}}
 function tpDraw(p){const S=tpSprite(p),k=1/1.3;g.drawImage(S.c,p.x+S.x*k,p.y+S.y*k,S.w*k,S.h*k)}
 function tpGen(){TP=[];if(MAP&&MAP.arena){arenaTP();return}if(!MAP||MAP.id!=='field'||!TOWN)return;vlProps();
- for(const p of TP)tpSprite(p)}
-function tpLights(){const L=[[SQS.x,SQS.y-116,170]];for(const p of TP){if(p.k==='tower')L.push([p.x,p.y-80,90]);if(p.k==='gpost')L.push([p.x,p.y-92,80]);if(p.lt)L.push([p.x,p.y-56,90]);if(p.k==='wagon')L.push([p.x,p.y-40,60]);if(p.lit)L.push([p.x+p.lit[0],p.y+p.lit[1],p.lit[2]])}tsLights(L);return L}
+ for(const p of TP)tpSprite(p);for(const v of[1,2,3])tpSprite({k:'v_bwin',v})}
+function tpLights(){const L=[[SQS.x,SQS.y-116,170]];for(const p of TP){if(p.k==='tower')L.push([p.x,p.y-80,90]);if(p.k==='gpost')L.push([p.x,p.y-92,80]);if(p.lt)L.push([p.x,p.y-56,90]);if(p.k==='wagon')L.push([p.x,p.y-40,60]);for(const q of[p.lit,p.lit2])if(q)L.push([p.x+q[0],p.y+q[1],q[2]])}tsLights(L);return L}
 /* v0.9.7 night effect: NGT = user choice ('auto' default), NLOW = auto-detected slow device during dusk (kept for the session) */
 let NGT='auto',NLOW=0,NFS=0,NFN=0,NF0=0,NFL=0;try{const v=localStorage.getItem('lumina-night');if(['auto','full','light','off'].includes(v))NGT=v}catch(e){}
 const ngMode=()=>NGT==='auto'?(NLOW?'light':'full'):NGT;
