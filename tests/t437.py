@@ -12,7 +12,7 @@ async def main():
       ctx=await b.new_context(viewport={'width':vw[0],'height':vw[1]},device_scale_factor=2,has_touch=True,is_mobile=True,locale='th-TH');await ctx.add_init_script(f"localStorage.setItem('lumina-lang','{lang}')")
       A=await page(ctx,e,'x',sv('ทดสอบ','kn',11,'main',[],1000,30));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q);W=A.wait_for_timeout;txt=[]
       await E("(me.tut=9,me.god=1,0)")
-      async def go():await E("(closeDlg(),me.x=me.tx=1788,me.y=me.ty=1890,0)");await W(400);await E("(me.npc=NPCS.find(n=>n.k==='mkt'),0)");await W(600);txt.append(await A.inner_text('#dlg'))
+      async def go():await E("(closeDlg(),me.x=me.tx=NPC.find(n=>n.k==='mkt').x,me.y=me.ty=NPC.find(n=>n.k==='mkt').y+45,0)");await W(400);await E("(me.npc=NPCS.find(n=>n.k==='mkt'),0)");await W(600);txt.append(await A.inner_text('#dlg'))
       async def book(pick):
         pics=[];n=0;names=set();lines=[]
         for i in range(120):

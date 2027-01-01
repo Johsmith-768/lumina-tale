@@ -156,7 +156,7 @@ const kOpenMap=id=>!!me&&(!!me.gm||(Array.isArray(me.vis)&&me.vis.includes(id)))
 function kLvl(id){for(const M of Object.values(MAPS))for(const p of (M.portals||[]))if(p.to===id&&/Lv/.test(p.n))return p.n.split('Lv')[1].trim();return''}
 function kEarn(c){if(me.gm||c<=0)return;STOR.kr=(STOR.kr|0)+c;STOR.kp=(STOR.kp|0)+Math.floor(STOR.kr/100);STOR.kr%=100;storSave()}
 function kPay(c){if(me.z<c)return false;me.z-=c;kEarn(c);save(true);return true}
-function kPort(){const cv=$('#kPor');if(!cv)return;const c=cv.getContext('2d'),og=g;c.clearRect(0,0,cv.width,cv.height);g=c;c.save();c.translate(93,205);c.scale(3.6,3.6);try{drawChar('ac',{f:1,wk:0,mv:false,sit:false,dead:false,hair:'#8a4232',hs:11,skn:'lumi',wt:'none',wr:0,hv:'',we:'',atkA:0},900)}catch(e){}c.restore();g=og}
+function kPort(){const cv=$('#kPor');if(!cv)return;if(ponAsk(cv,ponLumi()))return;const c=cv.getContext('2d'),og=g;c.clearRect(0,0,cv.width,cv.height);g=c;c.save();c.translate(93,205);c.scale(3.6,3.6);try{drawChar('ac',{f:1,wk:0,mv:false,sit:false,dead:false,hair:'#8a4232',hs:11,skn:'lumi',wt:'none',wr:0,hv:'',we:'',atkA:0},900)}catch(e){}c.restore();g=og}
 const kMats=()=>me.inv.filter(x=>IT[x.id]&&IT[x.id].k==='etc'&&!isEq(x)&&!x.lk&&!isValuable(x));
 function kList(){let xs=kSide==='bag'?me.inv.filter(x=>!isEq(x)):STOR.inv.slice();if(kCat!=='all')xs=xs.filter(x=>IT[x.id]&&IT[x.id].k===kCat);
  const q=kQ.trim().toLowerCase();if(q)xs=xs.filter(x=>inm(x).toLowerCase().includes(q)||String(IT[x.id].n).toLowerCase().includes(q));
