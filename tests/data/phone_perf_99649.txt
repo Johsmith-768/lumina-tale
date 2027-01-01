@@ -1,0 +1,6 @@
+LUMINA-PERF v0.99649 2:55 | Adreno 616 | gfx2 | fps60 (1 Jan 08:39)
+all fps 50.7 p99 60 lg 131 {"เตรียมภาพ":31,"วัตถุ":43,"การ์ดจอ/อื่น":43,"DIV#bar.onclick":4}
+field|in 5s fps30 lg/m 288 {"เตรียมภาพ":13,"วัตถุ":11} | field|no 13s 48 lg/m 57 | forest|in 4s 40.1 lg/m 108
+forest|ft 32s fps49.1 p99 93 lg/m 57 {"การ์ดจอ/อื่น":13,"วัตถุ":15} | forest|ui 27s 54.6 lg/m 40 | forest|no 91s 53.2 p99 40 lg/m 12
+worst 290,267 forest|cv เตรียมภาพ ; 280 173 143 DIV#bar.onclick ; 152,113 129,98 123,94 116,94 forest|ft วัตถุ ; 149 setTimeout
+pose cpu 26/29 4/12
