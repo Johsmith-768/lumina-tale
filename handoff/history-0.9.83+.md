@@ -194,3 +194,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99658 (1 Jan 2027) new icon of the game: the three wolves before the moon, round crop safe, small one = one face. tools/icon_shot.py. t387 27/27.
 - v0.99659 (1 Jan 2027) the bread shop sells: glass case, tray, one payment, she recommends; loaf, honey bun, pretzel, pet bread and seven free ones by weekday; eaten sitting outside fights. 38zzs_breadmenu.js. t452 40/40.
 - v0.99660 (1 Jan 2027) NPC lines reviewed: endings per speaker, pair talk fits who says it, evening greetings, one pronoun each, village instead of the old name, no game words in speech; t453 19/19, t288 8/8, t450 8/8, t451 16/16, t452 40/40
+- v0.99661 (1 Jan 2027) wolf tale: 5 new pictures, 9 in all, each at its line; long tales fetch pictures ahead by three; t438 50/50

@@ -54,12 +54,15 @@ async def main():
           await W(15)
       await go();T(lang+' Lv 13: only barking',await E("dlgKind")=='wolf' and not await A.query_selector('[data-wfgo]') and await E("wfPage()")=='')
       await E("(me.lv=14,0)");await go();await A.screenshot(path=f'/tmp/o/w_{lang}0.png');T(lang+' Lv 14: offered',bool(await A.query_selector('[data-wfgo="1"]')));T(lang+' portrait',await A.evaluate("()=>{const c=document.querySelector('#nwPor');return new Set(new Uint32Array(c.getContext('2d').getImageData(0,0,186,186).data.buffer)).size}")>800)
-      await A.click('[data-wfgo]');await W(700);T(lang+' four pictures',await A.evaluate("()=>[...document.querySelectorAll('#tal img')].map(i=>i.naturalWidth).join()")=='720,720,720,720');T(lang+' a reader is safe',await E("s3Safe()"))
+      await A.click('[data-wfgo]');await W(700);T(lang+' nine pictures, the first four fetched at once',await A.evaluate("()=>[...document.querySelectorAll('#tal img')].map(i=>i.src?i.naturalWidth:0).join()")=='720,720,720,720,0,0,0,0,0');T(lang+' a reader is safe',await E("s3Safe()"))
       await A.click('#tal .x');T(lang+' closed early: nothing',await E("wfNew()&&invCount('wolf_badge')===0"));await go();await A.click('[data-wfgo]');P,N,L0=await book(0)
-      T(lang+' pictures in order',P==[0,1,2,3],P);T(lang+' five names and the teller',len(N)==6,N);T(lang+' keepsake once, locked',await E("[me.tal,invCount('wolf_badge'),me.inv.find(x=>x.id==='wolf_badge').lk,suqKnown()].join()")=='8,1,1,false')
+      T(lang+' pictures in order',P==[0,1,2,3,4,5,6,1,7,8],P);T(lang+' five names and the teller',len(N)==6,N);T(lang+' keepsake once, locked',await E("[me.tal,invCount('wolf_badge'),me.inv.find(x=>x.id==='wolf_badge').lk,suqKnown()].join()")=='8,1,1,false')
       await E("(achCheck(),0)");T(lang+' title',await E("!!me.ach.wolf4"));R=[L0]
       for k in(1,2):
-        await E("(closeDlg(),sqUI(),0)");await W(300);txt.append(await A.inner_text('#dlg'));await A.click('[data-wfgo="3"]');P,N,L=await book(k);R.append(L);T(f'{lang} again, answer {k+1}',P==[0,1,2,3] and await E("invCount('wolf_badge')")==1,P)
+        await E("(closeDlg(),sqUI(),0)");await W(300);txt.append(await A.inner_text('#dlg'));await A.click('[data-wfgo="3"]');P,N,L=await book(k);R.append(L);T(f'{lang} again, answer {k+1}',P==[0,1,2,3,4,5,6,1,7,8] and await E("invCount('wolf_badge')")==1,P)
+      if lang=='th':
+        J=await E("(()=>{const o=[];const go=(q,p)=>{for(const b of q){if(b.p!=null){p=b.p;continue}if(b.c){let z=p;for(const c of b.c)z=go(c[1],p);p=z;continue}o.push([p,b[1]])}return p};go(WFTL.S,0);return o})()")
+        at=lambda s:{p for p,l in J if s in l};T('no joke before its line',at('แล้วรวมกันยังไง')=={0} and at('กลิ้งลงเนินสองรอบ')=={1} and at('คุณยายคนหนึ่งเดิน')=={1} and at('คือ โฮ่ง')=={2} and at('แก้มตุ่ย')=={3} and at('ฝาหม้อขึ้นมา')=={4} and at('ตัวเท่ากระต่าย')=={5} and at('เท่าต้นไม้')=={6} and at('ทะเลาะกันอยู่ใต้')=={1} and at('ตุ๊บ!!!')=={7} and at('คาบป้าย')=={8},J)
       T(lang+' answers change the scenes, not the end',len({tuple(x) for x in R})==3 and len({x[-1] for x in R})==1)
       await go();T(lang+' may be read again there',bool(await A.query_selector('[data-wfgo="2"]')))
       if lang=='en':T('no Thai left',not(q:=[t for t in txt if re.search('[ก-๙]',t)]),q[:3])
