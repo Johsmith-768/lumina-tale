@@ -201,3 +201,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99665 (2 Jan): 17 new tale pictures (Berk, rope, Finn, soup, crane), each with its line; t456 41/41, t424 33/33, t433 79/79, t437 34/34, t446 38/38, fuzz 0 page errors. Artifact 1798852301-8362.
 - v0.99666 (2 Jan): tale of the bread shop (13 pictures, keepsake, achievement, seventh book), bakery people named by trade; t457 47/47, t446 38/38, t451 16/16, t452 40/40, t437 34/34, t456 41/41, fuzz 0 page errors. Artifact 1798855712-84e3.
 - v0.99667 (2 Jan): menu groups 2 + 3; t458 42/42, t260 14/14, t336 11/11, t339 24/24, t341 13/13, t386 25/25, t397 78/78, fuzz 0 page errors. Known: the English label Bookshelf is cut in the menu at 360 px (t337). Artifact 1798859297-46da.
+- v0.99668 (2 Jan): menu group 1, my own books on the shelf; t459 24/24, t446 38/38, t368 46/46, t337 14/14, t458 42/42, t457 47/47, fuzz 0 page errors. Artifact 1798861613-dd85.

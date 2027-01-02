@@ -15,7 +15,7 @@ async def main():
       async def menu():
         await E("(closeDlg(),closeMenu(),0)");await W(100);await A.click('#iMenu');await W(300)
       await menu();txt.append(await A.inner_text('#menupop'));await A.screenshot(path=f'/tmp/o/m_{lang}0.png')
-      a=await A.evaluate("()=>[...document.querySelectorAll('#menupop [data-act]')].filter(x=>x.offsetParent).map(x=>x.dataset.act)");T(lang+' one book, no single buttons',a.count('col')==1 and not {'album','ach','bak','fs'}&set(a),a)
+      a=await A.evaluate("()=>[...document.querySelectorAll('#menupop [data-act]')].filter(x=>x.offsetParent).map(x=>x.dataset.act)");T(lang+' one book, no single buttons',a.count('col')==1 and not {'album','ach','bak','fs','jr','prl'}&set(a),a)
       T(lang+' no label cut',await A.evaluate("()=>[...document.querySelectorAll('#menupop button')].filter(x=>x.offsetParent).every(x=>{const s=[...x.children].filter(c=>c.matches('i,span:not(.badge)')).reduce((a,c)=>a+c.getBoundingClientRect().width,0);return s<=x.getBoundingClientRect().width-4})"))
       await A.click('#menupop [data-act=col]');await W(500);T(lang+' opens with the cards',await E("dlgKind")=='album' and await A.locator('[data-colt]').count()==2);txt.append(await A.inner_text('#dlg'));await A.screenshot(path=f'/tmp/o/m_{lang}1.png')
       await A.click('[data-colt=ach]');await W(300);T(lang+' other tab',await E("dlgKind")=='ach' and await A.locator('[data-colt].on').get_attribute('data-colt')=='ach');txt.append(await A.inner_text('#dlg'));await A.screenshot(path=f'/tmp/o/m_{lang}2.png')

@@ -48,9 +48,9 @@ function pkDraw(o,x,y,t,mine){const k=o.name||'?';let S=PKS.get(k);const f=(o.f|
 /* v0.9.976 menu on one page under headings (owner picked plan 3, wishlist 32). นั่ง and เก็บของ are hotbar buttons only (keys X and G still work). [act, icon, label, key] */
 const MNG=()=>[['ใช้บ่อย',[['inv','🎒','ไอเทม','I'],['skill','⚔️','สกิล','K'],['stat','💪','สเตตัส','Q'],['mail','📬','จดหมาย']]],
  ['🧍 ตัวละคร',[['pet','🐾','สัตว์เลี้ยง'],['star','⭐','ดาว'],['lf','🤖','จักรกล'],['col','🏅','สมุดสะสม'],lnS()&&['ln','🏮','ตะเกียง']]],
- ['🗺️ ผจญภัย',[['map','🧭','แผนที่','N'],['sq','🌙',LANG==='en'?'ตามหาลูมินา':'ตามหา<wbr><span style="white-space:nowrap">ลูมินา</span>'],['jr','📖','บันทึก'],['shelf','📚','ชั้นหนังสือ'],['prl','🌌','บทนำ'],['ny','🎆','ปฏิทิน'],['view','🌿','ชมวิว']]],
+ ['🗺️ ผจญภัย',[['map','🧭','แผนที่','N'],['sq','🌙',LANG==='en'?'ตามหาลูมินา':'ตามหา<wbr><span style="white-space:nowrap">ลูมินา</span>'],['shelf','📚','ชั้นหนังสือ'],['ny','🎆','ปฏิทิน']]],
  ['👥 สังคม',[['chat','💬','แชท','Enter'],['friend','🤝','เพื่อน'],['guild','🏰','กิลด์'],['vend','🛒',me.vd?'ร้านของฉัน':'เปิดร้าน']]],
- ['⚙️ ระบบ',[['sound','🔧','ตั้งค่า','M'],['log','📜','ประวัติ','L'],['leave','🚪','ออกห้อง'],cloud.gm&&['mod','🛠️','เจ้าของเกม'],me.gm&&['gm','🧰','GM']]]];
+ ['⚙️ ระบบ',[['sound','🔧','ตั้งค่า','M'],['view','🌿','ชมวิว'],['log','📜','ประวัติ','L'],['leave','🚪','ออกห้อง'],cloud.gm&&['mod','🛠️','เจ้าของเกม'],me.gm&&['gm','🧰','GM']]]];
 /* the collection book: cards and achievements are two tabs of one window (v0.99667); it opens where it was left. Cards open at Lv 10, achievements at Lv 5 */
 let colTab='album';
 const colSeg=k=>{colTab=k;if(!mlkOpen('album'))return'';const S=new Set(me.cdx||[]),C=albCards();let t=0,g=0;for(const m in C)for(const c of C[m]){t++;if(S.has(c[0]))g++}return`<div class="kseg colt">${[['album','🃏 การ์ด',g,t],['ach','🏅 ความสำเร็จ',ACH.filter(a=>(me.ach||{})[a[0]]).length,ACH.length]].map(([q,n,a,b])=>`<button data-colt="${q}" class="${q===k?'on':''}"><span>${n}</span><small>${a}/${b}</small></button>`).join('')}</div>`};
