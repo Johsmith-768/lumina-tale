@@ -198,3 +198,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99662 (2 Jan 2027) sol, bmoon, neon, void, dragon, seraph redrawn: face and hair show, crown always on, wings allowed; t454 20/20, fuzz clean
 - v0.99663 (2 Jan 2027) hunt board: one straight notice a row, bigger text, whole beasts, buttons in line; t455 28/28
 - v0.99664 (2 Jan 2027) rope, Finn, soup tales: a picture never comes before its line; small text fixes; t456 17/17
+- v0.99665 (2 Jan): 17 new tale pictures (Berk, rope, Finn, soup, crane), each with its line; t456 41/41, t424 33/33, t433 79/79, t437 34/34, t446 38/38, fuzz 0 page errors. Artifact 1798852301-8362.

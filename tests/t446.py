@@ -20,7 +20,7 @@ async def main():
       await A.click('[data-shx]');T(lang+' closed',await E("SH.on")==0 and await A.evaluate("()=>document.querySelector('#shf').hidden"))
       await E("(me.tal=2,0)");await E("(shOpen(),0)");await W(300);T(lang+' a book heard after the first look is new',await n('#shf .cv i')==1 and await n('#shf .rw .wr')==5)
       await A.click('[data-shb="1"]');await W(500);t=await A.inner_text('#shf');txt.append(t);T(lang+' one book: title, words, keepsake',await E("BKT.n") in t and await n('#shf .kp img')==1,t);T(lang+' both covers loaded',await A.evaluate("()=>[...document.querySelectorAll('#shf .cv img')].map(i=>i.naturalWidth).join()")=='312,640');await A.screenshot(path=f'/tmp/o/s_{lang}2.png')
-      await A.click('[data-shr]');await W(500);T(lang+' the tale opens over the shelf',await n('#tal img')==2);await A.click('#tal .x');T(lang+' closed: back at the book',await E("SH.on")==1 and await n('#shf h3')==1)
+      await A.click('[data-shr]');await W(500);T(lang+' the tale opens over the shelf',await n('#tal img')==5);await A.click('#tal .x');T(lang+' closed: back at the book',await E("SH.on")==1 and await n('#shf h3')==1)
       await A.click('[data-shr]')
       for i in range(60):
         if not await n('#tal'):break

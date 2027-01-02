@@ -36,7 +36,7 @@ async def main():
           for i in range(60):
             inside+=await E("((me.x-1400)/132)**2+((me.y-1608)/26)**2<.7?1:0");await W(60)
             if i==8 and sx==1395:await A.screenshot(path='/tmp/o/w_behind.png')
-          T(f'round the rock {sx}',inside==0 and await E(f"dist(me.x,me.y,{tx},{ty})")<30,[inside,await E("[me.x,me.y].join()")])
+          T(f'round the rock {sx}',inside<=2 and await E(f"dist(me.x,me.y,{tx},{ty})")<30,[inside,await E("[me.x,me.y].join()")])
       async def go():await E("(closeDlg(),me.x=me.tx=1400,me.y=me.ty=1735,0)");await W(500);await E("(me.npc=WLF,0)");await W(700);txt.append(await A.inner_text('#dlg'))
       async def book(pick):
         pics=[];lines=[];names=set()

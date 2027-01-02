@@ -41,7 +41,7 @@ async def main():
       if lang=='th':
         await A.click('#tal .x');T('closed early: no keepsake, still offered',not await A.query_selector('#tal') and await E("tlNew()&&!me.inv.some(x=>x.id==='tale_thread')"));await hair();await A.click('[data-tlgo]');await dlg()
         x0=await E("me.tx");await A.touchscreen.tap(60,300);await W(80);T('a tap on the page does not walk',await E("me.tx")==x0)
-      pics,n=await book(1 if lang=='th' else 0,'1');T(lang+' all five pictures in order',pics==[0,1,2,3,4],pics)
+      pics,n=await book(1 if lang=='th' else 0,'1');T(lang+' all pictures in order',pics==list(range(7)),pics)
       T(lang+' Lumi came',await E("dlgKind")=='ss');await dlg();T(lang+' keepsake, once, locked',await E("[me.tal,me.inv.filter(x=>x.id==='tale_thread').length,me.inv.find(x=>x.id==='tale_thread').lk].join()")=='1,1,1')
       T(lang+' window closed',await E("$('#dlg').hidden"));await hair();T(lang+' not offered again',not await A.query_selector('[data-tlgo]'))
       await E("(tlEnd(),0)");T(lang+' no second one',await E("me.inv.filter(x=>x.id==='tale_thread').length")==1)

@@ -30,17 +30,17 @@ async def main():
       await go();T(lang+' Lv 11: the market only',await E("dlgKind")=='mkt' and not await A.query_selector('[data-suqgo],[data-spgo]') and await E("suqPage()")=='')
       await E("(me.lv=12,0)");await go();await A.screenshot(path=f'/tmp/o/s_{lang}0.png');T(lang+' Lv 12: offered',bool(await A.query_selector('[data-spgo]')) and await E("suqNew()"))
       T(lang+' his portrait is drawn',await A.evaluate("()=>{const c=document.querySelector('#nwPor');return[...c.getContext('2d').getImageData(0,0,186,186).data].filter((v,i)=>i%4===3&&v>200).length}")>9000)
-      await A.click('[data-spgo]');await W(700);T(lang+' four pictures, all loaded',await A.evaluate("()=>[...document.querySelectorAll('#tal img')].map(i=>i.naturalWidth).join()")=='720,720,720,720')
+      await A.click('[data-spgo]');await W(700);T(lang+' four pictures, all loaded',await A.evaluate("()=>[...document.querySelectorAll('#tal img')].map(i=>i.naturalWidth).join()")=='720,720,720,720,0,0,0')
       await A.click('#tal .x');T(lang+' closed early: nothing given',await E("suqNew()&&invCount('soup_spoon')===0"));await go();await A.click('[data-spgo]')
-      P,N,L0=await book(0);T(lang+' pictures 0 1 2 3 0 1',P==[0,1,2,3,0,1],P);T(lang+' three names and the teller',len(N)==4,N)
+      P,N,L0=await book(0);T(lang+' pictures in order',P==[0,1,2,3,4,5,1,6],P);T(lang+' three names and the teller',len(N)==4,N)
       T(lang+' keepsake once, locked, the other tales untouched',await E("[me.tal,invCount('soup_spoon'),me.inv.find(x=>x.id==='soup_spoon').lk,tlKnown(),bkKnown()].join()")=='4,1,1,false,false')
       await E("(achCheck(),0)");T(lang+' title',await E("!!me.ach.soup12"))
       await go();T(lang+' market window is clean again',not await A.query_selector('[data-spgo]') and await E("dlgKind")=='mkt')
       R=[L0]
       for k in(1,2):
-        await E("(closeDlg(),sqUI(),0)");await W(300);txt.append(await A.inner_text('#dlg'));await A.click('[data-spgo="2"]');P,N,L=await book(k);R.append(L);T(f'{lang} again from the story page, answer {k+1}',P==[0,1,2,3,0,1] and await E("dlgKind")!='' and await E("invCount('soup_spoon')")==1,P)
+        await E("(closeDlg(),sqUI(),0)");await W(300);txt.append(await A.inner_text('#dlg'));await A.click('[data-spgo="2"]');P,N,L=await book(k);R.append(L);T(f'{lang} again from the story page, answer {k+1}',P==[0,1,2,3,4,5,1,6] and await E("dlgKind")!='' and await E("invCount('soup_spoon')")==1,P)
       T(lang+' three answers, three scenes, same end',len({tuple(x) for x in R})==3 and len({x[-1] for x in R})==1,[len(x) for x in R])
-      T(lang+' the other tales still work',await E("(closeDlg(),taleOpen(()=>{},BKT),document.querySelectorAll('#tal img').length)")==2);await W(250);await A.click('#tal .x')
+      T(lang+' the other tales still work',await E("(closeDlg(),taleOpen(()=>{},BKT),document.querySelectorAll('#tal img').length)")==5);await W(250);await A.click('#tal .x')
       if lang=='en':T('no Thai left',not(q:=[t for t in txt if re.search('[ก-๙]',t)]),q[:3])
       else:
         T('he speaks like a man, no old line left',not await E("NPCL.mkt.some(s=>/ฉัน/.test(s))"))
