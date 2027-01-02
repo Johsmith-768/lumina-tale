@@ -40,5 +40,5 @@ function hbUI(n,msg){n=n||NPC.find(x=>x.k==='quest');const H=hbToday();if(!H){qT
  const h=qTabs()+`<p class="kft">ปาร์ตี้ล่าด้วยกันนับให้ทุกคน${H.rr?' · เปลี่ยนหมายแล้วสัปดาห์นี้':''}</p>
  <div class="hbw"><div class="hbg">${H.b.map(card).join('')}</div></div>
  <div class="hbch">${HBCH}<div class="hbct"><b>หีบหมายล่า</b><span>🪙 เหรียญนักผจญภัย 60</span><span>🃏 การ์ดสุ่มจากมอนในหมาย</span></div>
- ${H.ch?'<small class="ok" style="flex:none">เปิดแล้ว</small>':`<button class="big" data-hbchest="1" ${all?'':'disabled'} style="flex:none;width:auto;min-width:0;padding:0 12px;min-height:40px;font-size:13px">${all?'เปิดหีบ':`ส่งแล้ว ${nd}/${H.b.length}`}</button>`}</div><p class="kft">เปิดหีบครบ 4 สัปดาห์ ได้ฉายา <b>นักล่าค่าหัว</b> (${Math.min(me.hbw|0,4)}/4)</p>`;
+ ${H.ch?'<small class="ok" style="flex:none">เปิดหีบแล้ว</small>':`<button class="big" data-hbchest="1" ${all?'':'disabled'} style="flex:none;width:auto;min-width:0;padding:0 12px;min-height:40px;font-size:13px">${all?'เปิดหีบ':`ส่งแล้ว ${nd}/${H.b.length}`}</button>`}</div><p class="kft">เปิดหีบครบ 4 สัปดาห์ ได้ฉายา <b>นักล่าค่าหัว</b> (${Math.min(me.hbw|0,4)}/4)</p>`;
  winShow({n,s:`รีเซ็ตใน ${hbLeft()}`,b:'"หมายใหม่ทุกวันจันทร์"',m:msg,h},'quest','h')}

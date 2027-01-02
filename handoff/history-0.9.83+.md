@@ -197,3 +197,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99661 (1 Jan 2027) wolf tale: 5 new pictures, 9 in all, each at its line; long tales fetch pictures ahead by three; t438 50/50
 - v0.99662 (2 Jan 2027) sol, bmoon, neon, void, dragon, seraph redrawn: face and hair show, crown always on, wings allowed; t454 20/20, fuzz clean
 - v0.99663 (2 Jan 2027) hunt board: one straight notice a row, bigger text, whole beasts, buttons in line; t455 28/28
+- v0.99664 (2 Jan 2027) rope, Finn, soup tales: a picture never comes before its line; small text fixes; t456 17/17
