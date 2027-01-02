@@ -195,7 +195,7 @@ function updMe(dt){if(me&&!me.dead){joyTick();if(etHas('half')&&me._lh!=null&&me
    if(me.pend){if(t>=me.acd){const id=me.pend;me.pend='';if(me.sp>=SV(SKL[id].sp,L(me,id))){if(skReq(id))begin(id,m)}else toast('SP ไม่พอ')}}
    else if(t>=me.na&&t>=me.acd&&!overW()){basic(m);me.na=t+D.delay}}}
  if(me.pick){const it=gi.find(q=>q.k===me.pick);if(!it){me.pick=0;if(me.sweep)sweepNext()}else if(dist(me.x,me.y,it.x,it.y)<28){me.pick=0;me.tx=me.x;me.ty=me.y;if(!pickUp(it))(me.lsk||(me.lsk=new Set())).add(it.k);if(me.sweep)sweepNext()}else{me.tx=it.x;me.ty=it.y}}else if(me.sweep)me.sweep=0;
- if(me.npc){const n=me.npc;if(n===TPST?stNear():dist(me.x,me.y,n.x,n.y)<70){me.tx=me.x;me.ty=me.y;me.npc=null;openNpc(n)}else{me.tx=n.x;me.ty=n.y+20}}
+ if(me.npc){const n=me.npc;if(n===TPST?stNear():dist(me.x,me.y,n.x,n.y)<70){me.tx=me.x;me.ty=me.y;me.npc=null;DG.o=performance.now();openNpc(n)}else{me.tx=n.x;me.ty=n.y+20}}
  if(me.cast&&t>=me.cast.end){const c=me.cast,s=SKL[c.id],mm=c.mid?mobs.get(c.mid):null;me.cast=null;if(c.gx!=null)execG(c.id,c.gx,c.gy,L(me,c.id));else if(s.tg!=='mob'||mm)exec(c.id,mm,L(me,c.id))}
  gzTick(t);
  if(typeof me.wk!=='number'||!isFinite(me.wk)){if(me.wk&&typeof me.wk==='object'&&!me.wkq)me.wkq=me.wk;me.wk=0}const dx=me.tx-me.x,dy=me.ty-me.y,dd=Math.hypot(dx,dy);me.mv=dd>2&&!me.cast;

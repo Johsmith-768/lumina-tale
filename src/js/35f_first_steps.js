@@ -18,7 +18,7 @@ function gsText(){const s=me.tut,n=me.tutN|0,hot=now();
  return['ตีมอนต่อ เพื่อเลือกอาชีพ',`เลเวลอาชีพ ${me.jlv}/10 · ทักษะพื้นฐาน ${L(me,'basic')}/9`,me.jlv+L(me,'basic'),19]}
 function gsCard(){const S=me.tut,[a,b,n,m]=gsText();return`<span class="qt tut gs"><i>ก้าวแรก ${S}/5</i>${slots.some((s,i)=>i!==me.slot&&valid(s)&&s.lv>=20)?'<u data-gsk="1">ข้าม</u>':''}<b>${esc(a)}${m===3?` (${n}/3)`:''}</b><em>${esc(b)}</em><s>${[1,2,3,4,5].map(i=>`<q style="--p:${i<S?100:i===S?Math.round(n/m*100):0}%"></q>`).join('')}</s></span>`}
 const gsEl=q=>{const e=document.querySelector(q);return e&&!e.disabled&&e.getBoundingClientRect().height>4?e:null};
-const gsX=()=>[...document.querySelectorAll('#dlg [data-mex],#dlg .kx,#dlg .mhx,#dX')].find(e=>e.getBoundingClientRect().height>4)||null;
+const gsX=()=>[...document.querySelectorAll('#dlg .dbx,#dlg [data-mex],#dlg .kx,#dlg .mhx,#dX')].find(e=>e.getBoundingClientRect().height>4)||null;
 function gsPick(){if(!me||me.dead||!MAP)return null;const t=now(),dl=!$('#dlg').hidden,mn=!!gsEl('#menupop');
  if(me.lv<15&&!me.lfk&&me.hp>0&&me.hp<der(me).mhp*.4){const p=['red','orange'].map(id=>gsEl(`#slotrow [data-it="${id}"]:not(.zero)`)).find(Boolean);
   if(p&&!inTown(me.x,me.y))return dl||mn?[dl?gsX():gsEl('#iMenu'),'เลือดใกล้หมด! ปิดหน้าต่างนี้ก่อน',1]:[p,'เลือดใกล้หมด! แตะขวดยานี้',1]}

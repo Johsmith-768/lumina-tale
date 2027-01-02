@@ -186,5 +186,6 @@ js/38zzu_gmround2.js
 js/38zzv_arrive.js
 js/38zzw_forest.js
 js/38zzx_toast.js
+js/38zzy_window_bar.js
 js/39_start_news.js
 page/tail.html
