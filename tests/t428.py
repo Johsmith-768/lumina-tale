@@ -1,4 +1,4 @@
-# v0.99631 fight sounds: file, exact start, every weapon and skill, material of the monster, falling, classic, missing file, loudness next to the music; writes a listening sample
+# v0.99631 fight sounds, plain style (combo: t469): file, exact start, every weapon and skill, material of the monster, falling, classic, missing file, loudness next to the music; writes a listening sample
 import asyncio,sys,json,wave
 sys.path.insert(0,'/tmp')
 import numpy as np
@@ -10,14 +10,14 @@ async def m():
     def T(t,c,x=''):
       nonlocal ok,n;n+=1;ok+=bool(c);print('OK  ' if c else 'FAIL',t,'' if c else x)
     ctx=await b.new_context(viewport={'width':360,'height':748},device_scale_factor=1,locale='th-TH')
-    A=await page(ctx,e,'A',sv('l','gx',110,'main',[{'u':'w','id':'skatar','q':1}],900,42));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
+    await ctx.add_init_script("if(!localStorage.getItem('lumina-audio'))localStorage.setItem('lumina-audio',JSON.stringify({bgm:.5,sfx:.8,amb:.5,fo:2}))");A=await page(ctx,e,'A',sv('l','gx',110,'main',[{'u':'w','id':'skatar','q':1}],900,42));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
     await E("(me.tut=9,me.god=1,hostTick=()=>{},me.eq.weapon='w',me._eb=null,0)")
     for _ in range(60):
       if await E("!!FS.buf"):break
       await A.wait_for_timeout(250)
     T('loaded by itself',await E("fsOn()"),await E("[FS.bad,FS.busy]"));T('mark found where it should be',abs(await E("FS.z")-.1)<.006 or await E("FS.z")<.17,await E("FS.z"));print('   mark at',await E("FS.z"))
-    r=await E("""(()=>{const x=FS.buf.getChannelData(0),R=FS.buf.sampleRate,o=[];for(const n in FS.ix)for(const[a,d]of FS.ix[n]){const i=((FS.z+a)*R)|0,k=(d*R)|0;let q=0,p=0;for(let j=0;j<k;j++)q=Math.max(q,Math.abs(x[i+j]));for(let j=-(.05*R|0);j<-(.012*R);j++)p=Math.max(p,Math.abs(x[i+(j|0)]));if(q<.04||p>q*.12)o.push([n,q,p])}return o})()""");T('every clip is there, with silence before it',not r,r)
-    kinds=await E("[...new Set(fsFx.toString().match(/case'[a-z0-9]+'/g).map(s=>s.slice(5,-1)))]");bad=[]
+    r=await E("""(()=>{const x=FS.buf.getChannelData(0),R=FS.buf.sampleRate,o=[];for(const n in FS.ix)if(n[0]!=='2')for(const[a,d]of FS.ix[n]){const i=((FS.z+a)*R)|0,k=(d*R)|0;let q=0,p=0;for(let j=0;j<k;j++)q=Math.max(q,Math.abs(x[i+j]));for(let j=-(.05*R|0);j<-(.012*R);j++)p=Math.max(p,Math.abs(x[i+(j|0)]));if(q<.04||p>q*.12)o.push([n,q,p])}return o})()""");T('every clip is there, with silence before it',not r,r)
+    kinds=await E("[...new Set(FC.F0.toString().match(/case'[a-z0-9]+'/g).map(s=>s.slice(5,-1)))]");bad=[]
     for k in kinds:
       q=await E(f"(()=>{{FS.v=[];FS.t={{}};const n=FS.n;fxSound('{k}',me.x,me.y,me.x+40,me.y,10,3,null);return FS.n-n}})()")
       if q<1 and k!='prov':bad.append(k)  # prov = the old buff sound

@@ -169,6 +169,7 @@ js/38zzf_clear_view.js
 js/38zzg_place_sound.js
 js/38zzh_night_music.js
 js/38zzi_fight_sound.js
+js/38zzi2_combo_sound.js
 js/38zzi_world_map.js
 js/38zzj_new_ach.js
 js/38zzk_land_keepers.js
