@@ -46,6 +46,8 @@ function bfgBell(x,y,t,i){const sw=Math.sin(t/900+i)*1.5,p=.55+.45*Math.sin(t/80
    k = name of the picture, box = where it lies around the current origin */
 const GLOP=new Map();let GLOPK=0;function glowPic(k,bx,by,bw,bh,fn){const K=Math.max(1,DPR*Z);if(K!==GLOPK){GLOPK=K;GLOP.clear()}let c=GLOP.get(k);if(!c){if(GLOP.size>140)GLOP.clear();c=document.createElement('canvas');c.width=Math.ceil(bw*K);c.height=Math.ceil(bh*K);const G=g;g=c.getContext('2d');g.setTransform(K,0,0,K,-bx*K,-by*K);try{fn()}finally{g=G}GLOP.set(k,c)}g.drawImage(c,bx,by,c.width/K,c.height/K)}
 /* a small round dot of one colour: a copied picture instead of a shape cut anew for each dot */
+/* v0.99676 a firefly: the spot and its glow are one picture (were two each) */
+const FLYC=new Map();function flyPut(x,y,k,r,R,ha){const K=k+r+R;let c=FLYC.get(K);if(!c){if(FLYC.size>60)FLYC.clear();c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d');q.fillStyle=k;q.globalAlpha=ha;q.beginPath();q.arc(24,24,21.6,0,7);q.fill();q.globalAlpha=1;q.beginPath();q.arc(24,24,21.6*r/R,0,7);q.fill();FLYC.set(K,c)}const s=R*1.111;g.drawImage(c,x-s,y-s,s*2,s*2)}
 const DOTC=new Map();function dotPut(x,y,rx,ry){const k=g.fillStyle;if(typeof k!=='string'){el(x,y,rx,ry);return}let c=DOTC.get(k);if(!c){if(DOTC.size>60)DOTC.clear();c=document.createElement('canvas');c.width=c.height=20;const q=c.getContext('2d');q.fillStyle=k;q.beginPath();q.arc(10,10,9,0,7);q.fill();DOTC.set(k,c)}g.drawImage(c,x-rx*1.111,y-ry*1.111,rx*2.222,ry*2.222)}
 /* over everything: butterflies + fireflies */
 const BFC=['#8ff0ff','#ffb8f0','#fff28a','#b8a0ff','#8affc8'];
@@ -59,7 +61,7 @@ function bfgOver(t){const G=MAP.garden;if(!G)return;if(Math.abs(cam.x-G.x)>W/Z/2
  for(let i=0;i<24;i++){const ph=i*2.399,sp=1/(5200+(i*373)%3000),a=t*sp*6.283+ph,rr=G.r*(.25+((i*53)%60)/100),x=G.x+Math.cos(a)*rr+Math.sin(t/1300+i)*14,y=G.y-24+Math.sin(a*1.3)*rr*.55+Math.sin(t/700+i*3)*8;
   const dx=-Math.sin(a),op=.35+.65*Math.abs(Math.sin(t/(90+(i%5)*12)+i));bfgFly(x,y,.5+((i*29)%20)/100,BFC[i%5],dx*.35,op,t)}
  {const op=.35+.65*Math.abs(Math.sin(t/140));bfgFly(P.ax+24+Math.sin(t/1600)*4,P.ay-60+Math.sin(t/900)*3,.62,'#ffd86a',.25,op,t)}
- for(let i=0;i<40;i++){const x=G.x+Math.sin(t/(2100+i*37)+i*1.7)*G.r*1.05,y=G.y-30+Math.cos(t/(2600+i*29)+i*2.3)*G.r*.75,a=.35+.5*Math.max(0,Math.sin(t/(380+i*11)+i));g.fillStyle='#f0ffaa';g.globalAlpha=a;dotPut(x,y,1.2,1.2);g.globalAlpha=a*.25;dotPut(x,y,3.4,3.4)}g.globalAlpha=1;
+ for(let i=0;i<40;i++){const x=G.x+Math.sin(t/(2100+i*37)+i*1.7)*G.r*1.05,y=G.y-30+Math.cos(t/(2600+i*29)+i*2.3)*G.r*.75,a=.35+.5*Math.max(0,Math.sin(t/(380+i*11)+i));g.globalAlpha=a;flyPut(x,y,'#f0ffaa',1.2,3.4,.25)}g.globalAlpha=1;
  bfgHud(t)}
 /* rest bonus: called from updMe after normal regen */
 function bfgRegen(D,dt){if(!me||me.dead||!inGarden(me.x,me.y)){BFG.inT=0;return}const t=now();if(!BFG.inT)BFG.inT=t;if(t-(me.huT||0)<3000)return;

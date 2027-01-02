@@ -20,7 +20,7 @@ async def main():
         await A.wait_for_timeout(11000);R[old]=await A.evaluate("M.length");bd=await A.evaluate("BADF");us=await A.evaluate("[...(window.USE||[])]")
         if not old:
           T(nm+': stays in the same look',not bd,bd[:5]);print('   ',k,'stood in:',us)
-          await E("(clearInterval(window.iv),dispatchEvent(new KeyboardEvent('keyup',{key:window.LD||'x',code:window.LD||'x'})),0)");await A.wait_for_timeout(9000)
+          await E("(clearInterval(window.iv),0)");await A.wait_for_timeout(500);await E("(dispatchEvent(new KeyboardEvent('keyup',{key:window.LD||'x',code:window.LD||'x'})),0)");await A.wait_for_timeout(9000)
           r=await E("(()=>{const q=[...HFS.keys()].map(k=>k.split('|').pop().replace(/^f[01h]/,'')).filter(k=>k[0]==='i');return[new Set(q).size,HMF&&!HMF.gone,HMK.slice(-1)]})()");T(nm+': the real pictures follow',r[0]>=8 and r[1],r)
         await ctx.close()
       print('   ',nm,'whole pictures in 11 s: old',R[1],'new',R[0]);T(nm+': fewer whole pictures',R[0]<=max(5,R[1]*.6),R)

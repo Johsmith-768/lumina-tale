@@ -209,3 +209,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99673 (2 Jan 2027, phone log v0.99672: 57.3 fps, 19 long frames a minute against 58 in v0.99648): hunt board pictures in steps (call 370 -> 21 ms on the slowed test machine), long frames made by the game's own work do not lower the sharpness, class pictures in the GM rooms one at a time. t463 6/6, t399, t455, t460, t461, t462, t358 passed, fuzz 0 page errors.
 - v0.99674 (2 Jan): first seconds in the town - statue water, candles, stalls, tree and ground made behind the cover or in small steps (38zzv_arrive.js, t464 8/8).
 - v0.99675 (2 Jan): after a blow the nearest ready stance stays until the right one is made (hNear in 16, t465 13/13).
+- v0.99676 (2 Jan): forest grass from one picture, work ahead waits on a busy phone, log has pace and new (38zzw_forest.js, t466 9/9).
