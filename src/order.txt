@@ -161,6 +161,7 @@ js/38zzd3_berk.js
 js/38zzd4_two_tales.js
 js/38zzd5_soup.js
 js/38zzd6_wolves.js
+js/38zzd6b_bread.js
 js/38zzd7_bookshelf.js
 js/38zze_finale_look.js
 js/38zzf_clear_view.js

@@ -9,7 +9,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();e=[];ctx=await b.new_context(viewport={'width':360,'height':748},device_scale_factor=3,locale='th-TH');await ctx.add_init_script("window.__inM=8;window.__duskT=0")
     A=await page(ctx,e,'x',sv('คุณ','kn',60,'main',[],1500,50));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q);W=A.wait_for_timeout
-    await E("(me.tut=9,window.__mc=setInterval(()=>mobs.clear(),30),me.x=me.tx=1925,me.y=me.ty=1835,me.z=1500,0)");await W(1500)
+    await E("(me.tut=9,me.tal=16,window.__mc=setInterval(()=>mobs.clear(),30),me.x=me.tx=1925,me.y=me.ty=1835,me.z=1500,0)");await W(1500)
     q=await A.evaluate("()=>{const a=__g['((()=>[(BKG.x-cam.x)*Z+W/2,(BKG.y-26-cam.y)*Z+H/2])())'];return[a[0]*innerWidth/__g['W'],a[1]*innerHeight/__g['H']]}");await A.mouse.click(*q);await W(3500);T('a tap on her opens the menu',await E("BMU.on")==1)
     T('every picture is there',await A.evaluate("()=>[...document.querySelectorAll('#brd canvas[data-c]')].every(c=>c.classList.contains('ok')&&c.width>20)"));T('four things in the case',await A.locator('.bz-i').count()==4);await A.screenshot(path='/tmp/o/t452a.png')
     r=await A.evaluate("()=>{const t=[...document.querySelectorAll('.bz-i .bz-tg')].map(x=>x.getBoundingClientRect()),c=document.querySelector('.bz-gl').getBoundingClientRect();return t.every(r=>r.left>=c.left-1&&r.right<=c.right+1)}");T('price tags inside the case',r)

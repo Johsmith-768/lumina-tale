@@ -11,7 +11,9 @@ B={'crane':('นิทาน\nนกกระเรียน',36,'The Tale\nof t
 'rope':('เชือกที่ยาวที่สุด\nในเมือง',31,'The Longest\nRope in Town',33,'#a65a44','#f0d2a0','#fff1dc','rope3',300,-58,-76),
 'finn':('มหาสมบัติ\nแห่งภาพทั้งสิบสอง',27,'The Treasure of the\nTwelve Pictures',25,'#2f6a72','#e8cf94','#f8f0d6','finn2',300,-33,-172),
 'soup':('ซุป\nสิบสองถ้วย',35,'Twelve\nBowls of Soup',33,'#c48d3a','#fff0c4','#fffaf0','soup3',290,-26,-164),
-'wolf':('เจ้าป่า\nสามหัว',37,'The Three-\nHeaded Lord',34,'#56597c','#d8d2ea','#f7f3ff','wolf1',330,-62,-212)}
+'wolf':('เจ้าป่า\nสามหัว',37,'The Three-\nHeaded Lord',34,'#56597c','#d8d2ea','#f7f3ff','wolf1',330,-62,-212),
+'bread':('ขนมปัง\nในตำนาน',36,'The Legendary\nBread',33,'#a8642e','#f6d79a','#fff6e0','bread8',420,-13,-150)}
+if len(sys.argv)>2:B={k:B[k] for k in sys.argv[2].split(',')}
 CSS=F+'''body{margin:0}.bk{width:300px;height:450px;position:relative;overflow:hidden;font-family:Tri}.bk>*{position:absolute}.bk:before{content:"";position:absolute;inset:0;filter:url(#cl);opacity:.2;background:#000}
 .fr{inset:13px 12px 13px 20px;border:1.6px solid var(--g);border-radius:4px}.fr:after{content:"";position:absolute;inset:4px;border:.8px solid var(--g);opacity:.65;border-radius:2px}
 .win{left:38px;top:150px;width:236px;height:262px;border-radius:118px 118px 8px 8px;overflow:hidden;box-shadow:0 0 0 2.5px var(--g),0 0 0 6px var(--c),0 0 0 7.2px var(--g)}.win img{position:absolute}

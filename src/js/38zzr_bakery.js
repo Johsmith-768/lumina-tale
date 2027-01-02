@@ -50,7 +50,7 @@ const shopD=()=>{sh(112,13,2);two(()=>{
 const BKS=.86,bkAt=f=>{const s=1.3*BKS;g.save();g.scale(s,s);const M=g.getTransform();try{f(M)}finally{BKP=1;g.restore()}};
 arenaKit.v_bake=()=>bkAt(()=>{BKP=0;shopD()});
 arenaKit.v_bwin=v=>bkAt(()=>{BKP=v;g.beginPath();g.rect(-70,-63,60,48);g.clip();shopD()})}
-const BKX=347,BKY=168,BKD={n:'คนขายขนมปัง',k:'bkd',x:1600+BKX-35,y:1600+BKY-7,c:'kn',hair:'#8a5634',hs:0,wt:'none',skn:'n_bkd'},BKG={n:'คนทำขนม',k:'bkg',x:1600+BKX+36,y:1600+BKY+18,c:'mc',hair:'#e8b04a',hs:11,wt:'none',skn:'n_bkg'};
+const BKX=347,BKY=168,BKD={n:'คนอบขนมปัง',k:'bkd',x:1600+BKX-35,y:1600+BKY-7,c:'kn',hair:'#8a5634',hs:0,wt:'none',skn:'n_bkd'},BKG={n:'คนขายขนม',k:'bkg',x:1600+BKX+36,y:1600+BKY+18,c:'mc',hair:'#e8b04a',hs:11,wt:'none',skn:'n_bkg'};
 NPC.push(BKD,BKG);TMI.bkd='🍞';
 NPCL.bkd=['ขนมปังร้อนๆ เพิ่งออกจากเตา!','นวดอีกสิบทีก็ได้ที่แล้ว','กลิ่นนี้แหละ ปลุกคนทั้งหมู่บ้าน'];NPCL.bkg=['อบเสร็จพอดีเลยค่ะ','ไส้น้ำผึ้งนะคะ ระวังร้อน','ชิ้นนี้… ขอตรวจสอบคุณภาพก่อนค่ะ'];
 {const V0=vlProps;vlProps=function(){V0();TP.push({k:'v_bake',x:1600+BKX,y:1600+BKY,fd:[86,108],lv:'bake',/* soft light only, no lit square: his face is in the window */lit:[64,-16,86],lit2:[-35,-32,78]})}}
@@ -63,7 +63,7 @@ const bkPose=t=>{const q=t/1000%30;return q<13||q>=17&&q<24?(q%1.3<.75?0:3):q<17
 {const D0=drawNpcBody;drawNpcBody=function(n,t){if(n.k!=='bkd')D0(n,t)}}
 const BKQ={bkd:['"กินอะไรมาหรือยัง ถ้ายัง รอก้อนนี้ออกจากเตาก่อน"','"แป้งมันรู้นะว่าเราใจร้อน ต้องค่อยๆ นวด มันถึงจะยอมฟู"','"ลูกข้าบอกว่าตรวจสอบคุณภาพ ถาดหนึ่งก็เลยหายไปสองชิ้นทุกที"','"ข้าตื่นก่อนไก่ทุกวัน ไก่ในหมู่บ้านนี้ถึงได้ขี้เกียจขันไงล่ะ"','"ลูกข้าช่วยร้านมาตั้งนาน หน้าไม่เปลี่ยนเลย ข้าคงตาไม่ดีแล้ว"'],
  bkg:['"ขนมปังไส้น้ำผึ้งค่ะ อบใหม่ทุกเช้า"','"พ่อบอกว่าหนูกินเก่งกว่าขายค่ะ… ก็จริงค่ะ"','"เตาต้องฟังเสียงนะคะ ถ้าไฟเงียบไป แปลว่าขนมปังกำลังจะไหม้"','"คนที่ได้กินของอร่อยจะทำหน้าเหมือนกันหมดเลยค่ะ หนูชอบดู"']};
-function bakeUI(n,i){const L=BKQ[n.k];i=((i|0)%L.length+L.length)%L.length;winShow({n,s:'ร้านขนมปังของพ่อลูก',b:L[i],h:`<div class="tlb"><b>🍞 ขนมปังอบใหม่ทุกเช้า</b><span>${brdFree()?'วันนี้ยังมีขนมฟรีรออยู่ 1 ชิ้น':'วันนี้รับขนมฟรีไปแล้ว'}</span></div>`,f:`<div class="kgo2"><button class="kgo w" data-bkq="${i+1}">💬 คุยต่อ</button><button class="kgo" data-brd="1">🍞 ดูเมนูขนม</button></div>`},'inn');$('#dlg').classList.remove('fixh');if(DLS){DLS.h=0;DLS.pin=0}dlgReset();dlgFit()}
+function bakeUI(n,i){const L=BKQ[n.k];i=((i|0)%L.length+L.length)%L.length;winShow({n,s:'ร้านขนมปังของพ่อลูก',b:L[i],h:brtBox()+`<div class="tlb"><b>🍞 ขนมปังอบใหม่ทุกเช้า</b><span>${brdFree()?'วันนี้ยังมีขนมฟรีรออยู่ 1 ชิ้น':'วันนี้รับขนมฟรีไปแล้ว'}</span></div>`,f:`<div class="kgo2"><button class="kgo w" data-bkq="${i+1}">💬 คุยต่อ</button><button class="kgo" data-brd="1">🍞 ดูเมนูขนม</button></div>`},'inn');$('#dlg').classList.remove('fixh');if(DLS){DLS.h=0;DLS.pin=0}dlgReset();dlgFit()}
 $('#dB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bkq]');if(b&&me&&dlgNpc&&BKQ[dlgNpc.k])bakeUI(dlgNpc,+b.dataset.bkq)});
 /* the two of them; in the morning of the village clock he also calls the girl of the storage next door */
 const BKSW=[['ลูก ถาดนี้หายไปสองชิ้นนะ','หนูตรวจสอบคุณภาพค่ะพ่อ'],['ไฟแรงไปหรือเปล่าลูก','กำลังดีค่ะพ่อ เหลืองเหมือนน้ำผึ้งเลย'],['พักบ้างก็ได้นะลูก','พ่อก็พักสิคะ แป้งไม่หนีไปไหนหรอก']];let BKSN=0,BKSI=0,BKSM=0;
