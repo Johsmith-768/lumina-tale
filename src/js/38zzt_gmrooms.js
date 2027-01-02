@@ -15,7 +15,9 @@ function gxWin(o){const lab=o.lab,k=(lab?'l':'o')+o.k,old=document.querySelector
  const b=document.querySelector('#dlg .gmr .gb');if(b)b.scrollTop=GX.sc[k]||0}
 /* a class as a small picture, drawn once */
 const GXP={};function gxPic(c){if(!CLS[c])c='nv';if(GXP[c])return GXP[c];const cv=document.createElement('canvas');cv.width=cv.height=112;const x=cv.getContext('2d'),og=g;g=x;x.save();x.translate(56,108);x.scale(1.5,1.5);let ok=1;try{drawChar(c,{f:1,wk:0,mv:false,sit:false,dead:false,hair:HAIR[2],hs:0,wt:DEFW[c]||'none',wr:0,hv:'',we:'',atkA:0},900)}catch(e){ok=0}x.restore();g=og;const u=cv.toDataURL();if(ok)GXP[c]=u;return u}
-const gxFace=c=>`<img class="gp" alt="" src="${gxPic(c)}">`;
+/* v0.99673 one small picture a turn, after the window is there (25 at once held the game on the phone) */
+let gxPT=0;function gxPLz(){gxPT=0;const e=document.querySelector('#dB img[data-gxp]');if(!e)return;const c=e.dataset.gxp,u=gxPic(c);for(const x of document.querySelectorAll(`#dB img[data-gxp="${c}"]`)){x.removeAttribute('data-gxp');x.src=u}gxPT=setTimeout(gxPLz,24)}
+const gxFace=c=>{if(!CLS[c])c='nv';if(GXP[c])return`<img class="gp" alt="" src="${GXP[c]}">`;if(!gxPT)gxPT=setTimeout(gxPLz,60);return`<img class="gp" alt="" data-gxp="${c}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">`};
 const gxHM=t=>new Date(t).toLocaleTimeString(LANG==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'}),gxLeft=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?`${m} นาที`:m<1440?`${Math.floor(m/60)} ชม.${m%60?` ${m%60} นาที`:''}`:`${Math.floor(m/1440)} วัน`};
 const gxD0=t=>new Date(t).toDateString(),gxDay=t=>gxD0(t)===gxD0(Date.now())?'วันนี้':gxD0(t)===gxD0(Date.now()-864e5)?'เมื่อวาน':new Date(t).toLocaleDateString(LANG==='en'?'en-GB':'th-TH',{day:'numeric',month:'short'});
 

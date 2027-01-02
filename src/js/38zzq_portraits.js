@@ -38,9 +38,10 @@ let PONO=-1e9;{const O0=openDlg;openDlg=function(...a){const h=$('#dlg').hidden;
 /* ---- pictures of monsters in the quest windows: painted in steps, packed in a turn of its own ---- */
 const WPJ={id:'',J:null,S:0};
 function wpPack(J){const S=WPJ.S,oc=J.c,D=J.q.getImageData(0,0,S*2,S*2).data;let a=1e4,b=1e4,x1=0,y1=0;for(let y=0;y<S*2;y++)for(let x=0;x<S*2;x++)if(D[(y*S*2+x)*4+3]>70){if(x<a)a=x;if(x>x1)x1=x;if(y<b)b=y;if(y>y1)y1=y}if(x1<=a)return oc.toDataURL();const o=document.createElement('canvas');o.width=x1-a+3;o.height=y1-b+3;o.getContext('2d',{willReadFrequently:true}).drawImage(oc,a-1,b-1,o.width,o.height,0,0,o.width,o.height);return o.toDataURL()}
-winPics=function(){const e=document.querySelector('#dB [data-wmp]');if(!e||$('#dlg').hidden){WPJ.J=null;return}const id=e.dataset.wmp;let u=WPIC[id];
- if(!u){if(window.__nojob){const[t,k]=id.split('_');u=mobPicC(+t,+k)}
+winPics=function(){const e=document.querySelector('#dB [data-wmp]');if(!e||$('#dlg').hidden){WPJ.J=null;return}const id=e.dataset.wmp;const hb=id[0]==='h'?+id.slice(2):-1;let u=hb>=0?HBPIC[hb]:WPIC[id];
+ if(!u){if(window.__nojob){const[t,k]=id.split('_');u=hb>=0?hbPic(hb):mobPicC(+t,+k)}
+  else if(hb>=0&&(WPJ.id!==id||!WPJ.J)){WPJ.id=id;WPJ.J=pahJob('wp'+id,1,0,0,640,640,()=>{g.translate(320,422.4);g.scale(2,2);drawMob({t:hb,rx:0,ry:0,fl:-1e9,atkA:-1e9,f:1,ph:0,hp:1,st:0},0,true)});setTimeout(winPics,8);return}
   else if(WPJ.id!==id||!WPJ.J){const[ti,k]=id.split('_').map(Number),S=WPJ.S=Math.round(200*k);WPJ.id=id;WPJ.J=pahJob('wp'+id,1,0,0,S*2,S*2,()=>{g.translate(S,S*1.55);g.scale(2*k,2*k);drawMob({t:ti,rx:0,ry:0,fl:-1e9,atkA:-1e9,f:1,ph:0,hp:1,st:0},0,true)});setTimeout(winPics,8);return}
   else if(WPJ.J.ops){pahRun(WPJ.J,performance.now()+6);setTimeout(winPics,8);return}
-  else{try{u=WPIC[id]=wpPack(WPJ.J)}catch(x){u=''}WPJ.J=null}}
- for(const x of document.querySelectorAll(`#dB [data-wmp="${id}"]`)){x.removeAttribute('data-wmp');if(u)x.src=u}setTimeout(winPics,16)};
+  else{try{u=hb>=0?HBPIC[hb]=hbCut(WPJ.J.c):WPIC[id]=wpPack(WPJ.J)}catch(x){u=''}WPJ.J=null}}
+ for(const x of document.querySelectorAll(`#dB [data-wmp="${id}"]`)){x.removeAttribute('data-wmp');if(u){x.src=u;x.style.opacity=''}}setTimeout(winPics,16)};
