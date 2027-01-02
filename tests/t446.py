@@ -14,11 +14,11 @@ async def main():
       n=lambda s:A.evaluate("s=>document.querySelectorAll(s).length",s)
       await E("(me.tut=9,me.god=1,0)")
       await A.click('#iMenu');await W(150);await A.screenshot(path=f'/tmp/o/s_{lang}m.png');txt.append(await A.inner_text('[data-act=shelf]'));await A.click('[data-act=shelf]');await W(400)
-      T(lang+' empty: seven wrapped, no title given away',[await n('#shf .rw .wr'),await n('#shf img')]==[7,2]);txt.append(await A.inner_text('#shf'));await A.screenshot(path=f'/tmp/o/s_{lang}0.png')
+      T(lang+' empty: eight wrapped, no title given away',[await n('#shf .rw .wr'),await n('#shf img')]==[8,2]);txt.append(await A.inner_text('#shf'));await A.screenshot(path=f'/tmp/o/s_{lang}0.png')
       await A.click('[data-shb="3"]');await W(150);t=await A.inner_text('#shf');txt.append(t);T(lang+' wrapped book: who and from what level, no title, cannot be read','25' in t and not await n('[data-shr]') and await E("FNT.n") not in t,t);await A.screenshot(path=f'/tmp/o/s_{lang}1.png')
       await A.click('[data-shx]');T(lang+' back to the shelf',await n('#shf .rw')==4)
       await A.click('[data-shx]');T(lang+' closed',await E("SH.on")==0 and await A.evaluate("()=>document.querySelector('#shf').hidden"))
-      await E("(me.tal=2,0)");await E("(shOpen(),0)");await W(300);T(lang+' a book heard after the first look is new',await n('#shf .cv i')==1 and await n('#shf .rw .wr')==6)
+      await E("(me.tal=2,0)");await E("(shOpen(),0)");await W(300);T(lang+' a book heard after the first look is new',await n('#shf .cv i')==1 and await n('#shf .rw .wr')==7)
       await A.click('[data-shb="1"]');await W(500);t=await A.inner_text('#shf');txt.append(t);T(lang+' one book: title, words, keepsake',await E("BKT.n") in t and await n('#shf .kp img')==1,t);T(lang+' both covers loaded',await A.evaluate("()=>[...document.querySelectorAll('#shf .cv img')].map(i=>i.naturalWidth).join()")=='312,640');await A.screenshot(path=f'/tmp/o/s_{lang}2.png')
       await A.click('[data-shr]');await W(500);T(lang+' the tale opens over the shelf',await n('#tal img')==5);await A.click('#tal .x');T(lang+' closed: back at the book',await E("SH.on")==1 and await n('#shf h3')==1)
       await A.click('[data-shr]')
@@ -31,7 +31,7 @@ async def main():
       await A.click('[data-shx]');await W(200);T(lang+' last book on top, not new any more',await A.get_attribute('#shf .tb [data-shr]','data-shr')=='1' and await n('#shf .cv i')==0)
       s=await E("me.shr");T(lang+' kept in the save',await E("(a=>{const s=JSON.parse(JSON.stringify(ser()));return s.shr})()")==s and s>0)
       # everything heard
-      await E("(me.tal=31,me.rop=6,me.fin=7,shDraw(),0)");await W(900);T(lang+' all seven open',await n('#shf .rw .wr')==0 and await A.evaluate("()=>[...document.querySelectorAll('#shf .rw img')].every(i=>i.naturalWidth===312)"));txt.append(await A.inner_text('#shf'));await A.screenshot(path=f'/tmp/o/s_{lang}3.png')
+      await E("(me.tal=63,me.rop=6,me.fin=7,shDraw(),0)");await W(900);T(lang+' all eight open',await n('#shf .rw .wr')==0 and await A.evaluate("()=>[...document.querySelectorAll('#shf .rw img')].every(i=>i.naturalWidth===312)"));txt.append(await A.inner_text('#shf'));await A.screenshot(path=f'/tmp/o/s_{lang}3.png')
       T(lang+' nothing sticks out',await A.evaluate("()=>{const s=document.querySelector('#shf');return s.scrollWidth<=s.clientWidth&&[...s.querySelectorAll('button,h2,p,b')].every(q=>{const r=q.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&q.scrollWidth<=q.clientWidth+2})}"))
       if lang=='th':
         for i in range(6):

@@ -211,3 +211,4 @@ One line per release, oldest first. tools/ship.sh appends the newest line at the
 - v0.99675 (2 Jan): after a blow the nearest ready stance stays until the right one is made (hNear in 16, t465 13/13).
 - v0.99676 (2 Jan): forest grass from one picture, work ahead waits on a busy phone, log has pace and new (38zzw_forest.js, t466 9/9).
 - v0.99677 (2 Jan): new small messages, four kinds, up to three at once (38zzx_toast.js, t467 30/30).
+- v0.99678 (2 Jan): picture tale The Letter Without a Name, 12 pictures, Lv 15+ (38zzd6c_letter.js, t468 43/43).

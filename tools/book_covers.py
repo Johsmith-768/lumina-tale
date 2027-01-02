@@ -12,7 +12,8 @@ B={'crane':('นิทาน\nนกกระเรียน',36,'The Tale\nof t
 'finn':('มหาสมบัติ\nแห่งภาพทั้งสิบสอง',27,'The Treasure of the\nTwelve Pictures',25,'#2f6a72','#e8cf94','#f8f0d6','finn2',300,-33,-172),
 'soup':('ซุป\nสิบสองถ้วย',35,'Twelve\nBowls of Soup',33,'#c48d3a','#fff0c4','#fffaf0','soup3',290,-26,-164),
 'wolf':('เจ้าป่า\nสามหัว',37,'The Three-\nHeaded Lord',34,'#56597c','#d8d2ea','#f7f3ff','wolf1',330,-62,-212),
-'bread':('ขนมปัง\nในตำนาน',36,'The Legendary\nBread',33,'#a8642e','#f6d79a','#fff6e0','bread8',420,-13,-150)}
+'bread':('ขนมปัง\nในตำนาน',36,'The Legendary\nBread',33,'#a8642e','#f6d79a','#fff6e0','bread8',420,-13,-150),
+'letter':('จดหมาย\nไม่มีชื่อผู้รับ',33,'The Letter\nWithout a Name',30,'#2f6c94','#ffe09a','#fff8e4','letter12',330,-44,-214)}
 B['prl']=('บทนำ',44,'Prologue',42,'#2c2a5e','#e6cf8e','#fff4d2','/tmp/prl5.webp',300,-32,-120)
 B['jr']=('บันทึก\nการเดินทาง',37,'My\nJournal',40,'#7a4630','#ecc98a','#fff0d2','/tmp/jr.svg',236,0,0)
 import json,base64
