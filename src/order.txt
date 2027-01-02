@@ -179,5 +179,6 @@ js/38zzp_folk.js
 js/38zzq_portraits.js
 js/38zzr_bakery.js
 js/38zzs_breadmenu.js
+js/38zzt_gmrooms.js
 js/39_start_news.js
 page/tail.html

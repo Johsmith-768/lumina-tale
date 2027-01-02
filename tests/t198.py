@@ -17,7 +17,7 @@ async def main():
     B=await pg(ctx,errs,'B',sv('Guest','ab',50,'main',[],1000,jlv=30),'uG',slot=1)
     print('owner gm',await A.evaluate("()=>__g.cloud.gm"),'guest gm',await B.evaluate("()=>__g.cloud.gm"))
     # owner opens tools and toggles the bar
-    await A.evaluate("()=>{gmUI2()}");await A.wait_for_timeout(300)
+    await A.evaluate("()=>{gmTab='tool';gmUI2()}");await A.wait_for_timeout(300)
     await A.click('[data-gmperf]');await A.wait_for_timeout(300)
     lbl=await A.inner_text('[data-gmperf]');print('btn',lbl);assert 'เปิด' in lbl
     await A.evaluate("()=>closeDlg&&closeDlg()") if await A.evaluate("()=>typeof closeDlg==='function'") else None

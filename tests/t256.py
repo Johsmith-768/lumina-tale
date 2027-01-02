@@ -19,7 +19,7 @@ async def main():
       __g.gpSet({});c.shadowBlur=9;c.globalCompositeOperation='lighter';return a.concat([c.shadowBlur,c.globalCompositeOperation,__g.atmo===__g.GPO.atmo,__g.darkness===__g.GPO.darkness,__g.emiPass===__g.GPO.emiPass,document.body.classList.contains('gpNoHud'),document.getElementById('atmo').style.visibility])}""")
     ck(r==[0,'source-over',False,True,'hidden',9,'lighter',True,True,True,False,''],'setups switch on and fully restore '+str(r))
     # GM buttons
-    await E("()=>{__g.gmTab='say';__g.gmUI2()}");await A.wait_for_timeout(400)
+    await E("()=>{__g.gmTab='tool';__g.gmUI2()}");await A.wait_for_timeout(400)
     r=await E("()=>[!!document.querySelector('[data-gmgpu]'),(document.querySelector('[data-gmcvop]')||{}).textContent]")
     ck(r[0] and not r[1],'GM shows the test button (opaque option gone) '+str(r))
     await A.click('[data-gmgpu]');await A.wait_for_timeout(1500)

@@ -27,7 +27,7 @@ async function gfClick(d){gfRead();const t=gmNow();
  if(d.gmcdel!=null){GF.cart.splice(+d.gmcdel,1);gmUI2();return true}
  if(d.gmcmsg){GF.msg='คืนของที่หายจากคลัง ขอโทษด้วยนะ';GF.days='30';gmUI2();return true}
  const it=gfList();if(!it.length&&!GF.z){gmUI2('เลือกไอเทม');return true}
- if(d.gmcself){const add=it.reduce((a,[id,q])=>a+IT[id].w*q,0);if(weight(me)+add>der(me).maxw){gmUI2('กระเป๋าหนักเกินไป');return true}gfGive(it);me.z+=GF.z;me._eb=null;renderBar();save(true);GF.cart=[];GF.z=0;gmUI2('ใส่กระเป๋าตัวละครนี้แล้ว');return true}
+ if(d.gmcself){const add=it.reduce((a,[id,q])=>a+IT[id].w*q,0);if(weight(me)+add>der(me).maxw){gmUI2('กระเป๋าหนักเกินไป');return true}gfGive(it);me.z+=GF.z;gxOlog('self',{it,z:GF.z});me._eb=null;renderBar();save(true);GF.cart=[];GF.z=0;gmUI2('ใส่กระเป๋าตัวละครนี้แล้ว');return true}
  const to=GF.to,P=gmOnline().find(p=>p.by===to)||gfPL[to],n=to==='all'?'':to===cloud.uid?'ตัวละครของฉัน':P?P.n:'ผู้เล่น',g={id:uid(),to,n,it,z:GF.z,msg:clip(GF.msg.trim(),60),until:t+(+GF.days||7)*864e5,t};
  if(await gmPut({gifts:GMS.gifts.concat([g]).slice(-30)})){GF.cart=[];GF.z=0;gmUI2(`ส่งของขวัญถึง ${to==='all'?'ทุกคน':n} แล้ว`)}else gmUI2('ส่งไม่สำเร็จ ของยังอยู่ในห่อ ลองใหม่อีกครั้ง');return true}
 /* items of a letter into the bag, with their level */

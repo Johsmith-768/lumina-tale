@@ -91,7 +91,9 @@ let TR=null;const trSeen=new Set();
 const trName=k=>{const o=others.get(k);return o?clip(o.p.n,14):'ผู้เล่น'};
 function trOffer(){return TR.offer.map(o=>{const x=invFind(o.u);return x?[x.id,o.q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,...snA(x)]:null}).filter(Boolean)}
 const trSame=o=>{const f=o&&o.p&&typeof o.p.fid==='string'?o.p.fid:'';return!!f&&f===frId()};
-function requestTrade(k){if(trSame(others.get(k))){toast('ตัวละครนี้เป็นตัวเดียวกับคุณ (โคลนจากโค้ดสำรอง) แลกของไม่ได้');return}if(susOf(others.get(k))){toast('ผู้เล่นนี้ถูกตรวจพบความผิดปกติ แลกของไม่ได้');return}{const w=tlWhy(0,0),o=others.get(k);if(w){toast(w);return}if(o&&!(o.p.lv>=TRLV)){toast(`อีกฝ่ายยังไม่ถึง Lv ${TRLV} แลกของไม่ได้`);return}if(o&&!tlSame(o.p)){toast(tlOldT);return}}if(TR&&TR.s!=='cancel'&&TR.s!=='no'&&TR.s!=='done'){toast('กำลังแลกของอยู่');return}TR={peer:k,k:'t'+Date.now().toString(36)+uid().slice(0,8),sd:'a',s:'req',offer:[],z:0,t0:now()};closeDlg();toast(`ส่งคำขอแลกของถึง ${trName(k)} แล้ว`)}
+/* v0.99669 a GM character can make things, so it never trades with players; gifts go by letter, where they are written down */
+const trGm=o=>!!(me&&me.gm||o&&o.p&&o.p.gm)&&'ตัว GM แลกของกับผู้เล่นไม่ได้';
+function requestTrade(k){if(trGm(others.get(k))){toast(trGm(others.get(k)));return}if(trSame(others.get(k))){toast('ตัวละครนี้เป็นตัวเดียวกับคุณ (โคลนจากโค้ดสำรอง) แลกของไม่ได้');return}if(susOf(others.get(k))){toast('ผู้เล่นนี้ถูกตรวจพบความผิดปกติ แลกของไม่ได้');return}{const w=tlWhy(0,0),o=others.get(k);if(w){toast(w);return}if(o&&!(o.p.lv>=TRLV)){toast(`อีกฝ่ายยังไม่ถึง Lv ${TRLV} แลกของไม่ได้`);return}if(o&&!tlSame(o.p)){toast(tlOldT);return}}if(TR&&TR.s!=='cancel'&&TR.s!=='no'&&TR.s!=='done'){toast('กำลังแลกของอยู่');return}TR={peer:k,k:'t'+Date.now().toString(36)+uid().slice(0,8),sd:'a',s:'req',offer:[],z:0,t0:now()};closeDlg();toast(`ส่งคำขอแลกของถึง ${trName(k)} แล้ว`)}
 function trCancel(msg){if(!TR||TR.s==='cm')return;TR.s='cancel';TR.end=now()+6000;if(dlgKind==='trade')closeDlg(true);if(msg)toast(msg)}
 
 let dlgPeer='';
@@ -123,7 +125,7 @@ function trRecv(pt){tlGive(pt.o);
 
 function trClick(d){
  if(d.trreq){requestTrade(d.trreq);return true}
- if(d.tracc){const o=others.get(d.tracc),w=o?tlWhy(0,0)||(tlSame(o.p)?'':tlOldT):'';if(!o||w){if(w){toast(w);TR={peer:d.tracc,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500}}closeDlg();return true}TR={peer:d.tracc,k:d.trk,sd:'b',s:'open',offer:[],z:0,t0:now()};tradeUI();return true}
+ if(d.tracc){const o=others.get(d.tracc),w=o?trGm(o)||tlWhy(0,0)||(tlSame(o.p)?'':tlOldT):'';if(!o||w){if(w){toast(w);TR={peer:d.tracc,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500}}closeDlg();return true}TR={peer:d.tracc,k:d.trk,sd:'b',s:'open',offer:[],z:0,t0:now()};tradeUI();return true}
  if(d.trno){TR={peer:d.trno,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500};closeDlg();return true}
  if(!TR)return false;
  if(d.tradd&&TR.s==='open'){const zi=$('#trz');if(zi)TR.z=cl(+zi.value|0,0,me.z);const x=invFind(d.tradd);if(x&&snWhy(x)){toast(snWhy(x));return true}if(x&&!isEq(x)&&!x.lk&&!IT[x.id].nt){TR.offer.push({u:x.u,q:d.q==='all'?x.q:1});tradeUI()}return true}
@@ -390,13 +392,7 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.ginv){if(guCanInv())guInvite(d.ginv)}
  else if(d.gacc){const G=GIP;GIP=null;if(!G)return;closeDlg();guAccept(G)}
  else if(d.gno){GIP=null;closeDlg()}
- else if(d.gmt){if(!me.gm||!['god','isp'].includes(d.gmt))return;me[d.gmt]=me[d.gmt]?0:1;save();gmUI()}
- else if(d.gmdx){if(!me.gm)return;me.dmx=({1:10,10:100,100:1})[GMX()]||1;save();gmUI()}
- else if(d.gmb){if(!me.gm)return;if(d.gmb==='add'){if(BOTS.length>=5)return;if(BOTS.length&&BOTS[0].own!==me)BOTS.length=0;const c=($('#gmBc')||{}).value,lv=+($('#gmBl')||{}).value||me.lv,gq=($('#gmBg')||{}).value||'p7';if(!CLS[c])return;gmBotC=c;gmBotL=lv;const b=botMake(c,lv,gq);BOTS.push(b);gmUI(`เรียก ${b.n} (${CLS[c].n} Lv${b.lv}) แล้ว`)}else if(d.gmb==='clear'){BOTS.length=0;gmUI('ไล่บอตออกหมดแล้ว')}else{for(const b of BOTS)b.mode=d.gmb==='fight'?'fight':'follow';gmUI()}}
- else if(d.gmbm){if(!me.gm)return;const[id,md]=String(d.gmbm).split(':'),b=BOTS.find(q=>q.id===id);if(b&&['follow','fight','stay'].includes(md)){b.mode=md;b.at=0}gmUI()}
- else if(d.gmbx){const i=BOTS.findIndex(q=>q.id===d.gmbx);if(i>=0)BOTS.splice(i,1);gmUI()}
- else if(d.gmc){if(!me.gm||!CLS[d.gmc])return;me.c=d.gmc;me._eb=null;me.lv=Math.min(me.lv,maxLv(me));me.jlv=Math.min(me.jlv,jmax(me.c));const D=der(me);me.hp=D.mhp;me.sp=D.msp;renderBar();save(true);gmUI(`เปลี่ยนเป็น ${CLS[me.c].n} แล้ว`)}
- else if(d.gmw){if(!me.gm||!MAPS[d.gmw])return;closeDlg();const A=MAPS[d.gmw].arrive;if(MAP.id===d.gmw)teleport(A.x,A.y);else warp(d.gmw,A.x,A.y)}
+ else if(d.gmt||d.gmdx||d.gmb||d.gmbm||d.gmbx||d.gmc||d.gmw)gmLab(d);
  else if(d.gma)gmAct(d.gma);
  else if(d.kreset){if(!dlgNpc||dlgNpc.k!=='job')return;const cost=skrCost(),kp=skSpent();if(!kp)return;if(me.z<cost){toast('เงินไม่พอค่าบริการรีเซ็ต');return}if(!skArm){skArm=1;b.textContent=`แตะอีกครั้งเพื่อยืนยัน (คืน ${kp} แต้มสกิล${cost?` · ${cost.toLocaleString()} z`:' · ฟรี'})`;return}skArm=0;me.z-=cost;me.skr=(me.skr|0)+1;me.skm={};me.fk={};for(const id of Object.keys(me.sk))if(SKL[id]&&!SKL[id].free&&id!=='basic')delete me.sk[id];me.skp+=kp;me.hot=hotNorm(me.hot).map(h=>SKL[h]&&!SKL[h].free&&!L(me,h)?'':h);me._eb=null;fixHp();renderBar();save(true);sfx('buff');toast(`รีเซ็ตสกิลแล้ว ได้แต้มสกิลคืน ${kp} แต้ม`);closeDlg();skillUI()}
  else if(d.sreset){if(!dlgNpc||dlgNpc.k!=='job')return;const cost=me.c==='nv'?0:rsCost(),sp=statSpent();if(!sp)return;if(me.z<cost){toast('เงินไม่พอค่าบริการรีเซ็ต');return}if(!rsArm){rsArm=1;b.textContent=`แตะอีกครั้งเพื่อยืนยัน (คืน ${sp} แต้ม${cost?` · ${cost.toLocaleString()} z`:''})`;return}rsArm=0;me.z-=cost;me.free+=sp;for(const k of['str','agi','vit','int','dex','luk'])me.st[k]=1;me._eb=null;fixHp();renderBar();save(true);sfx('buff');toast(`รีเซ็ตแล้ว ได้แต้มคืน ${sp} แต้ม`);statUI()}
@@ -419,8 +415,9 @@ $('#dB').addEventListener('click',e=>{if(!me)return;const b=e.target.closest('bu
  else if(d.prel){if(!me.pet)return;if(!me.petRel){me.petRel=1;petUI();setTimeout(()=>{me.petRel=0},4000);return}me.petRel=0;const n=me.pet.n;me.pet=null;me._eb=null;me.petX=null;save(true);toast(`ปล่อย ${n} กลับสู่ธรรมชาติแล้ว`);closeDlg()}
  else if(d.lang){if(d.lang!==LANG){save(true);toast('…');setTimeout(()=>setLang(d.lang),500)}}
  else if(cloud.gm&&GMCK.some(k=>d[k]!=null)){gmClick(d)}
- else if(d.ban){if(banArm!==d.ban){banArm=d.ban;if(dlgKind==='pmenu')playerUI(dlgPeer);else{toast('แตะอีกครั้งเพื่อยืนยันการแบน');}setTimeout(()=>{banArm=''},4000);return}banArm='';banSet(d.ban,d.bn,true).then(()=>{if(dlgKind==='mod')modUI();else closeDlg()})}
- else if(d.unban){banSet(d.unban,'',false).then(()=>{if(dlgKind==='mod')modUI()})}
+ else if(d.ban&&dlgKind==='gmt'){gxPun(d.ban,d.bn,'perm')}
+ else if(d.ban){if(banArm!==d.ban){banArm=d.ban;if(dlgKind==='pmenu')playerUI(dlgPeer);else{toast('แตะอีกครั้งเพื่อยืนยันการแบน');}setTimeout(()=>{banArm=''},4000);return}banArm='';banSet(d.ban,d.bn,true).then(()=>closeDlg())}
+ else if(d.unban){banSet(d.unban,'',false).then(()=>{if(dlgKind==='gmt')gmUI2()})}
  else if(d.vstart)vendStart();
  else if(friendClick(b)){}
  else if(d.hhr!=null){hairSel.hr=+d.hhr;hairUI(dlgNpc)}

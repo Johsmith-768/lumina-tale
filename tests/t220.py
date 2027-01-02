@@ -11,9 +11,9 @@ async def main():
     await ctx.add_init_script("try{localStorage.setItem('lumina-lang','th')}catch(e){}")
     A=await page2(ctx,errs,'A',sv('Johstar','kn',90,'roomGT',[],1000,jlv=50))
     await A.wait_for_timeout(1500);E=A.evaluate
-    await E("()=>{__g.me.gm=1;__g.me.tut=0;window.__nyForce=null;localStorage.removeItem('lumina-nyprev');__g.gmUI()}");await A.wait_for_timeout(300)
-    n=await E("()=>document.querySelectorAll('[data-gma^=sk_]').length");ck(n==17,'all skins listed automatically')
-    el=await A.query_selector('[data-gma=nyprev]');await el.scroll_into_view_if_needed();await A.wait_for_timeout(200)
+    await E("()=>{__g.me.gm=1;__g.me.tut=0;window.__nyForce=0;localStorage.setItem('lumina-nyprev','0');__g.GX.lt='it';__g.GX.ic='skin';__g.GX.il=99;__g.gmUI()}");await A.wait_for_timeout(300)
+    n=await E("()=>document.querySelectorAll('[data-gxit^=sk_]').length");ck(n==await E("()=>Object.keys(__g.IT).filter(i=>__g.IT[i].sl==='skin'&&/^sk_/.test(i)).length"),'all skins listed automatically')
+    await E("()=>{__g.GX.lt='st';__g.gmUI()}");el=await A.query_selector('[data-gma=nyprev]');await el.scroll_into_view_if_needed();await A.wait_for_timeout(200)
     bb=await el.bounding_box();await A.screenshot(path='/tmp/skn/gm28.png',clip={'x':0,'y':max(0,bb['y']-150),'width':390,'height':300})
     await A.click('[data-gma=nyprev]');await A.wait_for_timeout(200)
     r=await E("()=>[window.__nyForce,localStorage.getItem('lumina-nyprev')]");ck(r==[1,'1'],'New Year preview on for this device')

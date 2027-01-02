@@ -11,7 +11,7 @@ async def m():
     def chk(c,msg):
       nonlocal ok,n;n+=1;ok+=bool(c);print('OK ' if c else 'FAIL',msg)
     E=lambda s:A.evaluate("s=>__g['(('+s+'))']",s)
-    await E("(me.gm=1,me.god=0,me.x=TOWN.x,me.y=TOWN.y+120,me.tx=me.x,me.ty=me.y,gmUI(),0)")
+    await E("(me.gm=1,GX.lt='map',me.god=0,me.x=TOWN.x,me.y=TOWN.y+120,me.tx=me.x,me.ty=me.y,gmUI(),0)")
     chk(await A.locator('[data-gma=ahgo]').count()==1,'GM section shown')
     chk(await E("![...document.querySelectorAll('#gmMb option')].some(o=>+o.value===AHT)"),'hunter not in spawn list')
     await A.click('[data-gma=ahgo]');chk(await E("AH.s===0"),'blocked in town')

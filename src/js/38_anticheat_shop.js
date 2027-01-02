@@ -8,7 +8,7 @@ function banApply(){if(cloud.uid&&banned(cloud.uid)&&!cloud.gm){if(me){KICKED=tr
  for(const[k,o]of[...others])if(banned(o.by))others.delete(k);for(const[k,p]of[...globPeers])if(banned(p.__by))globPeers.delete(k);if(dlgKind==='mod')modUI()}
 async function banSet(by,name,on){if(!cloud.gm||!cloud.db||!by)return;const ids=[...BAN.keys()],n=Object.fromEntries(BAN);
  if(on){if(!ids.includes(by))ids.push(by);n[by]=clip(String(name||'?'),20)}else{const i=ids.indexOf(by);if(i>=0)ids.splice(i,1);delete n[by]}
- try{await cloud.db.doc('bans/list').set({ids,n,t:Date.now()});bnT=0;toast(on?`แบน ${clip(String(name||''),14)} แล้ว`:'ยกเลิกการแบนแล้ว')}catch(e){toast('บันทึกรายชื่อแบนไม่ได้ ('+(e&&e.code||'error')+')')}}
+ try{await cloud.db.doc('bans/list').set({ids,n,t:Date.now()});bnT=0;if(on){BAN.set(by,n[by]);gxOlog('ban',{by,n:n[by]})}else{BAN.delete(by);gxOut(e=>e.k==='ban'&&e.p.by===by)}toast(on?`แบน ${clip(String(name||''),14)} แล้ว`:'ยกเลิกการแบนแล้ว')}catch(e){toast('บันทึกรายชื่อแบนไม่ได้ ('+(e&&e.code||'error')+')')}}
 function susMark(k,o,pr,why){o.sus=true;const key=o.by||k;const old=SUS.get(key);const w=[...new Set([...(old?old.why:[]),...why])].slice(0,6);SUS.set(key,{n:clip(String(pr.n||'?'),14),why:w,by:o.by||'',t:now()});
  if(!old){sys(`⚠️ ตรวจพบความผิดปกติจาก ${clip(String(pr.n||'?'),14)} (${w.join(', ')}) — จะแลกของหรือซื้อขายกับคนนี้ไม่ได้`);if(cloud.gm)toast(`⚠️ ผู้ต้องสงสัย: ${clip(String(pr.n||'?'),14)}`)}if(TR&&TR.peer===k&&TR.s!=='cm')trCancel('อีกฝ่ายถูกตรวจพบความผิดปกติ ยกเลิกการแลก');electHost()}
 const hitCap=pr=>{if(pr.gm)return 99999;const lv=cl(+pr.lv|0,1,120);return cl(18*lv*lv,3000,99999)};
@@ -24,10 +24,7 @@ function susCheck(k,o,pr){if(pr.gm)return;const t=now(),A=o.ac||(o.ac={st:t,d:0,
  if(t-A.js>=30000){if(A.j>10)A.k.push([t,'วาร์ปถี่ผิดปกติ']);if((A.b||0)>60)A.k.push([t,'เคลื่อนที่กระโดดผิดปกติ']);A.j=0;A.b=0;A.js=t}
  if(Array.isArray(pr.h)&&pr.h.length){const sq=mx(pr.h);if(A.hs<0){A.hs=sq;A.ht=t}else if(t-A.ht>=5000){if((sq-A.hs)/((t-A.ht)/1000)>80)A.k.push([t,'โจมตีถี่ผิดปกติ']);A.hs=sq;A.ht=t}}
  A.k=A.k.filter(e=>t-e[0]<60000);if(A.k.length>=3)why.push(A.k[A.k.length-1][1]);if(why.length)susMark(k,o,pr,why)}
-function modUI(){if(!cloud.gm)return;const S=[...SUS.values()],B=[...BAN.entries()];
- openDlg('🛠️ เครื่องมือเจ้าของเกม',gmTabsH()+`<p style="margin:0 0 4px"><b>ผู้ต้องสงสัยที่เจอในรอบนี้</b></p>${S.length?S.map(e=>`<div class="vrow"><span class="vn"><b>${esc(e.n)}</b><br><small>${esc(e.why.join(', '))}</small></span>${e.by&&!BAN.has(e.by)?`<button class="warn" data-ban="${esc(e.by)}" data-bn="${esc(e.n)}">แบน</button>`:''}</div>`).join(''):'<p class="note">ยังไม่พบ</p>'}
-  <p style="margin:12px 0 4px"><b>ถูกแบน ${B.length} บัญชี</b></p>${B.length?B.map(([id,n])=>`<div class="vrow"><span class="vn"><b>${esc(n)}</b><br><small>${esc(id.slice(0,10))}…</small></span><button data-unban="${esc(id)}">ยกเลิกแบน</button></div>`).join(''):'<p class="note">ยังไม่มี</p>'}
-  <p class="note" style="margin:10px 0 0">ทุกเครื่องช่วยตรวจค่าของผู้เล่นคนอื่น ถ้าผิดปกติจะขึ้น ⚠️ และแลกของหรือซื้อขายด้วยไม่ได้ · คนที่ถูกแบนจะหายไปจากเกมของทุกคน และเข้าเล่นออนไลน์ไม่ได้ (แบนตามบัญชี สร้างตัวใหม่ก็ไม่หลุด)${tlOn()?' · 🛡️ เซิร์ฟเวอร์กันบัญชีที่ถูกแบนให้ด้วย':''} · แตะตัวผู้เล่นเพื่อแบนได้โดยตรง</p>`,null,'mod')}
+let modUI=()=>{};
 let banArm='';
 
 /* ---------- buy / sell confirmation sheet, valuables guard, buy-back ---------- */
@@ -42,7 +39,7 @@ function cfItem(x,sub,val){return`<div class="itm${val?' val':''}"><img src="${i
 function cfRender(){const d=$('#cfS');if(!d||!CF)return;const r=CF.calc(CF.q)||{};
  const qty=CF.max>1?`<div class="qty"><button data-cfq="-1">−</button><div class="v">${CF.q}</div><button data-cfq="1">+</button><button data-cfs="1">1</button><button data-cfs="10">10</button><button data-cfs="max">สูงสุด</button></div>`:'';
  d.innerHTML=`<h3>${esc(CF.title)}${CF.val?' <span class="tag">ของมีค่า</span>':''}</h3>${CF.head||''}${qty}${r.alert||''}${(r.rows||[]).map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}${CF.foot?`<p class="note" style="margin:6px 0 0">${CF.foot}</p>`:''}${r.err?`<p class="cfErr">${esc(r.err)}</p>`:''}
- <div class="btns"><button data-cfx="1">ยกเลิก</button>${CF.val?`<button class="hold" data-cfhold="1"${r.err?' disabled':''}><i></i><span>กดค้างไว้เพื่อ${esc(CF.verb)}</span></button>`:`<button class="ok${CF.danger?' danger':''}" data-cfok="1"${r.err?' disabled':''}>${esc(r.okLabel||CF.verb)}</button>`}</div>`;
+ <div class="btns"><button data-cfx="1">ยกเลิก</button>${CF.val||CF.hold?`<button class="hold" data-cfhold="1"${r.err?' disabled':''}><i></i><span>กดค้างไว้เพื่อ${esc(CF.verb)}</span></button>`:`<button class="ok${CF.danger?' danger':''}" data-cfok="1"${r.err?' disabled':''}>${esc(r.okLabel||CF.verb)}</button>`}</div>`;
  const hb=d.querySelector('[data-cfhold]');if(hb&&!r.err)cfHold(hb)}
 function cfDo(){if(!CF)return;const f=CF.ok,q=CF.q;cfClose();f(q)}
 function cfClick(e){const b=e.target.closest('button');if(!b||!CF||b.disabled)return;const k=b.dataset;

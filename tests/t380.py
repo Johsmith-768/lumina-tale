@@ -14,7 +14,7 @@ async def m():
     A=await page(ctx,e,'A',sv('m','rk',120,'main',[],900000,70));E=lambda q:A.evaluate("s=>__g['(('+s+'))']",q)
     await E("(gUser=true,me.tut=9,me.god=1,cloud.gm=true,0)");await A.wait_for_timeout(1500)
     T('off: nothing kept',await E("SMOON===0&&!SMOD&&localStorage.getItem('lumina-prec')===null"))
-    await E("(gmTab='say',gmUI2(),0)");await A.wait_for_timeout(200);await A.screenshot(path='/tmp/o/t380_gm.png')
+    await E("(gmTab='tool',gmUI2(),0)");await A.wait_for_timeout(200);await A.screenshot(path='/tmp/o/t380_gm.png')
     r=await A.evaluate("()=>[...document.querySelectorAll('[data-gmrec]')].map(b=>[b.textContent,b.getBoundingClientRect().right<=innerWidth])");T('two buttons',len(r)==2 and all(x[1] for x in r),r)
     await A.click('[data-gmrec=go]');await A.wait_for_timeout(300);T('on, window shut, dot shown',await E("SMOON===1&&$('#dlg').hidden&&!$('#smodot').hidden"))
     await E("(setMap('forest'),0)");await A.wait_for_timeout(9000)

@@ -51,7 +51,7 @@ async def m():
     # corrupt save data
     await E("(me.nml={n:[],f:[null,{s:5},{s:'ok',op:9e15}]},me.ml.push({id:'zz',k:'__proto__',t:'t',s:'s',got:0}),nmS(),mlSel='',nmTab='all',mailUI(),0)");chk(await E("me.nml.f.length===1&&dlgKind==='mail'"),'bad data is cleaned')
     # GM
-    k=await E(LT+".length");await E("(me.gm=1,gmUI(),0)");await A.click('[data-gma=nmall]');chk(await E(LT+".length")==k+4,'GM test letters');await A.click('[data-gma=nmfut]');chk(await E("me.nml.f.length")==0,'GM opens sealed')
+    k=await E(LT+".length");await E("(me.gm=1,GX.lt='st',gmUI(),0)");await A.click('[data-gma=nmall]');chk(await E(LT+".length")==k+4,'GM test letters');await A.click('[data-gma=nmfut]');chk(await E("me.nml.f.length")==0,'GM opens sealed')
     for i,t in enumerate(['s7','hi']):
       await E("(mlSel='m:'+me.ml.filter(m=>m.id.startsWith('nmt_%s')).pop().id,mailUI(),0)"%t);await A.wait_for_timeout(300);await A.screenshot(path=f'/tmp/t295_{t}.png')
     chk(len(errs)==0,'no page errors %s'%errs[:2])
