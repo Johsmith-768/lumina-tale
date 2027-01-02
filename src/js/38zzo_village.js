@@ -156,7 +156,7 @@ campDraw=()=>{const X=1600,Y=1600,x0=cam.x-W/Z/2-X,x1=cam.x+W/Z/2-X,y0=cam.y-H/Z
  if(!CAMPF){const K=1.5,c=rcv(960*K,960*K),og=g,sm=SHM;g=c.getContext('2d');g.setTransform(K,0,0,K,480*K,480*K);try{vlGround()}catch(e){}g=og;SHM=sm;CAMPF=gcv(c)}
  if(x1>-480&&x0<480&&y1>-480&&y0<480){g.drawImage(CAMPF,X-480,Y-480,960,960);const M=g.getTransform(),y=Y-VLH-132,cy=(M.d*y+M.f)*innerHeight/g.canvas.height;if(innerWidth>700||cy>245)label('หมู่บ้านลูมินา · เขตปลอดภัย',X,y,'#fff8dc',14)}vlKeep(now())};
 /* the flat pieces ahead of time: one in a quiet moment */
-setInterval(()=>{if(!me||!MAP||document.hidden||ENT.on||me.mv||GRDN<=2||now()-mapT0<2500||me.atkA&&now()-me.atkA<1500)return;if(MAP.id!=='field'&&!(MAP.portals||[]).some(p=>p.to==='field'))return;for(let i=0;i<vlPieces.length;i++)if(!VGC[i]){vlBake(i);return}},450);
+setInterval(()=>{if(!me||!MAP||document.hidden||!window.__noarr/* 38zzv makes them in steps */||ENT.on||me.mv||GRDN<=2||now()-mapT0<2500||me.atkA&&now()-me.atkA<1500)return;if(MAP.id!=='field'&&!(MAP.portals||[]).some(p=>p.to==='field'))return;for(let i=0;i<vlPieces.length;i++)if(!VGC[i]){vlBake(i);return}},450);
 /* the character list: props and flat pieces are painted there, one at a time, so the first step into the village has nothing left to paint */
 let VPQ=null;setInterval(()=>{if(me||document.hidden||GRDN<=2||$('#start').hidden||sxScr!=='sel'||CPRE<3)return;if(!VPQ){const T=TP;TP=[];try{vlProps();VPQ=TP.map(p=>()=>tpSprite(p)).concat(()=>tpSprite({k:'v_blade'}),[1,2,3].map(v=>()=>tpSprite({k:'v_bwin',v})),vlPieces.map((_,i)=>()=>VGC[i]||vlBake(i)))}finally{TP=T}}const a=performance.now();while(VPQ.length&&performance.now()-a<3)VPQ.shift()()},90);
 /* ---- the two keepers of the inn ---- */
