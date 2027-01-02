@@ -5,8 +5,8 @@
    * boss timers stay hidden while the player is far below the boss level
    * the "menu is here" hint sits under the HUD instead of over the story line */
 const MLK={friend:5,ach:5,ny:5,pet:10,album:10,guild:15,vend:15,lf:30};
-const MLKN={friend:'เพื่อน',ach:'ความสำเร็จ',ny:'ปฏิทินปีใหม่',pet:'สัตว์เลี้ยง',album:'สมุดการ์ด',guild:'กิลด์',vend:'เปิดร้าน',lf:'จักรกลจันทรา',star:'ดาว'};
-const mlkOpen=a=>a==='star'?!!me&&isThird(me.c):!(MLK[a]&&me&&me.lv<MLK[a]);
+const MLKN={friend:'เพื่อน',ach:'สมุดสะสม (ความสำเร็จ)',ny:'ปฏิทินปีใหม่',pet:'สัตว์เลี้ยง',album:'สมุดสะสม (การ์ด)',guild:'กิลด์',vend:'เปิดร้าน',lf:'จักรกลจันทรา',star:'ดาว'};
+const mlkOpen=a=>a==='col'?mlkOpen('ach'):a==='star'?!!me&&isThird(me.c):!(MLK[a]&&me&&me.lv<MLK[a]);
 let mlkKey='';
 function mlkApply(){if(!me)return;
  const nq=nqOn(),k=me.lv+'|'+(isThird(me.c)?1:0)+(nq?'q':'');if(k!==mlkKey){mlkKey=k;for(const b of document.querySelectorAll('#menupop [data-act]'))b.hidden=nq?!NQM.includes(b.dataset.act):!mlkOpen(b.dataset.act);for(const g of document.querySelectorAll('#menupop .mng'))g.hidden=!g.querySelector('button:not([hidden])')}

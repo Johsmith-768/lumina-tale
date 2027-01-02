@@ -1,0 +1,32 @@
+import re,json,subprocess,sys
+P='/home/claude/src/proj/';S=P+'src/js/'
+def ed(f,L,d=S):
+    t=open(d+f,encoding='utf8',newline='').read()
+    for a,b in L:assert t.count(a)==1,(f,t.count(a),a[:80]);t=t.replace(a,b)
+    open(d+f,'w',encoding='utf8',newline='').write(t)
+ed('29_side_chapter.js',[("['album','🃏','สมุดการ์ด'],['ach','🏅','ความสำเร็จ'],","['col','🏅','สมุดสะสม'],"),("['bak','💾','สำรองเซฟ'],['fs','⛶',isFS()?'ออกเต็มจอ':'เต็มจอ'],",""),
+ ("['sq','🌙','ตามหาลูมินา']","['sq','🌙',LANG==='en'?'ตามหาลูมินา':'ตามหา<wbr><span style=\"white-space:nowrap\">ลูมินา</span>']"),
+ ("else if(a==='ach')achUI();","else if(a==='col')colUI();else if(a==='ach')achUI();"),
+ ("const MNB={","/* the collection book: cards and achievements are two tabs of one window (v0.99667); it opens where it was left. Cards open at Lv 10, achievements at Lv 5 */\nlet colTab='album';\nconst colSeg=k=>{colTab=k;if(!mlkOpen('album'))return'';const S=new Set(me.cdx||[]),C=albCards();let t=0,g=0;for(const m in C)for(const c of C[m]){t++;if(S.has(c[0]))g++}return`<div class=\"kseg colt\">${[['album','🃏 การ์ด',g,t],['ach','🏅 ความสำเร็จ',ACH.filter(a=>(me.ach||{})[a[0]]).length,ACH.length]].map(([q,n,a,b])=>`<button data-colt=\"${q}\" class=\"${q===k?'on':''}\"><span>${n}</span><small>${a}/${b}</small></button>`).join('')}</div>`};\nfunction colUI(k){k=k||colTab;if(k==='album'&&mlkOpen('album')){albSel='';albumUI()}else achUI()}\n$('#dB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-colt]');if(b&&me){sfx('ui',.5);colUI(b.dataset.colt)}});\nconst MNB={")])
+ed('36_ach_album_worldboss.js',[("openDlg('สมุดสะสมการ์ด',`<div","openDlg('สมุดสะสม',colSeg('album')+`<div")])
+ed('38zb_windows.js',[("winShow({t:'ความสำเร็จ',s:'ฉายา',","winShow({t:'สมุดสะสม',s:'',"),("/${ACH.length}</span>`,h:`<div class=\"nwbn t\">","/${ACH.length}</span>`,h:colSeg('ach')+`<div class=\"nwbn t\">")])
+ed('35b_newbie.js',[("ach:'ความสำเร็จ',","ach:'สมุดสะสม (ความสำเร็จ)',"),("album:'สมุดการ์ด',","album:'สมุดสะสม (การ์ด)',"),("const mlkOpen=a=>a==='star'","const mlkOpen=a=>a==='col'?mlkOpen('ach'):a==='star'")])
+ed('35f_first_steps.js',[("'sound','bak','leave'","'sound','leave'")])
+ed('38zc_windows2.js',[("แตะเพื่อเปิดหรือปิด</span>',h:wSeg(","แตะเพื่อเปิดหรือปิด</span>',h:stTop()+wSeg("),("function soundUI(){","/* always on top of the settings, on every tab: the backup (red when it is older than three days) and the full screen */\nfunction stTop(){const t=bakT(),late=Date.now()-t>BAKD;return`<div class=\"sttp\">${me.gm?'':`<button data-sttp=\"bak\"${late?' class=\"late\"':''}><i>💾</i><span><b>สำรองเซฟ</b><small>${t?'สำรองล่าสุด '+ago(t):'ยังไม่เคยสำรอง'}</small></span></button>`}<button data-sttp=\"fs\"><i>⛶</i><span><b>${isFS()?'ออกเต็มจอ':'เต็มจอ'}</b><small>${isFS()?'กลับเป็นหน้าต่างปกติ':'ซ่อนแถบของเบราว์เซอร์'}</small></span></button></div>`}\n$('#dB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sttp]');if(!b||!me)return;if(b.dataset.sttp==='fs')toggleFS();else{closeDlg();bakUI(true)}});\nfor(const k of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(k,()=>{if(me&&dlgKind==='sound')soundUI()});\nfunction soundUI(){")])
+ed('39_start_news.js',[("วันแล้ว — เมนู › สำรองเซฟ`","วันแล้ว — เมนู › ตั้งค่า › สำรองเซฟ`"),("'💾 แนะนำให้สำรองเซฟไว้ — เมนู › สำรองเซฟ'","'💾 แนะนำให้สำรองเซฟไว้ — เมนู › ตั้งค่า › สำรองเซฟ'")])
+ed('styles.html',[("\n.nwpg{display:flex;","\n.sttp{display:flex;gap:7px;margin-bottom:8px}.kaf .sttp button{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;background:#eef3ff;border:1px solid #c6d3f2;border-radius:12px;padding:7px 9px;min-height:52px;color:#1e2a48;line-height:1.25}.sttp i{font-style:normal;font-size:20px;flex:none}.sttp span{min-width:0}.sttp b{display:block;font-size:14px;font-weight:600}.sttp small{display:block;font-size:11.5px;color:#55617f}.kaf .sttp .late{background:#fff1ec;border-color:#f0b8a4}.sttp .late small{color:#b0402c;font-weight:500}\n.kaf .kseg.colt{margin-bottom:9px}.kaf .kseg.colt button{padding:5px 2px;min-height:46px;line-height:1.2;font-size:14px}.colt span,.colt small{display:block}.colt small{font-size:11.5px;font-weight:400;color:#5f6b87}\n.nwpg{display:flex;")],P+'src/page/')
+f='39_start_news.js';t=open(S+f,encoding='utf8').read();assert "VER='0.99666'" in t;t=t.replace("VER='0.99666'","VER='0.99667'");m=re.search(r'NEWSN=(\d+)',t);t=t.replace(m[0],f'NEWSN={int(m[1])+2}',1)
+i=t.index('const NEWS=[');j=t.index('];',i);N=['☰ เมนูสั้นลง: สมุดการ์ดกับความสำเร็จรวมเป็น สมุดสะสม สลับดูได้ด้วยแท็บด้านบน','💾 สำรองเซฟกับเต็มจอ ย้ายไปอยู่บนสุดของหน้าตั้งค่า']
+open(S+f,'w',encoding='utf8').write(t[:j]+''.join(f",'{n}'" for n in N)+t[j:])
+subprocess.run([sys.executable,P+'tools/build.py'],check=True)
+ed('38zb_windows.js',[('<span class="spb">สมุดสะสม <b>','<span class="spb">เคยเลี้ยง <b>')])
+p=P+'i18n/en.json';E=json.load(open(p,encoding='utf8'))
+E.update({'เคยเลี้ยง':'Pets kept','สมุดสะสม':'Collection','ตามหา':'Find','สมุดสะสม (ความสำเร็จ':'Collection (achievements','สมุดสะสม (การ์ด':'Collection (cards','กลับเป็นหน้าต่างปกติ':'Back to a normal window','ซ่อนแถบของเบราว์เซอร์':'Hide the browser bars',
+'เมนูสั้นลง: สมุดการ์ดกับความสำเร็จรวมเป็น สมุดสะสม สลับดูได้ด้วยแท็บด้านบน':'A shorter menu: the card album and the achievements are now one Collection with two tabs at the top',
+'สำรองเซฟกับเต็มจอ ย้ายไปอยู่บนสุดของหน้าตั้งค่า':'Back up save and Full screen are now at the top of the settings',
+'วันแล้ว — เมนู › ตั้งค่า › สำรองเซฟ':'days — Menu › Settings › Back up save','แนะนำให้สำรองเซฟไว้ — เมนู › ตั้งค่า › สำรองเซฟ':'We recommend backing up your save — Menu › Settings › Back up save'})
+json.dump(E,open(p,'w',encoding='utf8'),ensure_ascii=False,indent=1)
+subprocess.run([sys.executable,P+'tools/build.py'],check=True)
+for f in('26_mail_newyear.js','36_ach_album_worldboss.js'):ed(f,[('ตั้งได้ที่ ☰ → ความสำเร็จ','ตั้งได้ที่ ☰ → สมุดสะสม')])
+p=P+'i18n/en.json';E=json.load(open(p,encoding='utf8'));E.update({'ตั้งได้ที่ ☰ → สมุดสะสม':'Set it in ☰ → Album','ภาพ':'Picture','สมุดสะสม':'Album','สมุดสะสม (ความสำเร็จ':'Album (achievements','สมุดสะสม (การ์ด':'Album (cards','เมนูสั้นลง: สมุดการ์ดกับความสำเร็จรวมเป็น สมุดสะสม สลับดูได้ด้วยแท็บด้านบน':'A shorter menu: cards and achievements are now one Album with two tabs at the top'})
+json.dump(E,open(p,'w',encoding='utf8'),ensure_ascii=False,indent=1);subprocess.run([sys.executable,P+'tools/build.py'],check=True)

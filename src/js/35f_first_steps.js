@@ -3,7 +3,7 @@
    gsPick() finds the ONE thing to tap next; a green ring + a short tip sit on it. Low HP under Lv 15 comes first: ring on the potion.
    Damage is not changed (owner: no lighter hits). While monsters are hitting, the "open the menu" tasks wait. */
 const nqOn=()=>!!(me&&me.tut>0&&me.tut<=5&&me.lv<15);
-const NQM=['inv','skill','stat','sound','bak','leave','mod','gm'];
+const NQM=['inv','skill','stat','sound','leave','mod','gm'];
 const gsHurt=t=>me.huT&&t-me.huT<4000;
 const gsReady=()=>me.c==='nv'&&me.jlv>=10&&L(me,'basic')>=9;
 function gsMob(){let b=null,bd=1e9;for(const m of mobs.values()){const T=MT[m.t];if(T.boss||T.mini||m.ah||m.ex||T.un)continue;const d=dist(me.x,me.y,m.rx,m.ry)+(T.ag&&T.lv>me.lv?900:0)+Math.max(0,T.lv-me.lv-2)*180;if(d<bd){bd=d;b=m}}return b}

@@ -17,7 +17,7 @@ async def main():
     await E("()=>{__g.me.tut=0}");await A.wait_for_timeout(400)
     v=await E(VIS)
     ck('inv' in v and 'skill' in v and 'stat' in v and 'sound' in v,'Lv1: core menu shown')
-    ck(not any(a in v for a in ['friend','pet','guild','lf','star','album','vend']),'Lv1: later menus hidden '+str([a for a in v]))
+    ck(not any(a in v for a in ['friend','pet','guild','lf','star','col','vend']),'Lv1: later menus hidden '+str([a for a in v]))
     # story arrow on by default for a new character
     r=await E("()=>{const q=__g.sqS();return [q.nv,q.nd]}")
     ck(r==[1,1],'new character: story arrow on '+str(r))
@@ -25,7 +25,7 @@ async def main():
     await E("()=>{const me=__g.me;me.exp=0;let n=0;while(me.lv<5&&n++<20)__g.gainExp(__g.need(me.lv)-me.exp+1,0)}")
     await A.wait_for_timeout(400)
     v=await E(VIS);r=await E("()=>[__g.me.lv,document.getElementById('iMenu').classList.contains('mnew'),getComputedStyle(document.getElementById('iMenu')).position,[...document.querySelectorAll('#toast,.toast')].map(e=>e.textContent).join('|')]")
-    ck(r[0]==5 and 'friend' in v and 'ach' in v and 'pet' not in v,'Lv5: friend + achievements open, pet still hidden')
+    ck(r[0]==5 and 'friend' in v and 'col' in v and 'pet' not in v,'Lv5: friend + achievements open, pet still hidden')
     ck(r[1],'"ใหม่" chip on ☰ after an unlock')
     ck(r[2]!='static','menu button can hold the chip (position %s)'%r[2])
     await A.click('#iMenu');await A.wait_for_timeout(300)

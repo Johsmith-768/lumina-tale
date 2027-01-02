@@ -33,7 +33,7 @@ async def m():
         taps+=1;await shot('ring%d_%s'%(s['t'],R[2][:14].replace(' ','')));sawPot|='ขวดยา' in R[2]
         if not R[4]:bad.append(R[2])
         vis=await A.evaluate(V)
-        if vis:sawMenu=True;(sorted(vis)!=sorted(['inv','skill','stat','sound','bak','leave'])) and bad.append(str(vis))
+        if vis:sawMenu=True;(sorted(vis)!=sorted(['inv','skill','stat','sound','leave'])) and bad.append(str(vis))
         await A.mouse.click(R[0],R[1]);await A.wait_for_timeout(420);continue
       q=await EA("(()=>{const T=tutTarget();if(me.at&&mobs.has(me.at))return[0,0,'f'];if(!T)return null;const X=(T.x-cam.x)*Z+W/2,Y=(T.y-14-cam.y)*Z+H/2;if(X>20&&X<W-95&&Y>140&&Y<H-80)return[X,Y,'t'];const a=Math.atan2(T.y-me.y,T.x-me.x);return[W/2+Math.cos(a)*105,H/2+Math.sin(a)*140,'w']})()")
       if q and q[2]!='f':await A.mouse.click(q[0],q[1])

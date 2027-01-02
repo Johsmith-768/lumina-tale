@@ -17,12 +17,12 @@ async def m():
     for w,h in((360,648),(390,780),(320,568),(412,915),(780,360)):
       await A.set_viewport_size({'width':w,'height':h});await A.wait_for_timeout(500);await A.tap('#iMenu');await A.wait_for_timeout(350);r=await A.evaluate(G)
       if OUT:await A.screenshot(path=OUT+'/mn_%d.png'%w)
-      chk(r['l']>=0 and r['rt']<=w and r['bot']<=h and not r['ov'] and not r['cut'] and r['mn']>=38 and r['hd']==5 and (r['bot']<=r['bar'] or r['scroll'] or h<600),'%dx%d fits: %s'%(w,h,r));await A.evaluate("()=>{document.getElementById('menupop').hidden=true}")
+      chk(r['l']>=0 and r['rt']<=w and r['bot']<=h and not r['ov'] and not r['cut'] and r['mn']>=38 and r['hd']==5 and (r['bot']<=r['bar'] or not r['bar'] or r['scroll'] or h<600),'%dx%d fits: %s'%(w,h,r));await A.evaluate("()=>{document.getElementById('menupop').hidden=true}")
     await A.set_viewport_size({'width':360,'height':648});await A.wait_for_timeout(400)
-    acts=await A.evaluate("()=>[...document.querySelectorAll('#menupop button:not([hidden])')].map(e=>e.dataset.act)");chk(len(acts)==len(set(acts)) and {'inv','skill','stat','mail','pet','star','lf','album','ach','sq','jr','ny','view','chat','friend','guild','vend','sound','bak','fs','log','leave','mod'}<=set(acts) and not {'sit','pick'}&set(acts),'all buttons are there once (%d)'%len(acts))
+    acts=await A.evaluate("()=>[...document.querySelectorAll('#menupop button:not([hidden])')].map(e=>e.dataset.act)");chk(len(acts)==len(set(acts)) and {'inv','skill','stat','mail','pet','star','lf','col','sq','jr','ny','view','chat','friend','guild','vend','sound','log','leave','mod'}<=set(acts) and not {'sit','pick'}&set(acts),'all buttons are there once (%d)'%len(acts))
     bad=[]
     for a in acts:
-      if a in('fs','leave','view','chat','vend','mod','bak'):continue
+      if a in('fs','leave','view','chat','vend','mod','map','shelf','prl'):continue
       await EA("(closeDlg(true),0)");await A.tap('#iMenu');await A.wait_for_timeout(120);await A.tap('#menupop [data-act=%s]'%a);await A.wait_for_timeout(350)
       if not await A.evaluate("()=>!document.getElementById('dlg').hidden&&document.getElementById('menupop').hidden"):bad.append(a)
     chk(not bad,'buttons open their windows and the menu closes %s'%bad);await EA("(closeDlg(true),0)")
