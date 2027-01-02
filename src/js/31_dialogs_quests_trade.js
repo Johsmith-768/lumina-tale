@@ -125,7 +125,7 @@ function trRecv(pt){tlGive(pt.o);
 
 function trClick(d){
  if(d.trreq){requestTrade(d.trreq);return true}
- if(d.tracc){const o=others.get(d.tracc),w=o?trGm(o)||tlWhy(0,0)||(tlSame(o.p)?'':tlOldT):'';if(!o||w){if(w){toast(w);TR={peer:d.tracc,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500}}closeDlg();return true}TR={peer:d.tracc,k:d.trk,sd:'b',s:'open',offer:[],z:0,t0:now()};tradeUI();return true}
+ if(d.tracc){const o=others.get(d.tracc),w=o?trGm(o)||gmOff('tr')||tlWhy(0,0)||(tlSame(o.p)?'':tlOldT):'';if(!o||w){if(w){toast(w);TR={peer:d.tracc,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500}}closeDlg();return true}TR={peer:d.tracc,k:d.trk,sd:'b',s:'open',offer:[],z:0,t0:now()};tradeUI();return true}
  if(d.trno){TR={peer:d.trno,k:d.trk,s:'no',offer:[],z:0,t0:now(),end:now()+1500};closeDlg();return true}
  if(!TR)return false;
  if(d.tradd&&TR.s==='open'){const zi=$('#trz');if(zi)TR.z=cl(+zi.value|0,0,me.z);const x=invFind(d.tradd);if(x&&snWhy(x)){toast(snWhy(x));return true}if(x&&!isEq(x)&&!x.lk&&!IT[x.id].nt){TR.offer.push({u:x.u,q:d.q==='all'?x.q:1});tradeUI()}return true}

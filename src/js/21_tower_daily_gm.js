@@ -69,6 +69,7 @@ let GMS={notice:[],pin:null,bonus:null,gifts:[],sanc:{}},gmSeen=new Set(),gmFoll
 try{for(const id of JSON.parse(localStorage.getItem('lumina-gmseen')||'[]'))gmSeen.add(String(id))}catch(e){}
 const gmNow=()=>Date.now();
 function gmClean(v){const o={notice:[],pin:null,bonus:null,gifts:[],sanc:{},ou:''};if(!v||typeof v!=='object')return o;if(typeof v.ou==='string')o.ou=v.ou.slice(0,80);if(v.xm==='on'||v.xm==='off')o.xm=v.xm;
+ if(v.mt&&+v.mt.from>0&&+v.mt.until>+v.mt.from&&+v.mt.until-+v.mt.from<864e5)o.mt={from:+v.mt.from,until:+v.mt.until,msg:clip(String(v.mt.msg||''),80)};if(typeof v.mv==='string'&&/^\d+(\.\d+){1,3}$/.test(v.mv))o.mv=v.mv;if(Array.isArray(v.off))o.off=v.off.filter(k=>['tr','mk','vd','gs','ch'].includes(k));
  if(Array.isArray(v.notice))o.notice=v.notice.filter(n=>n&&typeof n.s==='string').slice(-12).map(n=>({id:String(n.id||''),s:clip(n.s,120),at:+n.at||0,ttl:cl(+n.ttl||10000,3000,60000)}));
  if(v.pin&&typeof v.pin.s==='string'&&v.pin.s)o.pin={s:clip(v.pin.s,60),id:String(v.pin.id||'')};
  if(v.bonus&&+v.bonus.to>0)o.bonus={exp:cl(+v.bonus.exp||1,1,5),drop:cl(+v.bonus.drop||1,1,5),from:+v.bonus.from||0,to:+v.bonus.to||0};

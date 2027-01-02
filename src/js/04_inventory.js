@@ -72,7 +72,7 @@ function wsUI(){let b=document.getElementById('wsB');if(!me||!wsReady()||me.gm&&
 function equip(x){const I=IT[x.id];if(!I||I.k!=='eq')return false;if(!canJob(I,me.c)){toast('อาชีพนี้ใส่ไม่ได้');return false}if(I.lv&&me.lv<I.lv){toast(`ต้อง Base Lv ${I.lv} ขึ้นไป`);return false}
  let sl=I.sl;if(sl==='acc')sl=!me.eq.acc1?'acc1':!me.eq.acc2?'acc2':'acc1';
  if(sl==='shield'){const w=wep(me);if(w&&IT[w.id].two){toast('ถือธนูสองมืออยู่ ใส่โล่ไม่ได้');return false}}
- if(I.two)me.eq.shield=null;me.eq[sl]=x.u;sfx('equip');me._eb=null;fixHp();renderBar();save();return true}
+ if(I.two)me.eq.shield=null;me.eq[sl]=x.u;if(sl==='skin'&&me.skh){me.skh=0;toast('เปิดแสดงสกินให้แล้ว')}sfx('equip');me._eb=null;fixHp();renderBar();save();return true}
 function unequip(sl){sfx('equip');me.eq[sl]=null;me._eb=null;fixHp();renderBar();save()}
 function insertCard(cu,eu){const c=invFind(cu),e=invFind(eu);if(!c||!e)return;const I=IT[e.id],C=IT[c.id];if(I.k!=='eq'||I.sl!==C.for||(e.c||[]).length>=csOf(e))return;
  e.c=[...(e.c||[]),c.id];delItem(c,1);me._eb=null;fixHp();toast(`เสียบ${C.n}แล้ว!`);save(true)}

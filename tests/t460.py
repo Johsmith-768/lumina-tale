@@ -66,7 +66,7 @@ async def main():
       i=await E("gxO.find(e=>e.k==='gift'&&e.p.to==='all').i");await E(f"(gmTab='book',GX.bid='{i}',gmUI2(),0)");await C('[data-gxun]');await C('[data-gxun]');await W(300);T(lang+' gift taken back',await E("!GMS.gifts.some(g=>g.to==='all')"))
       await E("(GX.bid='',gmUI2(),0)");await C('[data-gxbf=pun]');T(lang+' filter',await A.locator('#gxBl .gl').count()==2);await C('[data-gxbf=all]');await A.fill('#gxBq','night');T(lang+' search the book',await A.locator('#gxBl .gl').count()==1);await E("(GX.bq='',0)")
       await E("(GX.op='uA',GX.pf='on',gmTab='pl',gmUI2(),0)");await C('[data-gxwh=uA]');T(lang+' one person',await A.locator('#gxBl .gl').count()==2);await look('who')
-      await E("(gmTab='home',GX.who='',gmUI2(),0)");await C('[data-gx=qe]');await look('qe');await C('[data-gxqe=say]');await C('[data-gxqe=uniq]');await C('[data-gx=qe]');T(lang+' own buttons',await E("gxQL().join()")=='bon,gift,boss,gi,book,uniq')
+      await E("(gmTab='home',GX.who='',gmUI2(),0)");await C('[data-gx=qe]');await look('qe');await C('[data-gxqe=say]');await C('[data-gxqe=uniq]');await C('[data-gx=qe]');T(lang+' own buttons',await E("gxQL().join()")=='bon,gift,boss,gi,stop,uniq')
       await C('[data-gxq=gi]');T(lang+' ghost',await E("me.gi")==True);await C('[data-gmgi]');T(lang+' ghost off',not await E("me.gi"))
       await look('home3');mis=[a for a in OLDOWN if a not in have];T(lang+' OLD OWNER BUTTONS ALL THERE',not mis,mis)
       # quick button

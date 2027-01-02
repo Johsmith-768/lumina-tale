@@ -32,7 +32,7 @@ const mkPurse=o=>{const z=MKS.Z||{z:0},n={z:z.z||0};for(const k of['d','dt','lo'
 const mkDay=()=>{const z=MKS.Z||{};return z.dt>TL.api.now()-H24?z.d||0:0};
 async function mkFreshZ(){MKS.Z=await TL.api.get('purse/'+TL.uid)||{z:0}}
 /* ---------- what the buttons do ---------- */
-const mkLv=()=>(me.lv|0)<TRLV?`ใช้ตลาดได้ตั้งแต่ Lv ${TRLV}`:me.gm?'ตัว GM ใช้ตลาดไม่ได้':'';
+const mkLv=()=>(me.lv|0)<TRLV?`ใช้ตลาดได้ตั้งแต่ Lv ${TRLV}`:me.gm?'ตัว GM ใช้ตลาดไม่ได้':gmOff('mk');
 async function mkList(){const x=invFind(MKS.su),p=Math.floor(+String(MKS.sp).replace(/[^0-9]/g,''))||0;let w=mkLv();if(!x||x.lk||isEq(x)||IT[x.id].nt)w=w||'เลือกของก่อน';w=w||snWhy(x);const q=x?stackable(x.id)?cl(MKS.sn|0,1,Math.min(9999,x.q)):1:0;if(!w&&(p<1||p>MKMAX))w=`ตั้งราคา 1 ถึง ${tzf(MKMAX)} z`;const used=new Set(mkMine().map(([k])=>k.slice(-1))),s='0123456789'.split('').find(i=>!used.has(i));if(!w&&s==null)w='ฝากได้สูงสุด 10 รายการ';if(w){MKS.msg=w;mktUI(dlgNpc);return}
  const key=TL.uid+'_'+s,id=mkId(),a=[x.id,q,x.r|0,(x.c||[]).slice(0,4),x.xs?1:0,...snA(x)],v={u:TL.uid,n:clip(me.n,16)||'?',lv:cl(me.lv|0,1,300),l:id,o:JSON.stringify([a]),it:x.id,r:x.r|0,q,p,g:mkG(p),t:'@now'},u={['mkt/'+key]:v};
  if(a[5]){v.sn=a[5];u['uniq/'+a[5]+'/m']=key;u['uniq/'+a[5]+'/l']=null;u['uniq/'+a[5]+'/r']=x.r|0;delete SN.st[a[5]]}

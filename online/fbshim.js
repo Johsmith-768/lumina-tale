@@ -107,7 +107,7 @@
  const room={join};
 
  /* ---------- guild data (v0.9.9917): plain values, several places in one write; '@now' = server time. The rules decide what is allowed ---------- */
- const GOK=/^(guilds|glist|gname|guser|tlog|tday|grow|ban|uniq|uday|purse|mkt|mbuy|msold|gwk|gst|gbank|glog|gtake)(\/|$)/,gp=p=>{p=path(p);if(!GOK.test(p))throw{code:'invalid_argument'};return p},gv=v=>v==='@now'?TS:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,gv(x)])):v;
+ const GOK=/^(guilds|glist|gname|guser|tlog|tday|grow|ban|uniq|uday|purse|mkt|mbuy|msold|gwk|gst|gbank|glog|gtake|rep|err|olog)(\/|$)/,gp=p=>{p=path(p);if(!GOK.test(p))throw{code:'invalid_argument'};return p},gv=v=>v==='@now'?TS:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,gv(x)])):v;
  /* v0.9.9945: without a line nothing of trade, market or guild is sent: Firebase would keep it and send it whenever the line is back, long after the player was told it failed */
  let lineUp=false;const lineW=new Set();authReady.then(()=>{try{rtdb.ref('.info/connected').on('value',s=>{lineUp=!!s.val();if(lineUp){for(const f of lineW)f();lineW.clear()}})}catch(e){lineUp=true}});
  const line=()=>lineUp?Promise.resolve():new Promise((ok,no)=>{const f=()=>{clearTimeout(t);ok()},t=setTimeout(()=>{lineW.delete(f);no({code:'unavailable',message:'no line'})},6000);lineW.add(f)});
